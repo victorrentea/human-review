@@ -305,7 +305,12 @@ def test_a_resting_pointer_previews_and_only_a_click_keeps(browser, tmp_path):
         page.wait_for_timeout(200)
         assert _open(page, ".genseq-held") == "SELECT 1" and _kept(page, "sql"), "it stays"
         page.click(SQL)
-        assert _open(page, ".genseq-held") == "SELECT 1" and _kept(page, "sql"), "only its × closes it"
+        assert _open(page, ".genseq-held") is None and not _kept(page, "sql"), \
+            "Victor, 27 Nov 2026: a second click on the link that opened it closes it"
+        page.wait_for_timeout(200)
+        assert _open(page, "#genseq-peek") is None, "and does not preview it again"
+        page.click(SQL)
+        assert _open(page, ".genseq-held") == "SELECT 1" and _kept(page, "sql")
         page.click(".genseq-held .genseq-close")
         assert _open(page, ".genseq-held") is None and not _kept(page, "sql")
         page.wait_for_timeout(200)
@@ -372,7 +377,7 @@ def _held(page):
         .filter(p => !p.hidden).map(p => p.querySelector('pre').textContent)""")
 
 
-def test_kept_panels_stay_open_side_by_side_until_their_own_x(browser, tmp_path):
+def test_kept_panels_stay_open_side_by_side_until_their_own_x_or_arrow(browser, tmp_path):
     """Victor, 15 Nov 2026: a click on another arrow must not close the one before it, "only
     with X", so the calls to the database or the requests can be compared."""
     page = _hover_page(browser, tmp_path)
@@ -385,8 +390,7 @@ def test_kept_panels_stay_open_side_by_side_until_their_own_x(browser, tmp_path)
         page.evaluate("document.querySelector('.svgbox').dispatchEvent(new Event('scroll'))")
         assert len(_held(page)) == 2, "nor does scrolling the diagram"
 
-        # The first one is dragged aside, comes above the other, and a click on its arrow
-        # leaves it where it was put.
+        # The first one is dragged aside and comes above the other.
         head = page.locator(".genseq-held .genseq-title").first.bounding_box()
         page.mouse.move(head["x"] + 3, head["y"] + 3)
         page.mouse.down()
@@ -396,10 +400,9 @@ def test_kept_panels_stay_open_side_by_side_until_their_own_x(browser, tmp_path)
         assert abs(moved["x"] - (head["x"] + 200)) < 30
         z = page.evaluate("[...document.querySelectorAll('.genseq-held')].map(p => +getComputedStyle(p).zIndex)")
         assert z[0] > z[1], "the one last touched is on top"
-        page.click(SQL)
-        assert page.locator(".genseq-held").first.bounding_box() == moved
 
-        page.locator(".genseq-held .genseq-close").first.click()
+        # Its own arrow closes it (Victor, 27 Nov 2026), and the other stays.
+        page.click(SQL)
         assert _held(page) == ['{"id": 1}'] and not _kept(page, "sql") and _kept(page, "json")
         page.keyboard.press("Escape")
         assert _held(page) == [] and not _kept(page, "json")
@@ -433,7 +436,7 @@ def test_a_preview_moves_nothing_and_never_flickers(browser, tmp_path):
 
 
 def test_the_two_lines_of_a_wrapped_label_are_one_label(browser, tmp_path):
-    """A click handler per link meant the second click closed the panel and reopened it."""
+    """A click handler per link meant one click closed the panel and reopened it."""
     page = _hover_page(browser, tmp_path)
     second = 'a[href="genseq://sql"]:nth-of-type(2) text'
     try:
@@ -444,7 +447,7 @@ def test_the_two_lines_of_a_wrapped_label_are_one_label(browser, tmp_path):
         page.click(second)
         assert _open(page, ".genseq-held") == "SELECT 1"
         page.click(second)
-        assert _held(page) == ["SELECT 1"], "still one panel, and still open"
+        assert _held(page) == [], "the other line of the same label closes it, once"
     finally:
         page.close()
 

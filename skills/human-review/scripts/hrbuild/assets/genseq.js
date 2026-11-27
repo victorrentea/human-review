@@ -3,7 +3,8 @@
 // rendered as <a href="genseq://<id>"> — a stable, generation-time handle, so nothing
 // here has to match rendered label text. The detail itself rides in the sidecar next to
 // each diagram. Resting on a label previews its detail, one click keeps it open, and it
-// stays open until its own × (or Esc): several are kept side by side, to compare them.
+// stays open until its own ×, Esc or a second click on its label: several are kept side
+// by side, to compare them.
 //
 // Where a step has a second rendering of the same fact — a statement as sent vs. the
 // same statement with its bound values put back — the panel offers it as a toggle. It
@@ -23,7 +24,7 @@
   // A preview must not disturb what is kept: every arrow a click opened keeps a panel of its
   // own (`state.view`; `kept` lists those arrows, the one last touched at the end), and
   // `peek` is the one a resting pointer opened. A click on another arrow used to close the
-  // one before it; now only a panel's own × does, so two statements or two requests can be
+  // one before it; now only a panel's own ×, or its own arrow, does, so two statements or two requests can be
   // read against each other (Victor, 15 Nov 2026).
   var kept = [];
   var peek = null, peeking = null, peekTimer = null;
@@ -576,11 +577,11 @@
       // was a second way to reach what the section header above already opens — and a
       // chord the page had to spend a sentence explaining.
       // The arrows opened before this one keep their panels. A second click on this one
-      // does not close it either — only its × does: it turns to the next step where there
-      // is one, and comes back above the others where there is not.
+      // turns to its next step where there is one, and closes it from its last: the link
+      // that opened it is where the reader looks to shut it (Victor, 27 Nov 2026).
       var open = !!state.view;
-      if (open && entry.steps.length < 2) { front(state); return; }
-      index = (index + 1) % entry.steps.length;
+      if (open && index >= entry.steps.length - 1) { close(state); return; }
+      index = index + 1;
       group.classList.add('genseq-open');
       var view = heldPanel(state);
       front(state);
