@@ -28,6 +28,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 HERE = Path(__file__).resolve().parent
 # The attribute and the property: people grep for `title="` and never for `.title =`.
 OFFENDERS = (
@@ -125,6 +127,90 @@ def test_tab_badge_keeps_its_button_cursor(tmp_path):
     assert ":not(:is(a,button,[role=button],summary,label) *)" in rule.group(1), (
         "The help-cursor rule no longer exempts marks nested inside something actionable, "
         "so a tab badge shows '?' where its button shows a hand:\n  " + rule.group(1))
+
+
+TIP_JS = (HERE / "hrbuild" / "assets" / "tip.js").read_text(encoding="utf-8")
+
+# One host per rule of the colour lookup, and a box that is placed by its own code, as the
+# Tests tab's shield popover is. Off the page-builder on purpose: what is pinned here is the
+# bubble, and a page with these exact shapes would need a review that happens to grow them.
+BUBBLE_PAGE = """<!doctype html><html><head><style>
+body{margin:0;background:#fbfbfd;color:#1c1c22;font:15px sans-serif}
+#fill{position:absolute;left:300px;top:300px;background:#7c3aed;color:#fff;border:0;padding:6px}
+#edge{position:absolute;left:300px;top:20px;background:none;border:2px solid #2e7d32;padding:6px}
+#plain{position:absolute;left:600px;top:300px}
+#icon{position:absolute;left:800px;top:300px}
+#side{position:absolute;left:20px;top:500px;background:#e0a44a;padding:6px}
+#own{position:fixed;left:900px;top:600px;background:#141416;color:#fff;padding:8px}
+</style></head><body>
+<button id="fill" data-tip="Copy a prompt">copy</button>
+<button id="edge" data-tip="at the top of the screen">edge</button>
+<span id="plain"><b id="word" data-tip="just a word">word</b></span>
+<span id="icon" data-tip="a blue shield"><svg width="16" height="16"><path d="M0 0h16v16H0z" fill="#58a6ff"/></svg></span>
+<span id="side" data-tip="beside" data-tip-side="right">side</span>
+<div id="own">its own box</div>
+<script>__TIP__</script></body></html>"""
+
+
+@pytest.fixture(scope="module")
+def bubble_page(tmp_path_factory):
+    pw = pytest.importorskip("playwright.sync_api")
+    path = tmp_path_factory.mktemp("bubble") / "bubble.html"
+    path.write_text(BUBBLE_PAGE.replace("__TIP__", TIP_JS), encoding="utf-8")
+    with pw.sync_playwright() as p:
+        try:
+            browser = p.chromium.launch()
+        except Exception as e:                       # no browser installed: nothing to drive
+            pytest.skip(f"chromium: {e}")
+        page = browser.new_page(viewport={"width": 1200, "height": 800})
+        page.goto(path.as_uri())
+        yield page
+        browser.close()
+
+
+def _hover(page, sel):
+    page.mouse.move(1, 1)
+    page.hover(sel)
+    page.wait_for_timeout(300)
+    return page.evaluate("""() => { const t = document.querySelector('.tip.visible');
+      return t && {tail: t.dataset.tail, edge: t.style.getPropertyValue('--tip-edge'),
+                   border: getComputedStyle(t).borderTopWidth,
+                   tailOn: getComputedStyle(t, '::before').content}; }""")
+
+
+def test_every_tip_is_a_bubble_in_the_hovered_elements_colour(bubble_page):
+    """Victor, 1 Dec 2026: every tooltip on every tab one shape -- the dark face and white
+    type it always had, a thick border in the colour of what is hovered (its fill, or its
+    border), and a tail pointing at it, like a speech bubble.
+
+    Each host below stands for one rule of the colour lookup; if one of them answers with
+    the neutral grey, the bubble has stopped saying whose it is."""
+    tip = _hover(bubble_page, "#fill")
+    assert tip == {"tail": "bottom", "edge": "rgb(124,58,237)", "border": "3px",
+                   "tailOn": '""'}, "a filled button lends its fill; the bubble sits above, tail down"
+    tip = _hover(bubble_page, "#edge")
+    assert (tip["tail"], tip["edge"]) == ("top", "rgb(46,125,50)"), \
+        "an unfilled box lends its border; no room above, so below with the tail up"
+    assert _hover(bubble_page, "#icon")["edge"] == "rgb(88,166,255)", \
+        "an icon lends the colour it is drawn in"
+    assert _hover(bubble_page, "#word")["edge"] == "#8a8f98", \
+        "a word in body type has no colour of its own: the neutral grey, not the page's ink"
+    assert _hover(bubble_page, "#side")["tail"] == "left", "beside it, the tail points left"
+
+
+def test_a_box_placed_by_other_code_wears_the_same_bubble(bubble_page):
+    """The Tests tab's shield popover is drawn by testchapters.js, not by tip.js; it is the
+    same bubble because it calls `HR.tipAim` once placed. That is the whole design system:
+    one function, so no box has to remember the shape."""
+    got = bubble_page.evaluate("""() => {
+      const box = document.createElement('div');
+      box.style.cssText = 'position:fixed;left:860px;top:660px;width:200px;height:40px;background:#141416';
+      document.body.appendChild(box);
+      HR.tipAim(box, document.getElementById('own'));
+      return {tail: box.dataset.tail, border: getComputedStyle(box).borderTopWidth}; }""")
+    assert got == {"tail": "top", "border": "3px"}
+    chapters = (HERE / "hrbuild" / "assets" / "testchapters.js").read_text(encoding="utf-8")
+    assert "HR.tipAim(pop, el)" in chapters, "the Tests tab's popover no longer wears the bubble"
 
 
 def test_no_native_tooltips():

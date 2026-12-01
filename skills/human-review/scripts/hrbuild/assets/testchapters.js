@@ -479,9 +479,12 @@
   function placePop(el) {
     var r = el.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
     var left = Math.max(8, Math.min(r.right - w, window.innerWidth - w - 8));
-    var top = r.bottom + 4;
-    if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 4);
+    // 14px off, as the page's tip: room for the bubble's tail (tip.js `HR.tipAim`).
+    var top = r.bottom + 14;
+    if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 14);
     pop.style.left = left + 'px'; pop.style.top = top + 'px';
+    // The page's one bubble: a border in the shield's colour, the tail pointing at it.
+    if (window.HR && window.HR.tipAim) window.HR.tipAim(pop, el);
   }
   // ---- the `−N`: which tests the branch deleted, and where they went -----------------------
   // Locally each name opens its file in the IDE as a diff, the base commit on the left, the

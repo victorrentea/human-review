@@ -58,8 +58,119 @@
     // rule of its own simply keeps the pointer its button already set.
     '[data-tip]:not(a):not(button):not([role=button]):not(summary):not(label)' +
     ':not(:is(a,button,[role=button],summary,label) *)' +
-    '{cursor:help}';
+    '{cursor:help}' +
+    // ---- The bubble: one shape for every hover box on the page -------------------------
+    // Victor, 1 Dec 2026: "un stil omogen pt toate tooltipurile din orice tab". The dark
+    // face and the white type stay as they were; what is added is a thick border in the
+    // colour of the thing hovered (its fill, else its border), and a tail on the side that
+    // faces it, so the box reads as said BY that element, like a speech bubble 💬. Any box
+    // that `HR.tipAim(box, el)` has placed wears it -- the plain tip, the walk-in list
+    // below, the Tests tab's shield popover -- because the shape hangs off the
+    // `data-tail` that function writes, not off a class each box would have to remember.
+    // The tail is a square turned 45deg, half outside the box: its two outer sides carry
+    // the border, its face covers the box's own border where the two meet, so the outline
+    // runs unbroken from box to tip.
+    '[data-tail]{border:3px solid var(--tip-edge,#8a8f98)}' +
+    '[data-tail]::before{content:"";position:absolute;width:14px;height:14px;box-sizing:border-box;' +
+    'background:inherit;border:0 solid var(--tip-edge,#8a8f98);pointer-events:none}' +
+    '[data-tail=bottom]::before{left:var(--tail-at);bottom:-8.5px;margin-left:-7px;' +
+    'border-right-width:3px;border-bottom-width:3px;transform:rotate(45deg)}' +
+    '[data-tail=top]::before{left:var(--tail-at);top:-8.5px;margin-left:-7px;' +
+    'border-left-width:3px;border-top-width:3px;transform:rotate(45deg)}' +
+    '[data-tail=left]::before{top:var(--tail-at);left:-8.5px;margin-top:-7px;' +
+    'border-left-width:3px;border-bottom-width:3px;transform:rotate(45deg)}' +
+    '[data-tail=right]::before{top:var(--tail-at);right:-8.5px;margin-top:-7px;' +
+    'border-right-width:3px;border-top-width:3px;transform:rotate(45deg)}';
   document.head.appendChild(css);
+
+  // ---- The colour of the thing hovered ------------------------------------------------
+  // Asked at show time, so a button that changes colour under the pointer lends the colour
+  // the reader is looking at. A fill that is really there wins (the purple of a copy
+  // button), then a border, then a faint tint taken at full strength (a chip's 12% wash is
+  // the chip's hue), then type set in a colour of its own (a link). A plain emoji or a
+  // word in body type has none of those, so the element it sits in is asked, two levels
+  // up; past that, a neutral grey. A colour that would vanish on the bubble -- the page's
+  // own background, or one as dark as the bubble's face -- is no answer; nor is grey type.
+  function rgb(s) {
+    if (!s || s === 'none' || s === 'transparent') return null;
+    var m = /^rgba?\(([^)]*)\)/.exec(s);
+    if (!m) return /^url\(/.test(s) ? null : {css: s, a: 1, raw: true};
+    var p = m[1].split(/[\s,\/]+/).filter(Boolean).map(parseFloat);
+    if (p.length < 3) return null;
+    var a = p.length > 3 ? p[3] : 1;
+    return {r: p[0], g: p[1], b: p[2], a: a,
+            css: 'rgb(' + p[0] + ',' + p[1] + ',' + p[2] + ')'};
+  }
+  function near(c, d, by) {
+    return c && d && !c.raw && !d.raw
+      && Math.abs(c.r - d.r) + Math.abs(c.g - d.g) + Math.abs(c.b - d.b) < by;
+  }
+  var FACE = {r: 20, g: 20, b: 22};
+  function usable(c, page) {
+    return c && c.a > 0.04 && !near(c, FACE, 100) && !near(c, page, 30);
+  }
+  function edgeOf(el) {
+    var page = rgb(getComputedStyle(document.body).backgroundColor);
+    if (!page || page.a < 0.5) page = rgb(getComputedStyle(document.documentElement).backgroundColor);
+    var ink = rgb(getComputedStyle(document.body).color);
+    for (var n = 0, at = el; at && at !== document.body && n < 3; n++, at = at.parentElement) {
+      var cs = getComputedStyle(at), c;
+      if (at instanceof SVGElement && !(at instanceof SVGSVGElement)) {
+        c = rgb(cs.stroke); if (usable(c, page)) return c.css;
+        c = rgb(cs.fill); if (usable(c, page)) return c.css;
+      }
+      var bg = rgb(cs.backgroundColor);
+      if (usable(bg, page) && bg.a >= 0.5) return bg.css;
+      var edge = null;
+      ['Top', 'Right', 'Bottom', 'Left'].some(function (s) {
+        var w = parseFloat(cs['border' + s + 'Width']);
+        var bc = w >= 1 && cs['border' + s + 'Style'] !== 'none' && rgb(cs['border' + s + 'Color']);
+        return usable(bc, page) && (edge = bc);
+      });
+      if (edge) return edge.css;
+      if (usable(bg, page)) return bg.css;
+      // An icon or a diagram box keeps its colour in the shapes it draws, not on itself:
+      // the Tests tab's blue shield is a <path> inside the button, a package box's outline
+      // is a <rect> inside its <g>. Asked before the element around it is.
+      if (n === 0) {
+        var shapes = at.querySelectorAll('path,rect,circle,ellipse,polygon,polyline,line');
+        for (var i = 0; i < shapes.length && i < 6; i++) {
+          var ss = getComputedStyle(shapes[i]);
+          c = rgb(ss.fill); if (usable(c, page)) return c.css;
+          c = rgb(ss.stroke); if (usable(c, page)) return c.css;
+        }
+      }
+      // Grey type (body, muted) is no colour of the element's own: ask the one it sits in.
+      c = rgb(cs.color);
+      if (usable(c, page) && !near(c, ink, 40) && !c.raw
+          && Math.max(c.r, c.g, c.b) - Math.min(c.r, c.g, c.b) > 40) return c.css;
+    }
+    return '#8a8f98';
+  }
+
+  // Dresses a box that is already where it will be shown: the border takes `el`'s colour,
+  // the tail goes on the side of the box that faces `el`, level with `el`'s middle (kept
+  // clear of the rounded corners). Shared, so a popover drawn by another script is the same
+  // bubble as this one: `window.HR.tipAim(box, el)` after placing it.
+  function aim(box, el) {
+    var r = el.getBoundingClientRect(), b = box.getBoundingClientRect(), side, at;
+    if (b.top >= r.bottom - 1) side = 'top';
+    else if (b.bottom <= r.top + 1) side = 'bottom';
+    else if (b.left >= r.right - 1) side = 'left';
+    else side = 'right';
+    if (side === 'top' || side === 'bottom') {
+      at = r.left + r.width / 2 - b.left;
+      at = Math.max(18, Math.min(at, b.width - 18));
+    } else {
+      at = r.top + r.height / 2 - b.top;
+      at = Math.max(16, Math.min(at, b.height - 16));
+    }
+    box.setAttribute('data-tail', side);
+    box.style.setProperty('--tail-at', at + 'px');
+    box.style.setProperty('--tip-edge', edgeOf(el));
+  }
+  window.HR = window.HR || {};
+  window.HR.tipAim = aim;
 
   var bubble = document.createElement('div');
   bubble.className = 'tip';
@@ -79,20 +190,22 @@
     // label: a stack of bullets floated above the phrase covers the sentence the reader
     // is in the middle of, and pushes the page's own content out of view. Beside it, the
     // sentence stays readable. Flips to the left margin when the right one is too narrow.
+    // 14px off the element: room for the tail, whose tip then stops a few pixels short.
     if (el.getAttribute('data-tip-side') === 'right') {
-      left = r.right + 12;
-      if (left + b.width > window.innerWidth - 8) left = r.left - b.width - 12;
+      left = r.right + 14;
+      if (left + b.width > window.innerWidth - 8) left = r.left - b.width - 14;
       top = r.top + r.height / 2 - b.height / 2;
     } else {
       left = r.left + r.width / 2 - b.width / 2;
       // Above by default; below when the top of the viewport is in the way.
-      top = r.top - b.height - 10;
-      if (top < 8) top = r.bottom + 10;
+      top = r.top - b.height - 14;
+      if (top < 8) top = r.bottom + 14;
     }
     left = Math.max(8, Math.min(left, window.innerWidth - b.width - 8));
     top = Math.max(8, Math.min(top, window.innerHeight - b.height - 8));
     bubble.style.left = left + 'px';
     bubble.style.top = top + 'px';
+    aim(bubble, el);
   }
 
   function show(el, said) {
@@ -151,17 +264,23 @@
   pop.className = 'tip tippop';
   pop.setAttribute('role', 'dialog');
   pop.tabIndex = -1;
+  // The list scrolls inside `.tippopbody`, not the bubble itself: a box that scrolls clips
+  // whatever sticks out of it, and the tail does.
+  var popBody = document.createElement('div');
+  popBody.className = 'tippopbody';
+  pop.appendChild(popBody);
   css.textContent +=
-    '.tip.tippop{pointer-events:auto;width:max-content;max-width:calc(100vw - 16px);' +
-    'max-height:min(60vh,28rem);overflow:auto;overscroll-behavior:contain;padding:.55rem .8rem .65rem' +
+    '.tip.tippop{pointer-events:auto;width:max-content;max-width:calc(100vw - 16px);padding:0}' +
+    '.tip.tippop .tippopbody{max-height:min(60vh,28rem);overflow:auto;overscroll-behavior:contain;' +
+    'padding:.55rem .8rem .65rem;border-radius:inherit' +
     // A scrollbar that stays drawn: the default one on a Mac is an overlay that shows only
     // while scrolling, so a cut-off list read as complete (Victor, 29 Oct 2026). Styling
     // `::-webkit-scrollbar` is what makes Chrome draw a classic one there, and only while
     // `scrollbar-color`/`-width` are unset, which would switch it off again.
     '}' +
-    '.tip.tippop::-webkit-scrollbar{width:8px}' +
-    '.tip.tippop::-webkit-scrollbar-track{background:transparent}' +
-    '.tip.tippop::-webkit-scrollbar-thumb{background:rgba(255,255,255,.35);border-radius:4px}' +
+    '.tip.tippop .tippopbody::-webkit-scrollbar{width:8px}' +
+    '.tip.tippop .tippopbody::-webkit-scrollbar-track{background:transparent}' +
+    '.tip.tippop .tippopbody::-webkit-scrollbar-thumb{background:rgba(255,255,255,.35);border-radius:4px}' +
     '.tip.tippop:not(.visible){visibility:hidden}' +
     '.tip.tippop .tippophead{margin:0 0 .3rem;font-size:13px;opacity:.75}' +
     '.tip.tippop ul.tiplist{padding-left:1.1rem}' +
@@ -192,8 +311,8 @@
     if (popFor === el) return;
     hide();
     popFor = el;
-    pop.innerHTML = el.getAttribute('data-tip-pop');
-    pop.scrollTop = 0;
+    popBody.innerHTML = el.getAttribute('data-tip-pop');
+    popBody.scrollTop = 0;
     pop.classList.remove('visible');
     var keep = bubble;
     bubble = pop; place(el); bubble = keep;     // the same placement rule as the plain tip
