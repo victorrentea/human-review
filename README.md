@@ -1,9 +1,13 @@
-# human-review
+# TL;DR — see the demos
 
-- **[Live demo 1: Link Visit with Vet](https://victorrentea.github.io/human-review/demo/review.html)** — PR #49: a visit now records the vet who attended it
-- **[Live demo 2: Visits grid, paged and sorted](https://victorrentea.github.io/human-review/demo2/review.html)** — PR #53: the visits list, paged in 5/10/20 and sortable by every column, implemented unguided by Opus
+- **[Demo 1: Link Visit with Vet](https://victorrentea.github.io/human-review/demo/review.html)**
+- **[Demo 2: Visits grid, paged and sorted](https://victorrentea.github.io/human-review/demo2/review.html)**
 
 Both are real pull requests, reviewed with this skill. Nothing to install — every tab is clickable.
+Optionally, to interact with the page and click its buttons, pull the
+[package](https://github.com/victorrentea/human-review/pkgs/container/human-review) and run it
+on your machine to spin up the server behind it:
+`docker run --rm -p 8642:80 ghcr.io/victorrentea/human-review:demo`, then open http://localhost:8642.
 
 ## What it is
 
