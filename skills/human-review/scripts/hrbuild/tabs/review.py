@@ -1978,7 +1978,7 @@ def critical_tip(spec) -> str:
     if not touched:
         return ""
     lines = [f"Touches {len(touched)} critical flow{'s' if len(touched) > 1 else ''}: "
-             "it changes code a @critical entry point runs"]
+             "it changes a method on the call path of a @critical method"]
     for t in touched[:4]:
         via = [m.get("display") or m.get("method") or "" for m in t.get("touched") or []]
         names = ", ".join(v.split("(")[0] for v in via[:3]) + (f" +{len(via) - 3}" if len(via) > 3 else "")

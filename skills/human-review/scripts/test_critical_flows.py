@@ -77,7 +77,8 @@ def _entries(files):
 
 def test_the_marker_in_the_javadoc_makes_the_entry_point_critical_and_no_other():
     got = _entries({CTRL: CONTROLLER, SVC: SERVICE})
-    assert got["/pay"]["critical"] == {"file": CTRL, "line": 8}
+    assert got["/pay"]["critical"] == {"file": CTRL, "line": 8,
+                                       "methods": ["PayController.pay(String)"]}
     assert "critical" not in got["/ping"]
 
 
@@ -159,6 +160,107 @@ def test_a_snapshot_without_spans_proves_nothing():
     assert got["touched"] == [] and got["provable"] is False
 
 
+# ── the marker on any method, not only an entry point (Victor, 2 Dec 2026) ────────────
+
+GW = "app/src/main/java/demo/Gateway.java"
+DEEP_CONTROLLER = """package demo;
+
+public class PayController {
+    private PayService service;
+
+    @PostMapping("/pay")
+    public String pay(String card) {
+        service.audit(card);
+        return service.charge(card);
+    }
+
+    @GetMapping("/ping")
+    public String ping() {
+        return service.hello();
+    }
+}
+"""
+DEEP_SERVICE = """package demo;
+
+public class PayService {
+    private Gateway gateway;
+
+    /** @critical takes the money */
+    public String charge(String card) {
+        return gateway.send(card);
+    }
+
+    public void audit(String card) {
+        System.out.println(card);
+    }
+
+    public String hello() {
+        return "hi";
+    }
+}
+"""
+GATEWAY = """package demo;
+
+public class Gateway {
+    public String send(String card) {
+        if (card == null) {
+            return "no";
+        }
+        return "ok";
+    }
+}
+"""
+DEEP = {CTRL: DEEP_CONTROLLER, SVC: DEEP_SERVICE, GW: GATEWAY}
+
+
+def _critical_methods(entry):
+    return {f["display"].split("(")[0] for f in entry["flow"] if f.get("inCritical")}
+
+
+def test_a_marker_deep_in_a_flow_makes_its_callers_and_callees_critical_not_its_siblings():
+    got = _entries(DEEP)
+    assert got["/pay"]["critical"] == {"file": SVC, "line": 6, "methods": ["PayService.charge(String)"]}
+    assert _critical_methods(got["/pay"]) == {"PayController.pay", "PayService.charge", "Gateway.send"}
+    marked = [f["display"] for f in got["/pay"]["flow"] if f.get("critical")]
+    assert marked == ["PayService.charge(String)"]
+    assert "critical" not in got["/ping"] and not _critical_methods(got["/ping"])
+
+
+@pytest.mark.parametrize("path, line, hit", [
+    (CTRL, 9, True),     # pay(): a caller of the marked method
+    (SVC, 8, True),      # charge(): the marked method itself
+    (GW, 5, True),       # send(): what it runs
+    (SVC, 12, False),    # audit(): the caller's other callee, on no path to it
+    (SVC, 16, False),    # hello(): another flow
+])
+def test_only_a_change_on_the_call_path_of_the_marked_method_is_radioactive(path, line, hit):
+    snap = _snap(DEEP)
+    got = cf.touched(snap, snap, {path: {"old": [], "new": [(line, line)]}})
+    assert [t["name"] for t in got["touched"]] == (["POST /pay"] if hit else [])
+    assert [c["marked"] for c in got["critical"]] == [["PayService.charge(String)"]]
+
+
+def test_a_snapshot_from_before_methods_were_stamped_keeps_its_whole_flow_critical():
+    snap = _snap({CTRL: CONTROLLER, SVC: SERVICE})
+    for e in snap:
+        for f in e["flow"]:
+            f.pop("inCritical", None)
+    got = cf.touched(snap, snap, {SVC: {"old": [], "new": [(6, 6)]}})
+    assert [t["name"] for t in got["touched"]] == ["POST /pay"]
+
+
+def test_a_marker_no_flow_reaches_is_reported_as_guarding_nothing():
+    snap = _snap(DEEP)
+    grep = (f"{SVC}:6:    /** @critical takes the money */\n"
+            f"{GW}:3:@Critical public class Gateway {{\n"
+            "app/src/main/java/demo/Critical.java:2:public @interface Critical {}\n"
+            "app/src/main/java/demo/Critical.java:1:/** Put @Critical on a method. */\n"
+            "app/src/test/java/demo/PayTest.java:9:    // @critical\n")
+    assert cf.unreached(snap, grep) == [{"file": GW, "line": 3}]
+    assert "Gateway.java:3" in delta.unreached_note([{"file": GW, "line": 3}])
+    assert delta.unreached_note([]) == ""
+
+
 # ── the page ───────────────────────────────────────────────────────────────────────────
 
 build = _load("build_review_crit", "build-review-html.py")
@@ -194,6 +296,27 @@ def test_the_complexity_row_of_a_critical_entry_point_wears_the_mark():
     html = delta.render_row(rows["/pay"], 10)
     assert "cx-crit" in html and "☢" in html and 'data-cxname="POST /pay"' in html
     assert "☢" not in delta.render_row(rows["/ping"], 10)
+
+
+def test_the_fold_marks_the_marked_method_and_edges_the_ones_it_makes_critical():
+    snap = _snap(DEEP)
+    keyed = {(e["kind"], e["httpMethod"], e["path"]): e for e in snap}
+    rows = {r["path"]: r for r in delta.compare(keyed, keyed)}
+    html = delta.render_row(rows["/pay"], 10)
+    assert "Runs PayService.charge, marked @critical at PayService.java:6" in html
+    blocks = {b.split(">", 1)[1].split("()")[0].rsplit(">", 1)[-1]: b
+              for b in html.split('<div class="cg-n')[1:]}
+    # Straight-line methods, drawn all the same: the path to the marker is never folded away.
+    assert "cg-nuke" in blocks["charge"] and "cg-crit" in blocks["charge"]
+    assert "cg-crit" in blocks["pay"] and "cg-nuke" not in blocks["pay"]
+    assert "cg-crit" in blocks["send"]
+    assert "audit" not in blocks or "cg-crit" not in blocks["audit"]
+    assert "☢" not in delta.render_row(rows["/ping"], 10)
+
+
+def test_the_complexity_tab_label_turns_red_when_the_branch_changes_a_critical_method():
+    src = (HERE / "build-review-html.py").read_text(encoding="utf-8")
+    assert 'tab_class, badge_label = "alarm"' in src and "and not nuked" in src
 
 
 # ── end to end, over a real repository ─────────────────────────────────────────────────

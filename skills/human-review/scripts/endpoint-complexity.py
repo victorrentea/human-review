@@ -715,22 +715,29 @@ def measure(files: dict[str, str], engine: str = "auto") -> list[dict]:
     return mark_critical(entries, files)
 
 
-# ── critical entry points ──────────────────────────────────────────────────────────────
-# A team marks an entry point whose whole flow must not break unnoticed — payments, the
-# login, the nightly settlement — by writing `@critical` in the handler's Javadoc or a
-# comment above it, or by annotating it with an annotation of its own named `@Critical`
-# (Victor, 21 Nov 2026). Every method the handler reaches is then critical, and a branch
-# that changes any of them wears ☢️ on the page (`critical-flows.py`). The marker is read
-# from the source, not configured, so it travels with the code it protects and shows up
-# in `git blame` like any other line.
+# ── critical methods ───────────────────────────────────────────────────────────────────
+# A team marks a method that must not break unnoticed — the charge, the login check, the
+# nightly settlement — by writing `@critical` in its Javadoc or a comment above it, or by
+# annotating it with an annotation of its own named `@Critical`. Any method, an entry point
+# or one deep in a flow (Victor, 2 Dec 2026; entry points only since 21 Nov). Critical with
+# it, inside every entry point's flow that reaches it:
+#   * everything it runs, however many calls down — change one and it behaves differently;
+#   * every method on a call path from the entry point down to it — a caller decides
+#     whether, when and with what it runs.
+# Not its callers' other callees: a sibling the controller calls beside it is not on a path
+# to it, and marking the whole flow of every entry point that reaches one method would put
+# ☢️ on every branch. One mark, no distance: where to put it is the team's call.
+# A branch that changes any critical method wears ☢️ on the page (`critical-flows.py`). The
+# marker is read from the source, not configured, so it travels with the code it protects
+# and shows up in `git blame` like any other line.
 CRITICAL = re.compile(r"@[Cc]ritical\b")
 
 
-def critical_marker(text: str, line: int, name: str) -> int | None:
+def critical_marker(text: str, line: int, name: str, code: str | None = None) -> int | None:
     """The line of the `@critical` marker in the header of the method declared at `line`
     and named `name` — its Javadoc, comments, annotations and modifiers, from the end of the
     previous member up to the name itself — or None when it carries none."""
-    code = strip(text)
+    code = strip(text) if code is None else code
     at = sum(len(l) + 1 for l in text.split("\n")[:max(line - 1, 0)])
     sig = re.compile(rf"\b{re.escape(name)}\s*\(").search(code, at)
     if not sig:
@@ -740,20 +747,66 @@ def critical_marker(text: str, line: int, name: str) -> int | None:
     return text.count("\n", 0, hit.start()) + 1 if hit else None
 
 
+def _reach(start: str, edges: dict[str, list[str]]) -> set[str]:
+    """`start` and everything `edges` leads to from it."""
+    seen, todo = {start}, [start]
+    while todo:
+        for t in edges.get(todo.pop(), ()):
+            if t not in seen:
+                seen.add(t)
+                todo.append(t)
+    return seen
+
+
 def mark_critical(entries: list[dict], files: dict[str, str]) -> list[dict]:
-    """Stamp `critical: {"file", "line"}` — where the marker stands — on every entry point
-    whose handler carries one. Nothing is stamped on the others, so a snapshot from before
-    this existed reads the same as one where nothing is marked."""
-    for e in entries:
-        head = (e.get("flow") or [{}])[0]
-        path, line = head.get("file"), head.get("line")
+    """Stamp what `@critical` makes critical, per entry point.
+
+    On a flow method that carries the marker: `critical: {"file", "line"}`, where it stands.
+    On every flow method it makes critical — itself, what it runs, and the call paths from
+    the entry point down to it — `inCritical: true`. On the entry point: `critical: {"file",
+    "line", "methods": [display…]}`, the first marker and every marked method of its flow.
+    Nothing is stamped where nothing is marked, so a snapshot from before this existed reads
+    the same as one where nothing is."""
+    stripped: dict[str, str] = {}
+    found: dict[tuple, int | None] = {}
+
+    def marker(item: dict) -> int | None:
+        path, line = item.get("file"), item.get("line")
         # `pkg.Class#name`, or `#name(String, int)` where the engine keeps overloads apart.
-        name = (head.get("method") or "").rsplit("#", 1)[-1].split("(")[0].strip()
+        name = (item.get("method") or "").rsplit("#", 1)[-1].split("(")[0].strip()
         if not (path in files and line and re.fullmatch(r"[A-Za-z_$][\w$]*", name)):
+            return None
+        key = (path, int(line), name)
+        if key not in found:
+            if path not in stripped:
+                stripped[path] = strip(files[path])
+            found[key] = critical_marker(files[path], int(line), name, stripped[path])
+        return found[key]
+
+    for e in entries:
+        flow = e.get("flow") or []
+        marked = []
+        for item in flow:
+            at = marker(item)
+            if at:
+                item["critical"] = {"file": item["file"], "line": at}
+                marked.append(item)
+        if not marked:
             continue
-        at = critical_marker(files[path], int(line), name)
-        if at:
-            e["critical"] = {"file": path, "line": at}
+        inside = {i.get("method") for i in flow}
+        down = {i.get("method"): [c for c in i.get("calls") or [] if c in inside] for i in flow}
+        up: dict[str, list[str]] = {}
+        for caller, callees in down.items():
+            for c in callees:
+                up.setdefault(c, []).append(caller)
+        hot: set[str] = set()
+        for m in marked:
+            hot |= _reach(m.get("method"), down) | _reach(m.get("method"), up)
+        for item in flow:
+            if item.get("method") in hot:
+                item["inCritical"] = True
+        e["critical"] = {**marked[0]["critical"],
+                         "methods": [m.get("display") or m.get("method") for m in marked]}
     return entries
 
 

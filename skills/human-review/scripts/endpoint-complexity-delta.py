@@ -197,8 +197,8 @@ def compare(before, after):
                 "why": [] if gone else breakdown(cur, old),
                 "graph": [] if gone else graph_nodes(cur, old),
                 "unresolved": [] if gone else (cur.get("unresolved") or []),
-                # Marked `@critical` on either side: a branch that drops the marker is
-                # still changing what was declared critical.
+                # A method of the flow marked `@critical` on either side: a branch that
+                # drops the marker is still changing what was declared critical.
                 "critical": cur.get("critical") or (old or {}).get("critical"),
             }
         )
@@ -256,6 +256,8 @@ def graph_nodes(cur, old):
     return [{"method": f.get("method", ""), "display": f.get("display") or f.get("method", ""),
              "cognitive": f.get("cognitive") or 0,
              "calls": f.get("calls") or [],
+             # ☢️: carries the `@critical` marker / is made critical by one (`mark_critical`).
+             "marked": f.get("critical"), "crit": bool(f.get("inCritical")),
              "delta": ((f.get("cognitive") or 0) - was.get(f.get("method"), 0)) if old else 0}
             for f in flow]
 
@@ -348,14 +350,25 @@ def _graph(nodes, groups=()) -> tuple[str, set[str]]:
             hot[k] = bool(by[k]["delta"]) or any(leads(c) for c in kids.get(k, []))
         return hot[k]
 
+    kept: dict[str, bool] = {}
+
+    def marked(k):
+        """Whether this method, or anything drawn under it, carries `@critical`: the path
+        to the marker is drawn even where it costs nothing, or the ☢️ the row wears would
+        point at a method the graph does not show."""
+        if k not in kept:
+            kept[k] = False
+            kept[k] = bool(by[k].get("marked")) or any(marked(c) for c in kids.get(k, []))
+        return kept[k]
+
     order: list[str] = []          # every drawn method, depth first: the order in a box
     edges: list[tuple[str, str]] = []
     folded: dict[str, list[str]] = {}
 
     def walk(k):
         order.append(k)
-        heavy = [c for c in kids.get(k, []) if w(c) > 0]
-        shown = set(sorted(heavy, key=lambda c: (not leads(c), -w(c)))[:GRAPH_KIDS])
+        heavy = [c for c in kids.get(k, []) if w(c) > 0 or marked(c)]
+        shown = set(sorted(heavy, key=lambda c: (not (leads(c) or marked(c)), -w(c)))[:GRAPH_KIDS])
         if len(heavy) > len(shown):
             folded[k] = [c for c in heavy if c not in shown]
         for c in heavy:
@@ -431,6 +444,15 @@ def _node(n, group=None, i=None, folded=None, by=None) -> str:
     opened = d > 0 and bool(hits)
     tip = (f'complexity {cog}' + (f" (+{d})" if d > 0 else f" (−{-d})" if d < 0 else "")
            + (". Click for its lines" if hits else ""))
+    # ☢️ on the method that carries the marker; a red edge on every method it makes critical
+    # (what it runs, and the calls leading to it). One mark, no distance (Victor, 2 Dec 2026).
+    nuke = ""
+    if n.get("marked"):
+        nuke = '<span class="cg-nuke" aria-hidden="true">\u2622\ufe0f</span>'
+        tip += "\n\u2622\ufe0f Marked @critical: a PR changing it, what it runs or a call leading to it gets \u2622\ufe0f"
+    elif n.get("crit"):
+        tip += "\n\u2622\ufe0f Critical: on the call path of a @critical method"
+    crit = " cg-crit" if n.get("crit") or n.get("marked") else ""
     found = entry_source(n["method"])
     face = html.escape(name if "(" in name else name + "()")
     label = (f'<a class="cg-go-m" href="vscode://file/{found[0]}:{found[1]}:1"'
@@ -447,10 +469,10 @@ def _node(n, group=None, i=None, folded=None, by=None) -> str:
     lines = f'<div class="cg-lines">{_lines(hits)}</div>' if hits else ""
     has = " cg-has" if hits else ""
     at = f' data-i="{i}"' if i is not None else ""
-    return (f'<div class="cg-n{mark}{zero}{has}{" cg-open" if opened else ""}"{at}'
+    return (f'<div class="cg-n{mark}{zero}{has}{crit}{" cg-open" if opened else ""}"{at}'
             f' tabindex="0" role="button" aria-expanded="{"true" if opened else "false"}"'
             f'{_tip(tip)}><span class="cg-mh">'
-            f'<span class="cg-m">{tog}{label}</span>'
+            f'<span class="cg-m">{tog}{nuke}{label}</span>'
             f'{more}</span><span class="cg-cog">{cog}</span>'
             f'{delta}{lines}</div>')
 
@@ -513,12 +535,28 @@ def _path_cell(r) -> str:
     crit = r.get("critical")
     nuke = ""
     if crit:
-        # ☢️ before the path: the team marked this entry point `@critical`, so every method
-        # its flow reaches is critical, and a branch touching one wears ☢️ in the grade pill.
+        # ☢️ before the path: this flow runs a method the team marked `@critical` — the
+        # entry point itself, or one further down — and a branch touching a critical method
+        # of it wears ☢️ in the grade pill.
         nuke = '<span class="cx-nuke" aria-hidden="true">\u2622\ufe0f</span>'
-        at = f" at {Path(crit.get('file') or '').name}:{crit.get('line')}" if isinstance(crit, dict) else ""
-        tip += f"\n\u2622\ufe0f Critical flow: marked @critical{at}; every method it runs is critical"
+        tip += "\n\u2622\ufe0f " + critical_row_tip(r)
     return f'<span class="cx-cell"{_tip(tip)}>{nuke}{label}{_not_followed(r)}</span>'
+
+
+def critical_row_tip(r) -> str:
+    """What the row's ☢️ says: which method carries the marker, and what that makes
+    critical. The entry point itself marked: its whole flow. A method further down: the
+    calls leading to it and everything it runs."""
+    crit = r.get("critical")
+    crit = crit if isinstance(crit, dict) else {}
+    at = f" at {Path(crit.get('file') or '').name}:{crit.get('line')}" if crit.get("line") else ""
+    names = [m.split("(")[0] for m in crit.get("methods") or []]
+    handler = (r.get("handler") or "").split("(")[0]
+    if not names or names[0] == handler:
+        return f"Critical flow: marked @critical{at}; every method it runs is critical"
+    more = f" +{len(names) - 1}" if len(names) > 1 else ""
+    return (f"Runs {names[0]}{more}, marked @critical{at}; critical: the calls leading to "
+            "it and everything it runs")
 
 
 def _not_followed(r) -> str:
@@ -646,7 +684,18 @@ def _lede_engine(engines) -> str:
             "so read the deltas with care.")
 
 
-def render(rows, engines=("regex", "regex")) -> str:
+def unreached_note(unreached) -> str:
+    """A `@critical` marker no entry point's flow reaches guards nothing, and the tab says
+    so rather than let it look like protection (`critical-flows.py`)."""
+    if not unreached:
+        return ""
+    where = ", ".join(f'{Path(u.get("file") or "").name}:{u.get("line")}' for u in unreached[:6])
+    more = f" +{len(unreached) - 6}" if len(unreached) > 6 else ""
+    return (f'<p class="cx-unreached">\u2622\ufe0f @critical at {html.escape(where)}{more} '
+            "guards nothing: no entry point reaches a method carrying it.</p>")
+
+
+def render(rows, engines=("regex", "regex"), unreached=()) -> str:
     # A shrunk bar still draws what was removed past its current end, so the scale must fit
     # the taller of the two snapshots.
     peak = max((max(r["now"], r["was"] or 0) for r in rows), default=1) or 1
@@ -670,6 +719,8 @@ def render(rows, engines=("regex", "regex")) -> str:
         f'<p class="tabsub cx-lede">Computed by <a href="{EXTRACTOR_URL}" target="_blank" '
         f'rel="noopener">endpoint-complexity.py</a> {_lede_engine(engines)}</p>',
     ]
+    if unreached:
+        out.append(unreached_note(unreached))
     known = {kind for kind, _ in KIND_TITLES}
     groups = KIND_TITLES + [
         (k, k) for k in dict.fromkeys(r["kind"] for r in rows) if k not in known
@@ -949,9 +1000,14 @@ details.cx-row.cx-same:hover { opacity:.9; }
     belong to the bar as much as to the path. The path gives way first: it shrinks to its
     ellipsis and the ↗ stays whole. */
 .cx-cell { display:flex; align-items:center; gap:3px; min-width:0; overflow:hidden; }
-/* ☢️ before the path of an entry point marked `@critical` (`_path_cell`): its whole flow
-   is critical, so the row is where the grade pill's ☢️ lands (tabs.js). */
+/* ☢️ before the path of an entry point whose flow runs a method marked `@critical`
+   (`_path_cell`): the row is where the grade pill's ☢️ lands (tabs.js). */
 .cx-cell .cx-nuke { flex:none; font-size:12px; line-height:1; margin-right:2px; }
+.cx-unreached { margin:.2rem 0 .6rem; font-size:12px; color:#c62828; }
+/* In the fold's graph: ☢️ on the method carrying the marker, a red edge on every method
+   it makes critical. An edge, not a fill: green/slate already say what the branch did. */
+.cg-n .cg-nuke { font-size:11px; line-height:1; margin-right:3px; }
+.cg-n.cg-crit { border-left:3px solid #c62828; }
 .cx-row.cx-crit-flash { animation:cx-crit-flash 1.6s ease-out; }
 @keyframes cx-crit-flash { from { background:rgba(234,179,8,.35); } to { background:transparent; } }
 .cx-cell .cx-path { flex:0 1 auto; min-width:0; }
@@ -1127,6 +1183,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out")
     ap.add_argument("--json", action="store_true", help="emit the rows as JSON instead of HTML")
     ap.add_argument("--css", action="store_true", help="print the stylesheet this fragment needs")
+    ap.add_argument("--critical", help="critical-flows.json, for its `unreached` markers")
     args = ap.parse_args(argv)
 
     if args.css:
@@ -1137,7 +1194,10 @@ def main(argv=None) -> int:
 
     rows = compare(*load_pair(Path(args.before), Path(args.after)))
     engines = (engine_of(Path(args.before)), engine_of(Path(args.after)))
-    body = json.dumps(rows, indent=1) if args.json else render(rows, engines)
+    lost = ()
+    if args.critical and Path(args.critical).is_file():
+        lost = json.loads(Path(args.critical).read_text(encoding="utf-8")).get("unreached") or ()
+    body = json.dumps(rows, indent=1) if args.json else render(rows, engines, lost)
     if args.out:
         Path(args.out).write_text(body, encoding="utf-8")
         print(f"[complexity-delta] wrote {args.out}", file=sys.stderr)

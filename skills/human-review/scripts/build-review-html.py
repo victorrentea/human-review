@@ -1301,6 +1301,11 @@ def _main(argv=None) -> int:
             # a number on it. `tabClass` in the content file overrides, the same way
             # `badgeClass` does.
             tab_class = tab.get("tabClass") or auto_badge.get("tabClass", "")
+            # ☢️ in the grade pill is proven on the Complexity tab, so its label goes red
+            # with it (Victor, 2 Dec 2026): the branch changes a critical method.
+            nuked = tab["id"] == "complexity" and bool((spec.get("_critical") or {}).get("touched"))
+            if nuked and not tab_class:
+                tab_class, badge_label = "alarm", "this branch changes a @critical method"
             count = (
                 f'<span class="n{" " + html.escape(badge_class) if badge_class else ""}"'
                 + (f' role="img" aria-label="{html.escape(badge_label)}"'
@@ -1311,7 +1316,7 @@ def _main(argv=None) -> int:
             # Struck through rather than dropped: the answer "we looked, and this branch
             # did not touch it" is worth as much to a reviewer as the answer that it did.
             # Not on a tab that is an overview rather than a delta (`NEVER_STRUCK`).
-            still = (not changes and not tab.get("noStrike")
+            still = (not changes and not tab.get("noStrike") and not nuked
                      and not any(b.get("type") in NEVER_STRUCK for b in tab.get("blocks", [])))
             if still:
                 quiet.append(tab["label"])

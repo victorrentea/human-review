@@ -386,12 +386,12 @@ EXPLAIN: dict[str, dict[str, object]] = {
     'complexity': {
         "move": 'p.cx-lede',
         "li": [
-            'Cognitive complexity per endpoint: its whole call graph, walked and summed.',
-            'Nesting is what costs: each level adds one.',
-            'Green = added by this PR; watch the + per endpoint; hover a number for what it counts.',
-            '☢️ = an endpoint marked @critical; a PR touching its call graph gets ☢️ in the grade.',
-            'Each faded box is a class, its methods the blocks inside; the changed one opens by itself.',
-            'Click a path, class or method name to open it; click the rest to unfold.',
+            'Cognitive complexity per endpoint: its whole call graph summed; a nesting level adds one.',
+            'Green = added by this PR; hover a number for what it counts.',
+            'A faded box is a class, its blocks the methods; click a name to open it, the rest unfolds.',
+            '☢️ = <code>@critical</code> on any method; critical too: all it runs and the calls leading to it.',
+            'A PR changing any of those: ☢️ in the grade, this tab red; a signal, it caps no grade.',
+            'Helpers it runs count at any depth, so mark sparingly; reflection, config, SQL go unseen.',
         ],
         "code": (
             'for (Owner o : owners) {            <span class="p">// +1</span>\n'

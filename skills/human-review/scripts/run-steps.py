@@ -1740,13 +1740,14 @@ def _complexity(ctx: Ctx):
         before, after = f"{ART}/complexity-before.json", f"{ART}/complexity-after.json"
         sh(f"{HERE}/endpoint-complexity.py --base {ctx.base} --out {before}", ctx)
         sh(f"{HERE}/endpoint-complexity.py --out {after}", ctx)
-    sh(f"{HERE}/endpoint-complexity-delta.py {before} {after} "
-       f"--out {ART}/complexity-delta.html", ctx)
-    sh(f"{HERE}/endpoint-complexity-delta.py --css > {ART}/complexity-delta.css", ctx)
-    # The entry points marked `@critical`, and whether the branch changes a method any of
-    # them runs: the ☢️ in the grade pill. Off the same two snapshots, so it costs one diff.
+    # The methods marked `@critical`, and whether the branch changes one they make critical:
+    # the ☢️ in the grade pill. Off the same two snapshots, so it costs one diff. Before the
+    # fragment, which names the markers that guard nothing.
     sh(f"{HERE}/critical-flows.py {before} {after} --base {ctx.base} "
        f"--out {ART}/critical-flows.json", ctx)
+    sh(f"{HERE}/endpoint-complexity-delta.py {before} {after} "
+       f"--critical {ART}/critical-flows.json --out {ART}/complexity-delta.html", ctx)
+    sh(f"{HERE}/endpoint-complexity-delta.py --css > {ART}/complexity-delta.css", ctx)
 
 
 def _api(ctx: Ctx):
