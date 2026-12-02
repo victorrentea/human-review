@@ -1,0 +1,72 @@
+@startuml
+' ⚠️  GENERATED FILE — DO NOT EDIT. Every edit is lost on the next run.
+hide footbox
+skinparam hyperlinkUnderline false
+skinparam hyperlinkColor #1A4FA0
+skinparam sequenceGroupFontColor #888888
+skinparam sequenceGroupFontStyle plain
+title [[src://petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:260{Click to open the test} Test: VisitTest: book with vet]]
+footer traced because this branch wrote it in petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java — generated from real traces of end-to-end test runs, do not edit ❗
+participant Test
+participant Backend
+participant DB
+participant NotificationService
+participant "«module»\nCommons" as Commons
+participant "SMS gateway"
+Test -> Backend: [[src://petclinic-backend/src/main/java/victor/training/petclinic/repository/VetRepository.java:23{Click to open VetRepository.save} VetRepository.save ↗]]
+activate Backend
+group tx [committed]
+Backend -> DB: [[genseq://1lbmkb4{Click for the statement behind this call} insert for victor.training.petclinic.domain.Vet ⊕]]
+end
+deactivate Backend
+Test -> Backend: [[genseq://1uj4x2j{Click for the request as it was sent} Add a visit for an owner's pet\nPOST /api/owners/{ownerId}/pets/{petId}/visits ⊕]]
+activate Backend
+Backend -> Backend: [[src://petclinic-backend/src/main/java/victor/training/petclinic/rest/OwnerRestController.java:190{Click to open OwnerRestController.bookVisit} book-visit ↗]]
+activate Backend
+Backend -> Backend: [[src://petclinic-backend/src/main/java/victor/training/petclinic/repository/VetRepository.java:19{Click to open VetRepository.findNullable} VetRepository.findNullable ↗]]
+activate Backend
+Backend -> Backend: [[src://petclinic-backend/src/main/java/victor/training/petclinic/repository/VetRepository.java:16{Click to open VetRepository.findById} VetRepository.findById ↗]]
+activate Backend
+group tx [committed]
+Backend -> DB: [[genseq://0lzfk60{Click for the statement behind this call} SELECT v FROM Vet v LEFT JOIN FETCH v.specialties WHERE v.id = :id ⊕]]
+end
+deactivate Backend
+deactivate Backend
+Backend -> Backend: [[src://petclinic-backend/src/main/java/victor/training/petclinic/repository/VisitRepository.java:14{Click to open VisitRepository.save} VisitRepository.save ↗]]
+activate Backend
+group tx [committed]
+Backend -> DB: [[genseq://10kuexe{Click for the statement behind this call} insert for victor.training.petclinic.domain.Visit ⊕]]
+end
+deactivate Backend
+Backend -> Backend: [[src://petclinic-backend/src/main/java/victor/training/petclinic/repository/OwnerRepository.java:14{Click to open OwnerRepository.findById} OwnerRepository.findById ↗]]
+activate Backend
+group tx [committed]
+Backend -> DB: [[genseq://0x8aana{Click for the statement behind this call} select owners ⊕]]
+end
+deactivate Backend
+Backend -> DB: [[genseq://18567ho{Click for the statement behind this call} select pets ⊕]]
+Backend -> Commons: [[src://petclinic-commons/src/main/java/victor/training/commons/PhoneNumbers.java:14{Click to open PhoneNumbers.normalize} PhoneNumbers.normalize ↗]]
+activate Commons
+Commons -> Backend: [[src://petclinic-backend/src/main/java/victor/training/petclinic/notification/NotificationServiceClient.java:45{Click to open NotificationServiceClient.homeDialCode} NotificationServiceClient.homeDialCode ↗]]
+deactivate Commons
+Backend -> NotificationService: [[genseq://13i9cp2{Click for the request as it was sent} POST /api/notifications/visit-booked ⊕]]
+activate NotificationService
+NotificationService -> Commons: [[src://petclinic-commons/src/main/java/victor/training/commons/PhoneNumbers.java:8{Click to open PhoneNumbers.normalize} PhoneNumbers.normalize ↗]]
+NotificationService -> "SMS gateway": [[src://notification-service/src/main/java/victor/training/notification/SmsGateway.java:23{Click to open SmsGateway.send} send-sms ↗]]
+NotificationService --> Backend: 202
+deactivate NotificationService
+deactivate Backend
+Backend --> Test: 201
+deactivate Backend
+Test -> Backend: [[genseq://1bi9ngw{Click for the request as it was sent} getVisit\nGET /api/visits/{visitId} ⊕]]
+activate Backend
+Backend -> Backend: [[src://petclinic-backend/src/main/java/victor/training/petclinic/repository/VisitRepository.java:12{Click to open VisitRepository.findById} VisitRepository.findById ↗]]
+activate Backend
+group tx [committed]
+Backend -> DB: [[genseq://08j3v3d{Click for the statement behind this call} select visits ⊕]]
+end
+deactivate Backend
+Backend -> DB: [[genseq://17riy22{Click for the statement behind this call} select vets ⊕]]
+Backend --> Test: 200
+deactivate Backend
+@enduml

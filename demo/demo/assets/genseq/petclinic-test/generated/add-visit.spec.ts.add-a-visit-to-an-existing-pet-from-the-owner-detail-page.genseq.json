@@ -27,30 +27,30 @@
         }
       ]
     },
-    "1eq1h2q": {
+    "1bi9192": {
       "title": "select visits",
       "steps": [
         {
           "label": "",
-          "text": "SELECT v1_0.pet_id, v1_0.id, v1_0.visit_date, v1_0.description, v1_0.visit_time, v2_0.id, v2_0.first_name, v2_0.last_name\nFROM visits v1_0\nLEFT JOIN vets v2_0\nON v2_0.id=v1_0.vet_id\nWHERE v1_0.pet_id=?",
+          "text": "SELECT v1_0.pet_id, v1_0.id, v1_0.visit_date, v1_0.description, v1_0.visit_time, v1_0.vet_id\nFROM visits v1_0\nWHERE v1_0.pet_id=?",
           "alternate": {
             "label": "",
-            "text": "SELECT v1_0.pet_id, v1_0.id, v1_0.visit_date, v1_0.description, v1_0.visit_time, v2_0.id, v2_0.first_name, v2_0.last_name\nFROM visits v1_0\nLEFT JOIN vets v2_0\nON v2_0.id=v1_0.vet_id\nWHERE v1_0.pet_id=1"
+            "text": "SELECT v1_0.pet_id, v1_0.id, v1_0.visit_date, v1_0.description, v1_0.visit_time, v1_0.vet_id\nFROM visits v1_0\nWHERE v1_0.pet_id=1"
           }
         }
       ]
     },
-    "1p8dqqu": {
+    "11ii1dq": {
       "title": "Browser → Backend: GET /api/owners/{ownerId}",
       "steps": [
         {
           "label": "request",
-          "text": "GET http://127.0.0.1:52956/api/owners/1\nAccept: application/json, text/plain, */*"
+          "text": "GET http://127.0.0.1:64919/api/owners/1\nAccept: application/json, text/plain, */*"
         }
       ],
       "request": {
         "method": "GET",
-        "url": "http://127.0.0.1:52956/api/owners/1",
+        "url": "http://127.0.0.1:64919/api/owners/1",
         "headers": {
           "Accept": "application/json, text/plain, */*"
         }
@@ -78,17 +78,17 @@
         }
       ]
     },
-    "1d5esqa": {
+    "1ko9i1q": {
       "title": "Browser → Backend: GET /api/pets/{petId}",
       "steps": [
         {
           "label": "request",
-          "text": "GET http://127.0.0.1:52956/api/pets/1\nAccept: application/json, text/plain, */*"
+          "text": "GET http://127.0.0.1:64919/api/pets/1\nAccept: application/json, text/plain, */*"
         }
       ],
       "request": {
         "method": "GET",
-        "url": "http://127.0.0.1:52956/api/pets/1",
+        "url": "http://127.0.0.1:64919/api/pets/1",
         "headers": {
           "Accept": "application/json, text/plain, */*"
         }
@@ -112,17 +112,17 @@
         }
       ]
     },
-    "1f5fwa9": {
+    "0qufmhp": {
       "title": "Browser → Backend: GET /api/vets",
       "steps": [
         {
           "label": "request",
-          "text": "GET http://127.0.0.1:52956/api/vets\nAccept: application/json, text/plain, */*"
+          "text": "GET http://127.0.0.1:64919/api/vets\nAccept: application/json, text/plain, */*"
         }
       ],
       "request": {
         "method": "GET",
-        "url": "http://127.0.0.1:52956/api/vets",
+        "url": "http://127.0.0.1:64919/api/vets",
         "headers": {
           "Accept": "application/json, text/plain, */*"
         }
@@ -137,7 +137,7 @@
         }
       ]
     },
-    "0i74uqt": {
+    "01p9lej": {
       "title": "insert for victor.training.petclinic.domain.Visit",
       "steps": [
         {
@@ -145,7 +145,7 @@
           "text": "INSERT INTO visits (visit_date, description, pet_id, visit_time, vet_id)\nVALUES (?, ?, ?, ?, ?)",
           "alternate": {
             "label": "",
-            "text": "INSERT INTO visits (visit_date, description, pet_id, visit_time, vet_id)\nVALUES ('2026-05-12', 'Annual check-up 1795206004832', 1, ?, ?)"
+            "text": "INSERT INTO visits (visit_date, description, pet_id, visit_time, vet_id)\nVALUES ('2026-05-12', 'Annual check-up 1796246693705', 1, ?, ?)"
           }
         }
       ]
@@ -164,30 +164,30 @@
         "body": "{\"ownerPhone\":\"+18474461990\",\"petName\":\"Axel\",\"visitDate\":\"2026-05-12\"}"
       }
     },
-    "1528zzj": {
+    "1h2bi4p": {
       "title": "Browser → Backend: POST /api/owners/{ownerId}/pets/{petId}/visits",
       "steps": [
         {
           "label": "request",
-          "text": "POST http://127.0.0.1:52956/api/owners/1/pets/1/visits\nAccept: application/json, text/plain, */*\nContent-Type: application/json\n\n{\n  \"date\": \"2026-05-12\",\n  \"description\": \"Annual check-up 1795206004832\",\n  \"vetId\": null,\n  \"id\": null,\n  \"pet\": {\n    \"name\": \"Axel\",\n    \"birthDate\": \"2018-12-24\",\n    \"type\": {\n      \"name\": \"hamster\",\n      \"id\": 6\n    },\n    \"id\": 1,\n    \"ownerId\": 1,\n    \"visits\": [\n      {\n        \"date\": \"2025-12-27\",\n        \"description\": \"ate the Christmas tinsel; kept under observation\",\n        \"id\": 1,\n        \"petId\": 1,\n        \"petName\": \"Axel\",\n        \"ownerId\": 1,\n        \"ownerFirstName\": \"Kevin\",\n        \"ownerLastName\": \"McCallister\",\n        \"vetId\": null,\n        \"vetFirstName\": null,\n        \"vetLastName\": null\n      }\n    ]\n  }\n}"
+          "text": "POST http://127.0.0.1:64919/api/owners/1/pets/1/visits\nAccept: application/json, text/plain, */*\nContent-Type: application/json\n\n{\n  \"date\": \"2026-05-12\",\n  \"description\": \"Annual check-up 1796246693705\",\n  \"id\": null,\n  \"pet\": {\n    \"name\": \"Axel\",\n    \"birthDate\": \"2018-12-24\",\n    \"type\": {\n      \"name\": \"hamster\",\n      \"id\": 6\n    },\n    \"id\": 1,\n    \"ownerId\": 1,\n    \"visits\": [\n      {\n        \"date\": \"2025-12-27\",\n        \"description\": \"ate the Christmas tinsel; kept under observation\",\n        \"id\": 1,\n        \"petId\": 1,\n        \"petName\": \"Axel\",\n        \"ownerId\": 1,\n        \"ownerFirstName\": \"Kevin\",\n        \"ownerLastName\": \"McCallister\",\n        \"vetId\": null,\n        \"vetFirstName\": null,\n        \"vetLastName\": null\n      }\n    ]\n  }\n}"
         }
       ],
       "request": {
         "method": "POST",
-        "url": "http://127.0.0.1:52956/api/owners/1/pets/1/visits",
+        "url": "http://127.0.0.1:64919/api/owners/1/pets/1/visits",
         "headers": {
           "Accept": "application/json, text/plain, */*",
           "Content-Type": "application/json"
         },
-        "body": "{\"date\":\"2026-05-12\",\"description\":\"Annual check-up 1795206004832\",\"vetId\":null,\"id\":null,\"pet\":{\"name\":\"Axel\",\"birthDate\":\"2018-12-24\",\"type\":{\"name\":\"hamster\",\"id\":6},\"id\":1,\"ownerId\":1,\"visits\":[{\"date\":\"2025-12-27\",\"description\":\"ate the Christmas tinsel; kept under observation\",\"id\":1,\"petId\":1,\"petName\":\"Axel\",\"ownerId\":1,\"ownerFirstName\":\"Kevin\",\"ownerLastName\":\"McCallister\",\"vetId\":null,\"vetFirstName\":null,\"vetLastName\":null}]}}"
+        "body": "{\"date\":\"2026-05-12\",\"description\":\"Annual check-up 1796246693705\",\"id\":null,\"pet\":{\"name\":\"Axel\",\"birthDate\":\"2018-12-24\",\"type\":{\"name\":\"hamster\",\"id\":6},\"id\":1,\"ownerId\":1,\"visits\":[{\"date\":\"2025-12-27\",\"description\":\"ate the Christmas tinsel; kept under observation\",\"id\":1,\"petId\":1,\"petName\":\"Axel\",\"ownerId\":1,\"ownerFirstName\":\"Kevin\",\"ownerLastName\":\"McCallister\",\"vetId\":null,\"vetFirstName\":null,\"vetLastName\":null}]}}"
       }
     },
-    "0zu46fs": {
+    "16jd02a": {
       "title": "Backend → Browser: 200",
       "steps": [
         {
           "label": "response body",
-          "text": "{\n  \"firstName\": \"Kevin\",\n  \"lastName\": \"McCallister\",\n  \"address\": \"671 Lincoln Boulevard\",\n  \"city\": \"Winnetka\",\n  \"telephone\": \"8474461990\",\n  \"id\": 1,\n  \"pets\": [\n    {\n      \"name\": \"Axel\",\n      \"birthDate\": \"2018-12-24\",\n      \"type\": {\n        \"name\": \"hamster\",\n        \"id\": 6\n      },\n      \"id\": 1,\n      \"ownerId\": 1,\n      \"visits\": [\n        {\n          \"date\": \"2026-05-12\",\n          \"description\": \"Annual check-up 1795206004832\",\n          \"id\": 29,\n          \"petId\": 1,\n          \"petName\": \"Axel\",\n          \"ownerId\": 1,\n          \"ownerFirstName\": \"Kevin\",\n          \"ownerLastName\": \"McCallister\",\n          \"vetId\": null,\n          \"vetFirstName\": null,\n          \"vetLastName\": null\n        },\n        {\n          \"date\": \"2025-12-27\",\n          \"description\": \"ate the Christmas tinsel; kept under observation\",\n          \"id\": 1,\n          \"petId\": 1,\n          \"petName\": \"Axel\",\n          \"ownerId\": 1,\n          \"ownerFirstName\": \"Kevin\",\n          \"ownerLastName\": \"McCallister\",\n          \"vetId\": null,\n          \"vetFirstName\": null,\n          \"vetLastName\": null\n        }\n      ]\n    }\n  ]\n}"
+          "text": "{\n  \"firstName\": \"Kevin\",\n  \"lastName\": \"McCallister\",\n  \"address\": \"671 Lincoln Boulevard\",\n  \"city\": \"Winnetka\",\n  \"telephone\": \"8474461990\",\n  \"id\": 1,\n  \"pets\": [\n    {\n      \"name\": \"Axel\",\n      \"birthDate\": \"2018-12-24\",\n      \"type\": {\n        \"name\": \"hamster\",\n        \"id\": 6\n      },\n      \"id\": 1,\n      \"ownerId\": 1,\n      \"visits\": [\n        {\n          \"date\": \"2026-05-12\",\n          \"description\": \"Annual check-up 1796246693705\",\n          \"id\": 29,\n          \"petId\": 1,\n          \"petName\": \"Axel\",\n          \"ownerId\": 1,\n          \"ownerFirstName\": \"Kevin\",\n          \"ownerLastName\": \"McCallister\",\n          \"vetId\": null,\n          \"vetFirstName\": null,\n          \"vetLastName\": null\n        },\n        {\n          \"date\": \"2025-12-27\",\n          \"description\": \"ate the Christmas tinsel; kept under observation\",\n          \"id\": 1,\n          \"petId\": 1,\n          \"petName\": \"Axel\",\n          \"ownerId\": 1,\n          \"ownerFirstName\": \"Kevin\",\n          \"ownerLastName\": \"McCallister\",\n          \"vetId\": null,\n          \"vetFirstName\": null,\n          \"vetLastName\": null\n        }\n      ]\n    }\n  ]\n}"
         }
       ]
     }

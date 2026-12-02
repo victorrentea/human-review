@@ -2,33 +2,17 @@
  "max": 6,
  "picked": [
   {
-   "path": "petclinic-test/src/visit-vet.feature",
-   "name": "Book a visit attended by a vet, and see the vet on the owner page and on all visits",
-   "line": 11,
-   "status": "added",
-   "why": "written by this branch",
-   "suite": "e2e"
-  },
-  {
    "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
-   "name": "create_withoutVet",
-   "line": 346,
+   "name": "book_withVet",
+   "line": 260,
    "status": "added",
    "why": "written by this branch",
    "suite": "java"
   },
   {
-   "path": "petclinic-test/src/visit-vet.feature",
-   "name": "Book a visit with nobody yet as its vet, and see it read \"No vet\" everywhere",
-   "line": 22,
-   "status": "added",
-   "why": "written by this branch",
-   "suite": "e2e"
-  },
-  {
    "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
-   "name": "create_withUnknownVet_notFound",
-   "line": 365,
+   "name": "book_withoutVet",
+   "line": 272,
    "status": "added",
    "why": "written by this branch",
    "suite": "java"
@@ -36,72 +20,18 @@
  ],
  "left": [
   {
-   "path": "petclinic-backend/src/test/resources/features/functional/visits.feature",
-   "name": "Book a visit choosing its vet",
-   "line": 11,
+   "path": "petclinic-frontend/src/app/visits/visit-form/visit-form.component.spec.ts",
+   "name": "picks the vet with the design-system combo, offering none",
+   "line": 65,
    "status": "added",
    "why": "written by this branch",
    "suite": null,
    "left": "no traced suite runs this file"
   },
   {
-   "path": "petclinic-frontend/src/app/visits/visit-add/visit-add.component.spec.ts",
-   "name": "offers the vets, starting with no vet chosen",
-   "line": 120,
-   "status": "added",
-   "why": "written by this branch",
-   "suite": null,
-   "left": "no traced suite runs this file"
-  },
-  {
-   "path": "petclinic-frontend/src/app/visits/visit-add/visit-add.component.spec.ts",
-   "name": "books the visit with the chosen vet",
-   "line": 125,
-   "status": "added",
-   "why": "written by this branch",
-   "suite": null,
-   "left": "no traced suite runs this file"
-  },
-  {
-   "path": "petclinic-frontend/src/app/visits/visit-edit/visit-edit.component.spec.ts",
-   "name": "sends a cleared vet as null, so the server removes it",
-   "line": 124,
-   "status": "added",
-   "why": "written by this branch",
-   "suite": null,
-   "left": "no traced suite runs this file"
-  },
-  {
-   "path": "petclinic-frontend/src/app/visits/visit-list/visit-list.component.spec.ts",
-   "name": "shows the vet of each visit, and \"No vet\" where there is none",
-   "line": 94,
-   "status": "added",
-   "why": "written by this branch",
-   "suite": null,
-   "left": "no traced suite runs this file"
-  },
-  {
-   "path": "petclinic-frontend/src/app/visits/visit-vet.pipe.spec.ts",
-   "name": "names the vet who attended",
-   "line": 7,
-   "status": "added",
-   "why": "written by this branch",
-   "suite": null,
-   "left": "no traced suite runs this file"
-  },
-  {
-   "path": "petclinic-frontend/src/app/visits/visit-vet.pipe.spec.ts",
-   "name": "reads as having no vet when there is none",
-   "line": 12,
-   "status": "added",
-   "why": "written by this branch",
-   "suite": null,
-   "left": "no traced suite runs this file"
-  },
-  {
-   "path": "petclinic-frontend/src/app/visits/visit-vet.pipe.spec.ts",
-   "name": "offers each vet by id, labelled with the full name",
-   "line": 17,
+   "path": "petclinic-frontend/src/app/visits/visit-form/visit-form.component.spec.ts",
+   "name": "picks the vet with a plain select when told to, offering none",
+   "line": 70,
    "status": "added",
    "why": "written by this branch",
    "suite": null,
@@ -109,8 +39,8 @@
   },
   {
    "path": "petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts",
-   "name": "shows the vet of each visit, and \"No vet\" where there is none",
-   "line": 78,
+   "name": "shows the vet of each visit, and \"none\" for a visit without one",
+   "line": 90,
    "status": "added",
    "why": "written by this branch",
    "suite": null,
@@ -118,80 +48,8 @@
   },
   {
    "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
-   "name": "bookFromOwnerPage_withVet_isShownOnOwnerPage",
-   "line": 379,
-   "status": "added",
-   "why": "written by this branch",
-   "suite": "java",
-   "left": "over its suite's cap"
-  },
-  {
-   "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
-   "name": "bookFromOwnerPage_withoutVet",
-   "line": 402,
-   "status": "added",
-   "why": "written by this branch",
-   "suite": "java",
-   "left": "over its suite's cap"
-  },
-  {
-   "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
-   "name": "bookFromOwnerPage_withUnknownVet_notFound",
-   "line": 420,
-   "status": "added",
-   "why": "written by this branch",
-   "suite": "java",
-   "left": "over its suite's cap"
-  },
-  {
-   "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
-   "name": "update_assignsVet",
-   "line": 433,
-   "status": "added",
-   "why": "written by this branch",
-   "suite": "java",
-   "left": "over its suite's cap"
-  },
-  {
-   "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
-   "name": "update_withUnknownVet_notFound",
-   "line": 449,
-   "status": "added",
-   "why": "written by this branch",
-   "suite": "java",
-   "left": "over its suite's cap"
-  },
-  {
-   "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
-   "name": "update_clearsVet",
-   "line": 462,
-   "status": "added",
-   "why": "written by this branch",
-   "suite": "java",
-   "left": "over its suite's cap"
-  },
-  {
-   "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
-   "name": "getAll_returnsVetNames",
-   "line": 484,
-   "status": "added",
-   "why": "written by this branch",
-   "suite": "java",
-   "left": "over its suite's cap"
-  },
-  {
-   "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
-   "name": "deletingAVet_leavesTheirVisitsWithNoVet",
-   "line": 498,
-   "status": "added",
-   "why": "written by this branch",
-   "suite": "java",
-   "left": "over its suite's cap"
-  },
-  {
-   "path": "petclinic-backend/src/test/java/victor/training/petclinic/mcp/ListVisitsToolTest.java",
-   "name": "names_the_vet_of_each_visit_and_none_where_there_is_none",
-   "line": 81,
+   "name": "update_changesVet",
+   "line": 282,
    "status": "added",
    "why": "written by this branch",
    "suite": "java",
@@ -199,37 +57,20 @@
   }
  ],
  "suites": {
-  "e2e": [
-   {
-    "path": "petclinic-test/src/visit-vet.feature",
-    "name": "Book a visit attended by a vet, and see the vet on the owner page and on all visits",
-    "line": 11,
-    "status": "added",
-    "why": "written by this branch",
-    "suite": "e2e"
-   },
-   {
-    "path": "petclinic-test/src/visit-vet.feature",
-    "name": "Book a visit with nobody yet as its vet, and see it read \"No vet\" everywhere",
-    "line": 22,
-    "status": "added",
-    "why": "written by this branch",
-    "suite": "e2e"
-   }
-  ],
+  "e2e": [],
   "java": [
    {
     "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
-    "name": "create_withoutVet",
-    "line": 346,
+    "name": "book_withVet",
+    "line": 260,
     "status": "added",
     "why": "written by this branch",
     "suite": "java"
    },
    {
     "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
-    "name": "create_withUnknownVet_notFound",
-    "line": 365,
+    "name": "book_withoutVet",
+    "line": 272,
     "status": "added",
     "why": "written by this branch",
     "suite": "java"
@@ -239,20 +80,20 @@
  "runs": [
   {
    "command": "cd petclinic-test && GENSEQ_SELECT={tests.e2e} ./run-tests-with-tracing.sh",
-   "seconds": 26.4
+   "seconds": 22.5
   },
   {
    "command": "cd petclinic-backend && mvn -o -Pgenseq test -Dgroups=genseq",
-   "seconds": 18.3
+   "seconds": 14.8
   },
   {
    "command": "cd petclinic-backend && GENSEQ_SELECT={tests.java} mvn -o -Pgenseq test -Dtest={tests.java} -Dsurefire.failIfNoSpecifiedTests=false",
-   "seconds": 16.1
+   "seconds": 14.3
   },
   {
    "command": "cd petclinic-test && GENSEQ_REFRESH=1 npm run trace:diagram",
-   "seconds": 4.4
+   "seconds": 4.3
   }
  ],
- "at": "2026-11-20T20:21:18+00:00"
+ "at": "2026-12-02T21:25:58+00:00"
 }

@@ -1,27 +1,30 @@
   * reviewpoints -> review
     $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/review-points.py --root . --out .human-review/review-points.json
-review-points.md: 16 item(s) in 4 fixed, 9 ignored, 3 assumptions
+review-points.md: 18 item(s) in 2 fixed, 10 ignored, 6 assumptions
   Fixed        (Fixed)
-      · Vet tests read the session cache, not the database   [5 ref, 5 snippet, medium, from tests reviewer]
-      · Unknown vetId on edit and on owner-page booking untested   [2 ref, 2 snippet, medium, from tests reviewer]
-      · Deleting a vet with visits is untested   [1 ref, 1 snippet, medium, from tests reviewer]
-      · Chatbot list_visits omits the vet   [3 ref, 3 snippet, low, from ticket-fit reviewer]
+      · Owner admins could not list vets, so the picker stayed empty   [1 ref, 1 snippet, medium, from security, ticket-fit, correctness reviewers]
+      · update_changesVet read the vet back from the session, not the table   [1 ref, 1 snippet, medium, from tests reviewer]
   Ignored      (Ignored)
-      · PUT without vetId clears the stored vet   [1 ref, 1 snippet, low, from correctness, security, ticket-fit and tests reviewers]
-      · Unknown vetId answers a bare 404, not a 400   [1 ref, 1 snippet, low, from correctness, security and ticket-fit reviewers]
-      · Vet ids can be enumerated via the 404   [1 ref, 1 snippet, info, from security reviewer]
-      · Visits expose vet names to every caller   [1 ref, 1 snippet, info, from security reviewer]
-      · Any existing vet can be attributed to a visit   [1 ref, 1 snippet, info, from security reviewer]
-      · Chatbot create_visit cannot choose a vet   [1 ref, 1 snippet, low, from ticket-fit reviewer]
-      · Failed vets fetch shows &quot;No vet&quot; for a visit with one   [1 ref, 1 snippet, low, from correctness reviewer]
-      · Clearing the combo could send &#x27;&#x27; or 0   [1 ref, 1 snippet, info, from tests reviewer]
-      · Pipe renders &quot;null null&quot; with vetId but no names   [1 ref, 1 snippet, info, from tests reviewer]
+      · Owner&#x27;s phone number logged at INFO on every booking   [1 ref, 1 snippet, medium, from security reviewer]
+      · Clearing the vet has no test   [1 ref, 1 snippet, low, from tests, ticket-fit reviewers]
+      · A PUT without vetId clears the visit&#x27;s vet   [1 ref, 1 snippet, low, from security, correctness, ticket-fit reviewers]
+      · Deleting a vet erases them from their past visits   [1 ref, 1 snippet, low, from security, ticket-fit, correctness, tests reviewers]
+      · MCP list_visits and create_visit ignore the vet   [1 ref, 1 snippet, low, from ticket-fit reviewer]
+      · Stale vetId 404 is swallowed by the frontend as success   [1 ref, 1 snippet, low, from correctness reviewer]
+      · Unknown vetId 404 is untested   [1 ref, 1 snippet, low, from tests reviewer]
+      · Owner page vet column asserted nowhere   [1 ref, 1 snippet, low, from tests, ticket-fit reviewers]
+      · Form specs never check the submitted vetId   [1 ref, 1 snippet, low, from tests reviewer]
+      · Vet names exposed to a role denied the vet list   [1 ref, 1 snippet, info, from security reviewer]
   Assumptions  (Assumptions)
-      · Deleting a vet keeps their visits, with no vet   [1 ref, 1 snippet, confidence 0.6]
-      · &quot;No vet&quot; is the wording for a visit without one   [1 ref, 1 snippet, confidence 0.75]
-      · Seed gives a vet to some demo visits only   [1 ref, 1 snippet, confidence 0.65]
+      · Vet loaded LAZY, no join fetch on the visit queries   [1 ref, 1 snippet, confidence 1, decided by the human]
+      · Combo on New Visit, plain select on Edit Visit   [1 ref, 1 snippet, confidence 1, decided by the human]
+      · A visit without a vet reads &quot;none&quot;   [1 ref, 1 snippet, confidence 0.6]
+      · The combo on New Visit also offers &quot;-- none --&quot;   [1 ref, 1 snippet, confidence 0.8]
+      · POST /api/visits honours vetId too, not only the UI&#x27;s booking end   [1 ref, 1 snippet, confidence 0.7]
+      · Demo seed keeps every visit without a vet   [1 ref, 1 snippet, confidence 0.5]
   fixed in     HEAD
-  base: e4f69d33bdf9e87afec213fef98bb82de9a04dc7 · implementation: 1bcf74d4f14a165cabaaa7e9cd1cc5faaa3311b1 · reviewers: 4 read-only Sonnet subagents (correctness, security, ticket-fit, tests briefs) · session: 82329d0a-55d2-448f-aff5-0363cf80b32f
+  ticket: victorrentea/petclinic#37 · base: 482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14 · implementation: 8553b5e754feb439b07c25f4872d20dafffb7ca8 · reviewers: 4 read-only subagents (correctness, security, tests, ticket-fit) on Claude Fable 5.2, effort high · session: 24f31849-2321-4251-85cb-b55478d4c914
   wrote  .human-review/review-points.json
-    $ git merge-base e4f69d33bdf9e87afec213fef98bb82de9a04dc7 HEAD
-    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/review-commits.py --base e4f69d33bdf9e87afec213fef98bb82de9a04dc7 --json
+[review-points] WARNING: Assumptions: 'Demo seed keeps every visit without a vet' (line 135) sits on the lines of the Ignored 'Deleting a vet erases them from their past visits' — one decision, two cards. Merge it into the Ignored item (its `why:` carries the reading kept) and delete the assumption.
+    $ git merge-base 482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14 HEAD
+    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/review-commits.py --base 482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14 --json

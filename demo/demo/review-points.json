@@ -3,255 +3,70 @@
  "mode": "points",
  "source": "review-points.md",
  "provenance": {
-  "base": "e4f69d33bdf9e87afec213fef98bb82de9a04dc7",
-  "auditedBase": "e4f69d33bdf9e87afec213fef98bb82de9a04dc7",
-  "auditedHead": "1bcf74d4f14a165cabaaa7e9cd1cc5faaa3311b1",
-  "implementation": "1bcf74d4f14a165cabaaa7e9cd1cc5faaa3311b1",
-  "head": "1bcf74d4f14a165cabaaa7e9cd1cc5faaa3311b1",
-  "reviewers": "4 read-only Sonnet subagents (correctness, security, ticket-fit, tests briefs)",
+  "ticket": "victorrentea/petclinic#37",
+  "base": "482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14",
+  "auditedBase": "482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14",
+  "auditedHead": "8553b5e754feb439b07c25f4872d20dafffb7ca8",
+  "implementation": "8553b5e754feb439b07c25f4872d20dafffb7ca8",
+  "head": "8553b5e754feb439b07c25f4872d20dafffb7ca8",
+  "reviewers": "4 read-only subagents (correctness, security, tests, ticket-fit) on Claude Fable 5.2, effort high",
   "harness": "claude-code",
-  "session": "82329d0a-55d2-448f-aff5-0363cf80b32f",
-  "reviewCommit": "088f2f283d658041fc67afada5f166ba3e4e66bb"
+  "session": "24f31849-2321-4251-85cb-b55478d4c914",
+  "reviewCommit": "0ff9a762ebda4c7ee0c3d0cbd7163cb7295452b1"
  },
  "fixed_in": "HEAD",
  "findings": [
   {
-   "title": "PUT without vetId clears the stored vet",
-   "source": "correctness, security, ticket-fit and tests reviewers",
-   "severity": "low",
-   "observation": "A client that omits vetId wipes the existing vet; &quot;leave unchanged&quot; cannot be told from &quot;clear&quot;.",
-   "why": "PUT replaces the whole visit, so a clear always sticks (ticket item 2); our form always sends vetId.",
-   "refs": [
-    "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java:85"
-   ],
-   "snippets": [
-    {
-     "ref": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java:85"
-    }
-   ]
-  },
-  {
-   "title": "Unknown vetId answers a bare 404, not a 400",
-   "source": "correctness, security and ticket-fit reviewers",
-   "severity": "low",
-   "observation": "A stale or bogus vetId fails the booking or edit with the generic &quot;Not found!&quot; 404, indistinguishable from a missing visit or pet.",
-   "why": "same as unknown pet types, OwnerRestController.java:150; a 400 belongs in a codebase-wide change.",
-   "refs": [
-    "petclinic-backend/src/main/java/victor/training/petclinic/repository/VetRepository.java:20"
-   ],
-   "snippets": [
-    {
-     "ref": "petclinic-backend/src/main/java/victor/training/petclinic/repository/VetRepository.java:20"
-    }
-   ]
-  },
-  {
-   "title": "Vet ids can be enumerated via the 404",
+   "title": "Owner&#x27;s phone number logged at INFO on every booking",
    "source": "security reviewer",
-   "severity": "info",
-   "observation": "Probing vetIds on booking reveals which vets exist.",
-   "why": "GET /api/vets lists every vet already; nothing is disclosed.",
-   "refs": [
-    "petclinic-backend/src/main/java/victor/training/petclinic/repository/VetRepository.java:20"
-   ],
-   "snippets": [
-    {
-     "ref": "petclinic-backend/src/main/java/victor/training/petclinic/repository/VetRepository.java:20"
-    }
-   ]
-  },
-  {
-   "title": "Visits expose vet names to every caller",
-   "source": "security reviewer",
-   "severity": "info",
-   "observation": "Visit DTOs now carry the vet&#x27;s first and last name.",
-   "why": "Visit endpoints are OWNER_ADMIN-only and vet names are already public via /api/vets.",
-   "refs": [
-    "petclinic-backend/src/main/java/victor/training/petclinic/mapper/VisitMapper.java:51-53"
-   ],
-   "snippets": [
-    {
-     "ref": "petclinic-backend/src/main/java/victor/training/petclinic/mapper/VisitMapper.java:51-53"
-    }
-   ]
-  },
-  {
-   "title": "Any existing vet can be attributed to a visit",
-   "source": "security reviewer",
-   "severity": "info",
-   "observation": "No check that the chosen vet may attend the visit.",
-   "why": "choosing any vet is the feature; the ticket sets no eligibility rule.",
-   "refs": [
-    "petclinic-backend/src/main/java/victor/training/petclinic/rest/OwnerRestController.java:192"
-   ],
-   "snippets": [
-    {
-     "ref": "petclinic-backend/src/main/java/victor/training/petclinic/rest/OwnerRestController.java:192"
-    }
-   ]
-  },
-  {
-   "title": "Chatbot create_visit cannot choose a vet",
-   "source": "ticket-fit reviewer",
-   "severity": "low",
-   "observation": "Bookings made through the chatbot always have no vet.",
-   "why": "&quot;everywhere&quot; covers display, which list_visits does; booking a vet stays a staff action.",
-   "refs": [
-    "petclinic-backend/src/main/java/victor/training/petclinic/mcp/PetClinicMcp.java:55"
-   ],
-   "snippets": [
-    {
-     "ref": "petclinic-backend/src/main/java/victor/training/petclinic/mcp/PetClinicMcp.java:55"
-    }
-   ]
-  },
-  {
-   "title": "Failed vets fetch shows &quot;No vet&quot; for a visit with one",
-   "source": "correctness reviewer",
-   "severity": "low",
-   "observation": "The error handler turns a failed GET /vets into [], so the combo finds no match and displays the placeholder.",
-   "why": "model keeps the old vetId, so saving does not clear it; display-only, error path.",
-   "refs": [
-    "petclinic-frontend/src/app/visits/visit-edit/visit-edit.component.ts:43"
-   ],
-   "snippets": [
-    {
-     "ref": "petclinic-frontend/src/app/visits/visit-edit/visit-edit.component.ts:43"
-    }
-   ]
-  },
-  {
-   "title": "Clearing the combo could send &#x27;&#x27; or 0",
-   "source": "tests reviewer",
-   "severity": "info",
-   "observation": "The edit spec feeds onSubmit a hand-built null; if the combo emitted &#x27;&#x27; or 0 on clear, the old vet or a 404 would follow.",
-   "why": "pick(&#x27;&#x27;) sets null, line 57; covered by the combo&#x27;s own spec.",
-   "refs": [
-    "petclinic-frontend/src/app/design-system/combo.component.ts:57"
-   ],
-   "snippets": [
-    {
-     "ref": "petclinic-frontend/src/app/design-system/combo.component.ts:57"
-    }
-   ]
-  },
-  {
-   "title": "Pipe renders &quot;null null&quot; with vetId but no names",
-   "source": "tests reviewer",
-   "severity": "info",
-   "observation": "A visit with vetId set but names missing would print &quot;null null&quot;.",
-   "why": "VisitMapper.java:51-53 sets id and both names together from one entity.",
-   "refs": [
-    "petclinic-frontend/src/app/visits/visit-vet.pipe.ts:21"
-   ],
-   "snippets": [
-    {
-     "ref": "petclinic-frontend/src/app/visits/visit-vet.pipe.ts:21"
-    }
-   ]
-  }
- ],
- "autofixes": [
-  {
-   "title": "Vet tests read the session cache, not the database",
-   "source": "tests reviewer",
    "severity": "medium",
-   "observation": "VisitTest is @Transactional and only one test cleared the persistence context, so create/update/clear read back the cached entity. A broken vet_id mapping or a clear that never reached the row would still pass.",
-   "fix": "a flushAndClear() helper runs after every write the vet tests then assert on.",
+   "observation": "Every booking writes the owner&#x27;s telephone into the logs.",
+   "why": "The human decided this exact log line, Q&amp;A.md:15.",
    "refs": [
-    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:445-448",
-    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:268",
-    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:397",
-    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:407",
-    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:419"
+    "petclinic-backend/src/main/java/victor/training/petclinic/rest/OwnerRestController.java:198"
    ],
    "snippets": [
     {
-     "ref": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:445-448"
-    },
-    {
-     "ref": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:268"
-    },
-    {
-     "ref": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:397"
-    },
-    {
-     "ref": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:407"
-    },
-    {
-     "ref": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:419"
+     "ref": "petclinic-backend/src/main/java/victor/training/petclinic/rest/OwnerRestController.java:198"
     }
-   ],
-   "fixCommit": "be762955d5f477feeca0f7db55e32fa1c2fb8db5"
+   ]
   },
   {
-   "title": "Unknown vetId on edit and on owner-page booking untested",
-   "source": "tests reviewer",
-   "severity": "medium",
-   "observation": "Only POST /api/visits had an unknown-vet test; PUT /api/visits/{id} and POST /owners/{o}/pets/{p}/visits could regress to a 500 unnoticed.",
-   "fix": "one 404 test per path.",
-   "refs": [
-    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:380",
-    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:351"
-   ],
-   "snippets": [
-    {
-     "ref": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:380"
-    },
-    {
-     "ref": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:351"
-    }
-   ],
-   "fixCommit": "ec9fac9037d7ef714362324e24bf5ed57e8f612f"
-  },
-  {
-   "title": "Deleting a vet with visits is untested",
-   "source": "tests reviewer",
-   "severity": "medium",
-   "observation": "Keeping a deleted vet&#x27;s visits rests on ON DELETE SET NULL in V4, and nothing exercised it; the delete could fail on the foreign key.",
-   "fix": "test deletes a vet through the API and reads the visit back with no vet.",
-   "refs": [
-    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:429"
-   ],
-   "snippets": [
-    {
-     "ref": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:429"
-    }
-   ],
-   "fixCommit": "ec9fac9037d7ef714362324e24bf5ed57e8f612f"
-  },
-  {
-   "title": "Chatbot list_visits omits the vet",
-   "source": "ticket-fit reviewer",
+   "title": "Clearing the vet has no test",
+   "source": "tests, ticket-fit reviewers",
    "severity": "low",
-   "observation": "The ticket says visits show their vet everywhere, yet the MCP list_visits answer had no vet field.",
-   "fix": "VisitView carries vetName, null when the visit has none.",
+   "observation": "A guard skipping null <code>vetId</code> on PUT would keep the old vet with every test green.",
+   "why": "The human chose to skip this test, Q&amp;A.md:12.",
    "refs": [
-    "petclinic-backend/src/main/java/victor/training/petclinic/mcp/PetClinicMcp.java:126",
-    "petclinic-backend/src/main/java/victor/training/petclinic/mcp/PetClinicMcp.java:155-158",
-    "petclinic-backend/src/test/java/victor/training/petclinic/mcp/ListVisitsToolTest.java:81"
+    "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java:88"
    ],
    "snippets": [
     {
-     "ref": "petclinic-backend/src/main/java/victor/training/petclinic/mcp/PetClinicMcp.java:126"
-    },
-    {
-     "ref": "petclinic-backend/src/main/java/victor/training/petclinic/mcp/PetClinicMcp.java:155-158"
-    },
-    {
-     "ref": "petclinic-backend/src/test/java/victor/training/petclinic/mcp/ListVisitsToolTest.java:81"
+     "ref": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java:88"
     }
-   ],
-   "fixCommit": "be762955d5f477feeca0f7db55e32fa1c2fb8db5"
-  }
- ],
- "assumptions": [
+   ]
+  },
   {
-   "title": "Deleting a vet keeps their visits, with no vet",
-   "alternative": "refuse deleting a vet who has visits",
-   "confidence": 0.6,
-   "why": "Ticket item 4 makes &quot;no vet&quot; a normal state, and before this change vet deletion always succeeded. Losing who attended is a real history loss, so a business owner could reasonably pick refusal.",
-   "decidedBy": "agent",
+   "title": "A PUT without vetId clears the visit&#x27;s vet",
+   "source": "security, correctness, ticket-fit reviewers",
+   "severity": "low",
+   "observation": "An old client PUTting only date and description silently removes the vet.",
+   "why": "PUT replaces every field; the ticket asks that clearing persist as empty.",
+   "refs": [
+    "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java:88"
+   ],
+   "snippets": [
+    {
+     "ref": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java:88"
+    }
+   ]
+  },
+  {
+   "title": "Deleting a vet erases them from their past visits",
+   "source": "security, ticket-fit, correctness, tests reviewers",
+   "severity": "low",
+   "observation": "<code>ON DELETE SET NULL</code> turns every visit of a deleted vet into &quot;none&quot;, untested.",
+   "why": "Ticket: a missing vet must never be an error; blocking vet deletion is worse.",
    "refs": [
     "petclinic-backend/src/main/resources/db/migration/V4__visit_vet.sql:4"
    ],
@@ -262,53 +77,239 @@
    ]
   },
   {
-   "title": "&quot;No vet&quot; is the wording for a visit without one",
-   "alternative": "&quot;\u2014&quot; or &quot;Not assigned&quot;",
-   "confidence": 0.75,
-   "why": "Ticket item 4 rules out &quot;Unknown&quot; and blank; &quot;No vet&quot; says &quot;has none&quot; literally, and the same label serves as the combo placeholder.",
-   "decidedBy": "agent",
+   "title": "MCP list_visits and create_visit ignore the vet",
+   "source": "ticket-fit reviewer",
+   "severity": "low",
+   "observation": "The chatbot&#x27;s visit view carries no vet, and its booking cannot pick one.",
+   "why": "Ticket scopes display to the owner&#x27;s page and the all-visits screen.",
    "refs": [
-    "petclinic-frontend/src/app/visits/visit-vet.pipe.ts:5"
+    "petclinic-backend/src/main/java/victor/training/petclinic/mcp/PetClinicMcp.java:124"
    ],
    "snippets": [
     {
-     "ref": "petclinic-frontend/src/app/visits/visit-vet.pipe.ts:5"
+     "ref": "petclinic-backend/src/main/java/victor/training/petclinic/mcp/PetClinicMcp.java:124"
     }
    ]
   },
   {
-   "title": "Seed gives a vet to some demo visits only",
-   "alternative": "leave every seeded visit without a vet",
-   "confidence": 0.65,
-   "why": "The demo should show both states; ticket item 4 is about real legacy rows, not the demo dataset.",
-   "decidedBy": "agent",
+   "title": "Stale vetId 404 is swallowed by the frontend as success",
+   "source": "correctness reviewer",
+   "severity": "low",
+   "observation": "Saving with a vet deleted meanwhile returns 404, <code>catchError</code> returns the visit, the UI navigates away.",
+   "why": "Pre-existing: every service call&#x27;s error handler swallows failures the same way.",
    "refs": [
-    "petclinic-backend/src/main/resources/db/seed/R__seed.sql:142-145"
+    "petclinic-backend/src/main/java/victor/training/petclinic/repository/VetRepository.java:20"
    ],
    "snippets": [
     {
-     "ref": "petclinic-backend/src/main/resources/db/seed/R__seed.sql:142-145"
+     "ref": "petclinic-backend/src/main/java/victor/training/petclinic/repository/VetRepository.java:20"
+    }
+   ]
+  },
+  {
+   "title": "Unknown vetId 404 is untested",
+   "source": "tests reviewer",
+   "severity": "low",
+   "observation": "No test asserts the 404, nor that nothing is saved.",
+   "why": "Q&amp;A.md:12 fixed the test list; the lookup is one <code>orElseThrow</code>.",
+   "refs": [
+    "petclinic-backend/src/main/java/victor/training/petclinic/repository/VetRepository.java:20"
+   ],
+   "snippets": [
+    {
+     "ref": "petclinic-backend/src/main/java/victor/training/petclinic/repository/VetRepository.java:20"
+    }
+   ]
+  },
+  {
+   "title": "Owner page vet column asserted nowhere",
+   "source": "tests, ticket-fit reviewers",
+   "severity": "low",
+   "observation": "The visit-list spec uses CUSTOM_ELEMENTS_SCHEMA; removing the cell fails nothing.",
+   "why": "The cell is the same <code>app-visit-vet</code> the visits-page spec pins.",
+   "refs": [
+    "petclinic-frontend/src/app/visits/visit-list/visit-list.component.html:13"
+   ],
+   "snippets": [
+    {
+     "ref": "petclinic-frontend/src/app/visits/visit-list/visit-list.component.html:13"
+    }
+   ]
+  },
+  {
+   "title": "Form specs never check the submitted vetId",
+   "source": "tests reviewer",
+   "severity": "low",
+   "observation": "Dropping <code>valueKey=&quot;id&quot;</code> would submit an object, and the specs would still pass.",
+   "why": "The backend tests pin the vetId contract; the binding is one attribute.",
+   "refs": [
+    "petclinic-frontend/src/app/visits/visit-form/visit-form.component.spec.ts:65"
+   ],
+   "snippets": [
+    {
+     "ref": "petclinic-frontend/src/app/visits/visit-form/visit-form.component.spec.ts:65"
+    }
+   ]
+  },
+  {
+   "title": "Vet names exposed to a role denied the vet list",
+   "source": "security reviewer",
+   "severity": "info",
+   "observation": "OWNER_ADMIN read vet names via visits while <code>/api/vets</code> refused them.",
+   "why": "Moot after the fix at VetRestController.java:49; owner admins may list vets.",
+   "refs": [
+    "petclinic-backend/src/main/java/victor/training/petclinic/mapper/VisitMapper.java:51"
+   ],
+   "snippets": [
+    {
+     "ref": "petclinic-backend/src/main/java/victor/training/petclinic/mapper/VisitMapper.java:51"
+    }
+   ]
+  }
+ ],
+ "autofixes": [
+  {
+   "title": "Owner admins could not list vets, so the picker stayed empty",
+   "source": "security, ticket-fit, correctness reviewers",
+   "severity": "medium",
+   "observation": "<code>GET /api/vets</code> required VET_ADMIN, while the visit screens run as OWNER_ADMIN; with security on, the 403 was swallowed to <code>[]</code> and only &quot;-- none --&quot; was offered.",
+   "fix": "<code>listVets</code> also admits OWNER_ADMIN.",
+   "refs": [
+    "petclinic-backend/src/main/java/victor/training/petclinic/rest/VetRestController.java:49"
+   ],
+   "snippets": [
+    {
+     "ref": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VetRestController.java:49"
+    }
+   ],
+   "fixCommit": "10f6b4cd2104a73c289c1f2facb74551f487134d"
+  },
+  {
+   "title": "update_changesVet read the vet back from the session, not the table",
+   "source": "tests reviewer",
+   "severity": "medium",
+   "observation": "The class-level test transaction shares one persistence context, so a vet change that never reaches <code>vet_id</code> would still pass.",
+   "fix": "flush and clear the EntityManager before reading the visit back.",
+   "refs": [
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:295"
+   ],
+   "snippets": [
+    {
+     "ref": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:295"
+    }
+   ],
+   "fixCommit": "10f6b4cd2104a73c289c1f2facb74551f487134d"
+  }
+ ],
+ "assumptions": [
+  {
+   "title": "Vet loaded LAZY, no join fetch on the visit queries",
+   "confidence": 1.0,
+   "why": "The human decided LAZY with the visit queries left as they are, Q&amp;A.md:9.",
+   "decidedBy": "human",
+   "refs": [
+    "petclinic-backend/src/main/java/victor/training/petclinic/domain/Visit.java:31"
+   ],
+   "snippets": [
+    {
+     "ref": "petclinic-backend/src/main/java/victor/training/petclinic/domain/Visit.java:31"
+    }
+   ]
+  },
+  {
+   "title": "Combo on New Visit, plain select on Edit Visit",
+   "confidence": 1.0,
+   "why": "The human decided the combo for booking and a plain select for editing, Q&amp;A.md:6.",
+   "decidedBy": "human",
+   "refs": [
+    "petclinic-frontend/src/app/visits/visit-form/visit-form.component.html:31"
+   ],
+   "snippets": [
+    {
+     "ref": "petclinic-frontend/src/app/visits/visit-form/visit-form.component.html:31"
+    }
+   ]
+  },
+  {
+   "title": "A visit without a vet reads &quot;none&quot;",
+   "why": "Mirrors the &quot;-- none --&quot; choice of Q&amp;A.md:6; the ticket only rules out &quot;Unknown&quot; and blank. A label like &quot;No vet&quot; would serve equally.",
+   "alternative": "&quot;No vet assigned&quot; or an em dash.",
+   "confidence": 0.6,
+   "decidedBy": "agent",
+   "refs": [
+    "petclinic-frontend/src/app/visits/visit-vet/visit-vet.component.ts:11"
+   ],
+   "snippets": [
+    {
+     "ref": "petclinic-frontend/src/app/visits/visit-vet/visit-vet.component.ts:11"
+    }
+   ]
+  },
+  {
+   "title": "The combo on New Visit also offers &quot;-- none --&quot;",
+   "why": "The ticket makes the vet optional at booking and the combo needs a null entry for that; Q&amp;A.md:6 names the label only for Edit.",
+   "alternative": "An empty first entry without a label.",
+   "confidence": 0.8,
+   "decidedBy": "agent",
+   "refs": [
+    "petclinic-frontend/src/app/visits/visit-form/visit-form.component.html:37"
+   ],
+   "snippets": [
+    {
+     "ref": "petclinic-frontend/src/app/visits/visit-form/visit-form.component.html:37"
+    }
+   ]
+  },
+  {
+   "title": "POST /api/visits honours vetId too, not only the UI&#x27;s booking endpoint",
+   "why": "VisitDto now carries vetId, and silently dropping it on POST would surprise a caller. Nothing in the UI uses this endpoint, so nobody asked.",
+   "alternative": "Leave POST /api/visits untouched.",
+   "confidence": 0.7,
+   "decidedBy": "agent",
+   "refs": [
+    "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java:78"
+   ],
+   "snippets": [
+    {
+     "ref": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java:78"
+    }
+   ]
+  },
+  {
+   "title": "Demo seed keeps every visit without a vet",
+   "why": "The ticket says visits created before this change get no vet; the seed is freely editable, so demo vets would show the feature better.",
+   "alternative": "Assign vets to a few seeded visits.",
+   "confidence": 0.5,
+   "decidedBy": "agent",
+   "refs": [
+    "petclinic-backend/src/main/resources/db/migration/V4__visit_vet.sql:4"
+   ],
+   "snippets": [
+    {
+     "ref": "petclinic-backend/src/main/resources/db/migration/V4__visit_vet.sql:4"
     }
    ]
   }
  ],
  "meta": {
-  "base": "e4f69d33bdf9e87afec213fef98bb82de9a04dc7",
-  "implementation": "1bcf74d4f14a165cabaaa7e9cd1cc5faaa3311b1",
-  "reviewers": "4 read-only Sonnet subagents (correctness, security, ticket-fit, tests briefs)",
-  "session": "82329d0a-55d2-448f-aff5-0363cf80b32f"
+  "ticket": "victorrentea/petclinic#37",
+  "base": "482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14",
+  "implementation": "8553b5e754feb439b07c25f4872d20dafffb7ca8",
+  "reviewers": "4 read-only subagents (correctness, security, tests, ticket-fit) on Claude Fable 5.2, effort high",
+  "session": "24f31849-2321-4251-85cb-b55478d4c914"
  },
  "frontmatter": {
-  "base": "e4f69d33bdf9e87afec213fef98bb82de9a04dc7",
-  "audited-base": "e4f69d33bdf9e87afec213fef98bb82de9a04dc7",
-  "audited-head": "1bcf74d4f14a165cabaaa7e9cd1cc5faaa3311b1",
-  "implementation": "1bcf74d4f14a165cabaaa7e9cd1cc5faaa3311b1",
-  "head": "1bcf74d4f14a165cabaaa7e9cd1cc5faaa3311b1",
-  "reviewers": "4 read-only Sonnet subagents (correctness, security, ticket-fit, tests briefs)",
+  "base": "482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14",
+  "audited-base": "482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14",
+  "audited-head": "8553b5e754feb439b07c25f4872d20dafffb7ca8",
+  "implementation": "8553b5e754feb439b07c25f4872d20dafffb7ca8",
+  "head": "8553b5e754feb439b07c25f4872d20dafffb7ca8",
+  "reviewers": "4 read-only subagents (correctness, security, tests, ticket-fit) on Claude Fable 5.2, effort high",
   "harness": "claude-code",
-  "session": "82329d0a-55d2-448f-aff5-0363cf80b32f",
+  "session": "24f31849-2321-4251-85cb-b55478d4c914",
   "fixed-in": "HEAD",
-  "anchors": "review-commit"
+  "anchors": "review-commit",
+  "ticket": "victorrentea/petclinic#37"
  },
  "sections": {
   "Fixed": "Fixed",
@@ -316,8 +317,10 @@
   "Assumptions": "Assumptions"
  },
  "note": null,
- "items": 16,
+ "items": 18,
  "dropped": 0,
- "warnings": [],
+ "warnings": [
+  "Assumptions: 'Demo seed keeps every visit without a vet' (line 135) sits on the lines of the Ignored 'Deleting a vet erases them from their past visits' \u2014 one decision, two cards. Merge it into the Ignored item (its `why:` carries the reading kept) and delete the assumption."
+ ],
  "empty": false
 }

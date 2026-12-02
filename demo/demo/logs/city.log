@@ -1,21 +1,20 @@
   * city -> city
     $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/city-coverage.py --in .human-review/assets/test-coverage.json --out .human-review/assets/codecity-coverage.json
-[city-coverage] 93 file(s): line coverage 73.5%, acceptance 36.1% -> .human-review/assets/codecity-coverage.json
+[city-coverage] 130 file(s): line coverage 69.2%, acceptance 50.5% -> .human-review/assets/codecity-coverage.json
     $ git rev-parse HEAD
-    $ git merge-base e4f69d33bdf9e87afec213fef98bb82de9a04dc7 HEAD
+    $ git merge-base 482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14 HEAD
     $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/regenerate-codecity.sh --out ".human-review/assets/codecity" --title "Code City" --coverage ".human-review/assets/codecity-coverage.json"
-updating the Code City generators in /Users/victorrentea/workspace/petclinic-pr-visit-has-vet/.human-review/.tools/codecity ...
-using /Users/victorrentea/.local/bin/python3.12 for the generators — .pylibs was vendored for python3.12, not for Python 3.15.1
-repo:  /Users/victorrentea/workspace/petclinic-pr-visit-has-vet
-out:   /Users/victorrentea/workspace/petclinic-pr-visit-has-vet/.human-review/assets/codecity
-coverage: /Users/victorrentea/workspace/petclinic-pr-visit-has-vet/.human-review/assets/codecity-coverage.json
+updating the Code City generators in /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/.tools/codecity ...
+repo:  /Users/victorrentea/workspace/petclinic-visit-has-vet-v2
+out:   /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/codecity
+coverage: /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/codecity-coverage.json
 [1/7] cognitive complexity (tree-sitter)...
 
 === Summary ===
-Files processed: 99
+Files processed: 100
 Files with parse errors: 0
-Total classes: 122
-Total methods/constructors: 498
+Total classes: 123
+Total methods/constructors: 495
 
 Top 10 classes by complexity:
   complexity	methods	file	class_fqn
@@ -23,7 +22,7 @@ Top 10 classes by complexity:
   22	9	refactoring-tools/src/main/java/victor/training/petclinic/rewrite/InlineSingleUseLocalVariable.java	victor.training.petclinic.rewrite.InlineSingleUseLocalVariable
   21	8	petclinic-chatbot/src/main/java/victor/training/petclinic/chatbot/assistant/RagIngestion.java	victor.training.petclinic.chatbot.assistant.RagIngestion
   20	4	petclinic-backend/src/main/java/victor/training/petclinic/rest/error/ValidationErrorExtractor.java	victor.training.petclinic.rest.error.ValidationErrorExtractor
-  18	10	petclinic-backend/src/main/java/victor/training/petclinic/mcp/PetClinicMcp.java	victor.training.petclinic.mcp.PetClinicMcp
+  17	9	petclinic-backend/src/main/java/victor/training/petclinic/mcp/PetClinicMcp.java	victor.training.petclinic.mcp.PetClinicMcp
   17	4	petclinic-backend/src/main/java/victor/training/petclinic/rest/error/ValidationErrorFieldExtractor.java	victor.training.petclinic.rest.error.ValidationErrorFieldExtractor
   15	8	petclinic-chatbot/src/main/java/victor/training/petclinic/chatbot/firefighter/FirefighterAgent.java	victor.training.petclinic.chatbot.firefighter.FirefighterAgent
   11	11	petclinic-backend/src/main/java/victor/training/petclinic/mapper/PetMapper.java	victor.training.petclinic.mapper.PetMapper
@@ -36,66 +35,65 @@ Top 10 files by complexity:
   23	2	11	refactoring-tools/src/main/java/victor/training/petclinic/rewrite/InlineSingleUseLocalVariable.java
   21	3	8	petclinic-chatbot/src/main/java/victor/training/petclinic/chatbot/assistant/RagIngestion.java
   20	1	4	petclinic-backend/src/main/java/victor/training/petclinic/rest/error/ValidationErrorExtractor.java
-  18	3	10	petclinic-backend/src/main/java/victor/training/petclinic/mcp/PetClinicMcp.java
   18	5	9	petclinic-chatbot/src/main/java/victor/training/petclinic/chatbot/firefighter/FirefighterAgent.java
+  17	3	9	petclinic-backend/src/main/java/victor/training/petclinic/mcp/PetClinicMcp.java
   17	1	4	petclinic-backend/src/main/java/victor/training/petclinic/rest/error/ValidationErrorFieldExtractor.java
   11	1	11	petclinic-backend/src/main/java/victor/training/petclinic/mapper/PetMapper.java
   11	3	8	petclinic-database/src/main/java/ro/victorrentea/petclinic/db/NetworkLatencyProxy.java
   10	1	7	petclinic-chatbot/src/main/java/victor/training/petclinic/chatbot/firefighter/FirefighterGuard.java
 [2/7] fan-in / fan-out...
-loaded 122 FQN entries across 20 packages
-scanning 99 java files
-wrote 99 rows to /Users/victorrentea/workspace/petclinic-pr-visit-has-vet/.human-review/assets/codecity/fanio-per-file.tsv
-wrote 166 edges to /Users/victorrentea/workspace/petclinic-pr-visit-has-vet/.human-review/assets/codecity/coupling-edges.tsv
+loaded 123 FQN entries across 20 packages
+scanning 100 java files
+wrote 100 rows to /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/codecity/fanio-per-file.tsv
+wrote 163 edges to /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/codecity/coupling-edges.tsv
 
 top fan_out:
-    19  petclinic-backend/src/main/java/victor/training/petclinic/rest/OwnerRestController.java
+    18  petclinic-backend/src/main/java/victor/training/petclinic/rest/OwnerRestController.java
      9  petclinic-backend/src/main/java/victor/training/petclinic/mapper/PetMapper.java
-     9  petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java
-     8  petclinic-backend/src/main/java/victor/training/petclinic/mcp/PetClinicMcp.java
      8  petclinic-backend/src/main/java/victor/training/petclinic/rest/VetRestController.java
+     8  petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java
+     8  petclinic-chatbot/src/main/java/victor/training/petclinic/chatbot/firefighter/FirefighterAgent.java
 
 top fan_in:
-     9  petclinic-backend/src/main/java/victor/training/petclinic/domain/Pet.java
+     8  petclinic-backend/src/main/java/victor/training/petclinic/domain/Pet.java
      7  petclinic-backend/src/main/java/victor/training/petclinic/domain/Owner.java
-     7  petclinic-backend/src/main/java/victor/training/petclinic/domain/Vet.java
      7  petclinic-backend/src/main/java/victor/training/petclinic/domain/Visit.java
      6  petclinic-backend/src/main/java/victor/training/petclinic/domain/PetType.java
+     6  petclinic-backend/src/main/java/victor/training/petclinic/domain/Specialty.java
 [bugs] no GITHUB_TOKEN/GH_TOKEN set; skipping the GitHub bug-label crawl and relying on the subject-regex heuristic
 [4/7] join git history + size into codemap.tsv...
 loaded 0 bug/regression issue numbers
 flagging bug commits via subject regex (default heuristic): '^(fix|fixed|fixes|bugfix)\\b'
 discovered 6 Maven/Gradle module dir(s)
-walked 1173 commits, 62 flagged as bug-linked
-touched 2559 distinct file paths (across all history)
-found 99 current non-test java files
-loaded complexity for 99 files
-loaded fan-in/out for 99 files
-loaded line/acceptance coverage for 93 files from /Users/victorrentea/workspace/petclinic-pr-visit-has-vet/.human-review/assets/codecity-coverage.json
-wrote 99 rows to /Users/victorrentea/workspace/petclinic-pr-visit-has-vet/.human-review/assets/codecity/codemap.tsv
-wrote 20 package rows to /Users/victorrentea/workspace/petclinic-pr-visit-has-vet/.human-review/assets/codecity/codemap-packages.tsv
-wrote 6 module rows to /Users/victorrentea/workspace/petclinic-pr-visit-has-vet/.human-review/assets/codecity/codemap-modules.tsv
-wrote 390 co-change edges to /Users/victorrentea/workspace/petclinic-pr-visit-has-vet/.human-review/assets/codecity/cochange-edges.tsv
-wrote 5 axes of change over 55 classes to /Users/victorrentea/workspace/petclinic-pr-visit-has-vet/.human-review/assets/codecity/change-axes.tsv
+walked 1096 commits, 62 flagged as bug-linked
+touched 2558 distinct file paths (across all history)
+found 100 current non-test java files
+loaded complexity for 100 files
+loaded fan-in/out for 100 files
+loaded line/acceptance coverage for 130 files from /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/codecity-coverage.json
+wrote 100 rows to /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/codecity/codemap.tsv
+wrote 20 package rows to /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/codecity/codemap-packages.tsv
+wrote 6 module rows to /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/codecity/codemap-modules.tsv
+wrote 386 co-change edges to /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/codecity/cochange-edges.tsv
+wrote 4 axes of change over 55 classes to /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/codecity/change-axes.tsv
 [5/7] render interactive HTML...
-wrote /Users/victorrentea/workspace/petclinic-pr-visit-has-vet/.human-review/assets/codecity/codemap.html (85.9 KB)
+wrote /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/codecity/codemap.html (86.4 KB)
 [6/7] render Code City HTML...
-/Users/victorrentea/workspace/petclinic-pr-visit-has-vet/.human-review/.tools/codecity/render_codecity.py:1827: SyntaxWarning: invalid escape sequence '\.'
+/Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/.tools/codecity/render_codecity.py:1827: SyntaxWarning: "\." is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\."? A raw string is also an option.
   /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 coupling the change set moved (class: fan-out, fan-in):
-  Vet.java: out +0, in +4
+  Vet.java: out +0, in +2
   VetRepository.java: out +0, in +2
-  OwnerRestController.java: out +2, in +0
   Visit.java: out +1, in +0
   VisitMapper.java: out +1, in +0
-  PetClinicMcp.java: out +1, in +0
+  OwnerRestController.java: out +1, in +0
   VisitRestController.java: out +1, in +0
-wrote /Users/victorrentea/workspace/petclinic-pr-visit-has-vet/.human-review/assets/codecity/codecity.html (1358.2 KB)
+wrote /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/codecity/codecity.html (1355.8 KB)
 [7/7] render combined side-by-side (2D codemap <-> 3D city)...
-wrote /Users/victorrentea/workspace/petclinic-pr-visit-has-vet/.human-review/assets/codecity/combined.html (3.1 KB)
-done -> /Users/victorrentea/workspace/petclinic-pr-visit-has-vet/.human-review/assets/codecity/codemap.html
-city -> /Users/victorrentea/workspace/petclinic-pr-visit-has-vet/.human-review/assets/codecity/codecity.html
-both -> /Users/victorrentea/workspace/petclinic-pr-visit-has-vet/.human-review/assets/codecity/combined.html
+wrote /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/codecity/combined.html (3.1 KB)
+done -> /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/codecity/codemap.html
+city -> /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/codecity/codecity.html
+both -> /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/codecity/combined.html
 
-open /Users/victorrentea/workspace/petclinic-pr-visit-has-vet/.human-review/assets/codecity/codecity.html
+open /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/codecity/codecity.html
     $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/capture-codecity.sh .human-review/assets/codecity.png highlight .human-review/assets/codecity/codecity.html

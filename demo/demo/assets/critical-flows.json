@@ -1,6 +1,138 @@
 {
- "critical": [],
- "touched": [],
+ "critical": [
+  {
+   "kind": "http",
+   "httpMethod": "POST",
+   "path": "/api/visits",
+   "name": "POST /api/visits",
+   "handler": "VisitRestController.addVisit(VisitDto)",
+   "marker": {
+    "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java",
+    "line": 74,
+    "methods": [
+     "VisitRestController.bookVisit(VisitDto)"
+    ]
+   },
+   "marked": [
+    "VisitRestController.bookVisit(VisitDto)"
+   ],
+   "touched": [
+    {
+     "method": "victor.training.petclinic.rest.VisitRestController#bookVisit",
+     "display": "VisitRestController.bookVisit(VisitDto)",
+     "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java",
+     "line": 73,
+     "added": [
+      78
+     ],
+     "removed": []
+    },
+    {
+     "method": "victor.training.petclinic.domain.Visit#setVet",
+     "display": "Visit.setVet(Vet)",
+     "file": "petclinic-backend/src/main/java/victor/training/petclinic/domain/Visit.java",
+     "line": 79,
+     "added": [
+      79,
+      80,
+      81
+     ],
+     "removed": []
+    },
+    {
+     "method": "victor.training.petclinic.repository.VetRepository#findNullable",
+     "display": "VetRepository.findNullable(Integer)",
+     "file": "petclinic-backend/src/main/java/victor/training/petclinic/repository/VetRepository.java",
+     "line": 19,
+     "added": [
+      19,
+      20,
+      21
+     ],
+     "removed": []
+    },
+    {
+     "method": "victor.training.petclinic.rest.dto.VisitDto#getVetId",
+     "display": "VisitDto.getVetId()",
+     "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/dto/VisitDto.java",
+     "line": 125,
+     "added": [
+      125,
+      126,
+      127
+     ],
+     "removed": []
+    }
+   ]
+  }
+ ],
+ "touched": [
+  {
+   "kind": "http",
+   "httpMethod": "POST",
+   "path": "/api/visits",
+   "name": "POST /api/visits",
+   "handler": "VisitRestController.addVisit(VisitDto)",
+   "marker": {
+    "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java",
+    "line": 74,
+    "methods": [
+     "VisitRestController.bookVisit(VisitDto)"
+    ]
+   },
+   "marked": [
+    "VisitRestController.bookVisit(VisitDto)"
+   ],
+   "touched": [
+    {
+     "method": "victor.training.petclinic.rest.VisitRestController#bookVisit",
+     "display": "VisitRestController.bookVisit(VisitDto)",
+     "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java",
+     "line": 73,
+     "added": [
+      78
+     ],
+     "removed": []
+    },
+    {
+     "method": "victor.training.petclinic.domain.Visit#setVet",
+     "display": "Visit.setVet(Vet)",
+     "file": "petclinic-backend/src/main/java/victor/training/petclinic/domain/Visit.java",
+     "line": 79,
+     "added": [
+      79,
+      80,
+      81
+     ],
+     "removed": []
+    },
+    {
+     "method": "victor.training.petclinic.repository.VetRepository#findNullable",
+     "display": "VetRepository.findNullable(Integer)",
+     "file": "petclinic-backend/src/main/java/victor/training/petclinic/repository/VetRepository.java",
+     "line": 19,
+     "added": [
+      19,
+      20,
+      21
+     ],
+     "removed": []
+    },
+    {
+     "method": "victor.training.petclinic.rest.dto.VisitDto#getVetId",
+     "display": "VisitDto.getVetId()",
+     "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/dto/VisitDto.java",
+     "line": 125,
+     "added": [
+      125,
+      126,
+      127
+     ],
+     "removed": []
+    }
+   ]
+  }
+ ],
  "provable": true,
  "unreached": []
 }

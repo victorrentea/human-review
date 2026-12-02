@@ -1,60 +1,58 @@
-[run-steps] base 664c5b3b453f: the base the review audited (review-points.md), inside origin/main
-    $ git merge-base 664c5b3b453fb758230de01e407064c45d07a844 HEAD
-  > basestack: started at +0 s (log: .human-review/logs/basestack.log)
+[run-steps] base 482ee64a5bbd: the base the review audited (review-points.md), inside origin/main
+    $ git merge-base 482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14 HEAD
   > sequence: started at +0 s (log: .human-review/logs/sequence.log)
-  > tests: started at +0 s (log: .human-review/logs/tests.log)
-  > reviewpoints: started at +0 s (log: .human-review/logs/reviewpoints.log)
+  > basestack: started at +0 s (log: .human-review/logs/basestack.log)
   > c4: started at +0 s (log: .human-review/logs/c4.log)
+  > tests: started at +0 s (log: .human-review/logs/tests.log)
   > diagrams: started at +0 s (log: .human-review/logs/diagrams.log)
-  < tests: ran in 0.7 s, at +1 s
+  > complexity: started at +0 s (log: .human-review/logs/complexity.log)
+  < tests: ran in 0.6 s, at +1 s
   > video: started at +1 s (log: .human-review/logs/video.log)
-[review-commits] WARNING: 2 commits carry a Review-Points trailer (ce56d912, be762955); taking the last one as the review commit. The fixes are read from the implementation to it, so every one of them counts as a fix commit — one round recorded in 2 commits, or several rounds; record-review's finish now amends its own unpushed commit instead.
-  < reviewpoints: ran in 1.1 s, at +1 s
-  > aftermath: started at +1 s (log: .human-review/logs/aftermath.log)
   < basestack: ran in 1.4 s, at +1 s
-  > complexity: started at +1 s (log: .human-review/logs/complexity.log)
-  < aftermath: ran in 1.7 s, at +3 s
-  > api: started at +3 s (log: .human-review/logs/api.log)
-  < api: ran in 1.7 s, at +5 s
-  > specchanges: started at +5 s (log: .human-review/logs/specchanges.log)
-  < specchanges: ran in 0.6 s, at +5 s
-  > logging: started at +5 s (log: .human-review/logs/logging.log)
-  < logging: ran in 0.7 s, at +6 s
-  > owners: started at +6 s (log: .human-review/logs/owners.log)
-  < owners: ran in 0.3 s, at +6 s
-  < complexity: ran in 5.6 s, at +7 s
-  < c4: ran in 9.2 s, at +9 s
-  < diagrams: ran in 22.5 s, at +23 s
-  < video: ran in 136.0 s, at +137 s
-  > dsaudit: started at +137 s (log: .human-review/logs/dsaudit.log)
-  < dsaudit: ran in 33.6 s, at +170 s
-  < sequence: ran in 207.6 s, at +208 s
-  > traces: started at +208 s (log: .human-review/logs/traces.log)
-  > c2: started at +208 s (log: .human-review/logs/c2.log)
-  < c2: ran in 4.6 s, at +212 s
-  < traces: ran in 42.1 s, at +250 s
-  > testcov: started at +250 s (log: .human-review/logs/testcov.log)
-  < testcov: ran in 47.8 s, at +298 s
-  > city: started at +298 s (log: .human-review/logs/city.log)
-  < city: ran in 15.3 s, at +313 s
+  > api: started at +1 s (log: .human-review/logs/api.log)
+  < api: ran in 4.7 s, at +6 s
+  > reviewpoints: started at +6 s (log: .human-review/logs/reviewpoints.log)
+  < reviewpoints: ran in 1.0 s, at +7 s
+  > specchanges: started at +7 s (log: .human-review/logs/specchanges.log)
+  < complexity: ran in 7.2 s, at +7 s
+  > logging: started at +7 s (log: .human-review/logs/logging.log)
+  < specchanges: ran in 0.7 s, at +8 s
+  > owners: started at +8 s (log: .human-review/logs/owners.log)
+  < logging: ran in 0.7 s, at +8 s
+  > aftermath: started at +8 s (log: .human-review/logs/aftermath.log)
+  < aftermath: ran in 0.2 s, at +8 s
+  < owners: ran in 0.4 s, at +8 s
+  < c4: ran in 11.9 s, at +12 s
+  < diagrams: ran in 25.7 s, at +26 s
+  < sequence: ran in 169.6 s, at +170 s
+  > c2: started at +170 s (log: .human-review/logs/c2.log)
+  < c2: ran in 6.4 s, at +176 s
+  < video: ran in 219.5 s, at +220 s
+  > traces: started at +220 s (log: .human-review/logs/traces.log)
+  < traces: ran in 60.8 s, at +281 s
+  > dsaudit: started at +281 s (log: .human-review/logs/dsaudit.log)
+  > testcov: started at +281 s (log: .human-review/logs/testcov.log)
+  < dsaudit: ran in 49.7 s, at +331 s
+  < testcov: ran in 66.2 s, at +347 s
+  > city: started at +347 s (log: .human-review/logs/city.log)
+  < city: ran in 9.2 s, at +356 s
 
-[run-steps] 18 step(s) in 313 s wall clock, 6 at a time; each step's output is in .human-review/logs/
+[run-steps] 18 step(s) in 356 s wall clock, 6 at a time; each step's output is in .human-review/logs/
 
   step         status   why / what to say
   basestack    ran      
-               note     started the merge-base stack (664c5b3b) early, for the design-system audit
+               note     started the merge-base stack (482ee64a) early, for the design-system audit
   reviewpoints ran      
   aftermath    ran      
-               note     40 commit(s) landed after the review commit and 93 of the files they touched are not generated — the Review tab opens with a red band naming them. Say in the guide what they were; everything else on this page describes the branch as the agent left it
+               note     1 commit(s) landed after the review commit and 1 of the files they touched are not generated — the Review tab opens with a red band naming them. Say in the guide what they were; everything else on this page describes the branch as the agent left it
   diagrams     ran      
   sequence     ran      
-               note     also traced 4 test(s) this branch wrote or edited, untagged: visit-vet.feature: Book a visit attended by a vet, and see the vet on the owner page and on all visits; VisitTest.java: create_withVet; visit-vet.feature: Book a visit with nobody yet as its vet, and see it read "No vet" everywhere; VisitTest.java: create_withoutVet — 10 more over the cap of 6
-               note     the traced suites ran against http://localhost:54167, started by this run from the commit under review — not whatever was already listening
-               note     the traced suite was RED (cd petclinic-backend && mvn -o -Pgenseq test -Dgroups=genseq (exit 1); cd petclinic-backend && GENSEQ_SELECT={tests.java} mvn -o -Pgenseq test -Dtest={tests.java} -Dsurefire.failIfNoSpecifiedTests=false (exit 1)); the diagrams below are of that run, and the guide has to say so
+               note     also traced 2 test(s) this branch wrote or edited, untagged: VisitTest.java: book_withVet; VisitTest.java: book_withoutVet — 1 more over the cap of 6
+               note     the traced suites ran against http://localhost:64919, started by this run from the commit under review — not whatever was already listening
   c2           ran      
   c4           ran      
   video        ran      
-               note     filmed against http://localhost:52825, started by this run from the commit under review — not whatever was already listening on :4200
+               note     filmed against http://localhost:64834, started by this run from the commit under review — not whatever was already listening on :4200
                note     EXIT 3 — filmed, and the feature did NOT hold. Embed it and lead the review with what it shows; this is the most valuable film this pipeline can make (1 screen(s) missed)
   complexity   ran      
   api          ran      
@@ -66,5 +64,5 @@
   traces       ran      
   testcov      ran      
   city         ran      
-               note     codecity lit: 10 changed · coloured by outgoing coupling (put this measured number under the image; never type one)
+               note     codecity lit: 9 changed · coloured by outgoing coupling (put this measured number under the image; never type one)
 exit=0

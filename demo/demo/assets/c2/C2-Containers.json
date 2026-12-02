@@ -2,12 +2,10 @@
   "new": {
     "sources": [
       "petclinic-test/generated/AddVisitApiTest.java.adds-a-visit-to-an-existing-pet.genseq.puml",
-      "petclinic-test/generated/VisitTest.java.create-with-unknown-vet-not-found.genseq.puml",
-      "petclinic-test/generated/VisitTest.java.create-without-vet.genseq.puml",
+      "petclinic-test/generated/VisitTest.java.book-with-vet.genseq.puml",
+      "petclinic-test/generated/VisitTest.java.book-without-vet.genseq.puml",
       "petclinic-test/generated/add-visit.spec.ts.add-a-visit-to-an-existing-pet-from-the-owner-detail-page.genseq.puml",
-      "petclinic-test/generated/owner-search.feature.searching-with-an-empty-last-name-lists-every-owner.genseq.puml",
-      "petclinic-test/generated/visit-vet.feature.book-a-visit-attended-by-a-vet-and-see-the-vet-on-the-owner-page-and-on-all-visits.genseq.puml",
-      "petclinic-test/generated/visit-vet.feature.book-a-visit-with-nobody-yet-as-its-vet-and-see-it-read-no-vet-everywhere.genseq.puml"
+      "petclinic-test/generated/owner-search.feature.searching-with-an-empty-last-name-lists-every-owner.genseq.puml"
     ],
     "nodes": {
       "Backend": {
@@ -54,7 +52,7 @@
         "protocol": "SQL",
         "operations": 9,
         "operationsDelta": 0,
-        "calls": 229,
+        "calls": 212,
         "detail": [
           {
             "name": "OwnerRepository.findByLastNameStartingWith",
@@ -69,37 +67,37 @@
           {
             "name": "SELECT v FROM Vet v LEFT JOIN FETCH v.specialties WHERE v.id = :id",
             "path": "",
-            "calls": 2
+            "calls": 1
           },
           {
-            "name": "SELECT v FROM Visit v JOIN FETCH v.pet p JOIN FETCH p.owner LEFT JOIN \u2026",
+            "name": "insert for victor.training.petclinic.domain.Vet",
             "path": "",
-            "calls": 2
-          },
-          {
-            "name": "VisitRepository.findAllWithPetAndOwner",
-            "path": "",
-            "calls": 14
+            "calls": 1
           },
           {
             "name": "insert for victor.training.petclinic.domain.Visit",
             "path": "",
-            "calls": 5
+            "calls": 4
           },
           {
             "name": "select owners",
             "path": "",
-            "calls": 5
+            "calls": 8
           },
           {
             "name": "select pets",
             "path": "",
-            "calls": 92
+            "calls": 87
+          },
+          {
+            "name": "select vets",
+            "path": "",
+            "calls": 1
           },
           {
             "name": "select visits",
             "path": "",
-            "calls": 105
+            "calls": 106
           }
         ],
         "toKind": "db"
@@ -126,14 +124,14 @@
         "to": "Backend",
         "status": "same",
         "protocol": "HTTP",
-        "operations": 6,
+        "operations": 5,
         "operationsDelta": 0,
-        "calls": 12,
+        "calls": 8,
         "detail": [
           {
             "name": "Add a visit for an owner's pet",
             "path": "POST /api/owners/{ownerId}/pets/{petId}/visits",
-            "calls": 3
+            "calls": 1
           },
           {
             "name": "Get an owner by ID",
@@ -154,11 +152,6 @@
             "name": "listVets",
             "path": "GET /api/vets",
             "calls": 1
-          },
-          {
-            "name": "listVisits",
-            "path": "GET /api/visits",
-            "calls": 2
           }
         ],
         "toKind": "container"
@@ -382,7 +375,7 @@
         "protocol": "SQL",
         "operations": 9,
         "operationsDelta": 1,
-        "calls": 229,
+        "calls": 212,
         "detail": [
           {
             "name": "OwnerRepository.findByLastNameStartingWith",
@@ -397,37 +390,37 @@
           {
             "name": "SELECT v FROM Vet v LEFT JOIN FETCH v.specialties WHERE v.id = :id",
             "path": "",
-            "calls": 2
+            "calls": 1
           },
           {
-            "name": "SELECT v FROM Visit v JOIN FETCH v.pet p JOIN FETCH p.owner LEFT JOIN \u2026",
+            "name": "insert for victor.training.petclinic.domain.Vet",
             "path": "",
-            "calls": 2
-          },
-          {
-            "name": "VisitRepository.findAllWithPetAndOwner",
-            "path": "",
-            "calls": 14
+            "calls": 1
           },
           {
             "name": "insert for victor.training.petclinic.domain.Visit",
             "path": "",
-            "calls": 5
+            "calls": 4
           },
           {
             "name": "select owners",
             "path": "",
-            "calls": 5
+            "calls": 8
           },
           {
             "name": "select pets",
             "path": "",
-            "calls": 92
+            "calls": 87
+          },
+          {
+            "name": "select vets",
+            "path": "",
+            "calls": 1
           },
           {
             "name": "select visits",
             "path": "",
-            "calls": 105
+            "calls": 106
           }
         ],
         "toKind": "db"
@@ -454,14 +447,14 @@
         "to": "Backend",
         "status": "same",
         "protocol": "HTTP",
-        "operations": 6,
+        "operations": 5,
         "operationsDelta": 1,
-        "calls": 12,
+        "calls": 8,
         "detail": [
           {
             "name": "Add a visit for an owner's pet",
             "path": "POST /api/owners/{ownerId}/pets/{petId}/visits",
-            "calls": 3
+            "calls": 1
           },
           {
             "name": "Get an owner by ID",
@@ -482,11 +475,6 @@
             "name": "listVets",
             "path": "GET /api/vets",
             "calls": 1
-          },
-          {
-            "name": "listVisits",
-            "path": "GET /api/visits",
-            "calls": 2
           }
         ],
         "toKind": "container"
@@ -516,13 +504,11 @@
         "petclinic-test/generated/owner-search.feature.searching-with-an-empty-last-name-lists-every-owner.genseq.puml"
       ],
       "onlyNew": [
-        "petclinic-test/generated/VisitTest.java.create-with-unknown-vet-not-found.genseq.puml",
-        "petclinic-test/generated/VisitTest.java.create-without-vet.genseq.puml",
-        "petclinic-test/generated/visit-vet.feature.book-a-visit-attended-by-a-vet-and-see-the-vet-on-the-owner-page-and-on-all-visits.genseq.puml",
-        "petclinic-test/generated/visit-vet.feature.book-a-visit-with-nobody-yet-as-its-vet-and-see-it-read-no-vet-everywhere.genseq.puml"
+        "petclinic-test/generated/VisitTest.java.book-with-vet.genseq.puml",
+        "petclinic-test/generated/VisitTest.java.book-without-vet.genseq.puml"
       ],
       "onlyOld": []
     }
   },
-  "base": "e4f69d33bdf9e87afec213fef98bb82de9a04dc7"
+  "base": "482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14"
 }

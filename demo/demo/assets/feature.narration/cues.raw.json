@@ -1,865 +1,901 @@
 [
  {
-  "t": 5.673,
-  "text": "This visit finally says who treated the animal.",
+  "t": 7.335,
+  "text": "Each visit now records the vet who saw the pet.",
   "box": {
-   "x": 963,
-   "y": 389,
-   "width": 80,
-   "height": 73
+   "x": 1168,
+   "y": 185,
+   "width": 52,
+   "height": 38
   },
   "audio": "feature.narration/cue00.wav",
-  "speech": 2.494512471655329,
+  "speech": 2.424172335600907,
   "words": [
    {
-    "w": "This",
-    "t": 0.01
+    "w": "Each",
+    "t": 0.009
    },
    {
     "w": "visit",
-    "t": 0.219
+    "t": 0.218
    },
    {
-    "w": "finally",
-    "t": 0.544
+    "w": "now",
+    "t": 0.555
    },
    {
-    "w": "says",
-    "t": 1.008
-   },
-   {
-    "w": "who",
-    "t": 1.31
-   },
-   {
-    "w": "treated",
-    "t": 1.461
+    "w": "records",
+    "t": 0.706
    },
    {
     "w": "the",
-    "t": 1.879
+    "t": 1.159
    },
    {
-    "w": "animal.",
-    "t": 2.007
+    "w": "vet",
+    "t": 1.263
+   },
+   {
+    "w": "who",
+    "t": 1.461
+   },
+   {
+    "w": "saw",
+    "t": 1.623
+   },
+   {
+    "w": "the",
+    "t": 1.89
+   },
+   {
+    "w": "pet.",
+    "t": 1.995
    }
   ],
   "alts": {
    "trump": {
     "audio": "feature.narration/fish/trump/cue00.wav",
-    "speech": 3.529,
+    "speech": 3.576,
     "words": [
      {
-      "w": "This",
-      "t": 0.03
+      "w": "Each",
+      "t": 0.01
      },
      {
       "w": "visit",
-      "t": 0.339
+      "t": 0.323
      },
      {
-      "w": "finally",
-      "t": 0.709
+      "w": "now",
+      "t": 0.698
      },
      {
-      "w": "says",
-      "t": 1.203
-     },
-     {
-      "w": "who",
-      "t": 1.512
-     },
-     {
-      "w": "treated",
-      "t": 1.758
+      "w": "records",
+      "t": 0.948
      },
      {
       "w": "the",
-      "t": 2.252
+      "t": 1.448
      },
      {
-      "w": "animal.",
-      "t": 2.499
+      "w": "vet",
+      "t": 1.698
+     },
+     {
+      "w": "who",
+      "t": 1.948
+     },
+     {
+      "w": "saw",
+      "t": 2.197
+     },
+     {
+      "w": "the",
+      "t": 2.447
+     },
+     {
+      "w": "pet.",
+      "t": 2.697
      }
     ],
     "voice": "fish:e58b0d7efca34eb38d5c4985e378abcb"
    },
    "discovery": {
     "audio": "feature.narration/fish/discovery/cue00.wav",
-    "speech": 3.669,
+    "speech": 4.18,
     "words": [
      {
-      "w": "This",
-      "t": 0
+      "w": "Each",
+      "t": 0.03
      },
      {
       "w": "visit",
-      "t": 0.332
+      "t": 0.411
      },
      {
-      "w": "finally",
-      "t": 0.73
+      "w": "now",
+      "t": 0.868
      },
      {
-      "w": "says",
-      "t": 1.261
-     },
-     {
-      "w": "who",
-      "t": 1.592
-     },
-     {
-      "w": "treated",
-      "t": 1.858
+      "w": "records",
+      "t": 1.172
      },
      {
       "w": "the",
-      "t": 2.388
+      "t": 1.782
      },
      {
-      "w": "animal.",
-      "t": 2.654
+      "w": "vet",
+      "t": 2.086
+     },
+     {
+      "w": "who",
+      "t": 2.391
+     },
+     {
+      "w": "saw",
+      "t": 2.695
+     },
+     {
+      "w": "the",
+      "t": 3
+     },
+     {
+      "w": "pet.",
+      "t": 3.305
      }
     ],
     "voice": "fish:5860c08729ef4623a05addbf5fa543ec"
    }
   },
-  "hold": 4.019
+  "hold": 4.53
  },
  {
-  "t": 17.399,
-  "text": "Yesterday, nobody could tell. So how did that name get there?",
+  "t": 19.233,
+  "text": "Until now nobody could tell who treated a pet. So how did it get there?",
   "box": {
-   "x": 963,
-   "y": 358,
-   "width": 80,
-   "height": 31
+   "x": 1168,
+   "y": 148,
+   "width": 52,
+   "height": 37
   },
   "audio": "feature.narration/cue01.wav",
-  "speech": 3.6960090702947848,
+  "speech": 3.9556462585034016,
   "words": [
    {
-    "w": "Yesterday,",
-    "t": 0.004
+    "w": "Until",
+    "t": 0.008
+   },
+   {
+    "w": "now",
+    "t": 0.299
    },
    {
     "w": "nobody",
-    "t": 0.852
+    "t": 0.531
    },
    {
     "w": "could",
-    "t": 1.246
+    "t": 0.925
    },
    {
-    "w": "tell.",
-    "t": 1.444
+    "w": "tell",
+    "t": 1.123
+   },
+   {
+    "w": "who",
+    "t": 1.355
+   },
+   {
+    "w": "treated",
+    "t": 1.541
+   },
+   {
+    "w": "a",
+    "t": 1.947
+   },
+   {
+    "w": "pet.",
+    "t": 2.005
    },
    {
     "w": "So",
-    "t": 2.024
+    "t": 2.62
    },
    {
     "w": "how",
-    "t": 2.291
+    "t": 2.888
    },
    {
     "w": "did",
-    "t": 2.489
+    "t": 3.073
    },
    {
-    "w": "that",
-    "t": 2.698
-   },
-   {
-    "w": "name",
-    "t": 2.86
+    "w": "it",
+    "t": 3.259
    },
    {
     "w": "get",
-    "t": 3.116
+    "t": 3.375
    },
    {
     "w": "there?",
-    "t": 3.336
+    "t": 3.596
    }
   ],
   "alts": {
    "trump": {
     "audio": "feature.narration/fish/trump/cue01.wav",
-    "speech": 5.016,
+    "speech": 6.177,
     "words": [
      {
-      "w": "Yesterday,",
+      "w": "Until",
       "t": 0.01
      },
      {
+      "w": "now",
+      "t": 0.445
+     },
+     {
       "w": "nobody",
-      "t": 0.873
+      "t": 0.735
      },
      {
       "w": "could",
-      "t": 1.338
+      "t": 1.242
      },
      {
-      "w": "tell.",
-      "t": 1.736
+      "w": "tell",
+      "t": 1.677
+     },
+     {
+      "w": "who",
+      "t": 2.04
+     },
+     {
+      "w": "treated",
+      "t": 2.33
+     },
+     {
+      "w": "a",
+      "t": 2.91
+     },
+     {
+      "w": "pet.",
+      "t": 3.055
      },
      {
       "w": "So",
-      "t": 2.4
+      "t": 3.707
      },
      {
       "w": "how",
-      "t": 2.599
+      "t": 3.925
      },
      {
       "w": "did",
-      "t": 2.865
+      "t": 4.215
      },
      {
-      "w": "that",
-      "t": 3.13
-     },
-     {
-      "w": "name",
-      "t": 3.462
+      "w": "it",
+      "t": 4.505
      },
      {
       "w": "get",
-      "t": 3.794
+      "t": 4.722
      },
      {
       "w": "there?",
-      "t": 4.06
+      "t": 5.012
      }
     ],
     "voice": "fish:e58b0d7efca34eb38d5c4985e378abcb"
    },
    "discovery": {
     "audio": "feature.narration/fish/discovery/cue01.wav",
-    "speech": 5.991,
+    "speech": 5.341,
     "words": [
      {
-      "w": "Yesterday,",
-      "t": 0.01
+      "w": "Until",
+      "t": 0.1
+     },
+     {
+      "w": "now",
+      "t": 0.477
      },
      {
       "w": "nobody",
-      "t": 1.057
+      "t": 0.728
      },
      {
       "w": "could",
-      "t": 1.621
+      "t": 1.167
      },
      {
-      "w": "tell.",
-      "t": 2.104
+      "w": "tell",
+      "t": 1.543
+     },
+     {
+      "w": "who",
+      "t": 1.857
+     },
+     {
+      "w": "treated",
+      "t": 2.108
+     },
+     {
+      "w": "a",
+      "t": 2.61
+     },
+     {
+      "w": "pet.",
+      "t": 2.736
      },
      {
       "w": "So",
-      "t": 2.91
+      "t": 3.3
      },
      {
       "w": "how",
-      "t": 3.152
+      "t": 3.489
      },
      {
       "w": "did",
-      "t": 3.474
+      "t": 3.74
      },
      {
-      "w": "that",
-      "t": 3.796
-     },
-     {
-      "w": "name",
-      "t": 4.199
+      "w": "it",
+      "t": 3.991
      },
      {
       "w": "get",
-      "t": 4.602
+      "t": 4.179
      },
      {
       "w": "there?",
-      "t": 4.924
+      "t": 4.43
      }
     ],
     "voice": "fish:5860c08729ef4623a05addbf5fa543ec"
    }
   },
-  "hold": 6.3409999999999975
+  "hold": 6.527000000000001
  },
  {
-  "t": 31.757,
-  "text": "You book a visit, and this Vet field was not here yesterday.",
+  "t": 31.42,
+  "text": "The owner's pets list the vet beside each visit.",
   "box": {
-   "x": 248,
-   "y": 358,
-   "width": 987,
-   "height": 34
+   "x": 825,
+   "y": 389,
+   "width": 59,
+   "height": 37
   },
   "audio": "feature.narration/cue02.wav",
-  "speech": 3.1966893424036282,
+  "speech": 2.436689342403628,
   "words": [
    {
-    "w": "You",
-    "t": 0.004
+    "w": "The",
+    "t": 0.01
    },
    {
-    "w": "book",
-    "t": 0.132
+    "w": "owner's",
+    "t": 0.161
    },
    {
-    "w": "a",
-    "t": 0.364
+    "w": "pets",
+    "t": 0.509
    },
    {
-    "w": "visit,",
-    "t": 0.41
+    "w": "list",
+    "t": 0.823
    },
    {
-    "w": "and",
-    "t": 1.06
+    "w": "the",
+    "t": 1.078
    },
    {
-    "w": "this",
-    "t": 1.165
+    "w": "vet",
+    "t": 1.16
    },
    {
-    "w": "Vet",
-    "t": 1.374
+    "w": "beside",
+    "t": 1.403
    },
    {
-    "w": "field",
-    "t": 1.583
+    "w": "each",
+    "t": 1.775
    },
    {
-    "w": "was",
-    "t": 1.92
-   },
-   {
-    "w": "not",
-    "t": 2.082
-   },
-   {
-    "w": "here",
-    "t": 2.291
-   },
-   {
-    "w": "yesterday.",
-    "t": 2.5
+    "w": "visit.",
+    "t": 1.996
    }
   ],
   "alts": {
    "trump": {
     "audio": "feature.narration/fish/trump/cue02.wav",
-    "speech": 4.272,
+    "speech": 3.855,
     "words": [
      {
-      "w": "You",
-      "t": 0.02
+      "w": "The",
+      "t": 0.01
      },
      {
-      "w": "book",
-      "t": 0.258
+      "w": "owner's",
+      "t": 0.276
      },
      {
-      "w": "a",
-      "t": 0.555
+      "w": "pets",
+      "t": 0.742
      },
      {
-      "w": "visit,",
-      "t": 0.673
+      "w": "list",
+      "t": 1.075
      },
      {
-      "w": "and",
-      "t": 1.208
+      "w": "the",
+      "t": 1.407
      },
      {
-      "w": "this",
-      "t": 1.446
+      "w": "vet",
+      "t": 1.673
      },
      {
-      "w": "Vet",
-      "t": 1.743
+      "w": "beside",
+      "t": 1.94
      },
      {
-      "w": "field",
-      "t": 1.98
+      "w": "each",
+      "t": 2.405
      },
      {
-      "w": "was",
-      "t": 2.337
-     },
-     {
-      "w": "not",
-      "t": 2.574
-     },
-     {
-      "w": "here",
-      "t": 2.812
-     },
-     {
-      "w": "yesterday.",
-      "t": 3.109
+      "w": "visit.",
+      "t": 2.738
      }
     ],
     "voice": "fish:e58b0d7efca34eb38d5c4985e378abcb"
    },
    "discovery": {
     "audio": "feature.narration/fish/discovery/cue02.wav",
-    "speech": 5.341,
+    "speech": 4.087,
     "words": [
      {
-      "w": "You",
-      "t": 0.02
+      "w": "The",
+      "t": 0.01
      },
      {
-      "w": "book",
-      "t": 0.338
+      "w": "owner's",
+      "t": 0.312
      },
      {
-      "w": "a",
-      "t": 0.735
+      "w": "pets",
+      "t": 0.841
      },
      {
-      "w": "visit,",
-      "t": 0.894
+      "w": "list",
+      "t": 1.219
      },
      {
-      "w": "and",
-      "t": 1.608
+      "w": "the",
+      "t": 1.597
      },
      {
-      "w": "this",
-      "t": 1.926
+      "w": "vet",
+      "t": 1.899
      },
      {
-      "w": "Vet",
-      "t": 2.323
+      "w": "beside",
+      "t": 2.202
      },
      {
-      "w": "field",
-      "t": 2.641
+      "w": "each",
+      "t": 2.731
      },
      {
-      "w": "was",
-      "t": 3.117
-     },
-     {
-      "w": "not",
-      "t": 3.435
-     },
-     {
-      "w": "here",
-      "t": 3.752
-     },
-     {
-      "w": "yesterday.",
-      "t": 4.149
+      "w": "visit.",
+      "t": 3.109
      }
     ],
     "voice": "fish:5860c08729ef4623a05addbf5fa543ec"
    }
   },
-  "hold": 5.690999999999999
+  "hold": 4.436999999999998
  },
  {
-  "t": 43.825,
-  "text": "Pick a vet, save, and the name lands on the visit.",
-  "box": {
-   "x": 959,
-   "y": 389,
-   "width": 85,
-   "height": 73
-  },
-  "audio": "feature.narration/cue03.wav",
-  "speech": 2.946077097505669,
-  "words": [
-   {
-    "w": "Pick",
-    "t": 0.009
-   },
-   {
-    "w": "a",
-    "t": 0.229
-   },
-   {
-    "w": "vet,",
-    "t": 0.276
-   },
-   {
-    "w": "save,",
-    "t": 0.833
-   },
-   {
-    "w": "and",
-    "t": 1.472
-   },
-   {
-    "w": "the",
-    "t": 1.576
-   },
-   {
-    "w": "name",
-    "t": 1.657
-   },
-   {
-    "w": "lands",
-    "t": 1.936
-   },
-   {
-    "w": "on",
-    "t": 2.249
-   },
-   {
-    "w": "the",
-    "t": 2.412
-   },
-   {
-    "w": "visit.",
-    "t": 2.482
-   }
-  ],
-  "alts": {
-   "trump": {
-    "audio": "feature.narration/fish/trump/cue03.wav",
-    "speech": 4.226,
-    "words": [
-     {
-      "w": "Pick",
-      "t": 0.12
-     },
-     {
-      "w": "a",
-      "t": 0.445
-     },
-     {
-      "w": "vet,",
-      "t": 0.576
-     },
-     {
-      "w": "save,",
-      "t": 1.031
-     },
-     {
-      "w": "and",
-      "t": 1.552
-     },
-     {
-      "w": "the",
-      "t": 1.812
-     },
-     {
-      "w": "name",
-      "t": 2.073
-     },
-     {
-      "w": "lands",
-      "t": 2.398
-     },
-     {
-      "w": "on",
-      "t": 2.788
-     },
-     {
-      "w": "the",
-      "t": 2.984
-     },
-     {
-      "w": "visit.",
-      "t": 3.244
-     }
-    ],
-    "voice": "fish:e58b0d7efca34eb38d5c4985e378abcb"
-   },
-   "discovery": {
-    "audio": "feature.narration/fish/discovery/cue03.wav",
-    "speech": 3.762,
-    "words": [
-     {
-      "w": "Pick",
-      "t": 0
-     },
-     {
-      "w": "a",
-      "t": 0.306
-     },
-     {
-      "w": "vet,",
-      "t": 0.428
-     },
-     {
-      "w": "save,",
-      "t": 0.857
-     },
-     {
-      "w": "and",
-      "t": 1.346
-     },
-     {
-      "w": "the",
-      "t": 1.591
-     },
-     {
-      "w": "name",
-      "t": 1.836
-     },
-     {
-      "w": "lands",
-      "t": 2.142
-     },
-     {
-      "w": "on",
-      "t": 2.509
-     },
-     {
-      "w": "the",
-      "t": 2.692
-     },
-     {
-      "w": "visit.",
-      "t": 2.937
-     }
-    ],
-    "voice": "fish:5860c08729ef4623a05addbf5fa543ec"
-   }
-  },
-  "hold": 4.5760000000000005
- },
- {
-  "t": 54.555,
-  "text": "It is optional. Leave it empty...",
+  "t": 72.579,
+  "text": "Booking a new visit asks for the vet.",
   "box": {
    "x": 248,
    "y": 358,
    "width": 987,
    "height": 34
   },
-  "audio": "feature.narration/cue04.wav",
-  "speech": 1.8893877551020408,
+  "audio": "feature.narration/cue03.wav",
+  "speech": 1.850204081632653,
   "words": [
    {
-    "w": "It",
-    "t": 0.009
+    "w": "Booking",
+    "t": 0.004
    },
    {
-    "w": "is",
-    "t": 0.125
+    "w": "a",
+    "t": 0.306
    },
    {
-    "w": "optional.",
-    "t": 0.252
+    "w": "new",
+    "t": 0.364
    },
    {
-    "w": "Leave",
-    "t": 1.019
+    "w": "visit",
+    "t": 0.55
    },
    {
-    "w": "it",
-    "t": 1.297
+    "w": "asks",
+    "t": 0.898
    },
    {
-    "w": "empty...",
-    "t": 1.379
+    "w": "for",
+    "t": 1.27
+   },
+   {
+    "w": "the",
+    "t": 1.374
+   },
+   {
+    "w": "vet.",
+    "t": 1.479
+   }
+  ],
+  "alts": {
+   "trump": {
+    "audio": "feature.narration/fish/trump/cue03.wav",
+    "speech": 3.065,
+    "words": [
+     {
+      "w": "Booking",
+      "t": 0.04
+     },
+     {
+      "w": "a",
+      "t": 0.558
+     },
+     {
+      "w": "new",
+      "t": 0.688
+     },
+     {
+      "w": "visit",
+      "t": 0.947
+     },
+     {
+      "w": "asks",
+      "t": 1.335
+     },
+     {
+      "w": "for",
+      "t": 1.659
+     },
+     {
+      "w": "the",
+      "t": 1.918
+     },
+     {
+      "w": "vet.",
+      "t": 2.177
+     }
+    ],
+    "voice": "fish:e58b0d7efca34eb38d5c4985e378abcb"
+   },
+   "discovery": {
+    "audio": "feature.narration/fish/discovery/cue03.wav",
+    "speech": 4.412,
+    "words": [
+     {
+      "w": "Booking",
+      "t": 0.06
+     },
+     {
+      "w": "a",
+      "t": 0.826
+     },
+     {
+      "w": "new",
+      "t": 1.017
+     },
+     {
+      "w": "visit",
+      "t": 1.4
+     },
+     {
+      "w": "asks",
+      "t": 1.974
+     },
+     {
+      "w": "for",
+      "t": 2.453
+     },
+     {
+      "w": "the",
+      "t": 2.836
+     },
+     {
+      "w": "vet.",
+      "t": 3.219
+     }
+    ],
+    "voice": "fish:5860c08729ef4623a05addbf5fa543ec"
+   }
+  },
+  "hold": 4.7620000000000005
+ },
+ {
+  "t": 83.552,
+  "text": "Every visit now shows which vet attended it.",
+  "box": {
+   "x": 1168,
+   "y": 148,
+   "width": 52,
+   "height": 37
+  },
+  "audio": "feature.narration/cue04.wav",
+  "speech": 2.318639455782313,
+  "words": [
+   {
+    "w": "Every",
+    "t": 0.008
+   },
+   {
+    "w": "visit",
+    "t": 0.287
+   },
+   {
+    "w": "now",
+    "t": 0.612
+   },
+   {
+    "w": "shows",
+    "t": 0.856
+   },
+   {
+    "w": "which",
+    "t": 1.216
+   },
+   {
+    "w": "vet",
+    "t": 1.448
+   },
+   {
+    "w": "attended",
+    "t": 1.657
+   },
+   {
+    "w": "it.",
+    "t": 2.086
    }
   ],
   "alts": {
    "trump": {
     "audio": "feature.narration/fish/trump/cue04.wav",
-    "speech": 3.204,
+    "speech": 3.762,
     "words": [
      {
-      "w": "It",
-      "t": 0.01
+      "w": "Every",
+      "t": 0
      },
      {
-      "w": "is",
-      "t": 0.231
+      "w": "visit",
+      "t": 0.419
      },
      {
-      "w": "optional.",
-      "t": 0.453
+      "w": "now",
+      "t": 0.838
      },
      {
-      "w": "Leave",
-      "t": 1.485
+      "w": "shows",
+      "t": 1.117
      },
      {
-      "w": "it",
-      "t": 1.928
+      "w": "which",
+      "t": 1.536
      },
      {
-      "w": "empty...",
-      "t": 2.149
+      "w": "vet",
+      "t": 1.954
+     },
+     {
+      "w": "attended",
+      "t": 2.233
+     },
+     {
+      "w": "it.",
+      "t": 2.862
      }
     ],
     "voice": "fish:e58b0d7efca34eb38d5c4985e378abcb"
    },
    "discovery": {
     "audio": "feature.narration/fish/discovery/cue04.wav",
-    "speech": 3.065,
+    "speech": 3.39,
     "words": [
      {
-      "w": "It",
-      "t": 0.01
+      "w": "Every",
+      "t": 0.05
      },
      {
-      "w": "is",
-      "t": 0.225
+      "w": "visit",
+      "t": 0.427
      },
      {
-      "w": "optional.",
-      "t": 0.441
+      "w": "now",
+      "t": 0.804
      },
      {
-      "w": "Leave",
-      "t": 1.445
+      "w": "shows",
+      "t": 1.056
      },
      {
-      "w": "it",
-      "t": 1.875
+      "w": "which",
+      "t": 1.433
      },
      {
-      "w": "empty...",
-      "t": 2.091
+      "w": "vet",
+      "t": 1.81
+     },
+     {
+      "w": "attended",
+      "t": 2.061
+     },
+     {
+      "w": "it.",
+      "t": 2.627
      }
     ],
     "voice": "fish:5860c08729ef4623a05addbf5fa543ec"
    }
   },
-  "hold": 3.554000000000002
+  "hold": 4.111999999999995
  },
  {
-  "t": 65.105,
-  "text": "...and the visit reads No vet, never blank.",
+  "t": 94.649,
+  "text": "Older visits, booked before vets were tracked, say none.",
   "box": {
-   "x": 959,
-   "y": 462,
-   "width": 85,
-   "height": 72
+   "x": 1176,
+   "y": 196,
+   "width": 34,
+   "height": 16
   },
   "audio": "feature.narration/cue05.wav",
-  "speech": 2.3751473922902493,
+  "speech": 3.487891156462585,
   "words": [
    {
-    "w": "...and",
-    "t": 0
+    "w": "Older",
+    "t": 0.005
    },
    {
-    "w": "the",
-    "t": 0.134
+    "w": "visits,",
+    "t": 0.33
    },
    {
-    "w": "visit",
-    "t": 0.204
+    "w": "booked",
+    "t": 1.085
    },
    {
-    "w": "reads",
-    "t": 0.564
+    "w": "before",
+    "t": 1.305
    },
    {
-    "w": "No",
-    "t": 0.831
+    "w": "vets",
+    "t": 1.677
    },
    {
-    "w": "vet,",
-    "t": 1.028
+    "w": "were",
+    "t": 1.955
    },
    {
-    "w": "never",
-    "t": 1.586
+    "w": "tracked,",
+    "t": 2.083
    },
    {
-    "w": "blank.",
-    "t": 1.853
+    "w": "say",
+    "t": 2.826
+   },
+   {
+    "w": "none.",
+    "t": 3.047
    }
   ],
   "alts": {
    "trump": {
     "audio": "feature.narration/fish/trump/cue05.wav",
-    "speech": 3.437,
+    "speech": 4.551,
     "words": [
      {
-      "w": "...and",
-      "t": 0.02
+      "w": "Older",
+      "t": 0
      },
      {
-      "w": "the",
-      "t": 0.286
+      "w": "visits,",
+      "t": 0.396
      },
      {
-      "w": "visit",
-      "t": 0.553
+      "w": "booked",
+      "t": 1.056
      },
      {
-      "w": "reads",
-      "t": 0.952
+      "w": "before",
+      "t": 1.518
      },
      {
-      "w": "No",
-      "t": 1.352
+      "w": "vets",
+      "t": 1.98
      },
      {
-      "w": "vet,",
-      "t": 1.552
+      "w": "were",
+      "t": 2.31
      },
      {
-      "w": "never",
-      "t": 2.018
+      "w": "tracked,",
+      "t": 2.64
      },
      {
-      "w": "blank.",
-      "t": 2.417
+      "w": "say",
+      "t": 3.366
+     },
+     {
+      "w": "none.",
+      "t": 3.63
      }
     ],
     "voice": "fish:e58b0d7efca34eb38d5c4985e378abcb"
    },
    "discovery": {
     "audio": "feature.narration/fish/discovery/cue05.wav",
-    "speech": 4.69,
+    "speech": 4.319,
     "words": [
      {
-      "w": "...and",
-      "t": 0.1
+      "w": "Older",
+      "t": 0.03
      },
      {
-      "w": "the",
-      "t": 0.472
+      "w": "visits,",
+      "t": 0.408
      },
      {
-      "w": "visit",
-      "t": 0.844
+      "w": "booked",
+      "t": 1.037
      },
      {
-      "w": "reads",
-      "t": 1.402
+      "w": "before",
+      "t": 1.477
      },
      {
-      "w": "No",
-      "t": 1.96
+      "w": "vets",
+      "t": 1.918
      },
      {
-      "w": "vet,",
-      "t": 2.239
+      "w": "were",
+      "t": 2.232
      },
      {
-      "w": "never",
-      "t": 2.889
+      "w": "tracked,",
+      "t": 2.547
      },
      {
-      "w": "blank.",
-      "t": 3.447
+      "w": "say",
+      "t": 3.239
+     },
+     {
+      "w": "none.",
+      "t": 3.491
      }
     ],
     "voice": "fish:5860c08729ef4623a05addbf5fa543ec"
    }
   },
-  "hold": 5.039999999999992
+  "hold": 4.900999999999996
  },
  {
-  "t": 76.003,
-  "text": "Wrong vet? Edit the visit and change it.",
+  "t": 106.623,
+  "text": "Editing a visit lets you change the vet, or leave none.",
   "box": {
    "x": 248,
    "y": 358,
@@ -867,459 +903,278 @@
    "height": 34
   },
   "audio": "feature.narration/cue06.wav",
-  "speech": 2.3058503401360544,
+  "speech": 2.9571428571428573,
   "words": [
    {
-    "w": "Wrong",
-    "t": 0.007
+    "w": "Editing",
+    "t": 0.008
    },
    {
-    "w": "vet?",
-    "t": 0.274
-   },
-   {
-    "w": "Edit",
-    "t": 0.855
-   },
-   {
-    "w": "the",
-    "t": 1.122
+    "w": "a",
+    "t": 0.368
    },
    {
     "w": "visit",
-    "t": 1.203
+    "t": 0.415
    },
    {
-    "w": "and",
-    "t": 1.563
+    "w": "lets",
+    "t": 0.763
+   },
+   {
+    "w": "you",
+    "t": 1.03
    },
    {
     "w": "change",
-    "t": 1.702
+    "t": 1.111
    },
    {
-    "w": "it.",
-    "t": 2.097
+    "w": "the",
+    "t": 1.506
+   },
+   {
+    "w": "vet,",
+    "t": 1.587
+   },
+   {
+    "w": "or",
+    "t": 2.144
+   },
+   {
+    "w": "leave",
+    "t": 2.272
+   },
+   {
+    "w": "none.",
+    "t": 2.516
    }
   ],
   "alts": {
    "trump": {
     "audio": "feature.narration/fish/trump/cue06.wav",
-    "speech": 3.901,
+    "speech": 4.365,
     "words": [
      {
-      "w": "Wrong",
-      "t": 0.01
+      "w": "Editing",
+      "t": 0
      },
      {
-      "w": "vet?",
-      "t": 0.441
-     },
-     {
-      "w": "Edit",
-      "t": 1.088
-     },
-     {
-      "w": "the",
-      "t": 1.447
+      "w": "a",
+      "t": 0.52
      },
      {
       "w": "visit",
-      "t": 1.734
+      "t": 0.65
      },
      {
-      "w": "and",
-      "t": 2.165
+      "w": "lets",
+      "t": 1.04
+     },
+     {
+      "w": "you",
+      "t": 1.365
      },
      {
       "w": "change",
-      "t": 2.452
+      "t": 1.625
      },
      {
-      "w": "it.",
-      "t": 2.955
+      "w": "the",
+      "t": 2.08
+     },
+     {
+      "w": "vet,",
+      "t": 2.34
+     },
+     {
+      "w": "or",
+      "t": 2.795
+     },
+     {
+      "w": "leave",
+      "t": 2.99
+     },
+     {
+      "w": "none.",
+      "t": 3.38
      }
     ],
     "voice": "fish:e58b0d7efca34eb38d5c4985e378abcb"
    },
    "discovery": {
     "audio": "feature.narration/fish/discovery/cue06.wav",
-    "speech": 3.901,
+    "speech": 4.458,
     "words": [
      {
-      "w": "Wrong",
-      "t": 0.08
+      "w": "Editing",
+      "t": 0.03
      },
      {
-      "w": "vet?",
-      "t": 0.528
-     },
-     {
-      "w": "Edit",
-      "t": 1.2
-     },
-     {
-      "w": "the",
-      "t": 1.574
+      "w": "a",
+      "t": 0.582
      },
      {
       "w": "visit",
-      "t": 1.873
+      "t": 0.72
      },
      {
-      "w": "and",
-      "t": 2.321
+      "w": "lets",
+      "t": 1.135
+     },
+     {
+      "w": "you",
+      "t": 1.48
      },
      {
       "w": "change",
-      "t": 2.62
+      "t": 1.756
      },
      {
-      "w": "it.",
-      "t": 3.142
+      "w": "the",
+      "t": 2.239
+     },
+     {
+      "w": "vet,",
+      "t": 2.515
+     },
+     {
+      "w": "or",
+      "t": 2.998
+     },
+     {
+      "w": "leave",
+      "t": 3.205
+     },
+     {
+      "w": "none.",
+      "t": 3.62
      }
     ],
     "voice": "fish:5860c08729ef4623a05addbf5fa543ec"
    }
   },
-  "hold": 4.251000000000005
+  "hold": 4.807999999999993
  },
  {
-  "t": 89.787,
-  "text": "Or clear it: choose none, and it is back to No vet.",
-  "box": {
-   "x": 963,
-   "y": 462,
-   "width": 80,
-   "height": 72
-  },
+  "t": 117.463,
+  "text": "That is how every visit got its vet.",
   "audio": "feature.narration/cue07.wav",
-  "speech": 3.1496145124716555,
+  "speech": 1.8791836734693879,
   "words": [
    {
-    "w": "Or",
-    "t": 0.003
-   },
-   {
-    "w": "clear",
-    "t": 0.143
-   },
-   {
-    "w": "it:",
-    "t": 0.479
-   },
-   {
-    "w": "choose",
-    "t": 0.909
-   },
-   {
-    "w": "none,",
-    "t": 1.188
-   },
-   {
-    "w": "and",
-    "t": 1.814
-   },
-   {
-    "w": "it",
-    "t": 1.954
+    "w": "That",
+    "t": 0.01
    },
    {
     "w": "is",
-    "t": 2.047
+    "t": 0.173
    },
    {
-    "w": "back",
-    "t": 2.186
+    "w": "how",
+    "t": 0.312
    },
    {
-    "w": "to",
-    "t": 2.453
+    "w": "every",
+    "t": 0.474
    },
    {
-    "w": "No",
-    "t": 2.581
+    "w": "visit",
+    "t": 0.73
+   },
+   {
+    "w": "got",
+    "t": 1.066
+   },
+   {
+    "w": "its",
+    "t": 1.299
    },
    {
     "w": "vet.",
-    "t": 2.79
+    "t": 1.508
    }
   ],
   "alts": {
    "trump": {
     "audio": "feature.narration/fish/trump/cue07.wav",
-    "speech": 4.69,
+    "speech": 3.111,
     "words": [
      {
-      "w": "Or",
+      "w": "That",
       "t": 0
      },
      {
-      "w": "clear",
-      "t": 0.22
-     },
-     {
-      "w": "it:",
-      "t": 0.66
-     },
-     {
-      "w": "choose",
-      "t": 1.1
-     },
-     {
-      "w": "none,",
-      "t": 1.613
-     },
-     {
-      "w": "and",
-      "t": 2.2
-     },
-     {
-      "w": "it",
-      "t": 2.493
-     },
-     {
       "w": "is",
-      "t": 2.713
+      "t": 0.333
      },
      {
-      "w": "back",
-      "t": 2.933
+      "w": "how",
+      "t": 0.533
      },
      {
-      "w": "to",
-      "t": 3.3
+      "w": "every",
+      "t": 0.799
      },
      {
-      "w": "No",
-      "t": 3.52
+      "w": "visit",
+      "t": 1.199
+     },
+     {
+      "w": "got",
+      "t": 1.598
+     },
+     {
+      "w": "its",
+      "t": 1.864
      },
      {
       "w": "vet.",
-      "t": 3.74
+      "t": 2.131
      }
     ],
     "voice": "fish:e58b0d7efca34eb38d5c4985e378abcb"
    },
    "discovery": {
     "audio": "feature.narration/fish/discovery/cue07.wav",
-    "speech": 5.294,
+    "speech": 4.737,
     "words": [
      {
-      "w": "Or",
-      "t": 0.01
-     },
-     {
-      "w": "clear",
-      "t": 0.265
-     },
-     {
-      "w": "it:",
-      "t": 0.774
-     },
-     {
-      "w": "choose",
-      "t": 1.283
-     },
-     {
-      "w": "none,",
-      "t": 1.876
-     },
-     {
-      "w": "and",
-      "t": 2.555
-     },
-     {
-      "w": "it",
-      "t": 2.894
-     },
-     {
-      "w": "is",
-      "t": 3.149
-     },
-     {
-      "w": "back",
-      "t": 3.403
-     },
-     {
-      "w": "to",
-      "t": 3.828
-     },
-     {
-      "w": "No",
-      "t": 4.082
-     },
-     {
-      "w": "vet.",
-      "t": 4.337
-     }
-    ],
-    "voice": "fish:5860c08729ef4623a05addbf5fa543ec"
-   }
-  },
-  "hold": 5.643999999999991
- },
- {
-  "t": 102.34,
-  "text": "And the all-visits screen tells the same story, name by name.",
-  "box": {
-   "x": 825,
-   "y": 300,
-   "width": 111,
-   "height": 57
-  },
-  "audio": "feature.narration/cue08.wav",
-  "speech": 3.361995464852608,
-  "words": [
-   {
-    "w": "And",
-    "t": 0.007
-   },
-   {
-    "w": "the",
-    "t": 0.134
-   },
-   {
-    "w": "all-visits",
-    "t": 0.262
-   },
-   {
-    "w": "screen",
-    "t": 0.831
-   },
-   {
-    "w": "tells",
-    "t": 1.133
-   },
-   {
-    "w": "the",
-    "t": 1.446
-   },
-   {
-    "w": "same",
-    "t": 1.551
-   },
-   {
-    "w": "story,",
-    "t": 1.864
-   },
-   {
-    "w": "name",
-    "t": 2.526
-   },
-   {
-    "w": "by",
-    "t": 2.77
-   },
-   {
-    "w": "name.",
-    "t": 2.944
-   }
-  ],
-  "alts": {
-   "trump": {
-    "audio": "feature.narration/fish/trump/cue08.wav",
-    "speech": 5.016,
-    "words": [
-     {
-      "w": "And",
+      "w": "That",
       "t": 0.02
      },
      {
-      "w": "the",
-      "t": 0.302
+      "w": "is",
+      "t": 0.566
      },
      {
-      "w": "all-visits",
-      "t": 0.585
+      "w": "how",
+      "t": 0.894
      },
      {
-      "w": "screen",
-      "t": 1.291
+      "w": "every",
+      "t": 1.331
      },
      {
-      "w": "tells",
-      "t": 1.785
+      "w": "visit",
+      "t": 1.987
      },
      {
-      "w": "the",
-      "t": 2.209
+      "w": "got",
+      "t": 2.642
      },
      {
-      "w": "same",
-      "t": 2.491
+      "w": "its",
+      "t": 3.08
      },
      {
-      "w": "story,",
-      "t": 2.844
-     },
-     {
-      "w": "name",
-      "t": 3.479
-     },
-     {
-      "w": "by",
-      "t": 3.832
-     },
-     {
-      "w": "name.",
-      "t": 4.044
-     }
-    ],
-    "voice": "fish:e58b0d7efca34eb38d5c4985e378abcb"
-   },
-   "discovery": {
-    "audio": "feature.narration/fish/discovery/cue08.wav",
-    "speech": 5.341,
-    "words": [
-     {
-      "w": "And",
-      "t": 0.01
-     },
-     {
-      "w": "the",
-      "t": 0.316
-     },
-     {
-      "w": "all-visits",
-      "t": 0.621
-     },
-     {
-      "w": "screen",
-      "t": 1.386
-     },
-     {
-      "w": "tells",
-      "t": 1.92
-     },
-     {
-      "w": "the",
-      "t": 2.379
-     },
-     {
-      "w": "same",
-      "t": 2.685
-     },
-     {
-      "w": "story,",
-      "t": 3.067
-     },
-     {
-      "w": "name",
-      "t": 3.754
-     },
-     {
-      "w": "by",
-      "t": 4.137
-     },
-     {
-      "w": "name.",
-      "t": 4.366
+      "w": "vet.",
+      "t": 3.517
      }
     ],
     "voice": "fish:5860c08729ef4623a05addbf5fa543ec"
    }
   },
-  "hold": 5.6910000000000025
+  "hold": 5.087000000000003
  }
 ]

@@ -1,244 +1,232 @@
 {
-  "scope": [
+ "scope": [
+  {
+   "auto": "diffstat"
+  },
+  {
+   "auto": "tests",
+   "href": "#requirements"
+  },
+  {
+   "auto": "autofixed",
+   "href": "#review"
+  }
+ ],
+ "findings": {
+  "auto": "review-points"
+ },
+ "autofixes": {
+  "auto": "review-points"
+ },
+ "assumptions": {
+  "auto": "review-points"
+ },
+ "codecity": {
+  "png": "assets/codecity.png",
+  "href": "assets/codecity/codecity.html"
+ },
+ "extraCss": [
+  "assets/openapi-compat.css",
+  "assets/complexity-delta.css",
+  "assets/ds-audit.css"
+ ],
+ "testChanges": "assets/test-changes.json",
+ "playwrightTraces": "assets/traces.json",
+ "tabs": [
+  {
+   "id": "review",
+   "label": "Review",
+   "count": true,
+   "blocks": [
     {
-      "auto": "diffstat"
+     "type": "findings"
     },
     {
-      "auto": "tests",
-      "href": "#requirements"
+     "type": "autofixes"
     },
     {
-      "auto": "autofixed",
-      "href": "#review"
+     "type": "assumptions"
     }
-  ],
-  "findings": {
-    "auto": "review-points"
+   ]
   },
-  "autofixes": {
-    "auto": "review-points"
-  },
-  "assumptions": {
-    "auto": "review-points"
-  },
-  "codecity": {
-    "png": "assets/codecity.png",
-    "href": "assets/codecity/codecity.html"
-  },
-  "extraCss": [
-    "assets/openapi-compat.css",
-    "assets/complexity-delta.css",
-    "assets/ds-audit.css"
-  ],
-  "testChanges": "assets/test-changes.json",
-  "playwrightTraces": "assets/traces.json",
-  "tabs": [
+  {
+   "id": "behaviour",
+   "label": "Demo",
+   "blocks": [
     {
-      "id": "review",
-      "label": "Review",
-      "count": true,
-      "blocks": [
-        {
-          "type": "findings"
-        },
-        {
-          "type": "autofixes"
-        },
-        {
-          "type": "assumptions"
-        }
-      ]
-    },
-    {
-      "id": "behaviour",
-      "label": "Demo",
-      "blocks": [
-        {
-          "type": "section",
-          "id": "video"
-        }
-      ]
-    },
-    {
-      "id": "api",
-      "label": "API",
-      "blocks": [
-        {
-          "type": "section",
-          "id": "swaggerdiff"
-        }
-      ]
-    },
-    {
-      "id": "data",
-      "label": "Data",
-      "blocks": [
-        {
-          "type": "diagrams",
-          "only": [
-            "DomainModel",
-            "DB"
-          ]
-        },
-        {
-          "type": "section",
-          "id": "conceptual"
-        }
-      ]
-    },
-    {
-      "id": "requirements",
-      "label": "Tests",
-      "blocks": [
-        {
-          "type": "section",
-          "id": "requirements-map"
-        },
-        {
-          "type": "tests"
-        },
-        {
-          "type": "traces"
-        }
-      ]
-    },
-    {
-      "id": "sequence",
-      "label": "Sequence",
-      "blocks": [
-        {
-          "type": "testpairs",
-          "id": "sequences",
-          "kind": "sequence"
-        }
-      ]
-    },
-    {
-      "id": "packages",
-      "label": "Structure",
-      "blocks": [
-        {
-          "type": "diagrams",
-          "only": [
-            "Backend Java packages"
-          ],
-          "context": {
-            "src": "petclinic-backend/docs/packages.puml",
-            "name": "Backend Java packages"
-          }
-        },
-        {
-          "type": "puml",
-          "src": "petclinic-backend/docs/generated/MavenModules.puml",
-          "name": "Backend Build Units",
-          "status": "unchanged"
-        },
-        {
-          "type": "diagrams",
-          "only": [
-            "Frontend TypeScript packages"
-          ],
-          "context": {
-            "src": "petclinic-frontend/docs/frontend-packages.puml",
-            "name": "Frontend TypeScript packages"
-          }
-        },
-        {
-          "type": "diagrams",
-          "manifest": "assets/c2/MANIFEST.tsv",
-          "only": [
-            "C2-Containers"
-          ],
-          "id": "c2-containers"
-        }
-      ]
-    },
-    {
-      "id": "city",
-      "label": "Code City",
-      "blocks": [
-        {
-          "type": "codecity"
-        }
-      ]
-    },
-    {
-      "id": "dsaudit",
-      "label": "UX",
-      "blocks": [
-        {
-          "type": "section",
-          "id": "ds-audit"
-        }
-      ]
-    },
-    {
-      "id": "complexity",
-      "label": "Complexity",
-      "blocks": [
-        {
-          "type": "section",
-          "id": "complexity-delta"
-        }
-      ]
-    },
-    {
-      "id": "logging",
-      "label": "Logging",
-      "blocks": [
-        {
-          "type": "logging",
-          "base": "origin/main",
-          "paths": [
-            "petclinic-backend"
-          ],
-          "id": "logging-added"
-        }
-      ]
-    },
-    {
-      "id": "owners",
-      "label": "CODEOWNERS",
-      "blocks": [
-        {
-          "type": "codeowners"
-        }
-      ]
+     "type": "section",
+     "id": "video"
     }
-  ],
-  "pr": {
-    "number": 49,
-    "title": "Link Visit with Vet (issue #37)",
-    "url": "https://github.com/victorrentea/petclinic/pull/49",
-    "repo": "https://github.com/victorrentea/petclinic",
-    "branch": "test-pr",
-    "base": "main",
-    "ticket": {
-      "number": 37,
-      "title": "Link Visit with Vet",
-      "url": "https://github.com/victorrentea/petclinic/issues/37"
-    }
+   ]
   },
-  "title": "Link Visit with Vet (issue #37)",
-  "subtitle": "test-pr — issue #37",
-  "footer": "Built by /human-review from test-pr on 22 Oct 2026.",
-  "verdict": {
-    "score": 7,
-    "bullets": [
-      "Human commits after the review include a deliberate native `<select>` on Edit Visit's vet field to show a design-system violation, plus unrelated diagram edits; the select should not merge.",
-      "A PUT without `vetId` clears the vet and is only an assumption at 0.7 confidence, so any client doing partial updates will silently lose the vet."
-    ]
-  },
-  "mergeRisk": {
-    "door": "two-way",
-    "blast": "visits API",
-    "blastSize": 1,
-    "why": "a nullable vet column that a revert simply stops using; but a PUT that omits vetId clears the vet"
-  },
-  "sections": [
+  {
+   "id": "api",
+   "label": "API",
+   "blocks": [
     {
-      "id": "video",
-      "intro": "Now every pet visit can say which vet took care of it.\nWatch: we pick a vet, leave it empty, then change our mind."
+     "type": "section",
+     "id": "swaggerdiff"
     }
+   ]
+  },
+  {
+   "id": "data",
+   "label": "Data",
+   "blocks": [
+    {
+     "type": "diagrams",
+     "only": [
+      "DomainModel",
+      "DB"
+     ]
+    },
+    {
+     "type": "section",
+     "id": "conceptual"
+    }
+   ]
+  },
+  {
+   "id": "requirements",
+   "label": "Tests",
+   "blocks": [
+    {
+     "type": "section",
+     "id": "requirements-map"
+    },
+    {
+     "type": "tests"
+    },
+    {
+     "type": "traces"
+    }
+   ]
+  },
+  {
+   "id": "sequence",
+   "label": "Sequence",
+   "blocks": [
+    {
+     "type": "testpairs",
+     "id": "sequences",
+     "kind": "sequence"
+    }
+   ]
+  },
+  {
+   "id": "packages",
+   "label": "Structure",
+   "blocks": [
+    {
+     "type": "diagrams",
+     "only": [
+      "Backend Java packages"
+     ],
+     "context": {
+      "src": "petclinic-backend/docs/packages.puml",
+      "name": "Backend Java packages"
+     }
+    },
+    {
+     "type": "puml",
+     "src": "petclinic-backend/docs/generated/MavenModules.puml",
+     "name": "Backend Build Units",
+     "status": "unchanged"
+    },
+    {
+     "type": "diagrams",
+     "only": [
+      "Frontend TypeScript packages"
+     ],
+     "context": {
+      "src": "petclinic-frontend/docs/frontend-packages.puml",
+      "name": "Frontend TypeScript packages"
+     }
+    },
+    {
+     "type": "diagrams",
+     "manifest": "assets/c2/MANIFEST.tsv",
+     "only": [
+      "C2-Containers"
+     ],
+     "id": "c2-containers"
+    }
+   ]
+  },
+  {
+   "id": "city",
+   "label": "Code City",
+   "blocks": [
+    {
+     "type": "codecity"
+    }
+   ]
+  },
+  {
+   "id": "dsaudit",
+   "label": "UX",
+   "blocks": [
+    {
+     "type": "section",
+     "id": "ds-audit"
+    }
+   ]
+  },
+  {
+   "id": "complexity",
+   "label": "Complexity",
+   "blocks": [
+    {
+     "type": "section",
+     "id": "complexity-delta"
+    }
+   ]
+  },
+  {
+   "id": "logging",
+   "label": "Logging",
+   "blocks": [
+    {
+     "type": "logging",
+     "base": "origin/main",
+     "paths": [
+      "petclinic-backend"
+     ],
+     "id": "logging-added"
+    }
+   ]
+  },
+  {
+   "id": "owners",
+   "label": "CODEOWNERS",
+   "blocks": [
+    {
+     "type": "codeowners"
+    }
+   ]
+  }
+ ],
+ "title": "Link Visit with Vet (issue #37)",
+ "subtitle": "test-pr — issue #37",
+ "footer": "Built by /human-review from visit-has-vet-v2 on 2 Dec 2026.",
+ "verdict": {
+  "score": 5,
+  "bullets": [
+   "The feature film exited 3: the `/pets` screen, which the film was meant to reach, was never reached, so the owner-page vet column has no evidence it works.",
+   "The human commit changed the review points to cite `Q&A.md` lines for two decisions, including logging the owner's phone at INFO, which is only documentation but leaves a medium PII item open."
   ]
+ },
+ "pr": {
+  "number": 49,
+  "title": "Link Visit with Vet (issue #37)",
+  "url": "https://github.com/victorrentea/petclinic/pull/49",
+  "repo": "https://github.com/victorrentea/petclinic",
+  "branch": "test-pr",
+  "base": "main",
+  "ticket": {
+   "number": 37,
+   "title": "Link Visit with Vet",
+   "url": "https://github.com/victorrentea/petclinic/issues/37"
+  }
+ }
 }

@@ -1,13 +1,13 @@
 {
- "diagram": "petclinic-test/generated/AddVisitApiTest.java.adds-a-visit-to-an-existing-pet.genseq.puml",
- "test": "AddVisitApiTest.java",
- "trace": "7ef4f82616d39984ad0d5dc4d665f25e",
+ "diagram": "petclinic-test/generated/VisitTest.java.book-without-vet.genseq.puml",
+ "test": "VisitTest.java",
+ "trace": "f04ad1b8349211d4823b7ea1af0fe9b2",
  "traces": 1,
- "spans": 107,
+ "spans": 18,
  "services": [
   "notification-service",
   "petclinic-backend"
  ],
- "root": "test: adds a visit to an existing pet",
- "at": "2026-11-20T20:21:11+00:00"
+ "root": "test: book without vet",
+ "at": "2026-12-02T21:25:50+00:00"
 }

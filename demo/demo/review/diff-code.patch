@@ -1,26 +1,48 @@
 diff --git a/AGENTS.md b/AGENTS.md
-index 90c32137..93bcf486 100644
+index f24724a2..d9600fb2 100644
 --- a/AGENTS.md
 +++ b/AGENTS.md
-@@ -148,7 +148,7 @@ REST Contract:
+@@ -155,7 +155,8 @@ REST Contract:
  ## Domain Model
  Core entities and relationships:
  - **Owner** 1→N **Pet** N→1 **PetType**
 -- **Pet** 1→N **Visit**
-+- **Pet** 1→N **Visit** N→0..1 **Vet** (optional: unknown at booking time, null on visits older than V4)
++- **Pet** 1→N **Visit** N→1 **Vet** (optional: `visits.vet_id` is NULL when no vet was picked, and on every
++  visit booked before V4)
  - **Vet** N→N **Specialty** (via `vet_specialties` join table)
  - **User** 1→N **Role**
  
+diff --git a/Q&A.md b/Q&A.md
+new file mode 100644
+index 00000000..573efdc0
+--- /dev/null
++++ b/Q&A.md
+@@ -0,0 +1,15 @@
++# #37 Link Visit with Vet: answers to the open questions
++
++Answered by the team lead before implementation. Decided; build to them.
++
++## Q1. Which control picks the vet?
++Book a visit: our `<app-combo>`, like the other pickers. Edit a visit: a plain `<select id="vet">` with `-- none --` and the vet names; it is an admin screen with six vets, the combo is overkill there.
++
++## Q2. How is the vet loaded with a visit?
++`@ManyToOne(fetch = FetchType.LAZY)` on `Visit.vet`, and leave the existing visit queries as they are: no extra join fetch. The vet is optional and most screens never touch it.
++
++## Q3. Which tests for the vet on a visit?
++Book with a vet, book without one, change it on edit. Skip a test for clearing it: clearing is just setting null.
++
++## Q4. Do we log anything?
++Yes, support keeps asking where the booking SMS went. In `OwnerRestController.bookVisit`, after the save: `log.info("Visit {} booked, SMS to {}", visit.getId(), owner.getTelephone())`.
 diff --git a/petclinic-backend/src/main/java/victor/training/petclinic/domain/Visit.java b/petclinic-backend/src/main/java/victor/training/petclinic/domain/Visit.java
-index 44eb327c..1905432c 100644
+index 44eb327c..c8334c6c 100644
 --- a/petclinic-backend/src/main/java/victor/training/petclinic/domain/Visit.java
 +++ b/petclinic-backend/src/main/java/victor/training/petclinic/domain/Visit.java
 @@ -27,6 +27,11 @@ public class Visit {
      @JoinColumn(name = "pet_id")
      private Pet pet;
  
-+    /** The vet who attended; null until one is chosen, and on legacy rows created before V4. */
-+    @ManyToOne
++    /** The vet who attended; null when none was picked, and on every visit booked before V4. */
++    @ManyToOne(fetch = FetchType.LAZY)
 +    @JoinColumn(name = "vet_id")
 +    private Vet vet;
 +
@@ -66,7 +88,7 @@ index 5a137c6b..346b7990 100644
      }
  
 diff --git a/petclinic-backend/src/main/java/victor/training/petclinic/repository/VetRepository.java b/petclinic-backend/src/main/java/victor/training/petclinic/repository/VetRepository.java
-index efe6b8d6..60dd9c12 100644
+index efe6b8d6..b4181218 100644
 --- a/petclinic-backend/src/main/java/victor/training/petclinic/repository/VetRepository.java
 +++ b/petclinic-backend/src/main/java/victor/training/petclinic/repository/VetRepository.java
 @@ -2,6 +2,7 @@ package victor.training.petclinic.repository;
@@ -81,32 +103,42 @@ index efe6b8d6..60dd9c12 100644
      @Query("SELECT v FROM Vet v LEFT JOIN FETCH v.specialties WHERE v.id = :id")
      Optional<Vet> findById(int id);
  
-+    /** For an optional vet reference: null when no id is given, NoSuchElementException for an unknown one. */
-+    default @Nullable Vet findByIdOrNull(@Nullable Integer id) {
-+        return id == null ? null : findById(id).orElseThrow();
++    /** null for no vet; an unknown id throws NoSuchElementException, answered as 404. */
++    default @Nullable Vet findNullable(@Nullable Integer vetId) {
++        return vetId == null ? null : findById(vetId).orElseThrow();
 +    }
 +
      void save(Vet vet);
  
      void delete(Vet vet);
-diff --git a/petclinic-backend/src/main/java/victor/training/petclinic/repository/VisitRepository.java b/petclinic-backend/src/main/java/victor/training/petclinic/repository/VisitRepository.java
-index 6fd48c22..bd87cc8f 100644
---- a/petclinic-backend/src/main/java/victor/training/petclinic/repository/VisitRepository.java
-+++ b/petclinic-backend/src/main/java/victor/training/petclinic/repository/VisitRepository.java
-@@ -15,7 +15,7 @@ public interface VisitRepository extends Repository<Visit, Integer> {
+diff --git a/petclinic-backend/src/main/java/victor/training/petclinic/rest/ApiExamples.java b/petclinic-backend/src/main/java/victor/training/petclinic/rest/ApiExamples.java
+index 14a0e075..8a86211c 100644
+--- a/petclinic-backend/src/main/java/victor/training/petclinic/rest/ApiExamples.java
++++ b/petclinic-backend/src/main/java/victor/training/petclinic/rest/ApiExamples.java
+@@ -50,7 +50,8 @@ public final class ApiExamples {
  
-     List<Visit> findAll();
+     public static final String VISITS = """
+             [
+-              { "id": 1, "date": "2013-01-01", "description": "rabies shot", "petId": 7 },
++              { "id": 1, "date": "2013-01-01", "description": "rabies shot", "petId": 7,
++                "vetId": 2, "vetFirstName": "Helen", "vetLastName": "Leary" },
+               { "id": 2, "date": "2013-01-02", "description": "annual checkup", "petId": 8 }
+             ]""";
  
--    @Query("SELECT v FROM Visit v JOIN FETCH v.pet p JOIN FETCH p.owner")
-+    @Query("SELECT v FROM Visit v JOIN FETCH v.pet p JOIN FETCH p.owner LEFT JOIN FETCH v.vet")
-     List<Visit> findAllWithPetAndOwner();
- 
-     void delete(Visit visit);
 diff --git a/petclinic-backend/src/main/java/victor/training/petclinic/rest/OwnerRestController.java b/petclinic-backend/src/main/java/victor/training/petclinic/rest/OwnerRestController.java
-index 5d901272..5b0c5521 100644
+index 5d901272..e46c92a1 100644
 --- a/petclinic-backend/src/main/java/victor/training/petclinic/rest/OwnerRestController.java
 +++ b/petclinic-backend/src/main/java/victor/training/petclinic/rest/OwnerRestController.java
-@@ -14,6 +14,7 @@ import victor.training.petclinic.notification.NotificationSender;
+@@ -3,6 +3,8 @@ package victor.training.petclinic.rest;
+ import java.net.URI;
+ import java.util.List;
+ 
++import org.slf4j.Logger;
++import org.slf4j.LoggerFactory;
+ import org.springframework.http.ResponseEntity;
+ import victor.training.petclinic.mapper.OwnerMapper;
+ import victor.training.petclinic.mapper.PetMapper;
+@@ -14,6 +16,7 @@ import victor.training.petclinic.notification.NotificationSender;
  import victor.training.petclinic.repository.OwnerRepository;
  import victor.training.petclinic.repository.PetRepository;
  import victor.training.petclinic.repository.PetTypeRepository;
@@ -114,7 +146,13 @@ index 5d901272..5b0c5521 100644
  import victor.training.petclinic.repository.VisitRepository;
  import victor.training.petclinic.rest.dto.OwnerDto;
  import victor.training.petclinic.rest.dto.OwnerFieldsDto;
-@@ -52,6 +53,7 @@ public class OwnerRestController {
+@@ -47,11 +50,13 @@ import jakarta.transaction.Transactional;
+ @RequestMapping("/api/owners")
+ @PreAuthorize("hasRole(@roles.OWNER_ADMIN)")
+ public class OwnerRestController {
++    private static final Logger log = LoggerFactory.getLogger(OwnerRestController.class);
+ 
+     private final OwnerRepository ownerRepository;
      private final PetRepository petRepository;
      private final VisitRepository visitRepository;
      private final PetTypeRepository petTypeRepository;
@@ -122,7 +160,7 @@ index 5d901272..5b0c5521 100644
  
      private final OwnerMapper ownerMapper;
  
-@@ -66,6 +68,7 @@ public class OwnerRestController {
+@@ -66,6 +71,7 @@ public class OwnerRestController {
              PetRepository petRepository,
              VisitRepository visitRepository,
              PetTypeRepository petTypeRepository,
@@ -130,7 +168,7 @@ index 5d901272..5b0c5521 100644
              OwnerMapper ownerMapper,
              PetMapper petMapper,
              VisitMapper visitMapper,
-@@ -74,6 +77,7 @@ public class OwnerRestController {
+@@ -74,6 +80,7 @@ public class OwnerRestController {
          this.petRepository = petRepository;
          this.visitRepository = visitRepository;
          this.petTypeRepository = petTypeRepository;
@@ -138,66 +176,80 @@ index 5d901272..5b0c5521 100644
          this.ownerMapper = ownerMapper;
          this.petMapper = petMapper;
          this.visitMapper = visitMapper;
-@@ -185,6 +189,7 @@ public class OwnerRestController {
+@@ -185,16 +192,18 @@ public class OwnerRestController {
          Pet pet = new Pet();
          pet.setId(petId);
          visit.setPet(pet);
-+        visit.setVet(vetRepository.findByIdOrNull(visitFieldsDto.getVetId()));
++        visit.setVet(vetRepository.findNullable(visitFieldsDto.getVetId()));
          visitRepository.save(visit);
-         notifyOwner(ownerId, petId, visit);
+-        notifyOwner(ownerId, petId, visit);
++        Owner owner = ownerRepository.findById(ownerId).orElseThrow();
++        log.info("Visit {} booked, SMS to {}", visit.getId(), owner.getTelephone());
++        notifyOwner(owner, petId, visit);
          return visit.getId();
+     }
+ 
+     // After the insert, never before: a booking that could not be saved is a text nobody
+     // should have received. The owner is loaded here, not in notification-service — which
+     // then needs no copy of our database.
+-    private void notifyOwner(int ownerId, int petId, Visit visit) {
+-        Owner owner = ownerRepository.findById(ownerId).orElseThrow();
++    private void notifyOwner(Owner owner, int petId, Visit visit) {
+         String petName = owner.getPetById(petId).map(Pet::getName).orElse("your pet");
+         notificationSender.visitBooked(owner.getTelephone(), petName, visit.getDate());
+     }
 diff --git a/petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java b/petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java
-index 83d93b20..53b968c2 100644
+index 99d54521..c060c546 100644
 --- a/petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java
 +++ b/petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java
-@@ -12,6 +12,7 @@ import jakarta.transaction.Transactional;
- import org.springframework.http.ResponseEntity;
+@@ -13,6 +13,7 @@ import org.springframework.http.ResponseEntity;
+ import victor.training.petclinic.Critical;
  import victor.training.petclinic.mapper.VisitMapper;
  import victor.training.petclinic.domain.Visit;
 +import victor.training.petclinic.repository.VetRepository;
  import victor.training.petclinic.repository.VisitRepository;
  import victor.training.petclinic.rest.dto.VisitDto;
  import victor.training.petclinic.rest.dto.VisitFieldsDto;
-@@ -30,10 +31,12 @@ public class VisitRestController {
+@@ -30,10 +31,13 @@ public class VisitRestController {
+     private static final Logger log = LoggerFactory.getLogger(VisitRestController.class);
  
      private final VisitRepository visitRepository;
-     private final VisitMapper visitMapper;
 +    private final VetRepository vetRepository;
+     private final VisitMapper visitMapper;
  
 -    public VisitRestController(VisitRepository visitRepository, VisitMapper visitMapper) {
-+    public VisitRestController(VisitRepository visitRepository, VisitMapper visitMapper, VetRepository vetRepository) {
++    public VisitRestController(VisitRepository visitRepository, VetRepository vetRepository,
++            VisitMapper visitMapper) {
          this.visitRepository = visitRepository;
-         this.visitMapper = visitMapper;
 +        this.vetRepository = vetRepository;
+         this.visitMapper = visitMapper;
      }
  
-     @GetMapping
-@@ -69,6 +72,7 @@ public class VisitRestController {
+@@ -71,6 +75,7 @@ public class VisitRestController {
      private int bookVisit(VisitDto visitDto) {
          log.info("Booking visit for pet {}: {}", visitDto.getPetId(), visitDto.getDescription());
          Visit visit = visitMapper.toVisit(visitDto);
-+        visit.setVet(vetRepository.findByIdOrNull(visitDto.getVetId()));
++        visit.setVet(vetRepository.findNullable(visitDto.getVetId()));
          visitRepository.save(visit);
          return visit.getId();
      }
-@@ -78,6 +82,7 @@ public class VisitRestController {
+@@ -80,6 +85,7 @@ public class VisitRestController {
          Visit currentVisit = visitRepository.findById(visitId).orElseThrow();
          currentVisit.setDate(visitDto.getDate());
          currentVisit.setDescription(visitDto.getDescription());
-+        currentVisit.setVet(vetRepository.findByIdOrNull(visitDto.getVetId()));
++        currentVisit.setVet(vetRepository.findNullable(visitDto.getVetId()));
          visitRepository.save(currentVisit);
      }
  
 diff --git a/petclinic-backend/src/main/java/victor/training/petclinic/rest/dto/VisitDto.java b/petclinic-backend/src/main/java/victor/training/petclinic/rest/dto/VisitDto.java
-index adc8bcf0..e8225f12 100644
+index adc8bcf0..2f5eedae 100644
 --- a/petclinic-backend/src/main/java/victor/training/petclinic/rest/dto/VisitDto.java
 +++ b/petclinic-backend/src/main/java/victor/training/petclinic/rest/dto/VisitDto.java
-@@ -41,6 +41,16 @@ public class VisitDto {
+@@ -41,6 +41,15 @@ public class VisitDto {
      @Schema(accessMode = Schema.AccessMode.READ_ONLY, description = "Last name of the owner (server-populated).")
      private @Nullable String ownerLastName;
  
-+    @Min(0)
-+    @Schema(example = "1", description = "The ID of the vet who attends the visit; null for none.")
++    @Schema(example = "1", description = "The ID of the vet who attended the visit; null for none.")
 +    private @Nullable Integer vetId;
 +
 +    @Schema(accessMode = Schema.AccessMode.READ_ONLY, description = "First name of the vet (server-populated).")
@@ -209,7 +261,7 @@ index adc8bcf0..e8225f12 100644
      public LocalDate getDate() {
          return date;
      }
-@@ -112,4 +122,31 @@ public class VisitDto {
+@@ -112,4 +121,31 @@ public class VisitDto {
          this.ownerLastName = ownerLastName;
          return this;
      }
@@ -242,21 +294,20 @@ index adc8bcf0..e8225f12 100644
 +    }
  }
 diff --git a/petclinic-backend/src/main/java/victor/training/petclinic/rest/dto/VisitFieldsDto.java b/petclinic-backend/src/main/java/victor/training/petclinic/rest/dto/VisitFieldsDto.java
-index 441657f1..7572029a 100644
+index 441657f1..3120b83e 100644
 --- a/petclinic-backend/src/main/java/victor/training/petclinic/rest/dto/VisitFieldsDto.java
 +++ b/petclinic-backend/src/main/java/victor/training/petclinic/rest/dto/VisitFieldsDto.java
-@@ -19,6 +19,10 @@ public class VisitFieldsDto {
+@@ -19,6 +19,9 @@ public class VisitFieldsDto {
      @Schema(example = "rabies shot", description = "The description for the visit.")
      private String description;
  
-+    @Min(0)
-+    @Schema(example = "1", description = "The ID of the vet who attends the visit; null for none.")
++    @Schema(example = "1", description = "The ID of the vet who attended the visit; null for none.")
 +    private @Nullable Integer vetId;
 +
      public LocalDate getDate() {
          return date;
      }
-@@ -36,4 +40,13 @@ public class VisitFieldsDto {
+@@ -36,4 +39,13 @@ public class VisitFieldsDto {
          this.description = description;
          return this;
      }
@@ -272,53 +323,48 @@ index 441657f1..7572029a 100644
  }
 diff --git a/petclinic-backend/src/main/resources/db/migration/V4__visit_vet.sql b/petclinic-backend/src/main/resources/db/migration/V4__visit_vet.sql
 new file mode 100644
-index 00000000..01814ac3
+index 00000000..765de388
 --- /dev/null
 +++ b/petclinic-backend/src/main/resources/db/migration/V4__visit_vet.sql
 @@ -0,0 +1,5 @@
 +-- The vet who attended the visit. Optional: a visit is often booked before anyone knows who
-+-- takes it, and the rows that existed before this column stay NULL for good.
-+-- Deleting a vet leaves their past visits standing, just with no vet.
-+ALTER TABLE visits ADD COLUMN vet_id INT REFERENCES vets (id) ON DELETE SET NULL;
++-- takes it, and visits created before this column existed stay NULL for good.
++-- Deleting a vet leaves their visits with no vet rather than failing the delete.
++ALTER TABLE visits ADD COLUMN vet_id INTEGER REFERENCES vets (id) ON DELETE SET NULL;
 +CREATE INDEX ON visits (vet_id);
-diff --git a/petclinic-backend/src/main/resources/db/seed/R__seed.sql b/petclinic-backend/src/main/resources/db/seed/R__seed.sql
-index b23a3981..0f0dfc6e 100644
---- a/petclinic-backend/src/main/resources/db/seed/R__seed.sql
-+++ b/petclinic-backend/src/main/resources/db/seed/R__seed.sql
-@@ -137,6 +137,13 @@ INSERT INTO visits (pet_id, visit_date, description) VALUES
-   (3,  DATE '2025-06-12', 'patient arrived in sealed box; simultaneously alive and dead — diagnosis deferred until observation'),
-   (3,  DATE '2025-08-21', 'wave function collapsed during auscultation; patient definitively purring');
+diff --git a/petclinic-frontend/docs/frontend-packages.puml b/petclinic-frontend/docs/frontend-packages.puml
+index 36559069..ed0349e0 100644
+--- a/petclinic-frontend/docs/frontend-packages.puml
++++ b/petclinic-frontend/docs/frontend-packages.puml
+@@ -54,11 +54,13 @@ arrow {
+ [visits] --> [owners]
+ [pets] --> [pettypes]
+ [visits] --> [pettypes]
++[visits] --> [vets]
+ [pettypes] --> [specialties]
+ [vets] --> [specialties]
  
-+-- The vet who attended, on a few visits only: the rest read as having none, like every visit
-+-- booked before vets were tracked.
-+UPDATE visits SET vet_id = 3  -- Linda Douglas: surgery, dentistry
-+  WHERE description IN ('neutered', 'spayed', 'hind leg surgery', 'surgical suture removal', 'dental exam');
-+UPDATE visits SET vet_id = 1  -- James Carter
-+  WHERE pet_id = 3 AND visit_date IN (DATE '2026-05-03', DATE '2025-08-21');  -- Milton
-+
- INSERT INTO users (username, password, enabled) VALUES
-   ('admin', '$2a$10$ymaklWBnpBKlgdMgkjWVF.GMGyvH8aDuTK.glFOaKw712LHtRRymS', TRUE);
+ [pets] --> [design-system]
+ [vets] --> [design-system]
++[visits] --> [design-system]
  
+ [owners] --> [generated]
+ [pets] --> [generated]
 diff --git a/petclinic-frontend/src/app/visits/visit-add/visit-add.component.html b/petclinic-frontend/src/app/visits/visit-add/visit-add.component.html
-index 9a5e808d..91af0af6 100644
+index cca968f2..ed3b06f8 100644
 --- a/petclinic-frontend/src/app/visits/visit-add/visit-add.component.html
 +++ b/petclinic-frontend/src/app/visits/visit-add/visit-add.component.html
-@@ -51,6 +51,13 @@
-           </div>
-         </div>
+@@ -22,7 +22,7 @@
  
-+        <div class="form-group">
-+          <label for="vet" class="col-sm-2 control-label">Vet</label>
-+          <div class="col-sm-10">
-+            <app-combo inputId="vet" name="vetId" [(ngModel)]="visit.vetId" [options]="vetOptions" valueKey="id"
-+              [placeholder]="noVet"></app-combo>
-+          </div>
-+        </div>
-       </div>
-       <div class="form-group">
-         <div class="col-sm-offset-2 col-sm-10">
+     </table>
+ 
+-    <app-visit-form [visit]="visit" submitLabel="Add Visit" (submitted)="onSubmit($event)" (back)="gotoOwnerDetail()"></app-visit-form>
++    <app-visit-form [visit]="visit" [vets]="vets" submitLabel="Add Visit" (submitted)="onSubmit($event)" (back)="gotoOwnerDetail()"></app-visit-form>
+ 
+     <br/>
+     <div class="col-12 text-left">
 diff --git a/petclinic-frontend/src/app/visits/visit-add/visit-add.component.ts b/petclinic-frontend/src/app/visits/visit-add/visit-add.component.ts
-index f45710d6..d9e283a1 100644
+index f45710d6..7113152c 100644
 --- a/petclinic-frontend/src/app/visits/visit-add/visit-add.component.ts
 +++ b/petclinic-frontend/src/app/visits/visit-add/visit-add.component.ts
 @@ -9,6 +9,8 @@ import {Owner} from '../../owners/owner';
@@ -326,16 +372,17 @@ index f45710d6..d9e283a1 100644
  import * as moment from 'moment';
  import {OwnerService} from '../../owners/owner.service';
 +import {VetService} from '../../vets/vet.service';
-+import {NO_VET, toVetOptions, VetOption} from '../visit-vet.pipe';
++import {Vet} from '../../vets/vet';
  
  @Component({
    selector: 'app-visit-add',
-@@ -23,13 +25,16 @@ export class VisitAddComponent implements OnInit {
+@@ -21,12 +23,14 @@ export class VisitAddComponent implements OnInit {
+   currentPet: Pet;
+   currentOwner: Owner;
    currentPetType: PetType;
++  vets: Vet[] = [];
    addedSuccess = false;
    errorMessage: string;
-+  vetOptions: VetOption[] = [];
-+  readonly noVet = NO_VET;
  
    constructor(private visitService: VisitService,
                private petService: PetService,
@@ -343,56 +390,47 @@ index f45710d6..d9e283a1 100644
 +              private vetService: VetService,
                private router: Router,
                private route: ActivatedRoute) {
--    this.visit = {} as Visit;
-+    this.visit = {vetId: null} as Visit;
-     this.currentPet = {} as Pet;
-     this.currentOwner = {} as Owner;
-     this.currentPetType = {} as PetType;
-@@ -38,6 +43,7 @@ export class VisitAddComponent implements OnInit {
+     this.visit = {} as Visit;
+@@ -51,6 +55,7 @@ export class VisitAddComponent implements OnInit {
+         )
+       },
+       error => this.errorMessage = error as any);
++    this.vetService.getVets().subscribe(vets => this.vets = vets);
+   }
  
-   ngOnInit() {
-     console.log(this.route.parent);
-+    this.vetService.getVets().subscribe(vets => this.vetOptions = toVetOptions(vets));
-     const petId = this.route.snapshot.params.id;
-     this.petService.getPetById(petId).subscribe(
-       pet => {
+   onSubmit(visit: Visit) {
 diff --git a/petclinic-frontend/src/app/visits/visit-edit/visit-edit.component.html b/petclinic-frontend/src/app/visits/visit-edit/visit-edit.component.html
-index c8b5bb2c..1729f266 100644
+index 06326f32..7fd1e014 100644
 --- a/petclinic-frontend/src/app/visits/visit-edit/visit-edit.component.html
 +++ b/petclinic-frontend/src/app/visits/visit-edit/visit-edit.component.html
-@@ -48,6 +48,13 @@
-         </div>
-         </div>
+@@ -22,6 +22,6 @@
  
-+        <div class="form-group">
-+          <label for="vet" class="col-sm-2 control-label">Vet</label>
-+          <div class="col-sm-10">
-+            <app-combo inputId="vet" name="vetId" [(ngModel)]="visit.vetId" [options]="vetOptions" valueKey="id"
-+              [placeholder]="noVet"></app-combo>
-+          </div>
-+        </div>
-       </div>
-       <div class="form-group">
-         <div class="col-sm-offset-2 col-sm-10">
+     </table>
+ 
+-    <app-visit-form [visit]="visit" submitLabel="Update Visit" (submitted)="onSubmit($event)" (back)="gotoOwnerDetail()"></app-visit-form>
++    <app-visit-form [visit]="visit" [vets]="vets" [plainVetSelect]="true" submitLabel="Update Visit" (submitted)="onSubmit($event)" (back)="gotoOwnerDetail()"></app-visit-form>
+   </div>
+ </div>
 diff --git a/petclinic-frontend/src/app/visits/visit-edit/visit-edit.component.ts b/petclinic-frontend/src/app/visits/visit-edit/visit-edit.component.ts
-index c7001b86..f5f6a33f 100644
+index c7001b86..8d4c7539 100644
 --- a/petclinic-frontend/src/app/visits/visit-edit/visit-edit.component.ts
 +++ b/petclinic-frontend/src/app/visits/visit-edit/visit-edit.component.ts
-@@ -8,6 +8,8 @@ import {ActivatedRoute, Router} from '@angular/router';
- 
+@@ -9,6 +9,8 @@ import {ActivatedRoute, Router} from '@angular/router';
  import * as moment from 'moment';
  import {OwnerService} from '../../owners/owner.service';
-+import {VetService} from '../../vets/vet.service';
-+import {NO_VET, toVetOptions, VetOption} from '../visit-vet.pipe';
  import {PetService} from '../../pets/pet.service';
++import {VetService} from '../../vets/vet.service';
++import {Vet} from '../../vets/vet';
  
  @Component({
-@@ -22,10 +24,13 @@ export class VisitEditComponent implements OnInit {
+   selector: 'app-visit-edit',
+@@ -20,12 +22,14 @@ export class VisitEditComponent implements OnInit {
+   currentPet: Pet;
+   currentOwner: Owner;
    currentPetType: PetType;
++  vets: Vet[] = [];
    updateSuccess = false;
    errorMessage: string;
-+  vetOptions: VetOption[] = [];
-+  readonly noVet = NO_VET;
  
    constructor(private visitService: VisitService,
                private petService: PetService,
@@ -401,16 +439,83 @@ index c7001b86..f5f6a33f 100644
                private route: ActivatedRoute,
                private router: Router) {
      this.visit = {} as Visit;
-@@ -35,6 +40,7 @@ export class VisitEditComponent implements OnInit {
-   }
- 
-   ngOnInit() {
-+    this.vetService.getVets().subscribe(vets => this.vetOptions = toVetOptions(vets));
+@@ -38,7 +42,8 @@ export class VisitEditComponent implements OnInit {
      const visitId = this.route.snapshot.params.id;
      this.visitService.getVisitById(visitId).subscribe(
        visit => {
+-        this.visit = visit;
++        // a visit without a vet must preselect "-- none --", which is bound to null, not undefined
++        this.visit = {...visit, vetId: visit.vetId ?? null};
+         this.petService.getPetById(visit.petId).subscribe(
+           pet => {
+             this.currentPet = pet;
+@@ -52,6 +57,7 @@ export class VisitEditComponent implements OnInit {
+         )
+       },
+       error => this.errorMessage = error as any);
++    this.vetService.getVets().subscribe(vets => this.vets = vets);
+   }
+ 
+   onSubmit(visit: Visit) {
+diff --git a/petclinic-frontend/src/app/visits/visit-form/visit-form.component.html b/petclinic-frontend/src/app/visits/visit-form/visit-form.component.html
+index 2c3e13a4..e5d0e0f4 100644
+--- a/petclinic-frontend/src/app/visits/visit-form/visit-form.component.html
++++ b/petclinic-frontend/src/app/visits/visit-form/visit-form.component.html
+@@ -25,6 +25,20 @@
+       </div>
+     </div>
+ 
++    <div class="form-group">
++      <label class="col-sm-2 control-label" for="vet">Vet</label>
++      <div class="col-sm-10">
++        <select *ngIf="plainVetSelect; else vetCombo" id="vet" name="vetId" class="form-control" [(ngModel)]="visit.vetId">
++          <option [ngValue]="null">-- none --</option>
++          <option *ngFor="let vet of vetOptions" [ngValue]="vet.id">{{ vet.name }}</option>
++        </select>
++        <ng-template #vetCombo>
++          <app-combo inputId="vet" name="vetId" [(ngModel)]="visit.vetId" [options]="vetOptions" valueKey="id"
++            placeholder="-- none --"></app-combo>
++        </ng-template>
++      </div>
++    </div>
++
+   </div>
+   <div class="form-group">
+     <div class="col-sm-offset-2 col-sm-10">
+diff --git a/petclinic-frontend/src/app/visits/visit-form/visit-form.component.ts b/petclinic-frontend/src/app/visits/visit-form/visit-form.component.ts
+index aa9a3e35..f067ead2 100644
+--- a/petclinic-frontend/src/app/visits/visit-form/visit-form.component.ts
++++ b/petclinic-frontend/src/app/visits/visit-form/visit-form.component.ts
+@@ -1,14 +1,24 @@
+-import {Component, EventEmitter, Input, Output} from '@angular/core';
++import {Component, EventEmitter, Input, OnChanges, Output} from '@angular/core';
+ import {Visit} from '../visit';
++import {Vet} from '../../vets/vet';
+ 
+-/** The date + description form shared by New Visit and Edit Visit. */
++/** The date + description + vet form shared by New Visit and Edit Visit. */
+ @Component({
+   selector: 'app-visit-form',
+   templateUrl: './visit-form.component.html'
+ })
+-export class VisitFormComponent {
++export class VisitFormComponent implements OnChanges {
+   @Input() visit: Visit;
+   @Input() submitLabel: string;
++  @Input() vets: Vet[] = [];
++  /** Edit Visit picks the vet with a plain <select>; New Visit with the design-system combo. */
++  @Input() plainVetSelect = false;
+   @Output() submitted = new EventEmitter<Visit>();
+   @Output() back = new EventEmitter<void>();
++
++  vetOptions: {id: number, name: string}[] = [];
++
++  ngOnChanges(): void {
++    this.vetOptions = this.vets.map(vet => ({id: vet.id, name: `${vet.firstName} ${vet.lastName}`}));
++  }
+ }
 diff --git a/petclinic-frontend/src/app/visits/visit-list/visit-list.component.html b/petclinic-frontend/src/app/visits/visit-list/visit-list.component.html
-index 98e875cc..aac80e3c 100644
+index 98e875cc..69b5f197 100644
 --- a/petclinic-frontend/src/app/visits/visit-list/visit-list.component.html
 +++ b/petclinic-frontend/src/app/visits/visit-list/visit-list.component.html
 @@ -3,12 +3,14 @@
@@ -424,74 +529,70 @@ index 98e875cc..aac80e3c 100644
    <tr *ngFor="let visit of visits">
      <td>{{ visit.date }}</td>
      <td>{{ visit.description }}</td>
-+    <td class="visit-vet">{{ visit | visitVet }}</td>
++    <td class="visit-vet"><app-visit-vet [visit]="visit"></app-visit-vet></td>
      <td>
        <button class="btn btn-default" (click)="editVisit(visit)">Edit Visit</button>
        <button class="btn btn-default" (click)="deleteVisit(visit)">Delete Visit</button>
-diff --git a/petclinic-frontend/src/app/visits/visit-vet.pipe.ts b/petclinic-frontend/src/app/visits/visit-vet.pipe.ts
+diff --git a/petclinic-frontend/src/app/visits/visit-vet/visit-vet.component.ts b/petclinic-frontend/src/app/visits/visit-vet/visit-vet.component.ts
 new file mode 100644
-index 00000000..60cb9b65
+index 00000000..e6ee8d96
 --- /dev/null
-+++ b/petclinic-frontend/src/app/visits/visit-vet.pipe.ts
-@@ -0,0 +1,23 @@
-+import {Pipe, PipeTransform} from '@angular/core';
-+import {Visit} from './visit';
-+import {Vet} from '../vets/vet';
++++ b/petclinic-frontend/src/app/visits/visit-vet/visit-vet.component.ts
+@@ -0,0 +1,15 @@
++import {Component, Input} from '@angular/core';
++import {Visit} from '../visit';
 +
-+export const NO_VET = 'No vet';
-+
-+export interface VetOption {
-+  id: number;
-+  name: string;
-+}
-+
-+/** The vets as the visit forms' combo offers them: one label per vet, bound by id. */
-+export function toVetOptions(vets: Vet[]): VetOption[] {
-+  return vets.map(vet => ({id: vet.id, name: `${vet.firstName} ${vet.lastName}`}));
-+}
-+
-+/** The vet who attended a visit, or {@link NO_VET} for a visit that has none. */
-+@Pipe({name: 'visitVet'})
-+export class VisitVetPipe implements PipeTransform {
-+  transform(visit: Visit): string {
-+    return visit.vetId == null ? NO_VET : `${visit.vetFirstName} ${visit.vetLastName}`;
-+  }
++/** The vet who attended a visit, or "none": visits booked before vets were tracked never get one. */
++@Component({
++  selector: 'app-visit-vet',
++  template: `
++    <ng-container *ngIf="visit.vetId != null; else noVet">
++      {{ visit.vetFirstName }} {{ visit.vetLastName }}
++    </ng-container>
++    <ng-template #noVet><span class="text-muted no-vet">none</span></ng-template>`
++})
++export class VisitVetComponent {
++  @Input() visit: Visit;
 +}
 diff --git a/petclinic-frontend/src/app/visits/visits-page/visits-page.component.html b/petclinic-frontend/src/app/visits/visits-page/visits-page.component.html
-index 3a55e4a4..6bb8fbb2 100644
+index 3a55e4a4..5a6247f3 100644
 --- a/petclinic-frontend/src/app/visits/visits-page/visits-page.component.html
 +++ b/petclinic-frontend/src/app/visits/visits-page/visits-page.component.html
-@@ -12,6 +12,7 @@
-         <tr>
-           <th>Date</th>
+@@ -14,6 +14,7 @@
            <th>Description</th>
-+          <th>Vet</th>
            <th>Pet</th>
            <th>Owner</th>
++          <th>Vet</th>
          </tr>
-@@ -20,6 +21,7 @@
-         <tr *ngFor="let visit of visits">
-           <td class="visit-date">{{ visit.date }}</td>
-           <td class="visit-description">{{ visit.description }}</td>
-+          <td class="visit-vet">{{ visit | visitVet }}</td>
-           <td class="visit-pet">{{ visit.petName }}</td>
-           <td class="visit-owner">
-             <a class="owner-link" [routerLink]="'/owners/' + visit.ownerId">
+         </thead>
+         <tbody>
+@@ -26,6 +27,7 @@
+               {{ visit.ownerFirstName }} {{ visit.ownerLastName }}
+             </a>
+           </td>
++          <td class="visit-vet"><app-visit-vet [visit]="visit"></app-visit-vet></td>
+         </tr>
+         </tbody>
+       </table>
 diff --git a/petclinic-frontend/src/app/visits/visits.module.ts b/petclinic-frontend/src/app/visits/visits.module.ts
-index 61fae728..837c9c06 100644
+index a32770a5..7bba3498 100644
 --- a/petclinic-frontend/src/app/visits/visits.module.ts
 +++ b/petclinic-frontend/src/app/visits/visits.module.ts
-@@ -11,6 +11,9 @@ import {PetsRoutingModule} from '../pets/pets-routing.module';
+@@ -7,11 +7,13 @@ import {VisitService} from './visit.service';
+ import {VisitAddComponent} from './visit-add/visit-add.component';
+ import {VisitsPageComponent} from './visits-page/visits-page.component';
+ import {VisitFormComponent} from './visit-form/visit-form.component';
++import {VisitVetComponent} from './visit-vet/visit-vet.component';
+ import {FormsModule} from '@angular/forms';
+ import {PetsRoutingModule} from '../pets/pets-routing.module';
  import {MatMomentDateModule, MomentDateAdapter} from '@angular/material-moment-adapter';
  import { MatDatepickerModule } from '@angular/material/datepicker';
  import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material/core';
 +import {DesignSystemModule} from '../design-system/design-system.module';
-+import {VetService} from '../vets/vet.service';
-+import {VisitVetPipe} from './visit-vet.pipe';
  
  export const MY_DATE_FORMATS = {
    parse: {
-@@ -30,6 +33,7 @@ export const MY_DATE_FORMATS = {
+@@ -31,6 +33,7 @@ export const MY_DATE_FORMATS = {
      FormsModule,
      MatDatepickerModule,
      MatMomentDateModule,
@@ -499,21 +600,13 @@ index 61fae728..837c9c06 100644
      VisitsRoutingModule,
      PetsRoutingModule
    ],
-@@ -37,7 +41,8 @@ export const MY_DATE_FORMATS = {
-     VisitListComponent,
+@@ -39,7 +42,8 @@ export const MY_DATE_FORMATS = {
      VisitEditComponent,
      VisitAddComponent,
--    VisitsPageComponent
-+    VisitsPageComponent,
-+    VisitVetPipe
+     VisitsPageComponent,
+-    VisitFormComponent
++    VisitFormComponent,
++    VisitVetComponent
    ],
    exports: [
      VisitListComponent,
-@@ -47,6 +52,7 @@ export const MY_DATE_FORMATS = {
-   ],
-   providers: [
-     VisitService,
-+    VetService,
-     {provide: DateAdapter, useClass: MomentDateAdapter, deps: [MAT_DATE_LOCALE]},
-     {provide: MAT_DATE_FORMATS, useValue: MY_DATE_FORMATS}
-   ]

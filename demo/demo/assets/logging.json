@@ -3,7 +3,7 @@
     "logging": [
       {
         "file": "petclinic-backend/src/main/java/victor/training/petclinic/notification/NotificationServiceClient.java",
-        "abs_file": "/Users/victorrentea/workspace/petclinic-pr-visit-has-vet/petclinic-backend/src/main/java/victor/training/petclinic/notification/NotificationServiceClient.java",
+        "abs_file": "/Users/victorrentea/workspace/petclinic-visit-has-vet-v2/petclinic-backend/src/main/java/victor/training/petclinic/notification/NotificationServiceClient.java",
         "line": 39,
         "column": 13,
         "end_line": 39,
@@ -46,76 +46,41 @@
       },
       {
         "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/OwnerRestController.java",
-        "abs_file": "/Users/victorrentea/workspace/petclinic-pr-visit-has-vet/petclinic-backend/src/main/java/victor/training/petclinic/rest/OwnerRestController.java",
-        "line": 201,
+        "abs_file": "/Users/victorrentea/workspace/petclinic-visit-has-vet-v2/petclinic-backend/src/main/java/victor/training/petclinic/rest/OwnerRestController.java",
+        "line": 198,
         "column": 9,
-        "end_line": 201,
+        "end_line": 198,
         "level": "INFO",
         "receiver": "log",
         "flavour": "SLF4J",
         "evidence": "declared `Logger log`",
         "confidence": "declared",
         "method": "info",
-        "format": "\"Booked visit {} for pet {}\"",
+        "format": "\"Visit {} booked, SMS to {}\"",
         "args": [
           "visit.getId()",
-          "petId"
+          "owner.getTelephone()"
         ],
-        "raw_line": "        log.info(\"Booked visit {} for pet {}\", visit.getId(), petId);",
-        "text": "log.info(\"Booked visit {} for pet {}\", visit.getId(), petId)",
-        "method_start": 192,
-        "method_end": 207,
+        "raw_line": "        log.info(\"Visit {} booked, SMS to {}\", visit.getId(), owner.getTelephone());",
+        "text": "log.info(\"Visit {} booked, SMS to {}\", visit.getId(), owner.getTelephone())",
+        "method_start": 189,
+        "method_end": 201,
         "origins": [
           {
-            "line": 194,
+            "line": 191,
             "name": "visit",
             "kind": "local",
             "text": "visitMapper.toVisit(visitFieldsDto)"
           },
           {
-            "line": 193,
-            "name": "petId",
-            "kind": "param",
-            "text": ""
+            "line": 197,
+            "name": "owner",
+            "kind": "local",
+            "text": "ownerRepository.findById(ownerId).orElseThrow()"
           }
         ],
         "arg_types": [
           "Integer",
-          "int"
-        ],
-        "change": "added",
-        "was": "",
-        "same_output": false
-      },
-      {
-        "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/OwnerRestController.java",
-        "abs_file": "/Users/victorrentea/workspace/petclinic-pr-visit-has-vet/petclinic-backend/src/main/java/victor/training/petclinic/rest/OwnerRestController.java",
-        "line": 203,
-        "column": 13,
-        "end_line": 203,
-        "level": "DEBUG",
-        "receiver": "log",
-        "flavour": "SLF4J",
-        "evidence": "declared `Logger log`",
-        "confidence": "declared",
-        "method": "debug",
-        "format": "\"Attending vet: {}\"",
-        "args": [
-          "vet.getLastName()"
-        ],
-        "raw_line": "            log.debug(\"Attending vet: {}\", vet.getLastName());",
-        "text": "log.debug(\"Attending vet: {}\", vet.getLastName())",
-        "method_start": 192,
-        "method_end": 207,
-        "origins": [
-          {
-            "line": 198,
-            "name": "vet",
-            "kind": "local",
-            "text": "vetRepository.findByIdOrNull(visitFieldsDto.getVetId())"
-          }
-        ],
-        "arg_types": [
           "String"
         ],
         "change": "added",
@@ -124,10 +89,10 @@
       },
       {
         "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java",
-        "abs_file": "/Users/victorrentea/workspace/petclinic-pr-visit-has-vet/petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java",
-        "line": 78,
+        "abs_file": "/Users/victorrentea/workspace/petclinic-visit-has-vet-v2/petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java",
+        "line": 76,
         "column": 9,
-        "end_line": 78,
+        "end_line": 76,
         "level": "INFO",
         "receiver": "log",
         "flavour": "SLF4J",
@@ -141,11 +106,11 @@
         ],
         "raw_line": "        log.info(\"Booking visit for pet {}: {}\", visitDto.getPetId(), visitDto.getDescription());",
         "text": "log.info(\"Booking visit for pet {}: {}\", visitDto.getPetId(), visitDto.getDescription())",
-        "method_start": 76,
-        "method_end": 86,
+        "method_start": 73,
+        "method_end": 81,
         "origins": [
           {
-            "line": 77,
+            "line": 75,
             "name": "visitDto",
             "kind": "param",
             "text": ""
@@ -161,10 +126,10 @@
       },
       {
         "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/error/ExceptionControllerAdvice.java",
-        "abs_file": "/Users/victorrentea/workspace/petclinic-pr-visit-has-vet/petclinic-backend/src/main/java/victor/training/petclinic/rest/error/ExceptionControllerAdvice.java",
-        "line": 53,
+        "abs_file": "/Users/victorrentea/workspace/petclinic-visit-has-vet-v2/petclinic-backend/src/main/java/victor/training/petclinic/rest/error/ExceptionControllerAdvice.java",
+        "line": 52,
         "column": 9,
-        "end_line": 53,
+        "end_line": 52,
         "level": "WARN",
         "receiver": "log",
         "flavour": "SLF4J",
@@ -177,11 +142,11 @@
         ],
         "raw_line": "        log.warn(\"Validation failed: {}\", errors);",
         "text": "log.warn(\"Validation failed: {}\", errors)",
-        "method_start": 48,
-        "method_end": 58,
+        "method_start": 47,
+        "method_end": 57,
         "origins": [
           {
-            "line": 52,
+            "line": 51,
             "name": "errors",
             "kind": "local",
             "text": "ValidationErrorExtractor.extract(ex)"
@@ -196,10 +161,10 @@
       },
       {
         "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/error/ExceptionControllerAdvice.java",
-        "abs_file": "/Users/victorrentea/workspace/petclinic-pr-visit-has-vet/petclinic-backend/src/main/java/victor/training/petclinic/rest/error/ExceptionControllerAdvice.java",
-        "line": 67,
+        "abs_file": "/Users/victorrentea/workspace/petclinic-visit-has-vet-v2/petclinic-backend/src/main/java/victor/training/petclinic/rest/error/ExceptionControllerAdvice.java",
+        "line": 66,
         "column": 9,
-        "end_line": 67,
+        "end_line": 66,
         "level": "WARN",
         "receiver": "log",
         "flavour": "SLF4J",
@@ -212,11 +177,11 @@
         ],
         "raw_line": "        log.warn(\"Validation failed: {}\", errors);",
         "text": "log.warn(\"Validation failed: {}\", errors)",
-        "method_start": 60,
-        "method_end": 72,
+        "method_start": 59,
+        "method_end": 71,
         "origins": [
           {
-            "line": 66,
+            "line": 65,
             "name": "errors",
             "kind": "local",
             "text": "ValidationErrorFieldExtractor.extract(bindingResult)"
@@ -231,45 +196,10 @@
       },
       {
         "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/error/ExceptionControllerAdvice.java",
-        "abs_file": "/Users/victorrentea/workspace/petclinic-pr-visit-has-vet/petclinic-backend/src/main/java/victor/training/petclinic/rest/error/ExceptionControllerAdvice.java",
-        "line": 77,
+        "abs_file": "/Users/victorrentea/workspace/petclinic-visit-has-vet-v2/petclinic-backend/src/main/java/victor/training/petclinic/rest/error/ExceptionControllerAdvice.java",
+        "line": 76,
         "column": 9,
-        "end_line": 77,
-        "level": "WARN",
-        "receiver": "log",
-        "flavour": "SLF4J",
-        "evidence": "declared `Logger log`",
-        "confidence": "declared",
-        "method": "warn",
-        "format": "\"Validation failed: {}\"",
-        "args": [
-          "ex.getMessage()"
-        ],
-        "raw_line": "        log.warn(\"Validation failed: {}\", ex.getMessage());",
-        "text": "log.warn(\"Validation failed: {}\", ex.getMessage())",
-        "method_start": 74,
-        "method_end": 81,
-        "origins": [
-          {
-            "line": 75,
-            "name": "ex",
-            "kind": "param",
-            "text": ""
-          }
-        ],
-        "arg_types": [
-          "String"
-        ],
-        "change": "",
-        "was": "",
-        "same_output": false
-      },
-      {
-        "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/error/ExceptionControllerAdvice.java",
-        "abs_file": "/Users/victorrentea/workspace/petclinic-pr-visit-has-vet/petclinic-backend/src/main/java/victor/training/petclinic/rest/error/ExceptionControllerAdvice.java",
-        "line": 86,
-        "column": 9,
-        "end_line": 86,
+        "end_line": 76,
         "level": "ERROR",
         "receiver": "log",
         "flavour": "SLF4J",
@@ -283,11 +213,11 @@
         ],
         "raw_line": "        log.error(\"An unexpected error occurred: {}\", e.getMessage(), e);",
         "text": "log.error(\"An unexpected error occurred: {}\", e.getMessage(), e)",
-        "method_start": 83,
-        "method_end": 91,
+        "method_start": 73,
+        "method_end": 81,
         "origins": [
           {
-            "line": 85,
+            "line": 75,
             "name": "e",
             "kind": "param",
             "text": ""
@@ -303,10 +233,10 @@
       },
       {
         "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/error/ExceptionControllerAdvice.java",
-        "abs_file": "/Users/victorrentea/workspace/petclinic-pr-visit-has-vet/petclinic-backend/src/main/java/victor/training/petclinic/rest/error/ExceptionControllerAdvice.java",
-        "line": 97,
+        "abs_file": "/Users/victorrentea/workspace/petclinic-visit-has-vet-v2/petclinic-backend/src/main/java/victor/training/petclinic/rest/error/ExceptionControllerAdvice.java",
+        "line": 87,
         "column": 9,
-        "end_line": 97,
+        "end_line": 87,
         "level": "ERROR",
         "receiver": "log",
         "flavour": "SLF4J",
@@ -317,8 +247,8 @@
         "args": [],
         "raw_line": "        log.error(\"Not found!\");",
         "text": "log.error(\"Not found!\")",
-        "method_start": 94,
-        "method_end": 99,
+        "method_start": 84,
+        "method_end": 89,
         "origins": [],
         "arg_types": [],
         "change": "",
@@ -329,7 +259,7 @@
     "antipattern": [
       {
         "file": "petclinic-backend/src/main/java/victor/training/petclinic/PetClinicApplication.java",
-        "abs_file": "/Users/victorrentea/workspace/petclinic-pr-visit-has-vet/petclinic-backend/src/main/java/victor/training/petclinic/PetClinicApplication.java",
+        "abs_file": "/Users/victorrentea/workspace/petclinic-visit-has-vet-v2/petclinic-backend/src/main/java/victor/training/petclinic/PetClinicApplication.java",
         "line": 22,
         "column": 9,
         "kind": "System.out",
@@ -338,7 +268,7 @@
       },
       {
         "file": "petclinic-backend/src/main/java/victor/training/petclinic/domain/Owner.java",
-        "abs_file": "/Users/victorrentea/workspace/petclinic-pr-visit-has-vet/petclinic-backend/src/main/java/victor/training/petclinic/domain/Owner.java",
+        "abs_file": "/Users/victorrentea/workspace/petclinic-visit-has-vet-v2/petclinic-backend/src/main/java/victor/training/petclinic/domain/Owner.java",
         "line": 47,
         "column": 9,
         "kind": "System.out",
@@ -347,7 +277,7 @@
       },
       {
         "file": "petclinic-backend/src/test/java/victor/training/petclinic/genseq/SequenceTraceExtension.java",
-        "abs_file": "/Users/victorrentea/workspace/petclinic-pr-visit-has-vet/petclinic-backend/src/test/java/victor/training/petclinic/genseq/SequenceTraceExtension.java",
+        "abs_file": "/Users/victorrentea/workspace/petclinic-visit-has-vet-v2/petclinic-backend/src/test/java/victor/training/petclinic/genseq/SequenceTraceExtension.java",
         "line": 221,
         "column": 13,
         "kind": "System.err",
@@ -356,7 +286,7 @@
       },
       {
         "file": "petclinic-backend/src/test/java/victor/training/petclinic/genseq/SequenceTraceExtension.java",
-        "abs_file": "/Users/victorrentea/workspace/petclinic-pr-visit-has-vet/petclinic-backend/src/test/java/victor/training/petclinic/genseq/SequenceTraceExtension.java",
+        "abs_file": "/Users/victorrentea/workspace/petclinic-visit-has-vet-v2/petclinic-backend/src/test/java/victor/training/petclinic/genseq/SequenceTraceExtension.java",
         "line": 242,
         "column": 13,
         "kind": "System.err",
@@ -365,7 +295,7 @@
       },
       {
         "file": "petclinic-backend/src/test/java/victor/training/petclinic/guardrail/JpaMatchesDBSchemaTest.java",
-        "abs_file": "/Users/victorrentea/workspace/petclinic-pr-visit-has-vet/petclinic-backend/src/test/java/victor/training/petclinic/guardrail/JpaMatchesDBSchemaTest.java",
+        "abs_file": "/Users/victorrentea/workspace/petclinic-visit-has-vet-v2/petclinic-backend/src/test/java/victor/training/petclinic/guardrail/JpaMatchesDBSchemaTest.java",
         "line": 34,
         "column": 9,
         "kind": "System.out",
@@ -392,7 +322,7 @@
           "flavour": "SLF4J",
           "evidence": "declared `Logger log`",
           "confidence": "declared",
-          "line": 56
+          "line": 53
         }
       ],
       "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java": [
@@ -401,7 +331,7 @@
           "flavour": "SLF4J",
           "evidence": "declared `Logger log`",
           "confidence": "declared",
-          "line": 32
+          "line": 31
         }
       ],
       "petclinic-backend/src/main/java/victor/training/petclinic/rest/error/ExceptionControllerAdvice.java": [
@@ -410,7 +340,7 @@
           "flavour": "SLF4J",
           "evidence": "declared `Logger log`",
           "confidence": "declared",
-          "line": 36
+          "line": 35
         }
       ]
     },
@@ -469,37 +399,37 @@
       ],
       "petclinic-backend/src/main/java/victor/training/petclinic/domain/Pet.java": [
         {
-          "line": 31,
+          "line": 30,
           "name": "id",
           "type": "Integer",
           "text": "@Id\n    @GeneratedValue(strategy = GenerationType.IDENTITY)\n    protected Integer id;"
         },
         {
-          "line": 35,
+          "line": 34,
           "name": "name",
           "type": "String",
           "text": "@NotEmpty\n    private String name;"
         },
         {
-          "line": 38,
+          "line": 37,
           "name": "birthDate",
           "type": "LocalDate",
           "text": "@Column(name = \"birth_date\", columnDefinition = \"DATE\")\n    @PastOrPresent(message = \"Birth date must not be in the future\")\n    private LocalDate birthDate;"
         },
         {
-          "line": 42,
+          "line": 41,
           "name": "type",
           "type": "PetType",
           "text": "@ManyToOne\n    @JoinColumn(name = \"type_id\")\n    private PetType type;"
         },
         {
-          "line": 46,
+          "line": 45,
           "name": "owner",
           "type": "Owner",
           "text": "@ManyToOne\n    @JoinColumn(name = \"owner_id\")\n    private Owner owner;"
         },
         {
-          "line": 50,
+          "line": 49,
           "name": "visits",
           "type": "Set<Visit>",
           "text": "@OneToMany(cascade = CascadeType.ALL, mappedBy = \"pet\", fetch = FetchType.LAZY)\n    private Set<Visit> visits = new HashSet<>();"
@@ -646,7 +576,7 @@
           "line": 31,
           "name": "vet",
           "type": "Vet",
-          "text": "@ManyToOne\n    @JoinColumn(name = \"vet_id\")\n    private Vet vet;"
+          "text": "@ManyToOne(fetch = FetchType.LAZY)\n    @JoinColumn(name = \"vet_id\")\n    private Vet vet;"
         }
       ],
       "petclinic-backend/src/main/java/victor/training/petclinic/mapper/OwnerMapper.java": [
@@ -689,25 +619,25 @@
       ],
       "petclinic-backend/src/main/java/victor/training/petclinic/mcp/PetClinicMcp.java": [
         {
-          "line": 36,
+          "line": 35,
           "name": "MAX_UPCOMING_VISITS_PER_PET",
           "type": "int",
           "text": "static final int MAX_UPCOMING_VISITS_PER_PET = 3;"
         },
         {
-          "line": 38,
+          "line": 37,
           "name": "ownerRepository",
           "type": "OwnerRepository",
           "text": "private final OwnerRepository ownerRepository;"
         },
         {
-          "line": 39,
+          "line": 38,
           "name": "petRepository",
           "type": "PetRepository",
           "text": "private final PetRepository petRepository;"
         },
         {
-          "line": 40,
+          "line": 39,
           "name": "visitRepository",
           "type": "VisitRepository",
           "text": "private final VisitRepository visitRepository;"
@@ -738,28 +668,28 @@
           "line": 32,
           "name": "OWNERS",
           "type": "String",
-          "text": "public static final String OWNERS = \"\"\"\n            [\n              { \"id\": 1, \"firstName\": \"George\", \"lastName\": \"Franklin\", \"address\": \"110 W. Liberty St.\",\n                \"city\": \"Madison\", \"telephone\": \"6085551023\",\n                \"pets\": [ { \"id\": 1, \"name\": \"Leo\", \"birthDate\": \"2010-09-07\",\n                            \"type\": { \"id\": 1, \"name\": \"cat\" }, \"ownerId\": 1,\n                            \"visits\": [\n                              { \"id\": 1, \"date\": \"2013-01-01\", \"description\": \"neutered\", \"petId\": 1,\n                                \"vetId\": 3, \"vetFirstName\": \"Linda\", \"vetLastName\": \"Douglas\" },\n                              { \"id\": 2, \"date\": \"2013-01-02\", \"description\": \"annual checkup\", \"petId\": 1 } ] } ] },\n              { \"id\": 2, \"firstName\": \"Betty\", \"lastName\": \"Davis\", \"address\": \"638 Cardinal Ave.\",\n                \"city\": \"Sun Prairie\", \"telephone\": \"6085551749\", \"pets\": [] }\n            ]\"\"\";"
+          "text": "public static final String OWNERS = \"\"\"\n            [\n              { \"id\": 1, \"firstName\": \"George\", \"lastName\": \"Franklin\", \"address\": \"110 W. Liberty St.\",\n                \"city\": \"Madison\", \"telephone\": \"6085551023\",\n                \"pets\": [ { \"id\": 1, \"name\": \"Leo\", \"birthDate\": \"2010-09-07\",\n                            \"type\": { \"id\": 1, \"name\": \"cat\" }, \"ownerId\": 1, \"visits\": [] } ] },\n              { \"id\": 2, \"firstName\": \"Betty\", \"lastName\": \"Davis\", \"address\": \"638 Cardinal Ave.\",\n                \"city\": \"Sun Prairie\", \"telephone\": \"6085551749\", \"pets\": [] }\n            ]\"\"\";"
         },
         {
-          "line": 46,
+          "line": 42,
           "name": "PETS",
           "type": "String",
-          "text": "public static final String PETS = \"\"\"\n            [\n              { \"id\": 1, \"name\": \"Leo\", \"birthDate\": \"2010-09-07\", \"type\": { \"id\": 1, \"name\": \"cat\" },\n                \"ownerId\": 1, \"visits\": [] },\n              { \"id\": 2, \"name\": \"Basil\", \"birthDate\": \"2012-08-06\", \"type\": { \"id\": 2, \"name\": \"hamster\" },\n                \"ownerId\": 2,\n                \"visits\": [ { \"id\": 1, \"date\": \"2013-01-01\", \"description\": \"rabies shot\", \"petId\": 2,\n                              \"vetId\": 1, \"vetFirstName\": \"James\", \"vetLastName\": \"Carter\" } ] }\n            ]\"\"\";"
+          "text": "public static final String PETS = \"\"\"\n            [\n              { \"id\": 1, \"name\": \"Leo\", \"birthDate\": \"2010-09-07\", \"type\": { \"id\": 1, \"name\": \"cat\" },\n                \"ownerId\": 1, \"visits\": [] },\n              { \"id\": 2, \"name\": \"Basil\", \"birthDate\": \"2012-08-06\", \"type\": { \"id\": 2, \"name\": \"hamster\" },\n                \"ownerId\": 2,\n                \"visits\": [ { \"id\": 1, \"date\": \"2013-01-01\", \"description\": \"rabies shot\", \"petId\": 2 } ] }\n            ]\"\"\";"
         },
         {
-          "line": 56,
+          "line": 51,
           "name": "VISITS",
           "type": "String",
-          "text": "public static final String VISITS = \"\"\"\n            [\n              { \"id\": 1, \"date\": \"2013-01-01\", \"description\": \"rabies shot\", \"petId\": 7,\n                \"vetId\": 1, \"vetFirstName\": \"James\", \"vetLastName\": \"Carter\" },\n              { \"id\": 2, \"date\": \"2013-01-02\", \"description\": \"annual checkup\", \"petId\": 8 }\n            ]\"\"\";"
+          "text": "public static final String VISITS = \"\"\"\n            [\n              { \"id\": 1, \"date\": \"2013-01-01\", \"description\": \"rabies shot\", \"petId\": 7,\n                \"vetId\": 2, \"vetFirstName\": \"Helen\", \"vetLastName\": \"Leary\" },\n              { \"id\": 2, \"date\": \"2013-01-02\", \"description\": \"annual checkup\", \"petId\": 8 }\n            ]\"\"\";"
         },
         {
-          "line": 63,
+          "line": 58,
           "name": "SPECIALTIES",
           "type": "String",
           "text": "public static final String SPECIALTIES = \"\"\"\n            [\n              { \"id\": 1, \"name\": \"radiology\", \"description\": \"x-rays, broken bones, imaging\" },\n              { \"id\": 2, \"name\": \"surgery\", \"description\": \"operations, spaying, neutering\" },\n              { \"id\": 3, \"name\": \"dentistry\", \"description\": \"teeth cleaning, extractions\" }\n            ]\"\"\";"
         },
         {
-          "line": 70,
+          "line": 65,
           "name": "PET_TYPES",
           "type": "String",
           "text": "public static final String PET_TYPES = \"\"\"\n            [\n              { \"id\": 1, \"name\": \"cat\" },\n              { \"id\": 2, \"name\": \"dog\" },\n              { \"id\": 3, \"name\": \"hamster\" }\n            ]\"\"\";"
@@ -767,61 +697,61 @@
       ],
       "petclinic-backend/src/main/java/victor/training/petclinic/rest/OwnerRestController.java": [
         {
-          "line": 56,
+          "line": 53,
           "name": "log",
           "type": "Logger",
           "text": "private static final Logger log = LoggerFactory.getLogger(OwnerRestController.class);"
         },
         {
-          "line": 58,
+          "line": 55,
           "name": "ownerRepository",
           "type": "OwnerRepository",
           "text": "private final OwnerRepository ownerRepository;"
         },
         {
-          "line": 59,
+          "line": 56,
           "name": "petRepository",
           "type": "PetRepository",
           "text": "private final PetRepository petRepository;"
         },
         {
-          "line": 60,
+          "line": 57,
           "name": "visitRepository",
           "type": "VisitRepository",
           "text": "private final VisitRepository visitRepository;"
         },
         {
-          "line": 61,
+          "line": 58,
           "name": "petTypeRepository",
           "type": "PetTypeRepository",
           "text": "private final PetTypeRepository petTypeRepository;"
         },
         {
-          "line": 62,
+          "line": 59,
           "name": "vetRepository",
           "type": "VetRepository",
           "text": "private final VetRepository vetRepository;"
         },
         {
-          "line": 64,
+          "line": 61,
           "name": "ownerMapper",
           "type": "OwnerMapper",
           "text": "private final OwnerMapper ownerMapper;"
         },
         {
-          "line": 66,
+          "line": 63,
           "name": "petMapper",
           "type": "PetMapper",
           "text": "private final PetMapper petMapper;"
         },
         {
-          "line": 68,
+          "line": 65,
           "name": "visitMapper",
           "type": "VisitMapper",
           "text": "private final VisitMapper visitMapper;"
         },
         {
-          "line": 70,
+          "line": 67,
           "name": "notificationSender",
           "type": "NotificationSender",
           "text": "private final NotificationSender notificationSender;"
@@ -941,34 +871,28 @@
       ],
       "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java": [
         {
-          "line": 32,
+          "line": 31,
           "name": "log",
           "type": "Logger",
           "text": "private static final Logger log = LoggerFactory.getLogger(VisitRestController.class);"
         },
         {
-          "line": 34,
+          "line": 33,
           "name": "visitRepository",
           "type": "VisitRepository",
           "text": "private final VisitRepository visitRepository;"
         },
         {
-          "line": 35,
-          "name": "petRepository",
-          "type": "PetRepository",
-          "text": "private final PetRepository petRepository;"
-        },
-        {
-          "line": 36,
-          "name": "visitMapper",
-          "type": "VisitMapper",
-          "text": "private final VisitMapper visitMapper;"
-        },
-        {
-          "line": 37,
+          "line": 34,
           "name": "vetRepository",
           "type": "VetRepository",
           "text": "private final VetRepository vetRepository;"
+        },
+        {
+          "line": 35,
+          "name": "visitMapper",
+          "type": "VisitMapper",
+          "text": "private final VisitMapper visitMapper;"
         }
       ],
       "petclinic-backend/src/main/java/victor/training/petclinic/rest/dto/OwnerDto.java": [
@@ -1250,16 +1174,16 @@
           "line": 44,
           "name": "vetId",
           "type": "Integer",
-          "text": "@Min(0)\n    @Schema(example = \"1\", description = \"The ID of the vet who attends the visit; null for none.\")\n    private @Nullable Integer vetId;"
+          "text": "@Schema(example = \"1\", description = \"The ID of the vet who attended the visit; null for none.\")\n    private @Nullable Integer vetId;"
         },
         {
-          "line": 48,
+          "line": 47,
           "name": "vetFirstName",
           "type": "String",
           "text": "@Schema(accessMode = Schema.AccessMode.READ_ONLY, description = \"First name of the vet (server-populated).\")\n    private @Nullable String vetFirstName;"
         },
         {
-          "line": 51,
+          "line": 50,
           "name": "vetLastName",
           "type": "String",
           "text": "@Schema(accessMode = Schema.AccessMode.READ_ONLY, description = \"Last name of the vet (server-populated).\")\n    private @Nullable String vetLastName;"
@@ -1282,12 +1206,12 @@
           "line": 22,
           "name": "vetId",
           "type": "Integer",
-          "text": "@Min(0)\n    @Schema(example = \"1\", description = \"The ID of the vet who attends the visit; null for none.\")\n    private @Nullable Integer vetId;"
+          "text": "@Schema(example = \"1\", description = \"The ID of the vet who attended the visit; null for none.\")\n    private @Nullable Integer vetId;"
         }
       ],
       "petclinic-backend/src/main/java/victor/training/petclinic/rest/error/ExceptionControllerAdvice.java": [
         {
-          "line": 36,
+          "line": 35,
           "name": "log",
           "type": "Logger",
           "text": "private static final Logger log = LoggerFactory.getLogger(ExceptionControllerAdvice.class);"
@@ -1717,20 +1641,6 @@
           "text": "@ArchTest\n    static final ArchRule adheresToDiagram = classes().should(adhereToPlantUmlDiagram(\n            DIAGRAM,\n            consideringOnlyDependenciesInAnyPackage(\"..petclinic..\")));"
         }
       ],
-      "petclinic-backend/src/test/java/victor/training/petclinic/guardrail/PackagesPlainArchTest.java": [
-        {
-          "line": 13,
-          "name": "ROOT",
-          "type": "String",
-          "text": "private static final String ROOT = \"victor.training.petclinic\";"
-        },
-        {
-          "line": 15,
-          "name": "packageDependencies",
-          "type": "ArchRule",
-          "text": "@ArchTest\n    static final ArchRule packageDependencies = layeredArchitecture()\n        .consideringOnlyDependenciesInLayers()\n        .ensureAllClassesAreContainedInArchitectureIgnoring(ROOT) // no new package sneaks in\n\n        .layer(\"rest\").definedBy(ROOT + \".rest\")\n        .layer(\"mcp\").definedBy(ROOT + \".mcp\")\n        .layer(\"rest.error\").definedBy(ROOT + \".rest.error\")\n        .layer(\"security\").definedBy(ROOT + \".security\")\n        .layer(\"mapper\").definedBy(ROOT + \".mapper\")\n        .layer(\"repository\").definedBy(ROOT + \".repository\")\n        .layer(\"notification\").definedBy(ROOT + \".notification\")\n        .layer(\"rest.dto\").definedBy(ROOT + \".rest.dto\")\n        .layer(\"domain\").definedBy(ROOT + \".domain\")\n\n        .whereLayer(\"rest\").mayOnlyAccessLayers(\"domain\", \"repository\", \"mapper\", \"rest.dto\", \"notification\")\n        .whereLayer(\"mcp\").mayOnlyAccessLayers(\"domain\", \"repository\")\n        .whereLayer(\"mapper\").mayOnlyAccessLayers(\"domain\", \"rest.dto\")\n        .whereLayer(\"repository\").mayOnlyAccessLayers(\"domain\")\n        .whereLayer(\"rest.error\").mayNotAccessAnyLayer()\n        .whereLayer(\"security\").mayNotAccessAnyLayer()\n        .whereLayer(\"notification\").mayNotAccessAnyLayer()\n        .whereLayer(\"rest.dto\").mayNotAccessAnyLayer()\n        .whereLayer(\"domain\").mayNotAccessAnyLayer();"
-        }
-      ],
       "petclinic-backend/src/test/java/victor/training/petclinic/mapper/MapperTest.java": [
         {
           "line": 37,
@@ -1923,34 +1833,28 @@
       ],
       "petclinic-backend/src/test/java/victor/training/petclinic/mcp/ListVisitsToolTest.java": [
         {
-          "line": 34,
+          "line": 31,
           "name": "petClinicMcp",
           "type": "PetClinicMcp",
           "text": "@Autowired\n    PetClinicMcp petClinicMcp;"
         },
         {
-          "line": 36,
+          "line": 33,
           "name": "ownerRepository",
           "type": "OwnerRepository",
           "text": "@Autowired\n    OwnerRepository ownerRepository;"
         },
         {
-          "line": 38,
+          "line": 35,
           "name": "petRepository",
           "type": "PetRepository",
           "text": "@Autowired\n    PetRepository petRepository;"
         },
         {
-          "line": 40,
+          "line": 37,
           "name": "visitRepository",
           "type": "VisitRepository",
           "text": "@Autowired\n    VisitRepository visitRepository;"
-        },
-        {
-          "line": 42,
-          "name": "vetRepository",
-          "type": "VetRepository",
-          "text": "@Autowired\n    VetRepository vetRepository;"
         }
       ],
       "petclinic-backend/src/test/java/victor/training/petclinic/mcp/McpElicitationRoundTripTest.java": [
@@ -2389,73 +2293,67 @@
       ],
       "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java": [
         {
-          "line": 49,
+          "line": 45,
           "name": "mockMvc",
           "type": "MockMvc",
           "text": "@Autowired\n    MockMvc mockMvc;"
         },
         {
-          "line": 52,
+          "line": 48,
           "name": "mapper",
           "type": "ObjectMapper",
           "text": "ObjectMapper mapper = new ObjectMapper()\n            .registerModule(new JavaTimeModule())\n            .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);"
         },
         {
-          "line": 56,
+          "line": 52,
           "name": "visitRepository",
           "type": "VisitRepository",
           "text": "@Autowired\n    VisitRepository visitRepository;"
         },
         {
-          "line": 59,
+          "line": 55,
           "name": "petRepository",
           "type": "PetRepository",
           "text": "@Autowired\n    PetRepository petRepository;"
         },
         {
-          "line": 62,
+          "line": 58,
           "name": "ownerRepository",
           "type": "OwnerRepository",
           "text": "@Autowired\n    OwnerRepository ownerRepository;"
         },
         {
-          "line": 65,
+          "line": 61,
           "name": "vetRepository",
           "type": "VetRepository",
           "text": "@Autowired\n    VetRepository vetRepository;"
         },
         {
-          "line": 68,
+          "line": 64,
           "name": "entityManager",
           "type": "EntityManager",
           "text": "@Autowired\n    EntityManager entityManager;"
         },
         {
-          "line": 71,
+          "line": 67,
           "name": "visitId",
           "type": "int",
           "text": "int visitId;"
         },
         {
-          "line": 72,
+          "line": 68,
           "name": "petId",
           "type": "int",
           "text": "int petId;"
         },
         {
-          "line": 73,
+          "line": 69,
           "name": "ownerId",
           "type": "int",
           "text": "int ownerId;"
         },
         {
-          "line": 74,
-          "name": "vet",
-          "type": "Vet",
-          "text": "Vet vet;"
-        },
-        {
-          "line": 75,
+          "line": 70,
           "name": "petTypeRepository",
           "type": "PetTypeRepository",
           "text": "@Autowired\n    private PetTypeRepository petTypeRepository;"
@@ -2497,76 +2395,41 @@
     "logging": [
       {
         "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/OwnerRestController.java",
-        "abs_file": "/Users/victorrentea/workspace/petclinic-pr-visit-has-vet/petclinic-backend/src/main/java/victor/training/petclinic/rest/OwnerRestController.java",
-        "line": 201,
+        "abs_file": "/Users/victorrentea/workspace/petclinic-visit-has-vet-v2/petclinic-backend/src/main/java/victor/training/petclinic/rest/OwnerRestController.java",
+        "line": 198,
         "column": 9,
-        "end_line": 201,
+        "end_line": 198,
         "level": "INFO",
         "receiver": "log",
         "flavour": "SLF4J",
         "evidence": "declared `Logger log`",
         "confidence": "declared",
         "method": "info",
-        "format": "\"Booked visit {} for pet {}\"",
+        "format": "\"Visit {} booked, SMS to {}\"",
         "args": [
           "visit.getId()",
-          "petId"
+          "owner.getTelephone()"
         ],
-        "raw_line": "        log.info(\"Booked visit {} for pet {}\", visit.getId(), petId);",
-        "text": "log.info(\"Booked visit {} for pet {}\", visit.getId(), petId)",
-        "method_start": 192,
-        "method_end": 207,
+        "raw_line": "        log.info(\"Visit {} booked, SMS to {}\", visit.getId(), owner.getTelephone());",
+        "text": "log.info(\"Visit {} booked, SMS to {}\", visit.getId(), owner.getTelephone())",
+        "method_start": 189,
+        "method_end": 201,
         "origins": [
           {
-            "line": 194,
+            "line": 191,
             "name": "visit",
             "kind": "local",
             "text": "visitMapper.toVisit(visitFieldsDto)"
           },
           {
-            "line": 193,
-            "name": "petId",
-            "kind": "param",
-            "text": ""
+            "line": 197,
+            "name": "owner",
+            "kind": "local",
+            "text": "ownerRepository.findById(ownerId).orElseThrow()"
           }
         ],
         "arg_types": [
           "Integer",
-          "int"
-        ],
-        "change": "added",
-        "was": "",
-        "same_output": false
-      },
-      {
-        "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/OwnerRestController.java",
-        "abs_file": "/Users/victorrentea/workspace/petclinic-pr-visit-has-vet/petclinic-backend/src/main/java/victor/training/petclinic/rest/OwnerRestController.java",
-        "line": 203,
-        "column": 13,
-        "end_line": 203,
-        "level": "DEBUG",
-        "receiver": "log",
-        "flavour": "SLF4J",
-        "evidence": "declared `Logger log`",
-        "confidence": "declared",
-        "method": "debug",
-        "format": "\"Attending vet: {}\"",
-        "args": [
-          "vet.getLastName()"
-        ],
-        "raw_line": "            log.debug(\"Attending vet: {}\", vet.getLastName());",
-        "text": "log.debug(\"Attending vet: {}\", vet.getLastName())",
-        "method_start": 192,
-        "method_end": 207,
-        "origins": [
-          {
-            "line": 198,
-            "name": "vet",
-            "kind": "local",
-            "text": "vetRepository.findByIdOrNull(visitFieldsDto.getVetId())"
-          }
-        ],
-        "arg_types": [
           "String"
         ],
         "change": "added",

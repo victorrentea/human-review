@@ -1,7 +1,7 @@
 {
  "schema": "report-cost/1",
- "started": "2026-10-22T06:26:50+00:00",
- "recordedAt": "2026-10-22T06:35:02+00:00",
+ "started": "2026-12-02T21:23:41+00:00",
+ "recordedAt": "2026-12-02T21:30:31+00:00",
  "harness": "claude-code",
  "guide": {
   "key": "guide",
@@ -10,8 +10,8 @@
   "reason": null,
   "source": "recorded",
   "window": [
-   "2026-10-22T06:26:50+00:00",
-   "2026-10-22T06:35:02+00:00"
+   "2026-12-02T21:23:41+00:00",
+   "2026-12-02T21:30:31+00:00"
   ],
   "harnesses": [
    "claude-code"
@@ -22,73 +22,55 @@
     "session": "claude -p (.model-runs.json)",
     "what": "requirements\u2194tests mapping (rerun-model.py)",
     "window": [
-     "2026-10-22T06:33:45+00:00",
-     "2026-10-22T06:34:57+00:00"
+     "2026-12-02T21:29:39+00:00",
+     "2026-12-02T21:30:27+00:00"
     ],
-    "tokens": 45717,
+    "tokens": 38679,
     "models": {
-     "Sonnet 5.5": 45717
+     "Sonnet 5.5": 38679
     },
-    "usd": 0.117,
+    "usd": 0.1903,
     "aic": null,
     "calls": 1,
-    "modelSeconds": 71.7,
+    "modelSeconds": 47.2,
     "program": "rerun-model.py"
-   },
-   {
-    "harness": "claude-code",
-    "session": "claude -p (.film-runs.json)",
-    "what": "film script (rerun-film.py)",
-    "window": [
-     "2026-10-22T06:26:51+00:00",
-     "2026-10-22T06:28:31+00:00"
-    ],
-    "tokens": 491141,
-    "models": {
-     "Sonnet 5.5": 491141
-    },
-    "usd": 0.2656,
-    "aic": null,
-    "calls": 1,
-    "modelSeconds": 99.5,
-    "program": "rerun-film.py"
    },
    {
     "harness": "claude-code",
     "session": "claude -p (.content-runs.json)",
     "what": "verdict (write-content.py)",
     "window": [
-     "2026-10-22T06:34:57+00:00",
-     "2026-10-22T06:35:02+00:00"
+     "2026-12-02T21:30:28+00:00",
+     "2026-12-02T21:30:31+00:00"
     ],
-    "tokens": 5762,
+    "tokens": 4268,
     "models": {
-     "Sonnet 5.5": 5762
+     "Sonnet 5.5": 4268
     },
-    "usd": 0.0238,
+    "usd": 0.0179,
     "aic": null,
     "calls": 1,
-    "modelSeconds": 4.1,
+    "modelSeconds": 2.8,
     "program": "write-content.py"
    }
   ],
-  "tokens": 542620,
-  "usd": 0.4064,
+  "tokens": 42947,
+  "usd": 0.2082,
   "aic": null,
-  "modelSeconds": 175.3
+  "modelSeconds": 50.0
  },
  "wallclock": {
-  "started": "2026-10-22T06:26:50+00:00",
-  "ended": "2026-10-22T06:35:02+00:00",
-  "seconds": 493,
-  "modelSeconds": 175.3,
+  "started": "2026-12-02T21:23:41+00:00",
+  "ended": "2026-12-02T21:30:31+00:00",
+  "seconds": 411,
+  "modelSeconds": 50.0,
   "steps": [
    {
     "label": "sequence diagrams from traces",
     "tabs": [
      "sequence"
     ],
-    "seconds": 207
+    "seconds": 170
    },
    {
     "label": "test change manifest",
@@ -98,52 +80,45 @@
     "seconds": 0
    },
    {
-    "label": "review-points.md and the two commits",
-    "tabs": [
-     "review"
-    ],
-    "seconds": 1
-   },
-   {
     "label": "diagram deltas",
     "tabs": [
      "data",
      "packages"
     ],
-    "seconds": 22
+    "seconds": 26
    },
    {
     "label": "C4 views drawn by Structurizr",
     "tabs": [
      "packages"
     ],
-    "seconds": 9
-   },
-   {
-    "label": "feature recording",
-    "tabs": [
-     "behaviour"
-    ],
-    "seconds": 136
-   },
-   {
-    "label": "what landed after the review commit",
-    "tabs": [
-     "review"
-    ],
-    "seconds": 1
+    "seconds": 12
    },
    {
     "label": "entry-point complexity",
     "tabs": [
      "complexity"
     ],
-    "seconds": 6
+    "seconds": 7
+   },
+   {
+    "label": "feature recording",
+    "tabs": [
+     "behaviour"
+    ],
+    "seconds": 219
    },
    {
     "label": "REST contract diff",
     "tabs": [
      "api"
+    ],
+    "seconds": 5
+   },
+   {
+    "label": "review-points.md and the two commits",
+    "tabs": [
+     "review"
     ],
     "seconds": 1
    },
@@ -169,300 +144,72 @@
     "seconds": 0
    },
    {
-    "label": "design-system audit",
+    "label": "what landed after the review commit",
     "tabs": [
-     "dsaudit"
+     "review"
     ],
-    "seconds": 34
-   },
-   {
-    "label": "Playwright trace recordings",
-    "tabs": [
-     "requirements"
-    ],
-    "seconds": 42
+    "seconds": 0
    },
    {
     "label": "container view projected from the sequences",
     "tabs": [
      "packages"
     ],
-    "seconds": 5
+    "seconds": 6
+   },
+   {
+    "label": "Playwright trace recordings",
+    "tabs": [
+     "requirements"
+    ],
+    "seconds": 61
+   },
+   {
+    "label": "design-system audit",
+    "tabs": [
+     "dsaudit"
+    ],
+    "seconds": 49
    },
    {
     "label": "per-test coverage of the change",
     "tabs": [
      "requirements"
     ],
-    "seconds": 48
+    "seconds": 66
    },
    {
     "label": "Code City capture",
     "tabs": [
      "city"
     ],
-    "seconds": 15
+    "seconds": 9
    },
    {
     "label": "assemble content.json and build the page",
     "tabs": [
      "guide"
     ],
-    "seconds": 77
+    "seconds": 51
    }
   ],
-  "stepSeconds": 606
+  "stepSeconds": 684
  },
  "refreshes": [
   {
-   "at": "2026-10-22T06:41:44+00:00",
-   "seconds": 56.0,
+   "at": "2026-12-02T21:30:48+00:00",
+   "seconds": 16.1,
    "steps": "none"
   },
   {
-   "at": "2026-10-22T08:22:19+00:00",
-   "seconds": 227.1,
-   "steps": "video"
-  },
-  {
-   "at": "2026-10-22T08:23:32+00:00",
-   "seconds": 59.5,
+   "at": "2026-12-02T21:38:29+00:00",
+   "seconds": 13.3,
    "steps": "none"
   },
   {
-   "at": "2026-10-22T08:28:21+00:00",
-   "seconds": 247.5,
-   "steps": "video"
-  },
-  {
-   "at": "2026-10-22T08:29:26+00:00",
-   "seconds": 56.4,
+   "at": "2026-12-02T21:39:23+00:00",
+   "seconds": 13.4,
    "steps": "none"
-  },
-  {
-   "at": "2026-10-23T13:40:43+00:00",
-   "seconds": 858.2,
-   "steps": "all"
-  },
-  {
-   "at": "2026-10-23T13:43:23+00:00",
-   "seconds": 66.7,
-   "steps": "none"
-  },
-  {
-   "at": "2026-10-23T14:01:26+00:00",
-   "seconds": 772.5,
-   "steps": "tests,testcov,sequence,traces"
-  },
-  {
-   "at": "2026-10-23T14:03:54+00:00",
-   "seconds": 66.9,
-   "steps": "none"
-  },
-  {
-   "at": "2026-10-27T14:39:12+00:00",
-   "seconds": 48.4,
-   "steps": "static"
-  },
-  {
-   "at": "2026-10-27T14:40:51+00:00",
-   "seconds": 26.9,
-   "steps": "static"
-  },
-  {
-   "at": "2026-10-27T14:43:51+00:00",
-   "seconds": 29.0,
-   "steps": "static"
-  },
-  {
-   "at": "2026-10-27T15:45:42+00:00",
-   "seconds": 10.8,
-   "steps": "static"
-  },
-  {
-   "at": "2026-10-27T15:46:35+00:00",
-   "seconds": 24.5,
-   "steps": "none"
-  },
-  {
-   "at": "2026-10-27T15:47:17+00:00",
-   "seconds": 25.8,
-   "steps": "none"
-  },
-  {
-   "at": "2026-10-29T20:05:29+00:00",
-   "seconds": 15.3,
-   "steps": "static"
-  },
-  {
-   "at": "2026-10-29T20:06:28+00:00",
-   "seconds": 25.4,
-   "steps": "static"
-  },
-  {
-   "at": "2026-10-29T20:07:16+00:00",
-   "seconds": 26.8,
-   "steps": "static"
-  },
-  {
-   "at": "2026-10-29T21:01:35+00:00",
-   "seconds": 25.9,
-   "steps": "static"
-  },
-  {
-   "at": "2026-11-03T15:28:37+00:00",
-   "seconds": 26.7,
-   "steps": "none"
-  },
-  {
-   "at": "2026-11-03T17:46:07+00:00",
-   "seconds": 37.1,
-   "steps": "none"
-  },
-  {
-   "at": "2026-11-03T18:53:45+00:00",
-   "seconds": 25.3,
-   "steps": "none"
-  },
-  {
-   "at": "2026-11-03T20:28:43+00:00",
-   "seconds": 35.5,
-   "steps": "none"
-  },
-  {
-   "at": "2026-11-04T16:18:21+00:00",
-   "seconds": 178.6,
-   "steps": "cheap"
-  },
-  {
-   "at": "2026-11-04T16:30:07+00:00",
-   "seconds": 23.3,
-   "steps": "none"
-  },
-  {
-   "at": "2026-11-04T16:31:34+00:00",
-   "seconds": 24.5,
-   "steps": "none"
-  },
-  {
-   "at": "2026-11-05T17:58:00+00:00",
-   "seconds": 13.2,
-   "steps": "none"
-  },
-  {
-   "at": "2026-11-06T13:39:41+00:00",
-   "seconds": 164.4,
-   "steps": "video,api"
-  },
-  {
-   "at": "2026-11-10T14:15:41+00:00",
-   "seconds": 23.4,
-   "steps": "owners"
-  },
-  {
-   "at": "2026-11-10T14:19:19+00:00",
-   "seconds": 17.6,
-   "steps": "complexity,logging,city"
-  },
-  {
-   "at": "2026-11-12T06:24:47+00:00",
-   "seconds": 14.0,
-   "steps": "none"
-  },
-  {
-   "at": "2026-11-19T09:01:52+00:00",
-   "seconds": 36.3,
-   "steps": "none"
-  },
-  {
-   "at": "2026-11-19T09:04:54+00:00",
-   "seconds": 16.2,
-   "steps": "none"
-  },
-  {
-   "at": "2026-11-20T05:59:07+00:00",
-   "seconds": 45.3,
-   "steps": "none"
-  },
-  {
-   "at": "2026-11-20T06:02:32+00:00",
-   "seconds": 47.6,
-   "steps": "none"
-  },
-  {
-   "at": "2026-11-20T06:04:01+00:00",
-   "seconds": 45.0,
-   "steps": "none"
-  },
-  {
-   "at": "2026-11-20T06:06:13+00:00",
-   "seconds": 22.7,
-   "steps": "none"
-  },
-  {
-   "at": "2026-11-20T07:11:14+00:00",
-   "seconds": 132.0,
-   "steps": "reviewpoints,aftermath,tests,testcov"
-  },
-  {
-   "at": "2026-11-20T07:19:53+00:00",
-   "seconds": 15.6,
-   "steps": "none"
-  },
-  {
-   "at": "2026-11-20T07:24:17+00:00",
-   "seconds": 20.6,
-   "steps": "none"
-  },
-  {
-   "at": "2026-11-20T09:51:42+00:00",
-   "seconds": 434.6,
-   "steps": "cheap"
-  },
-  {
-   "at": "2026-11-20T09:53:20+00:00",
-   "seconds": 18.1,
-   "steps": "static"
-  },
-  {
-   "at": "2026-11-20T14:33:59+00:00",
-   "seconds": 23.3,
-   "steps": "none"
-  },
-  {
-   "at": "2026-11-20T19:59:52+00:00",
-   "seconds": 51.2,
-   "steps": "none"
-  },
-  {
-   "at": "2026-11-20T20:09:55+00:00",
-   "seconds": 21.6,
-   "steps": "none"
-  },
-  {
-   "at": "2026-11-20T20:30:46+00:00",
-   "seconds": 14.1,
-   "steps": "none"
-  },
-  {
-   "at": "2026-11-20T20:31:22+00:00",
-   "seconds": 22.4,
-   "steps": "none"
-  },
-  {
-   "at": "2026-11-20T20:38:41+00:00",
-   "seconds": 22.1,
-   "steps": "none"
-  },
-  {
-   "at": "2026-11-27T15:49:51+00:00",
-   "seconds": 15.9,
-   "steps": "none"
-  },
-  {
-   "at": "2026-12-02T19:23:05+00:00",
-   "seconds": 18.1,
-   "steps": "complexity"
   }
  ]
 }

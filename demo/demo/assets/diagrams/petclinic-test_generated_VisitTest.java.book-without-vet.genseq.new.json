@@ -1,0 +1,58 @@
+{
+  "version": 3,
+  "details": {
+    "0mu0rnc": {
+      "title": "insert for victor.training.petclinic.domain.Visit",
+      "steps": [
+        {
+          "label": "",
+          "text": "INSERT INTO visits (visit_date, description, pet_id, visit_time, vet_id)\nVALUES (?, ?, ?, ?, ?)",
+          "alternate": {
+            "label": "",
+            "text": "INSERT INTO visits (visit_date, description, pet_id, visit_time, vet_id)\nVALUES ('2026-12-02', 'limping', 1, ?, ?)"
+          }
+        }
+      ]
+    },
+    "10w1tzi": {
+      "title": "Backend → NotificationService: POST /api/notifications/visit-booked",
+      "steps": [
+        {
+          "label": "request",
+          "text": "POST http://127.0.0.1:64884/api/notifications/visit-booked\n\n{\n  \"ownerPhone\": \"+11234567890\",\n  \"petName\": \"your pet\",\n  \"visitDate\": \"2026-12-02\"\n}"
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:64884/api/notifications/visit-booked",
+        "body": "{\"ownerPhone\":\"+11234567890\",\"petName\":\"your pet\",\"visitDate\":\"2026-12-02\"}"
+      }
+    },
+    "1uj4x2j": {
+      "title": "Test → Backend: POST /api/owners/{ownerId}/pets/{petId}/visits",
+      "steps": [
+        {
+          "label": "request",
+          "text": "POST /api/owners/1/pets/1/visits"
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "/api/owners/1/pets/1/visits"
+      }
+    },
+    "1bi9ngw": {
+      "title": "Test → Backend: GET /api/visits/{visitId}",
+      "steps": [
+        {
+          "label": "request",
+          "text": "GET /api/visits/2"
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "/api/visits/2"
+      }
+    }
+  }
+}

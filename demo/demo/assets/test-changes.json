@@ -1,301 +1,175 @@
 {
-  "base": "origin/main",
+  "base": "482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14",
   "totals": {
-    "added": 22,
+    "added": 6,
     "modified": 0,
     "deleted": 0,
-    "unchanged": 32,
+    "unchanged": 25,
     "commented": 0,
     "disabled": 0,
     "reenabled": 0,
-    "runningBefore": 32,
-    "runningAfter": 54,
-    "gained": 22,
+    "runningBefore": 25,
+    "runningAfter": 31,
+    "gained": 6,
     "lost": 0,
     "viaHelper": 0
   },
   "tests": [
     {
-      "name": "lists_visits_of_authenticated_owner",
-      "path": "petclinic-backend/src/test/java/victor/training/petclinic/mcp/ListVisitsToolTest.java",
-      "status": "unchanged",
-      "line": 51
-    },
-    {
-      "name": "names_the_vet_of_each_visit_and_none_where_there_is_none",
-      "path": "petclinic-backend/src/test/java/victor/training/petclinic/mcp/ListVisitsToolTest.java",
-      "status": "added",
-      "line": 81
-    },
-    {
       "name": "getByIdOk",
       "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
       "status": "unchanged",
-      "line": 112
+      "line": 102
     },
     {
       "name": "getById_notFound",
       "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
       "status": "unchanged",
-      "line": 121
+      "line": 111
     },
     {
       "name": "getAll",
       "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
       "status": "unchanged",
-      "line": 127
+      "line": 117
     },
     {
       "name": "getAll_returnsEnrichedFields",
       "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
       "status": "unchanged",
-      "line": 142
+      "line": 132
     },
     {
       "name": "getAll_returnsVisitsInDateOrder",
       "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
       "status": "unchanged",
-      "line": 167
+      "line": 157
     },
     {
       "name": "create_invalid",
       "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
       "status": "unchanged",
-      "line": 198
+      "line": 188
     },
     {
       "name": "update_invalid",
       "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
       "status": "unchanged",
-      "line": 211
+      "line": 201
     },
     {
       "name": "delete_ok",
       "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
       "status": "unchanged",
-      "line": 222
+      "line": 212
     },
     {
       "name": "delete_notFound",
       "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
       "status": "unchanged",
-      "line": 231
+      "line": 221
     },
     {
       "name": "create_ok",
       "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
       "status": "unchanged",
-      "line": 237
-    },
-    {
-      "name": "create_refusesADateBeforeThePetsBirth",
-      "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
-      "status": "unchanged",
-      "line": 253
-    },
-    {
-      "name": "create_refusesADateMoreThanOneYearAhead",
-      "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
-      "status": "unchanged",
-      "line": 258
-    },
-    {
-      "name": "create_acceptsBothEdgesOfTheRange",
-      "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
-      "status": "unchanged",
-      "line": 263
-    },
-    {
-      "name": "createForOwnersPet_refusesADateBeforeThePetsBirth",
-      "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
-      "status": "unchanged",
-      "line": 274
-    },
-    {
-      "name": "update_refusesADateOutOfRange",
-      "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
-      "status": "unchanged",
-      "line": 287
+      "line": 227
     },
     {
       "name": "update_ok",
       "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
       "status": "unchanged",
-      "line": 311
+      "line": 243
+    },
+    {
+      "name": "book_withVet",
+      "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
+      "status": "added",
+      "line": 260
+    },
+    {
+      "name": "book_withoutVet",
+      "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
+      "status": "added",
+      "line": 272
+    },
+    {
+      "name": "update_changesVet",
+      "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
+      "status": "added",
+      "line": 282
     },
     {
       "name": "findVisitsByPetId",
       "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
       "status": "unchanged",
-      "line": 326
-    },
-    {
-      "name": "create_withoutVet",
-      "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
-      "status": "added",
-      "line": 346
-    },
-    {
-      "name": "create_withUnknownVet_notFound",
-      "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
-      "status": "added",
-      "line": 365
-    },
-    {
-      "name": "bookFromOwnerPage_withVet_isShownOnOwnerPage",
-      "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
-      "status": "added",
-      "line": 379
-    },
-    {
-      "name": "bookFromOwnerPage_withoutVet",
-      "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
-      "status": "added",
-      "line": 402
-    },
-    {
-      "name": "bookFromOwnerPage_withUnknownVet_notFound",
-      "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
-      "status": "added",
-      "line": 420
-    },
-    {
-      "name": "update_assignsVet",
-      "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
-      "status": "added",
-      "line": 433
-    },
-    {
-      "name": "update_withUnknownVet_notFound",
-      "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
-      "status": "added",
-      "line": 449
-    },
-    {
-      "name": "update_clearsVet",
-      "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
-      "status": "added",
-      "line": 462
-    },
-    {
-      "name": "getAll_returnsVetNames",
-      "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
-      "status": "added",
-      "line": 484
-    },
-    {
-      "name": "deletingAVet_leavesTheirVisitsWithNoVet",
-      "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
-      "status": "added",
-      "line": 498
-    },
-    {
-      "name": "Schedule a visit for a pet",
-      "path": "petclinic-backend/src/test/resources/features/functional/visits.feature",
-      "status": "unchanged",
-      "line": 6
-    },
-    {
-      "name": "Book a visit choosing its vet",
-      "path": "petclinic-backend/src/test/resources/features/functional/visits.feature",
-      "status": "added",
-      "line": 11
-    },
-    {
-      "name": "Edit a visit description",
-      "path": "petclinic-backend/src/test/resources/features/functional/visits.feature",
-      "status": "unchanged",
-      "line": 17
+      "line": 319
     },
     {
       "name": "should create VisitAddComponent",
       "path": "petclinic-frontend/src/app/visits/visit-add/visit-add.component.spec.ts",
       "status": "unchanged",
-      "line": 104
+      "line": 97
     },
     {
       "name": "should submit visit and navigate to owner detail",
       "path": "petclinic-frontend/src/app/visits/visit-add/visit-add.component.spec.ts",
       "status": "unchanged",
-      "line": 108
-    },
-    {
-      "name": "offers the vets, starting with no vet chosen",
-      "path": "petclinic-frontend/src/app/visits/visit-add/visit-add.component.spec.ts",
-      "status": "added",
-      "line": 120
-    },
-    {
-      "name": "books the visit with the chosen vet",
-      "path": "petclinic-frontend/src/app/visits/visit-add/visit-add.component.spec.ts",
-      "status": "added",
-      "line": 125
+      "line": 101
     },
     {
       "name": "should navigate to owner detail via gotoOwnerDetail",
       "path": "petclinic-frontend/src/app/visits/visit-add/visit-add.component.spec.ts",
       "status": "unchanged",
-      "line": 133
+      "line": 113
     },
     {
       "name": "should create VisitEditComponent",
       "path": "petclinic-frontend/src/app/visits/visit-edit/visit-edit.component.spec.ts",
       "status": "unchanged",
-      "line": 110
+      "line": 103
     },
     {
       "name": "should submit visit and navigate to owner detail",
       "path": "petclinic-frontend/src/app/visits/visit-edit/visit-edit.component.spec.ts",
       "status": "unchanged",
-      "line": 114
-    },
-    {
-      "name": "sends a cleared vet as null, so the server removes it",
-      "path": "petclinic-frontend/src/app/visits/visit-edit/visit-edit.component.spec.ts",
-      "status": "added",
-      "line": 124
+      "line": 107
     },
     {
       "name": "should navigate to owner detail via gotoOwnerDetail",
       "path": "petclinic-frontend/src/app/visits/visit-edit/visit-edit.component.spec.ts",
       "status": "unchanged",
-      "line": 133
+      "line": 117
     },
     {
-      "name": "should create VisitListComponent",
-      "path": "petclinic-frontend/src/app/visits/visit-list/visit-list.component.spec.ts",
+      "name": "labels its submit button as told",
+      "path": "petclinic-frontend/src/app/visits/visit-form/visit-form.component.spec.ts",
       "status": "unchanged",
-      "line": 90
+      "line": 42
     },
     {
-      "name": "shows the vet of each visit, and \"No vet\" where there is none",
-      "path": "petclinic-frontend/src/app/visits/visit-list/visit-list.component.spec.ts",
-      "status": "added",
-      "line": 94
-    },
-    {
-      "name": "should call deleteVisit() method",
-      "path": "petclinic-frontend/src/app/visits/visit-list/visit-list.component.spec.ts",
+      "name": "emits back when Back is clicked",
+      "path": "petclinic-frontend/src/app/visits/visit-form/visit-form.component.spec.ts",
       "status": "unchanged",
-      "line": 100
+      "line": 46
     },
     {
-      "name": "names the vet who attended",
-      "path": "petclinic-frontend/src/app/visits/visit-vet.pipe.spec.ts",
-      "status": "added",
-      "line": 7
+      "name": "emits the form value when submitted",
+      "path": "petclinic-frontend/src/app/visits/visit-form/visit-form.component.spec.ts",
+      "status": "unchanged",
+      "line": 55
     },
     {
-      "name": "reads as having no vet when there is none",
-      "path": "petclinic-frontend/src/app/visits/visit-vet.pipe.spec.ts",
+      "name": "picks the vet with the design-system combo, offering none",
+      "path": "petclinic-frontend/src/app/visits/visit-form/visit-form.component.spec.ts",
       "status": "added",
-      "line": 12
+      "line": 65
     },
     {
-      "name": "offers each vet by id, labelled with the full name",
-      "path": "petclinic-frontend/src/app/visits/visit-vet.pipe.spec.ts",
+      "name": "picks the vet with a plain select when told to, offering none",
+      "path": "petclinic-frontend/src/app/visits/visit-form/visit-form.component.spec.ts",
       "status": "added",
-      "line": 17
+      "line": 70
     },
     {
       "name": "should create",
@@ -316,28 +190,16 @@
       "line": 68
     },
     {
-      "name": "shows the vet of each visit, and \"No vet\" where there is none",
-      "path": "petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts",
-      "status": "added",
-      "line": 78
-    },
-    {
       "name": "renders owner cell as a link to /owners/{ownerId}",
       "path": "petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts",
       "status": "unchanged",
-      "line": 89
+      "line": 78
     },
     {
-      "name": "Book a visit attended by a vet, and see the vet on the owner page and on all visits",
-      "path": "petclinic-test/src/visit-vet.feature",
+      "name": "shows the vet of each visit, and \"none\" for a visit without one",
+      "path": "petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts",
       "status": "added",
-      "line": 11
-    },
-    {
-      "name": "Book a visit with nobody yet as its vet, and see it read \"No vet\" everywhere",
-      "path": "petclinic-test/src/visit-vet.feature",
-      "status": "added",
-      "line": 22
+      "line": 90
     }
   ]
 }

@@ -1,98 +1,78 @@
-// Film of "Link Visit with Vet" (#37): owner page, book with/without vet, edit/clear, all visits.
-module.exports = async ({page, say, pause, app}) => {
-  const missed = [];
-  const visited = [];
-  const screen = async (name, fn) => {
-    try { await fn(); visited.push(name); }
-    catch (e) { missed.push(`${name} (${e.message.split("\n")[0]})`); }
+const path = require("path");
+const derive = require("./route-deriver.js");
+
+module.exports = async ({page, say, pause, get, app, apiUrl}) => {
+  const root = path.resolve(__dirname, "..");
+  let base = "origin/main";
+  try { base = require("./human-review.json").base || base; } catch (e) {}
+  const json = async r => { const x = await r; return typeof x?.json === "function" ? x.json() : x; };
+  const visits = await json(get(`${apiUrl}/api/visits`));
+  const withVet = visits.find(v => v.vetId != null) || visits[0];
+  const noVet = visits.find(v => v.vetId == null);
+
+  // Handlers only make a beat better; every other derived route gets the default beat.
+  const handlers = {
+    "/visits": async () => {
+      const head = page.locator("#visitsTable th", {hasText: "Vet"});
+      await head.waitFor();
+      await say("Every visit now shows which vet attended it.", head);
+      if (noVet) {
+        const none = page.locator(".no-vet").first();
+        await none.waitFor();
+        await say("Older visits, booked before vets were tracked, say none.", none);
+      }
+    },
+    "/visits/:id/edit": async () => {
+      const sel = page.locator("select#vet");
+      await sel.waitFor();
+      await say("Editing a visit lets you change the vet, or leave none.", sel);
+    },
+    "/pets/:id/visits/add": async () => {
+      const vet = page.locator("#vet");
+      await vet.waitFor();
+      await say("Booking a new visit asks for the vet.", vet);
+    },
+    "/owners/:id": async () => {
+      const cell = page.locator("td.visit-vet").first();
+      await cell.waitFor();
+      await say("The owner's pets list the vet beside each visit.", cell);
+    },
   };
-  const stamp = Date.now();
-  const withVet = `Dental follow-up ${stamp}`;
-  const noVet = `Quick look ${stamp}`;
-  const firstPet = () => page.locator("app-pet-list").first();
-  const row = (d) => firstPet().locator("app-visit-list tr").filter({hasText: d});
-  const book = async (description, vetLabel) => {
-    await firstPet().locator('button:has-text("Add Visit")').click();
-    await page.locator('h2:has-text("New Visit")').waitFor();
-    await page.locator('input[name="date"]').fill("2026-06-01");
-    await page.locator("input#description").fill(description);
-    if (vetLabel) await page.locator("select#vet").selectOption({label: vetLabel});
-    return page.locator("select#vet");
-  };
-  const submitAdd = async () => {
-    await page.locator('button[type="submit"]:has-text("Add Visit")').click();
-    await page.locator('h2:has-text("Owner Information")').waitFor();
-  };
 
-  // Cold open: the payoff first, then how it got there.
-  await screen("/owners/3 (visits with and without a vet)", async () => {
-    await page.goto(`${app}/owners/3`);
-    await page.locator('h2:has-text("Owner Information")').waitFor();
-    const named = page.locator("td.visit-vet").filter({hasNotText: "No vet"}).first();
-    await named.waitFor();
-    await say("This visit finally says who treated the animal.", named);
-    const header = page.locator("app-visit-list th").filter({hasText: /^Vet$/}).first();
-    await header.waitFor();
-    await say("Yesterday, nobody could tell. So how did that name get there?", header);
-  });
+  // Opening: the end state, cold.
+  await page.goto(`${app}/visits`);
+  const first = page.locator("td.visit-vet").first();
+  await first.waitFor();
+  await say("Each visit now records the vet who saw the pet.", first);
+  await say("Until now nobody could tell who treated a pet. So how did it get there?",
+    page.locator("#visitsTable th", {hasText: "Vet"}));
 
-  await screen("/owners/3 -> New Visit (choose a vet)", async () => {
-    const vet = await book(withVet, null);
-    await vet.waitFor();
-    await say("You book a visit, and this Vet field was not here yesterday.", vet);
-    const first = await vet.locator('option:not([value=""])').first().textContent();
-    await vet.selectOption({label: first.trim()});
-    await submitAdd();
-    const cell = row(withVet).locator("td.visit-vet");
-    await cell.waitFor();
-    await say("Pick a vet, save, and the name lands on the visit.", cell);
-  });
-
-  await screen("/owners/3 -> New Visit (no vet)", async () => {
-    const vet = await book(noVet, null);
-    await vet.waitFor();
-    await say("It is optional. Leave it empty...", vet);
-    await submitAdd();
-    const cell = row(noVet).locator("td.visit-vet");
-    await cell.filter({hasText: "No vet"}).waitFor();
-    await say("...and the visit reads No vet, never blank.", cell);
-  });
-
-  await screen("Edit Visit (change then clear the vet)", async () => {
-    await row(withVet).locator('button:has-text("Edit Visit")').click();
-    await page.locator('h2:has-text("Edit Visit")').waitFor();
-    const vet = page.locator("select#vet");
-    await vet.waitFor();
-    await say("Wrong vet? Edit the visit and change it.", vet);
-    const options = await vet.locator("option").allTextContents();
-    const other = options.map(o => o.trim()).filter(o => o && o !== "-- none --").pop();
-    await vet.selectOption({label: other});
-    await page.locator('button:has-text("Update Visit")').click();
-    await page.locator('h2:has-text("Owner Information")').waitFor();
-    await row(withVet).locator("td.visit-vet").filter({hasText: other}).waitFor();
-
-    await row(withVet).locator('button:has-text("Edit Visit")').click();
-    await page.locator('h2:has-text("Edit Visit")').waitFor();
-    await vet.selectOption({label: "-- none --"});
-    await page.locator('button:has-text("Update Visit")').click();
-    await page.locator('h2:has-text("Owner Information")').waitFor();
-    const cell = row(withVet).locator("td.visit-vet");
-    await cell.filter({hasText: "No vet"}).waitFor();
-    await say("Or clear it: choose none, and it is back to No vet.", cell);
-  });
-
-  await screen("/visits (all visits)", async () => {
-    await page.goto(`${app}/visits`);
-    const header = page.locator("#visitsTable th").filter({hasText: /^Vet$/});
-    await header.waitFor();
-    const named = page.locator("#visitsTable td.visit-vet").filter({hasNotText: "No vet"}).first();
-    await named.waitFor();
-    await say("And the all-visits screen tells the same story, name by name.", named);
-    await pause(800);
-  });
-
-  return {
-    ok: missed.length === 0,
-    note: `${visited.length}/5 screens filmed` + (missed.length ? ` | FAILED to reach: ${missed.join("; ")}` : ""),
-  };
+  const routes = derive(root, base);
+  const missed = [], unfillable = [];
+  let visited = 0;
+  for (const r of routes) {
+    let url = r;
+    if (r.includes(":id")) {
+      const id = r.startsWith("/visits") ? withVet && withVet.id
+        : r.startsWith("/owners") ? withVet && withVet.ownerId : withVet && withVet.petId;
+      if (id == null) { unfillable.push(r); continue; }
+      url = r.replace(":id", id);
+    }
+    if (/:\w+/.test(url)) { unfillable.push(r); continue; }
+    try {
+      await page.goto(`${app}${url}`);
+      if (handlers[r]) await handlers[r]();
+      else {
+        const h = page.locator("h2").first();
+        await h.waitFor();
+        await say("This screen changed too.", h);
+      }
+      visited++;
+    } catch (e) { missed.push(r); }
+  }
+  await say("That is how every visit got its vet.");
+  let note = `${visited}/${routes.length} changed screens filmed`;
+  if (missed.length) note += ` | FAILED to reach: ${missed.join("; ")}`;
+  if (unfillable.length) note += ` | not filmable: ${unfillable.join("; ")}`;
+  return {ok: missed.length === 0, note};
 };
