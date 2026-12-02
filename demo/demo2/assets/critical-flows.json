@@ -1,5 +1,24 @@
 {
- "critical": [],
+ "critical": [
+  {
+   "kind": "http",
+   "httpMethod": "POST",
+   "path": "/api/visits",
+   "name": "POST /api/visits",
+   "handler": "VisitRestController.addVisit(VisitDto)",
+   "marker": {
+    "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java",
+    "line": 95,
+    "methods": [
+     "VisitRestController.bookVisit(VisitDto)"
+    ]
+   },
+   "marked": [
+    "VisitRestController.bookVisit(VisitDto)"
+   ],
+   "touched": []
+  }
+ ],
  "touched": [],
  "provable": true,
  "unreached": []

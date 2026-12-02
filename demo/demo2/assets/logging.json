@@ -47,9 +47,9 @@
       {
         "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java",
         "abs_file": "/Users/victorrentea/workspace/petclinic-visits-paginated-v3/petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java",
-        "line": 57,
+        "line": 58,
         "column": 9,
-        "end_line": 57,
+        "end_line": 58,
         "level": "INFO",
         "receiver": "log",
         "flavour": "SLF4J",
@@ -63,11 +63,11 @@
         ],
         "raw_line": "        log.info(\"Visits page {} served: {}\", served.getNumber(), ownerNamesOn(served));",
         "text": "log.info(\"Visits page {} served: {}\", served.getNumber(), ownerNamesOn(served))",
-        "method_start": 43,
-        "method_end": 59,
+        "method_start": 44,
+        "method_end": 60,
         "origins": [
           {
-            "line": 56,
+            "line": 57,
             "name": "served",
             "kind": "local",
             "text": "findGridPageWithinBounds(params.pageable())"
@@ -84,9 +84,9 @@
       {
         "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java",
         "abs_file": "/Users/victorrentea/workspace/petclinic-visits-paginated-v3/petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java",
-        "line": 95,
+        "line": 97,
         "column": 9,
-        "end_line": 95,
+        "end_line": 97,
         "level": "INFO",
         "receiver": "log",
         "flavour": "SLF4J",
@@ -100,11 +100,11 @@
         ],
         "raw_line": "        log.info(\"Booking visit for pet {}: {}\", visitDto.getPetId(), visitDto.getDescription());",
         "text": "log.info(\"Booking visit for pet {}: {}\", visitDto.getPetId(), visitDto.getDescription())",
-        "method_start": 93,
-        "method_end": 99,
+        "method_start": 94,
+        "method_end": 101,
         "origins": [
           {
-            "line": 94,
+            "line": 96,
             "name": "visitDto",
             "kind": "param",
             "text": ""
@@ -316,7 +316,7 @@
           "flavour": "SLF4J",
           "evidence": "declared `Logger log`",
           "confidence": "declared",
-          "line": 33
+          "line": 34
         }
       ],
       "petclinic-backend/src/main/java/victor/training/petclinic/rest/error/ExceptionControllerAdvice.java": [
@@ -864,19 +864,19 @@
       ],
       "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java": [
         {
-          "line": 33,
+          "line": 34,
           "name": "log",
           "type": "Logger",
           "text": "private static final Logger log = LoggerFactory.getLogger(VisitRestController.class);"
         },
         {
-          "line": 35,
+          "line": 36,
           "name": "visitRepository",
           "type": "VisitRepository",
           "text": "private final VisitRepository visitRepository;"
         },
         {
-          "line": 36,
+          "line": 37,
           "name": "visitMapper",
           "type": "VisitMapper",
           "text": "private final VisitMapper visitMapper;"
@@ -2391,9 +2391,9 @@
       {
         "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java",
         "abs_file": "/Users/victorrentea/workspace/petclinic-visits-paginated-v3/petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java",
-        "line": 57,
+        "line": 58,
         "column": 9,
-        "end_line": 57,
+        "end_line": 58,
         "level": "INFO",
         "receiver": "log",
         "flavour": "SLF4J",
@@ -2407,11 +2407,11 @@
         ],
         "raw_line": "        log.info(\"Visits page {} served: {}\", served.getNumber(), ownerNamesOn(served));",
         "text": "log.info(\"Visits page {} served: {}\", served.getNumber(), ownerNamesOn(served))",
-        "method_start": 43,
-        "method_end": 59,
+        "method_start": 44,
+        "method_end": 60,
         "origins": [
           {
-            "line": 56,
+            "line": 57,
             "name": "served",
             "kind": "local",
             "text": "findGridPageWithinBounds(params.pageable())"

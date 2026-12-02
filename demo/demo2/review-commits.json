@@ -1,20 +1,34 @@
 {
- "base": "ad1fb1d35662f8fd94ed202fc3572f309e185dbd",
+ "base": "482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14",
  "head": "HEAD",
  "points_file": "review-points.md",
- "commits": 4,
+ "commits": 6,
  "implementation": "d21158744e03c0b1167df0eb57be9089c71b1976",
  "review": "08f6593e35fd67c82bef5b3223bdcfd317f60dc3",
  "session": "1c2f57a0-d326-4ee3-931a-392042066103",
  "fallback": false,
  "after": [
-  "3262ac5323221c8f31b39772e08982a3823a353a"
+  "3262ac5323221c8f31b39772e08982a3823a353a",
+  "bd614ff34da70d7191ac3ca359536867bc2159b2",
+  "a92e2b7894df22d73c744009d1b3985bcdbed486"
  ],
  "after_detail": [
   {
    "sha": "3262ac5323221c8f31b39772e08982a3823a353a",
    "when": "2026-11-20T11:44:17+02:00",
    "subject": "visits-sort glue: the grid's selectors move into VisitsPage",
+   "auto_fix": false
+  },
+  {
+   "sha": "bd614ff34da70d7191ac3ca359536867bc2159b2",
+   "when": "2026-12-02T21:28:53+02:00",
+   "subject": "Merge origin/main: the review's base moves past @Critical on bookVisit",
+   "auto_fix": false
+  },
+  {
+   "sha": "a92e2b7894df22d73c744009d1b3985bcdbed486",
+   "when": "2026-12-02T21:29:08+02:00",
+   "subject": "review-points: the recorded base follows the merge of main",
    "auto_fix": false
   }
  ],

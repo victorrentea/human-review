@@ -286,6 +286,15 @@
    "why": "edited by this branch",
    "suite": "java",
    "left": "over its suite's cap"
+  },
+  {
+   "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
+   "name": "getAll_returnsVisitsInDateOrder",
+   "line": 150,
+   "status": "modified",
+   "why": "edited by this branch",
+   "suite": "java",
+   "left": "over its suite's cap"
   }
  ],
  "suites": {
@@ -329,20 +338,20 @@
  "runs": [
   {
    "command": "cd petclinic-test && GENSEQ_SELECT={tests.e2e} ./run-tests-with-tracing.sh",
-   "seconds": 42.1
+   "seconds": 57.3
   },
   {
    "command": "cd petclinic-backend && mvn -o -Pgenseq test -Dgroups=genseq",
-   "seconds": 20.8
+   "seconds": 15.2
   },
   {
    "command": "cd petclinic-backend && GENSEQ_SELECT={tests.java} mvn -o -Pgenseq test -Dtest={tests.java} -Dsurefire.failIfNoSpecifiedTests=false",
-   "seconds": 21.3
+   "seconds": 13.0
   },
   {
    "command": "cd petclinic-test && GENSEQ_REFRESH=1 npm run trace:diagram",
-   "seconds": 6.2
+   "seconds": 4.3
   }
  ],
- "at": "2026-11-11T23:44:55+00:00"
+ "at": "2026-12-02T19:48:30+00:00"
 }

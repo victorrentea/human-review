@@ -1,17 +1,17 @@
 {
-  "base": "ad1fb1d35662f8fd94ed202fc3572f309e185dbd",
+  "base": "482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14",
   "totals": {
     "added": 29,
-    "modified": 3,
+    "modified": 4,
     "deleted": 4,
     "unchanged": 17,
     "commented": 0,
-    "disabled": 2,
+    "disabled": 3,
     "reenabled": 0,
-    "runningBefore": 24,
+    "runningBefore": 25,
     "runningAfter": 47,
     "gained": 29,
-    "lost": 6,
+    "lost": 7,
     "viaHelper": 0
   },
   "tests": [
@@ -156,46 +156,53 @@
       "silenced": "disabled"
     },
     {
+      "name": "getAll_returnsVisitsInDateOrder",
+      "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
+      "status": "modified",
+      "line": 150,
+      "silenced": "disabled"
+    },
+    {
       "name": "create_invalid",
       "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
       "status": "unchanged",
-      "line": 149
+      "line": 181
     },
     {
       "name": "update_invalid",
       "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
       "status": "unchanged",
-      "line": 162
+      "line": 194
     },
     {
       "name": "delete_ok",
       "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
       "status": "unchanged",
-      "line": 173
+      "line": 205
     },
     {
       "name": "delete_notFound",
       "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
       "status": "unchanged",
-      "line": 182
+      "line": 214
     },
     {
       "name": "create_ok",
       "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
       "status": "unchanged",
-      "line": 188
+      "line": 220
     },
     {
       "name": "update_ok",
       "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
       "status": "unchanged",
-      "line": 204
+      "line": 236
     },
     {
       "name": "findVisitsByPetId",
       "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
       "status": "unchanged",
-      "line": 219
+      "line": 251
     },
     {
       "name": "should get a page of visits, passing only the params given",
@@ -239,8 +246,8 @@
       "status": "deleted",
       "line": 31,
       "baseLine": 31,
-      "baseSha": "ad1fb1d35662f8fd94ed202fc3572f309e185dbd",
-      "baseUrl": "https://github.com/victorrentea/petclinic/blob/ad1fb1d35662f8fd94ed202fc3572f309e185dbd/petclinic-frontend/src/app/visits/visit.service.spec.ts#L31"
+      "baseSha": "482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14",
+      "baseUrl": "https://github.com/victorrentea/petclinic/blob/482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14/petclinic-frontend/src/app/visits/visit.service.spec.ts#L31"
     },
     {
       "name": "should create",
@@ -296,8 +303,8 @@
       "status": "deleted",
       "line": 57,
       "baseLine": 57,
-      "baseSha": "ad1fb1d35662f8fd94ed202fc3572f309e185dbd",
-      "baseUrl": "https://github.com/victorrentea/petclinic/blob/ad1fb1d35662f8fd94ed202fc3572f309e185dbd/petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts#L57"
+      "baseSha": "482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14",
+      "baseUrl": "https://github.com/victorrentea/petclinic/blob/482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14/petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts#L57"
     },
     {
       "name": "shows \"No visits found.\" when service returns empty list",
@@ -305,8 +312,8 @@
       "status": "deleted",
       "line": 62,
       "baseLine": 66,
-      "baseSha": "ad1fb1d35662f8fd94ed202fc3572f309e185dbd",
-      "baseUrl": "https://github.com/victorrentea/petclinic/blob/ad1fb1d35662f8fd94ed202fc3572f309e185dbd/petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts#L66"
+      "baseSha": "482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14",
+      "baseUrl": "https://github.com/victorrentea/petclinic/blob/482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14/petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts#L66"
     },
     {
       "name": "Clicking the <column> header <clicks> sorts the first page <direction>",
@@ -344,8 +351,8 @@
       "status": "deleted",
       "line": 30,
       "baseLine": 30,
-      "baseSha": "ad1fb1d35662f8fd94ed202fc3572f309e185dbd",
-      "baseUrl": "https://github.com/victorrentea/petclinic/blob/ad1fb1d35662f8fd94ed202fc3572f309e185dbd/petclinic-test/src/visits.spec.ts#L30"
+      "baseSha": "482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14",
+      "baseUrl": "https://github.com/victorrentea/petclinic/blob/482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14/petclinic-test/src/visits.spec.ts#L30"
     }
   ]
 }

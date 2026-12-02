@@ -1,13 +1,13 @@
 {
  "diagram": "petclinic-test/generated/visits.spec.ts.shows-the-first-page-of-visits-on-initial-load.genseq.puml",
  "test": "visits.spec.ts",
- "trace": "afd8405cdb6d9953114ba2ff0d093e0d",
+ "trace": "fd14b7ffb1afbca1a44b868ce2b2ce2e",
  "traces": 1,
  "spans": 7,
  "services": [
-  "petclinic-backend",
-  "petclinic-frontend"
+  "petclinic-frontend",
+  "petclinic-backend"
  ],
  "root": "GET",
- "at": "2026-11-11T23:44:47+00:00"
+ "at": "2026-12-02T19:48:22+00:00"
 }

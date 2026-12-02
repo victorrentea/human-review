@@ -4243,8 +4243,8 @@
     ],
     "hits": [],
     "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java",
-    "line": 39,
-    "endLine": 47
+    "line": 40,
+    "endLine": 48
    },
    {
     "method": "victor.training.petclinic.mapper.VisitMapper#toVisitsDto",
@@ -5746,8 +5746,8 @@
     ],
     "hits": [],
     "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java",
-    "line": 49,
-    "endLine": 53
+    "line": 50,
+    "endLine": 54
    },
    {
     "method": "victor.training.petclinic.mapper.VisitMapper#toVisitDto",
@@ -8927,8 +8927,9 @@
     ],
     "hits": [],
     "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java",
-    "line": 55,
-    "endLine": 61
+    "line": 56,
+    "endLine": 62,
+    "inCritical": true
    },
    {
     "method": "victor.training.petclinic.rest.VisitRestController#bookVisit",
@@ -8943,8 +8944,13 @@
     ],
     "hits": [],
     "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java",
-    "line": 68,
-    "endLine": 74
+    "line": 69,
+    "endLine": 76,
+    "critical": {
+     "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java",
+     "line": 70
+    },
+    "inCritical": true
    },
    {
     "method": "victor.training.petclinic.rest.dto.VisitDto#getPetId",
@@ -8955,7 +8961,8 @@
     "hits": [],
     "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/dto/VisitDto.java",
     "line": 71,
-    "endLine": 73
+    "endLine": 73,
+    "inCritical": true
    },
    {
     "method": "victor.training.petclinic.rest.dto.VisitDto#getDescription",
@@ -8966,7 +8973,8 @@
     "hits": [],
     "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/dto/VisitDto.java",
     "line": 53,
-    "endLine": 55
+    "endLine": 55,
+    "inCritical": true
    },
    {
     "method": "victor.training.petclinic.mapper.VisitMapper#toVisit(VisitDto)",
@@ -8987,7 +8995,8 @@
     "hits": [],
     "file": "petclinic-backend/src/main/java/victor/training/petclinic/mapper/VisitMapper.java",
     "line": 16,
-    "endLine": 23
+    "endLine": 23,
+    "inCritical": true
    },
    {
     "method": "victor.training.petclinic.domain.Visit#getId",
@@ -8998,7 +9007,8 @@
     "hits": [],
     "file": "petclinic-backend/src/main/java/victor/training/petclinic/domain/Visit.java",
     "line": 30,
-    "endLine": 32
+    "endLine": 32,
+    "inCritical": true
    },
    {
     "method": "victor.training.petclinic.domain.Visit#setPet",
@@ -9009,7 +9019,8 @@
     "hits": [],
     "file": "petclinic-backend/src/main/java/victor/training/petclinic/domain/Visit.java",
     "line": 66,
-    "endLine": 68
+    "endLine": 68,
+    "inCritical": true
    },
    {
     "method": "victor.training.petclinic.mapper.VisitMapper#petOfId",
@@ -9022,7 +9033,8 @@
     "hits": [],
     "file": "petclinic-backend/src/main/java/victor/training/petclinic/mapper/VisitMapper.java",
     "line": 62,
-    "endLine": 66
+    "endLine": 66,
+    "inCritical": true
    },
    {
     "method": "victor.training.petclinic.domain.Visit#setId",
@@ -9033,7 +9045,8 @@
     "hits": [],
     "file": "petclinic-backend/src/main/java/victor/training/petclinic/domain/Visit.java",
     "line": 34,
-    "endLine": 36
+    "endLine": 36,
+    "inCritical": true
    },
    {
     "method": "victor.training.petclinic.rest.dto.VisitDto#getId",
@@ -9044,7 +9057,8 @@
     "hits": [],
     "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/dto/VisitDto.java",
     "line": 62,
-    "endLine": 64
+    "endLine": 64,
+    "inCritical": true
    },
    {
     "method": "victor.training.petclinic.domain.Visit#setDate",
@@ -9055,7 +9069,8 @@
     "hits": [],
     "file": "petclinic-backend/src/main/java/victor/training/petclinic/domain/Visit.java",
     "line": 42,
-    "endLine": 44
+    "endLine": 44,
+    "inCritical": true
    },
    {
     "method": "victor.training.petclinic.rest.dto.VisitDto#getDate",
@@ -9066,7 +9081,8 @@
     "hits": [],
     "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/dto/VisitDto.java",
     "line": 44,
-    "endLine": 46
+    "endLine": 46,
+    "inCritical": true
    },
    {
     "method": "victor.training.petclinic.domain.Visit#setDescription",
@@ -9077,7 +9093,8 @@
     "hits": [],
     "file": "petclinic-backend/src/main/java/victor/training/petclinic/domain/Visit.java",
     "line": 58,
-    "endLine": 60
+    "endLine": 60,
+    "inCritical": true
    },
    {
     "method": "victor.training.petclinic.domain.Pet#setId",
@@ -9088,12 +9105,20 @@
     "hits": [],
     "file": "petclinic-backend/src/main/java/victor/training/petclinic/domain/Pet.java",
     "line": 67,
-    "endLine": 69
+    "endLine": 69,
+    "inCritical": true
    }
   ],
   "engine": "javaparser",
   "unresolvedCount": 0,
-  "unresolved": []
+  "unresolved": [],
+  "critical": {
+   "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java",
+   "line": 70,
+   "methods": [
+    "VisitRestController.bookVisit(VisitDto)"
+   ]
+  }
  },
  {
   "kind": "http",
@@ -9117,8 +9142,8 @@
     ],
     "hits": [],
     "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java",
-    "line": 76,
-    "endLine": 82
+    "line": 78,
+    "endLine": 84
    },
    {
     "method": "victor.training.petclinic.domain.Visit#setDate",
@@ -9186,8 +9211,8 @@
     "calls": [],
     "hits": [],
     "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java",
-    "line": 84,
-    "endLine": 89
+    "line": 86,
+    "endLine": 91
    }
   ],
   "engine": "javaparser",

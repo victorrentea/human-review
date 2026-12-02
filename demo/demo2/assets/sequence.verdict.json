@@ -13,11 +13,11 @@
     "       Call Log:",
     "       - Timeout 10000ms exceeded while waiting on the predicate",
     "           at pollMatcher (/Users/victorrentea/workspace/petclinic-visits-paginated-v3/petclinic-test/node_modules/playwright/lib/matchers/expect.js:293:11)",
-    "           at async PlaywrightWorld.<anonymous> (/Users/victorrentea/workspace/petclinic-visits-paginated-v3/petclinic-test/src/visits-sort.feature.glue.ts:47:5)",
+    "           at async PlaywrightWorld.<anonymous> (/Users/victorrentea/workspace/petclinic-visits-paginated-v3/petclinic-test/src/visits-sort.feature.glue.ts:36:5)",
     "   \u2714 After # src/support/world.ts:143",
-    "15 scenarios (2 failed, 13 passed)",
-    "52 steps (2 failed, 50 passed)",
-    "0m27.353s (executing steps: 0m27.165s)",
+    "15 scenarios (3 failed, 12 passed)",
+    "52 steps (3 failed, 49 passed)",
+    "0m37.331s (executing steps: 0m37.136s)",
     "[tracing] \ud83d\udcca Collected 3 sequence diagram(s):",
     "      - petclinic-test/generated/add-visit.spec.ts.add-a-visit-to-an-existing-pet-from-the-owner-detail-page.genseq.puml",
     "      - petclinic-test/generated/owner-search.feature.searching-with-an-empty-last-name-lists-every-owner.genseq.puml",
@@ -25,7 +25,7 @@
     "[tracing] Tests exited with status 1."
    ],
    "skips": [],
-   "seconds": 42.1
+   "seconds": 57.3
   },
   {
    "command": "cd petclinic-backend && mvn -o -Pgenseq test -Dgroups=genseq",
@@ -36,11 +36,11 @@
     "[INFO] ------------------------------------------------------------------------",
     "[INFO] BUILD SUCCESS",
     "[INFO] ------------------------------------------------------------------------",
-    "[INFO] Total time:  19.407 s",
-    "[INFO] Finished at: 2026-11-12T00:44:16+01:00",
+    "[INFO] Total time:  13.898 s",
+    "[INFO] Finished at: 2026-12-02T21:48:02+02:00",
     "[INFO] ------------------------------------------------------------------------",
     "OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended",
-    "[otel.javaagent 2026-11-12 00:43:59:054 +0100] [main] INFO io.opentelemetry.javaagent.tooling.VersionLogger - opentelemetry-javaagent - version: 2.20.1",
+    "[otel.javaagent 2026-12-02 21:47:51:536 +0200] [main] INFO io.opentelemetry.javaagent.tooling.VersionLogger - opentelemetry-javaagent - version: 2.20.1",
     "Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3",
     "OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended",
     "WARNING: A Java agent has been loaded dynamically (/Users/victorrentea/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar)",
@@ -49,7 +49,7 @@
     "WARNING: Dynamic loading of agents will be disallowed by default in a future release"
    ],
    "skips": [],
-   "seconds": 20.8
+   "seconds": 15.2
   },
   {
    "command": "cd petclinic-backend && GENSEQ_SELECT={tests.java} mvn -o -Pgenseq test -Dtest={tests.java} -Dsurefire.failIfNoSpecifiedTests=false",
@@ -60,20 +60,20 @@
     "[INFO] ------------------------------------------------------------------------",
     "[INFO] BUILD SUCCESS",
     "[INFO] ------------------------------------------------------------------------",
-    "[INFO] Total time:  19.977 s",
-    "[INFO] Finished at: 2026-11-12T00:44:37+01:00",
+    "[INFO] Total time:  12.115 s",
+    "[INFO] Finished at: 2026-12-02T21:48:15+02:00",
     "[INFO] ------------------------------------------------------------------------",
     "OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended",
-    "[otel.javaagent 2026-11-12 00:44:19:703 +0100] [main] INFO io.opentelemetry.javaagent.tooling.VersionLogger - opentelemetry-javaagent - version: 2.20.1",
+    "[otel.javaagent 2026-12-02 21:48:05:010 +0200] [main] INFO io.opentelemetry.javaagent.tooling.VersionLogger - opentelemetry-javaagent - version: 2.20.1",
     "Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3",
-    "OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended",
     "WARNING: A Java agent has been loaded dynamically (/Users/victorrentea/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar)",
     "WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning",
     "WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information",
-    "WARNING: Dynamic loading of agents will be disallowed by default in a future release"
+    "WARNING: Dynamic loading of agents will be disallowed by default in a future release",
+    "OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended"
    ],
    "skips": [],
-   "seconds": 21.3
+   "seconds": 13.0
   },
   {
    "command": "cd petclinic-test && GENSEQ_REFRESH=1 npm run trace:diagram",
@@ -97,7 +97,7 @@
     "\ud83d\udcca Generated 6 diagram(s)"
    ],
    "skips": [],
-   "seconds": 6.2
+   "seconds": 4.3
   }
  ],
  "drawn": [
@@ -109,5 +109,5 @@
   "petclinic-test/generated/visits.spec.ts.shows-the-first-page-of-visits-on-initial-load.genseq.puml"
  ],
  "lost": [],
- "at": "2026-11-11T23:45:23+00:00"
+ "at": "2026-12-02T19:48:50+00:00"
 }

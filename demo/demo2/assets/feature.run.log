@@ -1,16 +1,16 @@
-[video] the app cannot say which commit it is; this run started it itself, from 08f6593e35fd67c82bef5b3223bdcfd317f60dc3
+[video] the app cannot say which commit it is; this run started it itself, from a92e2b7894df22d73c744009d1b3985bcdbed486
 [video] feature-script.js: 1/1 changed screens filmed, 6 cues (5 with a box) -> /Users/victorrentea/workspace/petclinic-visits-paginated-v3/.human-review/assets/feature.raw.webm
 [video] viewport 1280x800 @ dpr 1
 [video] narration: 6/6 cues, 23.8s of speech, voice "Samantha"
-[video] cut 67.5s of still footage (14 stretches): 95.9s -> 28.4s
-[annotate] 134 caption states from 134 frames
+[video] cut 62.3s of still footage (14 stretches): 97.2s -> 34.9s
+[annotate] 136 caption states from 136 frames
 [annotate] 6 captions, 5 spotlights, 6 spoken -> /Users/victorrentea/workspace/petclinic-visits-paginated-v3/.human-review/assets/feature.webm
-[video] cut 57.6s of still footage (13 stretches): 95.9s -> 38.3s
+[video] cut 52.4s of still footage (13 stretches): 97.2s -> 44.8s
 [annotate] 148 caption states from 148 frames
 [annotate] 6 captions, 5 spotlights, 6 spoken -> /Users/victorrentea/workspace/petclinic-visits-paginated-v3/.human-review/assets/feature.voice-trump.webm
 [video] 🐘 voice -> /Users/victorrentea/workspace/petclinic-visits-paginated-v3/.human-review/assets/feature.voice-trump.webm
-[video] cut 56.1s of still footage (9 stretches): 95.9s -> 39.8s
+[video] cut 50.9s of still footage (9 stretches): 97.2s -> 46.3s
 [annotate] 149 caption states from 149 frames
 [annotate] 6 captions, 5 spotlights, 6 spoken -> /Users/victorrentea/workspace/petclinic-visits-paginated-v3/.human-review/assets/feature.voice-discovery.webm
 [video] Discovery voice -> /Users/victorrentea/workspace/petclinic-visits-paginated-v3/.human-review/assets/feature.voice-discovery.webm
-[video] 28.320000s, 1.2M
+[video] 34.920000s, 2.3M

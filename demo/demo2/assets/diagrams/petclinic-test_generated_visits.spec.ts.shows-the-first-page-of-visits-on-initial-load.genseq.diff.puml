@@ -12,7 +12,7 @@ participant Backend
 participant DB
 Browser -> Browser: [[src://petclinic-frontend/src/app/visits/visits-page/visits-page.component.ts:33{Click to open the line that sent this request: visits-page.component.ts:33} VisitService.getVisitPage ↗]]
 activate Browser
-Browser -> Backend: [[genseq://1o6i1eh{Click for the request as it was sent} listVisits\nGET /api/visits ⊕]]
+Browser -> Backend: [[genseq://1bqpdcx{Click for the request as it was sent} listVisits\nGET /api/visits ⊕]]
 activate Backend
 Backend -> Backend: [[src://petclinic-backend/src/main/java/victor/training/petclinic/repository/VisitRepository.java:27{Click to open VisitRepository.findGridPage} VisitRepository.findGridPage ↗]]
 activate Backend

@@ -27,13 +27,13 @@
   "tested_against": "Java Domain Model",
   "rerun": {
     "cwd": "/Users/victorrentea/workspace/petclinic-visits-paginated-v3",
-    "command": "/Users/victorrentea/workspace/human-review/skills/human-review/scripts/drawio-diff.py --base ad1fb1d35662f8fd94ed202fc3572f309e185dbd --diagram petclinic-backend/docs/ConceptualModel.drawio.png --concepts petclinic-backend/docs/generated/DomainModel.puml --out-dir .human-review/assets --name conceptual --redraw 'python3 petclinic-backend/docs/scripts/conceptual-model-patch.py' --tested-against 'Java Domain Model'"
+    "command": "/Users/victorrentea/workspace/human-review/skills/human-review/scripts/drawio-diff.py --base 482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14 --diagram petclinic-backend/docs/ConceptualModel.drawio.png --concepts petclinic-backend/docs/generated/DomainModel.puml --out-dir .human-review/assets --name conceptual --redraw 'python3 petclinic-backend/docs/scripts/conceptual-model-patch.py' --tested-against 'Java Domain Model'"
   },
   "redraw": {
     "cwd": "/Users/victorrentea/workspace/petclinic-visits-paginated-v3",
-    "command": "git checkout ad1fb1d35662f8fd94ed202fc3572f309e185dbd -- petclinic-backend/docs/ConceptualModel.drawio.png && python3 petclinic-backend/docs/scripts/conceptual-model-patch.py",
+    "command": "git checkout 482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14 -- petclinic-backend/docs/ConceptualModel.drawio.png && python3 petclinic-backend/docs/scripts/conceptual-model-patch.py",
     "diagram": "petclinic-backend/docs/ConceptualModel.drawio.png",
-    "base": "ad1fb1d35662f8fd94ed202fc3572f309e185dbd"
+    "base": "482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14"
   },
   "revert": {
     "cwd": "/Users/victorrentea/workspace/petclinic-visits-paginated-v3",

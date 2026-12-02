@@ -6,7 +6,7 @@
   "petclinic-backend/docs/c4model.c1+c2.dsl"
  ],
  "image": "structurizr/structurizr",
- "base": "ad1fb1d35662f8fd94ed202fc3572f309e185dbd",
+ "base": "482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14",
  "views": {
   "C2-Containers": "unchanged",
   "C2-BackendOutbound": "unchanged",
