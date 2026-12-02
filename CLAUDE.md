@@ -29,7 +29,7 @@ cd ~/workspace/petclinic-main        # always checked out on main
 # …make the change, commit…
 git push                             # that checkout is on main, a bare push is right
 
-cd ~/workspace/petclinic-pr-visit-has-vet   # or petclinic-pr-owner-grid-paginated (hr-claude-N)
+cd ~/workspace/petclinic-visit-has-vet-v2   # or petclinic-pr-owner-grid-paginated (hr-claude-N)
 git fetch origin && git merge origin/main   # the base moves past the change
 # …move the review's recorded base to `git merge-base HEAD origin/main`, re-run the steps…
 git push origin HEAD:test-pr         # NEVER a bare `git push`: test-pr may track main
@@ -54,7 +54,7 @@ leaves no `tests` run to watch.
 ```sh
 scripts/publish-demo.sh --push \
   demo2=$HOME/workspace/petclinic-visits-paginated-v3/.human-review \
-  demo=$HOME/workspace/petclinic-pr-visit-has-vet/.human-review
+  demo=$HOME/workspace/petclinic-visit-has-vet-v2/.human-review
 ```
 
 Two separate publishes deploy Pages and rebuild the zip twice. Rebuild each page first, in its
