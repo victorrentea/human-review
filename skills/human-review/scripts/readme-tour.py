@@ -333,8 +333,14 @@ UNFOLD_FIRST_JS = """
 """
 
 
-def shoot(demo_root: Path, slug: str, out_dir: Path) -> list[dict]:
-    sr = _shoot_module()
+# Tabs whose picture is taken from the page as `serve-review.py` serves it out of the
+# checkout, not from the snapshot as Pages serves it. Read off disk the page says "Static"
+# and draws none of its live controls; the Tests tab is where those controls *are* the
+# tab — the suites' rerun, Mutagent, the requirements' own reruns (Victor, 2 Dec 2026).
+SERVED_PANELS = ("requirements",)
+
+
+def _playwright():
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
@@ -342,51 +348,84 @@ def shoot(demo_root: Path, slug: str, out_dir: Path) -> list[dict]:
             "readme-tour: playwright is not installed for this interpreter.\n"
             "             publish-demo.sh provisions it; or: pip install playwright && "
             "playwright install chromium")
+    return sync_playwright
 
+
+def shoot(demo_root: Path, slug: str, out_dir: Path) -> list[dict]:
+    sync_playwright = _playwright()
     if out_dir.exists():
         shutil.rmtree(out_dir)
     out_dir.mkdir(parents=True)
 
     server = serve(demo_root)
-    url = f"http://127.0.0.1:{server.server_address[1]}/{slug}/review.html"
-    shots: list[dict] = []
     try:
-        with sync_playwright() as pw:
-            browser = pw.chromium.launch()
-            context = browser.new_context(viewport=VIEWPORT, device_scale_factor=1,
-                                          color_scheme="light", reduced_motion="reduce")
-            page = context.new_page()
-            page.goto(url, wait_until="load")
-            page.add_style_tag(content=sr.FREEZE_CSS)
-            try:
-                page.wait_for_load_state("networkidle", timeout=15000)
-            except Exception:  # noqa: BLE001 — a page that never idles is still shootable
-                pass
-            tabs = page.evaluate(sr.TAB_META_JS)
-            if not tabs:
-                raise SystemExit(f"readme-tour: {url} has no tab strip")
-            for i, tab in enumerate(tabs):
-                panel = tab["panel"] or sr.slugify(tab["title"])
-                selector = f"#{tab['panel']}" if tab["panel"] else None
-                page.evaluate(CLICK_TAB_JS, i)
-                if selector:
-                    page.wait_for_selector(selector, state="visible", timeout=15000)
-                page.evaluate(UNFOLD_FIRST_JS, selector)
-                page.evaluate(sr.EAGER_IMAGES_JS, selector)
-                page.evaluate(sr.NEUTRALIZE_VIDEO_JS, selector)
-                if page.evaluate(VIDEO_READY_JS, selector):
-                    page.wait_for_timeout(SPINNER_FADE_MS)
-                page.evaluate("() => window.scrollTo(0, 0)")
-                sr.wait_settled(page, selector)
-                name = f"{panel}.jpg"
-                page.screenshot(path=str(out_dir / name), type="jpeg", quality=JPEG_QUALITY)
-                size = (out_dir / name).stat().st_size
-                print(f"  {name:<18} {tab['title']}  ({size // 1024} KB)", file=sys.stderr)
-                shots.append({"panel": panel, "title": tab["title"], "file": name})
-            context.close()
-            browser.close()
+        return _shoot_tabs(sync_playwright,
+                           f"http://127.0.0.1:{server.server_address[1]}/{slug}/review.html",
+                           out_dir)
     finally:
         server.shutdown()
+
+
+def shoot_served(source: Path, out_dir: Path, panels=SERVED_PANELS) -> list[dict]:
+    """Retake `panels` from `source` (the checkout's `.human-review/`) as `serve-review.py`
+    serves it. A server already serving it is reused and left running; one started here is
+    stopped again."""
+    sync_playwright = _playwright()
+    sv = HERE / "serve-review.py"
+    spec = importlib.util.spec_from_file_location("serve_review", sv)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    was_running = mod.find_server(source.resolve(), 7654)
+    url = subprocess.run([sys.executable, str(sv), str(source), "--no-open",
+                          "--page", "review.html"],
+                         check=True, capture_output=True, text=True).stdout.strip().splitlines()[-1]
+    try:
+        return _shoot_tabs(sync_playwright, url, out_dir, only=set(panels))
+    finally:
+        if not was_running:
+            subprocess.run([sys.executable, str(sv), str(source), "--stop"],
+                           capture_output=True)
+
+
+def _shoot_tabs(sync_playwright, url: str, out_dir: Path, only: set | None = None) -> list[dict]:
+    sr = _shoot_module()
+    shots: list[dict] = []
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        context = browser.new_context(viewport=VIEWPORT, device_scale_factor=1,
+                                      color_scheme="light", reduced_motion="reduce")
+        page = context.new_page()
+        page.goto(url, wait_until="load")
+        page.add_style_tag(content=sr.FREEZE_CSS)
+        try:
+            page.wait_for_load_state("networkidle", timeout=15000)
+        except Exception:  # noqa: BLE001 — a page that never idles is still shootable
+            pass
+        tabs = page.evaluate(sr.TAB_META_JS)
+        if not tabs:
+            raise SystemExit(f"readme-tour: {url} has no tab strip")
+        for i, tab in enumerate(tabs):
+            panel = tab["panel"] or sr.slugify(tab["title"])
+            if only is not None and panel not in only:
+                continue
+            selector = f"#{tab['panel']}" if tab["panel"] else None
+            page.evaluate(CLICK_TAB_JS, i)
+            if selector:
+                page.wait_for_selector(selector, state="visible", timeout=15000)
+            page.evaluate(UNFOLD_FIRST_JS, selector)
+            page.evaluate(sr.EAGER_IMAGES_JS, selector)
+            page.evaluate(sr.NEUTRALIZE_VIDEO_JS, selector)
+            if page.evaluate(VIDEO_READY_JS, selector):
+                page.wait_for_timeout(SPINNER_FADE_MS)
+            page.evaluate("() => window.scrollTo(0, 0)")
+            sr.wait_settled(page, selector)
+            name = f"{panel}.jpg"
+            page.screenshot(path=str(out_dir / name), type="jpeg", quality=JPEG_QUALITY)
+            size = (out_dir / name).stat().st_size
+            print(f"  {name:<18} {tab['title']}  ({size // 1024} KB)", file=sys.stderr)
+            shots.append({"panel": panel, "title": tab["title"], "file": name})
+        context.close()
+        browser.close()
     return shots
 
 
@@ -408,6 +447,10 @@ def main(argv: list[str] | None = None) -> int:
                         help="make this snapshot the featured one, then refresh everything")
     parser.add_argument("--no-shoot", action="store_true",
                         help="keep the existing pictures, only rewrite the text around them")
+    parser.add_argument("--served-from", default="", metavar="DIR",
+                        help="the checkout's .human-review/ this snapshot was copied from: "
+                             f"the {', '.join(SERVED_PANELS)} tab is retaken from it as "
+                             "serve-review.py serves it (with --no-shoot, only that tab)")
     args = parser.parse_args(argv)
 
     repo = Path(args.repo).expanduser().resolve()
@@ -443,6 +486,16 @@ def main(argv: list[str] | None = None) -> int:
     else:
         print(f"readme-tour: shooting demo/{featured}/review.html, tab by tab", file=sys.stderr)
         shots = shoot(repo / "demo", featured, tour_dir)
+    if args.served_from:
+        source = Path(args.served_from).expanduser()
+        if not (source / "review.html").is_file():
+            raise SystemExit(f"readme-tour: --served-from {source} has no review.html")
+        print(f"readme-tour: retaking {', '.join(SERVED_PANELS)} from {source}, served",
+              file=sys.stderr)
+        tour_dir.mkdir(parents=True, exist_ok=True)
+        served = {s["panel"]: s for s in shoot_served(source, tour_dir)}
+        shots = [served.get(s["panel"], s) for s in shots]
+    if not args.no_shoot or args.served_from:
         manifest_path.write_text(json.dumps({"slug": featured, "title": title, "shots": shots},
                                             indent=2) + "\n", encoding="utf-8")
 

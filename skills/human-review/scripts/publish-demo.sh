@@ -336,7 +336,8 @@ fi
 # ------------------------------------------------------------------- the README tour
 # The README's pictures are of the featured snapshot, and a picture of last month's page is
 # worse than none: it is the first thing a visitor sees, and it is wrong. So publishing the
-# featured snapshot retakes them — one viewport per tab, served the way Pages serves it — and
+# featured snapshot retakes them — one viewport per tab, served the way Pages serves it, but
+# the Tests tab out of the source checkout as serve-review.py serves it, live controls drawn — and
 # rewrites every place that shows them: the README (hero + tour table), each tab's page under
 # docs/tabs/, and the featured block at the top of the landing page. Any other slug is a
 # no-op there, said in one line. A failure stops the publish: a README left stale is exactly
@@ -348,9 +349,9 @@ if [ -n "$tour" ] && { [ -n "$card" ] || [ -n "$feature" ]; }; then
   if [ -n "$feature" ] || [ "$featured" = "$slug" ]; then
     py="$("$here/playwright-python.sh")"
     if [ -n "$feature" ]; then
-      "$py" "$here/readme-tour.py" --repo "$repo" --feature "$slug"
+      "$py" "$here/readme-tour.py" --repo "$repo" --feature "$slug" --served-from "$src"
     else
-      "$py" "$here/readme-tour.py" --repo "$repo" --slug "$slug"
+      "$py" "$here/readme-tour.py" --repo "$repo" --slug "$slug" --served-from "$src"
     fi
     toured=1
   else
