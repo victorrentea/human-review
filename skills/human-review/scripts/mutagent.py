@@ -79,6 +79,9 @@ RESULTS = "results.json"
 #: mutants is a different amount of work from the matrix, and one average over both would
 #: be the right price for neither.
 RUNS_LEDGER = ".mutagent-runs.json"
+#: The model `generate` asks, unless `--model` says otherwise. Read by the review server
+#: too, which names it on the 🧬 button before the first run has written the ledger.
+MODEL = os.environ.get("HUMAN_REVIEW_MUTAGENT_MODEL") or "sonnet"
 LOOKS_LIKE_A_REVIEW = "content.json"
 CONFIG = "human-review.json"
 
@@ -950,7 +953,7 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     g = sub.add_parser("generate", help="ask a model for targeted mutants (costs money)")
     g.add_argument("--dir", default=".human-review")
-    g.add_argument("--model", default=os.environ.get("HUMAN_REVIEW_MUTAGENT_MODEL") or "sonnet")
+    g.add_argument("--model", default=MODEL)
     g.add_argument("--max", type=int, default=DEFAULT_MAX)
     g.add_argument("--config", help="a runner config instead of steps.mutagent")
     g.add_argument("--dry-run", action="store_true", help="print the command, spend nothing")

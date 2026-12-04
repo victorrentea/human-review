@@ -25,5 +25,5 @@ def declare_city_run_tests(root, out_dir, skill_dir) -> dict | None:
     return declare_run_tests_rerun(
         root, out_dir, skill_dir, tab=CITY_TAB, then=(CITY_TAB,),
         label="Re-run the tests, then rebuild the Code City with their coverage",
-        tip="Re-run the tests, then rebuild the city with their coverage. Free, takes "
-            "minutes, needs the app running.")
+        tip="Reruns the tests, then redraws the city with their coverage "
+            "(scripted, free; takes minutes, needs the app running)")

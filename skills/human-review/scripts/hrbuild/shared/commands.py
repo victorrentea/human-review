@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 import shlex
 
-from .actions import ACTIONS, declare_action
+from .actions import ACTIONS, MODEL_TIP, cost_html, declare_action, free_tip
 from .forge import project_of
 
 #: The one glyph a command wears — whichever of the two is true of *this* copy of the
@@ -73,6 +73,28 @@ def rerun_face(mark: str) -> str:
     emoji, which holds still inside it."""
     return f'<span class="rr-ico">{_RERUN_RING}<span class="rr-mark">{mark}</span></span>'
 
+#: A tab's ⚙️, where the tab has no sentence of its own (`actions.TAB_TIPS`), and the
+#: masthead's, and a diagram card's: what a click does, then that a script does it and it
+#: is free. A paid press says only what it does, and wears its cost beside it.
+TAB_RERUN_TIP = free_tip("Regenerates this tab")
+MASTHEAD_RERUN_TIP = free_tip("Regenerates the report without rerunning the tests")
+CARD_RERUN_TIP = free_tip("Redraws this diagram")
+
+
+def paid_tip_attrs(tip: str, kind: str) -> str:
+    """What every priced paid press wears: its sentence — what a click does, and nothing
+    about money or models — as both the bubble and the spoken label, and `data-price`, the
+    ledger its figure and its dialog quote (`serve-review.PRICED_RUNS`)."""
+    said = html.escape(tip, quote=True)
+    return (f'aria-label="{said}" data-price="{html.escape(kind, quote=True)}" '
+            f'data-tip="{said}"')
+
+
+def rerun_ai_chip() -> str:
+    """The masthead's 🤖 and, beside it, what its last run cost (`actions.cost_html`)."""
+    return RERUN_AI_CHIP + cost_html("model", RERUN_MARK_AI)
+
+
 # The masthead's Rerun — which is also the served badge, because they are one fact.
 #
 # Not to be confused with `rerun_html` further down, which is the offer under a *diagram*
@@ -97,11 +119,10 @@ def rerun_face(mark: str) -> str:
 RERUN_CHIP = ('<button type="button" class="chip chip-rerun chip-served" id="hr-rerun" '
               'hidden aria-disabled="true" data-rerun="__rerun__" '
               'aria-label="Regenerate this report" '
-              # The same words as every tab's ⚙️ (`TAB_RERUN_TIP`): one glyph, one wording
-              # (UX review, 7 Oct 2026). It used to be its own sentence — "Rebuild the page.
-              # Free. Not the findings, not the film." — which made the reader wonder whether
-              # the masthead ⚙️ and a tab's ⚙️ were two different presses.
-              'data-tip="Regenerate (scripted, free)">'
+              # A tab's ⚙️ sentence (`TAB_RERUN_TIP`) with this one's own object: what a
+              # click does first, then the free slot (Victor, 4 Dec 2026). `--steps static`
+              # runs no suite, which is the one thing a reader would otherwise assume.
+              f'data-tip="{MASTHEAD_RERUN_TIP}">'
               f'{rerun_face(RERUN_MARK_SCRIPT)}</button>')
 
 # The same button with the model's half in front of it, and the only control on this page
@@ -122,15 +143,7 @@ RERUN_CHIP = ('<button type="button" class="chip chip-rerun chip-served" id="hr-
 RERUN_AI_CHIP = ('<button type="button" class="chip chip-rerun chip-rerun-ai" '
                  'id="hr-rerun-ai" hidden aria-disabled="true" '
                  'data-rerun="__rerun_ai__" '
-                 'aria-label="Rerun with AI \u2014 costs about $5" '
-                 # `{price}` is filled by RERUN_JS out of the probe, which derives it
-                 # from what this page's own paid runs have really cost. The rendered
-                 # `data-tip` carries the range as its fallback, because the markup is
-                 # built once and read by a static copy too, where nothing fills anything.
-                 'data-tip-fmt="costs money: {price} on Sonnet. AI redoes the '
-                 'requirements↔tests map." '
-                 'data-tip="costs money: ~$5\u2013$10 on Sonnet. AI redoes the '
-                 'requirements↔tests map.">'
+                 + paid_tip_attrs(MODEL_TIP, "model") + '>'
                  # One mark: the model. It used to be the free one's arrow plus this,
                  # and before that a `+` and a banknote too; each refresh mode now has one
                  # mark of its own (↺ regenerate, ↺⏳ re-run tests, 🤖 re-evaluate). The `+` and the flying banknote that used to sit
@@ -160,9 +173,6 @@ def rerun_tests_chip(info: dict | None) -> str:
             f'data-rerun="{html.escape(info["id"], quote=True)}" data-steps="{steps}" '
             'aria-label="Re-run the tests and every other slow step, then regenerate" '
             f'data-tip="{html.escape(info["tip"], quote=True)}">{RUN_TESTS_FACE}</button>')
-
-
-TAB_RERUN_TIP = "Regenerate (scripted, free)"
 
 
 def tab_rerun_html(tab_id: str, label: str, info: dict | None) -> str:
@@ -203,19 +213,16 @@ def tab_rerun_html(tab_id: str, label: str, info: dict | None) -> str:
         confirm = html.escape(info.get("aiConfirm") or info.get("aiTip") or "", quote=True)
         out += ('<button type="button" class="chip chip-rerun chip-rerun-ai tabrerun" hidden '
                 f'aria-disabled="true" data-rerun="__rerun_ai__" data-tab="{tid}" '
-                f'data-steps="{steps}" aria-label="Rerun the {name} tab with AI \u2014 costs money" '
-                f'data-confirm="{confirm}" '
+                f'data-steps="{steps}" data-confirm="{confirm}" '
                 # The probe quotes each paid program out of its own ledger: the matrix's
-                # (the Tests tab) and the film script's (the Demo tab). `data-price` names
-                # which — absent means the matrix's, as it always did. The re-review is
-                # priced in its sentence, so it wears no figure.
-                + (f'data-tip-fmt="costs money: {{price}} on Sonnet. {tip}" '
-                   if info.get("priced") else "")
-                + (f'data-price="{html.escape(info["price"], quote=True)}" '
-                   if info.get("priced") and info.get("price") not in (None, "model")
-                   else "") +
-                f'data-tip="costs money. {tip}">'
-                f'{rerun_face(RERUN_MARK_AI)}</button>')
+                # (the Tests tab), the film script's (the Demo tab), the re-review's.
+                # `data-price` names which — absent means the matrix's, as it always did.
+                + (paid_tip_attrs(info.get("aiTip") or "", info.get("price") or "model")
+                   if info.get("priced") else
+                   f'aria-label="{tip}" data-tip="{tip}"') + '>'
+                f'{rerun_face(RERUN_MARK_AI)}</button>'
+                + (cost_html(info.get("price") or "model", RERUN_MARK_AI)
+                   if info.get("priced") else ""))
     # And whatever a tab draws after its paid one: the Tests tab's 🧬 Mutagent pair
     # (`tabs/tests.py:mutagent_buttons`), a different verb from re-deriving the tab.
     out += info.get("after") or ""
@@ -309,8 +316,12 @@ RERUN_AI_CONFIRM = (
     # about to spend needs to know that pressing may not even start anything of theirs.
     # Filled and raised by RERUN_JS off `/__run_status__`; absent from every static copy.
     '<p class="hrconfirm-busy" hidden></p>'
-    '<p class="hrconfirm-b">AI redoes the requirements↔tests map — '
-    '<b class="hrconfirm-price">about $5–$10 on Sonnet</b>. The current map is replaced.</p>'
+    # The masthead 🤖's own sentence (`MODEL_TIP`), with the model and the money in the
+    # bold: `rerun.js` writes "with Sonnet 5.5, about $0.19" there out of the probe.
+    '<p class="hrconfirm-b">Redoes the requirements↔tests mapping '
+    # The range is `serve-review.PRICE_UNKNOWN`: what a server that quotes nothing leaves.
+    '<b class="hrconfirm-price">with AI, about $5–$10</b>. '
+    'The current one is replaced. Runs no tests.</p>'
     # The last real invoice, where the decision is made. An average is what a reader
     # budgets with; the figure that makes them believe it is what the last press actually
     # cost, and a tooltip they may never open is the wrong place for it.

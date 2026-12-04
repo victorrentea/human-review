@@ -42,6 +42,19 @@ button.chip-rerun.running .rr-ring { animation:hrspin .9s linear infinite; }
    mark here already uses. A solid edge like its neighbours: it used to be dashed, and
    Victor read the dash as noise — the amber alone is what sets it apart. */
 button.chip-rerun-ai { border-color:var(--drift); color:var(--drift); }
+/* What a paid press last cost, printed right after it (`actions.cost_html`): always
+   visible, so nobody has to hover a button to learn its price (Victor, 4 Dec 2026). The
+   paid ring's own amber, small, pulled against the ring so the pair reads as one control;
+   its bubble names the model. An estimate (no run yet) is lighter, and on a copy nobody
+   serves — where the button stays hidden — it is not shown, while a real last cost stays
+   and wears the button's mark in front. */
+.rr-cost { font-size:.68rem; font-weight:600; line-height:1; color:var(--drift); cursor:default;
+           white-space:nowrap; font-variant-numeric:tabular-nums; margin-left:-.2rem;
+           font-family:inherit; }
+.rr-cost.rr-est { font-weight:400; opacity:.8; }
+button.chip-rerun[hidden] + .rr-cost { margin-left:0; }
+button.chip-rerun[hidden] + .rr-cost::before { content:attr(data-mark) "\00a0"; }
+button.chip-rerun[hidden] + .rr-cost.rr-est { display:none; }
 /* The same presses, narrowed to one tab, at the end of that tab's own title
    (`place_tab_reruns`). They used to be drawn into the selected pill on the strip, and a
    name followed by three rings read as part of the name (Victor, 7 Oct 2026); the strip
@@ -61,7 +74,7 @@ button.chip-rerun-ai { border-color:var(--drift); color:var(--drift); }
 .tabre { display:inline-flex; gap:.35rem; align-items:center; vertical-align:middle;
          margin-left:.55rem; position:relative; top:-.11em; line-height:1;
          font-weight:400; font-size:1rem; color:inherit; }
-.tabre:not(:has(> .tabrerun:not([hidden]))) { display:none; }
+.tabre:not(:has(> .tabrerun:not([hidden]), > .rr-cost:not(.rr-est))) { display:none; }
 .tabre > button.chip-rerun { --rr-size:18px; width:18px; height:18px; padding:0; border:0;
          background:none; flex:none; }
 .tabre > button.chip-rerun[hidden] { display:none; }

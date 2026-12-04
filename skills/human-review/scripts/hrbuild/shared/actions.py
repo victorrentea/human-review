@@ -148,6 +148,8 @@ def declare_rerun_actions(root: Path, out_dir: Path, skill_dir: Path) -> None:
     """
     refresh = skill_dir / "refresh-report.py"
     model = skill_dir / "rerun-model.py"
+    # Here because this is the first thing a build declares, before any button is drawn.
+    load_prices(root, out_dir, skill_dir)
     if not refresh.is_file():
         return
     try:
@@ -168,7 +170,8 @@ def declare_rerun_actions(root: Path, out_dir: Path, skill_dir: Path) -> None:
             f"cd {here} && {py} {shlex.quote(str(model))} --dir {at}"
             f" && {py} {shlex.quote(str(refresh))}"
             f" --dir {at} --steps static --allow-model --no-serve",
-            reload=True, label="Rewrite the matrix with a model, then rebuild this page")
+            reload=True,
+            label="Redo the requirements↔tests mapping with AI, then rebuild this page")
 
 
 #: The masthead's ↺⏳, and the Tests tab's (as `__rerun_tests__:requirements`): run what
@@ -217,11 +220,10 @@ def declare_rerun_tests_action(root: Path, out_dir: Path, skill_dir: Path) -> di
                    label="Re-run the tests and every other slow step, then rebuild this page")
     # The suites first: they are what the button is for and what the wait is mostly made of.
     slow = sorted(slow, key=lambda sw: sw[0] != "traces")
-    named = ", ".join(f"{s} ({what})" if what else s for s, what in slow)
-    tip = ("Re-run the tests and every other long-running step — " + named
-           + " — with nothing reused from the last run, then regenerate the report. "
-           "Free, but it takes long (minutes, the test suites most of all), and the suites "
-           "need the application stack up.")
+    # What a click does first, then the free slot (`free_tip`). The steps it names are in
+    # the run bar while it runs (`steps`), not in the bubble: Victor asked for one line.
+    tip = free_tip("Reruns the tests and every other slow step, then regenerates the report",
+                   slow=True, needs_app=True)
     try:
         order = [row[0] for row in
                  _load(skill_dir / "run-steps.py", "hr_run_steps_table_slow").STEPS]
@@ -278,27 +280,102 @@ def tab_steps(skill_dir: Path) -> dict[str, list[str]]:
 #: other press on this page — commits and pushes, because a review commit on the branch is
 #: the only thing that clears the aftermath band. The price is in the sentence, since the
 #: probe's figure is the matrix's and says nothing about this run.
-#: Each entry is `(kind, tooltip, confirmation)`. The tooltip is read in passing and says
-#: only the verb (and, where the probe cannot quote one, the price); the confirmation is
-#: read at the moment of spending, and carries what the press will do to the branch.
+#: Each entry is `(kind, tooltip, confirmation)`. The tooltip is read in passing; the
+#: confirmation is read at the moment of spending, and carries what the press will do to
+#: the branch.
+#:
+#: A paid bubble says only what a click does (Victor, 4 Dec 2026): no cost and no model.
+#: The cost is printed beside the button, always visible (`cost_html`), and the model is
+#: that figure's own bubble — both out of the program's ledger, never typed here.
+MODEL_TIP = "Redoes the requirements↔tests mapping with AI. Runs no tests."
 TAB_AI = {
-    "requirements": ("model", "AI redoes the requirements↔tests map.",
-                     "AI redoes the requirements↔tests map. The current map is replaced."),
-    "review": ("review", "About $15–$40 on Opus. New AI review of the whole PR; commits "
-                         "and pushes its fixes.",
-               "About $15–$40 on Opus. A new /code-review high pass over the whole PR "
+    # `rerun-model.py` and a rebuild: the pairing is re-judged, no test is run.
+    "requirements": ("model", MODEL_TIP,
+                     "Redoes the requirements↔tests mapping; the current one is replaced. "
+                     "Runs no tests."),
+    "review": ("review", "Re-reviews the whole PR with AI; commits and pushes its fixes.",
+               "A new /code-review high pass over the whole PR "
                "applies the fixes it accepts as [auto-fix] commits, rewrites "
                "review-points.md and pushes — which clears the red band. It refuses while "
                "anything is staged; the old record goes to .human-review/.model-prev/."),
     # The Demo tab's: the film's script is the second model-written artifact, owned like
     # the matrix — `rerun-film.py` rewrites it, then the tab's own refresh (`--steps video`)
     # records the film from it.
-    "behaviour": ("film", "AI rewrites the film script, then re-records it (minutes, needs "
-                          "the app).",
-                  "AI rewrites the film script (.human-review/feature-script.js) from the "
+    "behaviour": ("film", "Rewrites the film script with AI, then re-records the film "
+                          "(takes minutes).",
+                  "Rewrites the film script (.human-review/feature-script.js) from the "
                   "diff, then re-records the film — minutes, needs the app. The old script "
                   "goes to .human-review/.model-prev/."),
 }
+
+#: What each paid press last cost on this page, `{kind: serve-review.price_estimate(…)}`,
+#: read at build time (`load_prices`) so a copy nobody serves prints it too. The served
+#: page's probe answers the same function and refreshes the figure (`rerun.js`).
+PRICES: dict[str, dict] = {}
+
+
+def load_prices(root: Path, out_dir: Path, skill_dir: Path) -> dict[str, dict]:
+    """Fill `PRICES` from the review directory's ledgers, through the server's own
+    `price_estimate` and `rerun_model` — one reading of a ledger, not two. Empty when the
+    server is not beside us: the page then prints no figure, never an invented one."""
+    PRICES.clear()
+    try:
+        srv = _load(skill_dir / "serve-review.py", "hr_serve_review_prices")
+        for kind, how in srv.PRICED_RUNS.items():
+            PRICES[kind] = srv.price_estimate(out_dir, *how,
+                                              will=srv.rerun_model(kind, root))
+    except Exception:              # noqa: BLE001 - no server beside us, no figures
+        PRICES.clear()
+    return PRICES
+
+
+def cost_text(price: dict | None) -> tuple[str, str, bool]:
+    """`(figure, bubble, is an estimate)` for one paid press — the words `rerun.js` writes
+    too (`costOf`), so a served page and a static copy read the same. The figure is the
+    LAST run's real cost; with no run in the ledger it is the estimate, said as one. The
+    bubble names the model: the last run's own name and version, off the ledger."""
+    if not price or not price.get("text"):
+        return "", "", False
+    will = str(price.get("model") or "")
+    last = price.get("last")
+    if not last:
+        return (str(price["text"]),
+                "Estimate: not run on this page yet" + (f". Runs on {will}" if will else ""),
+                True)
+    figure = "under $0.01" if last < 0.01 else f"${last:.2f}"
+    ran = str(price.get("lastModel") or will)
+    tip = f"Last run on {ran}" if ran else "Last run"
+    if price.get("lastModel") and will:
+        tip += f". The next one runs on {will}"
+    return figure, tip, False
+
+
+def cost_html(kind: str, mark: str = "") -> str:
+    """The figure beside a paid press: `$0.19`, with the model in its own bubble.
+
+    A sibling of the button and not a part of it, because the button is `hidden` on a copy
+    nobody serves and the last run's cost is a fact about the page either way: there the
+    figure wears the button's mark in front (`data-mark`, drawn by `commands.css`), and an
+    estimate — a price for a press that is not offered — is not shown at all. Empty when
+    the build read no ledgers (`PRICES`): `rerun.js` then has nothing to fill, and adds
+    nothing."""
+    import html as _html
+    figure, tip, est = cost_text(PRICES.get(kind))
+    if not figure:
+        return ""
+    return (f'<span class="rr-cost{" rr-est" if est else ""}" '
+            f'data-price="{_html.escape(kind, quote=True)}" '
+            f'data-mark="{_html.escape(mark, quote=True)}" '
+            f'data-tip="{_html.escape(tip, quote=True)}">{_html.escape(figure)}</span>')
+
+
+def free_tip(action: str, *, slow: bool = False, needs_app: bool = False) -> str:
+    """A free press's bubble: what a click does, then — in the slot a paid one gives the
+    model and the cost — that a script does it and it costs nothing."""
+    slot = "scripted, free"
+    if slow:
+        slot += "; takes minutes" + (", needs the app running" if needs_app else "")
+    return f"{action} ({slot})"
 
 #: Which program a paid press runs in front of the tab's refresh, and whether the refresh
 #: then needs `--allow-model`. The matrix's does (it is what the Tests tab's build reads
@@ -308,16 +385,27 @@ AI_STEPS = {"model": ("rerun-model.py", True), "review": ("rerun-review.py", Fal
             "film": ("rerun-film.py", False)}
 
 #: The paid presses whose price the probe can quote, each out of its own program's ledger
-#: (`serve-review.price_estimate`). The re-review is not one: its price is in its sentence.
-PRICED = ("model", "film", "mutagent")
+#: (`serve-review.price_estimate`): every one of them, the re-review included
+#: (`.review-runs.json`).
+PRICED = ("model", "film", "mutagent", "review")
 
 
 #: What a tab's free ↺ does, where "re-derive the tab" would promise more than it does.
 #: The Review tab's producers read git — the review commit and what landed after it — and
 #: nothing else: the findings and the assumptions are a model's, and only a new review pass
 #: moves them. Said on the button, so a reader does not press it hoping for a new review.
+#:
+#: And where the tab's only producer is a slow one (`tab_steps`): Sequence runs the traced
+#: suites, Demo records the film, UX boots both sides' stacks. "Regenerates this tab" would
+#: be true and would hide the minutes.
 TAB_TIPS = {
-    "review": "Free. Refreshes the commit list; findings unchanged.",
+    "review": free_tip("Refreshes the commit list; findings unchanged"),
+    "requirements": free_tip("Re-reads which tests this PR changed, without running them"),
+    "sequence": free_tip("Reruns the traced tests and redraws the sequence diagrams",
+                         slow=True),
+    "behaviour": free_tip("Re-records the film from its current script", slow=True),
+    "dsaudit": free_tip("Re-audits the screens against the design system", slow=True),
+    "city": free_tip("Redraws the city from the coverage already measured"),
 }
 
 
@@ -365,9 +453,10 @@ def declare_tab_reruns(root: Path, out_dir: Path, skill_dir: Path,
                            reload=True,
                            label=("Re-review the whole PR, commit and push the record, then "
                                   "rebuild this page") if how[0] == "review"
-                           else ("Rewrite the film's script with a model, then film it "
+                           else ("Rewrite the film's script with AI, then film it "
                                  "again") if how[0] == "film"
-                           else f"Re-derive the {tab} tab with a model")
+                           else ("Redo the requirements↔tests mapping with AI, then "
+                                 f"rebuild the {tab} tab"))
             info.update(ai=True, aiTip=how[1], aiConfirm=how[2], priced=how[0] in PRICED,
                         price=how[0])
         out[tab] = info

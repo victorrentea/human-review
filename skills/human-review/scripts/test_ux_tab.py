@@ -206,7 +206,8 @@ def test_the_ux_tab_has_its_own_free_rerun_and_its_gear_follows_the_title_words(
     assert build.ACTIONS["__rerun__:dsaudit"]["command"].endswith(
         "--steps dsaudit --no-serve")
     presses = build.tab_rerun_html("dsaudit", "UX", got["dsaudit"])
-    assert 'data-tip="Regenerate (scripted, free)"' in presses
+    assert ('data-tip="Re-audits the screens against the design system '
+            '(scripted, free; takes minutes)"') in presses
     body = ('<div class="dsa-run"><h2 class="tabtitle">UX design system<!--tabre-->'
             '<span class="dsa-browsers dsa-global">B</span></h2></div>')
     out = build.place_tab_reruns("dsaudit", "UX", body, presses)

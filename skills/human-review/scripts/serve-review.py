@@ -192,12 +192,66 @@ FILM_PRICE_UNKNOWN = "~$1\u2013$3"
 PRICED_RUNS = {"model": (MODEL_RUNS_FILE, PRICE_UNKNOWN),
                "film": (FILM_RUNS_FILE, FILM_PRICE_UNKNOWN),
                # One no-tools call over the claims and the changed files: cents, not dollars.
-               "mutagent": (".mutagent-runs.json", "~$0.10–$0.50")}
+               "mutagent": (".mutagent-runs.json", "~$0.10–$0.50"),
+               # The re-review (`rerun-review.py`), a whole /code-review pass.
+               "review": (".review-runs.json", "~$15–$40")}
+
+
+def _program(name: str):
+    """One of the paid programs beside this file, loaded once, to ask it which model it
+    runs on. None when it is not there or will not load: the button then names no model."""
+    if name not in _PROGRAMS:
+        try:
+            import importlib.util
+            spec = importlib.util.spec_from_file_location(
+                "hr_serve_" + re.sub(r"\W", "_", name), Path(__file__).resolve().parent / name)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            _PROGRAMS[name] = mod
+        except Exception:              # noqa: BLE001 - no program, no model named
+            _PROGRAMS[name] = None
+    return _PROGRAMS[name]
+
+
+_PROGRAMS: dict = {}
+
+
+def rerun_model(kind: str, repo_root=None) -> str:
+    """The model alias a press of that paid button WILL run on (`sonnet`, `opus`), asked of
+    the program that makes the choice — its own setting, environment and, for the pairing,
+    the repository's `human-review.json` — never a name typed here or into the markup.
+    The presses are spawned by this process, so its environment is theirs. `""` when the
+    program cannot say."""
+    try:
+        if kind == "model":
+            root = Path(repo_root) if repo_root else Path.cwd()
+            return str(_program("rerun-model.py").mapping_model(
+                config=root / "human-review.json"))
+        if kind == "film":
+            return str(_program("rerun-model.py").MODEL)
+        if kind == "mutagent":
+            return str(_program("mutagent.py").MODEL)
+        if kind == "review":
+            return str(_program("rerun-review.py").MODEL)
+    except Exception:                  # noqa: BLE001
+        pass
+    return ""
+
+
+def _alias_name(alias: str) -> str:
+    alias = str(alias or "").strip()
+    return alias[:1].upper() + alias[1:]
 
 
 def price_estimate(served_root, ledger: str = MODEL_RUNS_FILE,
-                   unknown: str = PRICE_UNKNOWN) -> dict:
+                   unknown: str = PRICE_UNKNOWN, *, will: str = "") -> dict:
     """`{"text", "last", "n"}` — what to tell a reader before they spend.
+
+    `will` is the alias the next press runs on (`rerun_model`). With it the answer's
+    `model` is the model of the NEXT run: the last run's own name and version when that
+    run was on the same alias (`Sonnet 5.5`), else the alias (`Haiku`) with the last run's
+    in `lastModel`, so the button can say "with Haiku (last run: $0.19 on Sonnet 5.5)".
+    With no run yet it is the alias alone: the estimate still names what it would run on.
 
     Derived from what this page's own paid runs cost, not from a constant somebody typed
     once. The average of the last few, because the spread is real: the same branch costs
@@ -233,13 +287,22 @@ def price_estimate(served_root, ledger: str = MODEL_RUNS_FILE,
         runs = [r for r in runs if str(r.get("model") or "") == model]
     costs = [float(r["cost"]) for r in runs]
     if not costs:
-        return {"text": unknown, "last": None, "n": 0}
+        out = {"text": unknown, "last": None, "n": 0}
+        if will:
+            out["model"] = _alias_name(will)
+        return out
     recent = costs[-PRICE_SAMPLE:]
     out = {"text": f"~${sum(recent) / len(recent):.2f}", "last": round(costs[-1], 2),
            "n": len(recent)}
     name = _model_name(runs[-1])
     if name:
         out["model"] = name
+    if will and model and will.strip().lower() != model.strip().lower():
+        out["model"] = _alias_name(will)
+        if name:
+            out["lastModel"] = name
+    elif will and not name:
+        out["model"] = _alias_name(will)
     return out
 
 
@@ -3471,11 +3534,13 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                              # written into the markup, because the markup is built once
                              # and the price is a fact that moves every time somebody
                              # presses the button.
-                             "price": price_estimate(Handler.root),
+                             "price": price_estimate(Handler.root,
+                                                     will=rerun_model("model", ROOT)),
                              # And every priced paid press's own, by the kind the
                              # button names in `data-price` — the Demo tab's film script
                              # is not the matrix and must not quote the matrix's figure.
-                             "prices": {kind: price_estimate(Handler.root, *how)
+                             "prices": {kind: price_estimate(Handler.root, *how,
+                                                             will=rerun_model(kind, ROOT))
                                         for kind, how in PRICED_RUNS.items()},
                              "actions": {name: {"params": e.get("params") or {},
                                                 "reload": bool(e.get("reload")),

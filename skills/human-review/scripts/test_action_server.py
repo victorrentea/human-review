@@ -1095,10 +1095,12 @@ def test_a_page_that_is_not_served_has_no_rerun_button():
 def test_the_masthead_gear_and_a_tab_gear_say_the_same_thing():
     """UX review, 7 Oct 2026: the masthead ⚙️ read "Rebuild the page. Free. Not the
     findings, not the film." and every tab's ⚙️ "Regenerate (scripted, free)" — one glyph,
-    two sentences, and the reader left wondering whether they were two presses. The
-    shorter one won: it says what the press does and that it is free."""
+    two sentences, and the reader left wondering whether they were two presses. One
+    sentence now, differing only in its object (4 Dec 2026): what the press does, then
+    that a script does it and it is free."""
     tip = re.search(r'data-tip="([^"]*)"', build.RERUN_CHIP).group(1)
-    assert tip == build.TAB_RERUN_TIP == "Regenerate (scripted, free)"
+    assert tip == "Regenerates the report without rerunning the tests (scripted, free)"
+    assert build.TAB_RERUN_TIP == "Regenerates this tab (scripted, free)"
 
 
 def test_the_served_badge_replaces_static_and_the_rerun_chip_keeps_a_brief_hover():
@@ -1683,10 +1685,18 @@ def test_a_form_post_cannot_spend_money(server, tmp_path):
 
 
 def test_the_paid_button_says_the_price_before_it_is_pressed(tmp_path):
-    """The price is in the hover, in those words, because "costs money" is the part a
-    reader cannot see and the part they are right to worry about."""
+    """The price is beside the button, always visible, out of the ledger
+    (`test_rerun_tips.py`); the hover says only what a click does (Victor, 4 Dec 2026).
+    With no run in the ledger the figure is the estimate."""
     tip = re.search(r'data-tip="([^"]*)"', build.RERUN_AI_CHIP).group(1)
-    assert "costs money" in tip and "$5" in tip and "Sonnet" in tip
+    assert tip == "Redoes the requirements↔tests mapping with AI. Runs no tests."
+    from hrbuild.shared import actions, commands
+    actions.load_prices(tmp_path, tmp_path, HERE)
+    try:
+        assert '<span class="rr-cost rr-est" data-price="model"' in commands.rerun_ai_chip()
+        assert "~$5–$10</span>" in commands.rerun_ai_chip()
+    finally:
+        actions.PRICES.clear()
     assert 'id="hr-rerun-ai" hidden' in build.RERUN_AI_CHIP
     # The free one's arrow and the model it adds, and nothing else: the `+` and the flying
     # banknote made a four-glyph rebus nobody could read at chip size. The money is in the
@@ -1697,7 +1707,7 @@ def test_the_paid_button_says_the_price_before_it_is_pressed(tmp_path):
     assert build.CMD_RUN not in build.RERUN_AI_CHIP
     assert "Rerun" not in build.RERUN_AI_CHIP[build.RERUN_AI_CHIP.index('data-tip'):]
     # The words are in the accessibility tree, where a glyph-only control has to put them.
-    assert 'aria-label="Rerun with AI' in build.RERUN_AI_CHIP
+    assert 'aria-label="Redoes the requirements↔tests mapping with AI' in build.RERUN_AI_CHIP
 
 
 def test_the_confirmation_is_the_pages_own_and_defaults_to_not_spending():
@@ -1823,7 +1833,7 @@ def test_the_tab_rerun_markup_is_hidden_and_names_its_tab():
                                 {"steps": ["tests"], "ai": True, "aiTip": "x", "priced": True})
     assert both.count("<button") == 2 and 'data-rerun="__rerun_ai__"' in both
     assert build.tab_rerun_html("cost", "Cost", None) == ""
-    assert 'data-tip="Regenerate (scripted, free)"' in free_only
+    assert 'data-tip="Regenerates this tab (scripted, free)"' in free_only
 
 
 def test_the_review_tab_rerun_says_it_rebuilds_the_commit_list_not_the_review(tmp_path):
@@ -1831,7 +1841,8 @@ def test_the_review_tab_rerun_says_it_rebuilds_the_commit_list_not_the_review(tm
     got = build.declare_tab_reruns(tmp_path, tmp_path / "out", HERE, ["review"])
     face = build.tab_rerun_html("review", "Review", got["review"])
     # Copy pass (3 Oct 2026): the price, the verb and what it leaves alone, in one line.
-    assert 'data-tip="Free. Refreshes the commit list; findings unchanged."' in face
+    assert ('data-tip="Refreshes the commit list; findings unchanged (scripted, free)"'
+            in face)
 
 
 def test_the_rerun_endpoint_takes_a_tab_and_only_a_declared_one(tmp_path):
@@ -1884,11 +1895,12 @@ def test_the_masthead_run_the_tests_chip_names_the_slow_steps(tmp_path):
     assert info and info["id"] == "__rerun_tests__"
     cmd = build.ACTIONS["__rerun_tests__"]["command"]
     assert "--steps all --force --no-serve" in cmd and build.ACTIONS["__rerun_tests__"]["reload"]
-    # Everything `static` leaves out, the suites named first.
-    assert info["tip"].index("traces") < info["tip"].index("sequence")
+    # Everything `static` leaves out: the run bar lists the steps while they run; the
+    # bubble is one line — what a click does, then that it is free and slow (4 Dec 2026).
     for slow in ("traces", "sequence", "city", "dsaudit"):
-        assert slow in info["tip"]
-    assert "takes long" in info["tip"] and "Free" in info["tip"]
+        assert slow in info["steps"]
+    assert info["tip"] == ("Reruns the tests and every other slow step, then regenerates "
+                           "the report (scripted, free; takes minutes, needs the app running)")
     chip = build.rerun_tests_chip(info)
     assert 'id="hr-rerun-tests" hidden' in chip and 'data-rerun="__rerun_tests__"' in chip
     assert "data-tab" not in chip
@@ -2239,15 +2251,16 @@ def test_the_demo_tab_paid_press_is_served_only_and_quotes_its_own_price(tmp_pat
     assert 'data-rerun="__rerun_ai__"' in paid and 'data-tab="behaviour"' in paid
     assert " hidden " in paid and 'aria-disabled="true"' in paid
     assert 'data-price="film"' in paid
-    assert 'data-tip-fmt="costs money: {price} on Sonnet.' in paid
+    assert ('data-tip="Rewrites the film script with AI, then re-records the film '
+            '(takes minutes)."') in paid
     assert "\U0001F916" in paid
     confirm = html.unescape(paid.split('data-confirm="', 1)[1].split('"', 1)[0])
     for words in ("feature-script.js", "diff", ".model-prev"):
         assert words in confirm, words
     # The Tests tab's keeps the matrix's figure and names no other.
     tests = build.declare_tab_reruns(tmp_path, tmp_path / "out", HERE, ["requirements"])
-    assert "data-price" not in build.tab_rerun_html("requirements", "Tests",
-                                                    tests["requirements"])
+    assert 'data-price="model"' in build.tab_rerun_html("requirements", "Tests",
+                                                        tests["requirements"])
     js = build.RERUN_JS
     assert "getAttribute('data-price')" in js and "caps.prices" in js
     assert ("if (!window.HR.can(btn.getAttribute('data-rerun'), btn.getAttribute('data-tab'),\n"
@@ -2261,7 +2274,9 @@ def test_the_probe_prices_the_film_out_of_its_own_ledger(server, tmp_path):
                                                 encoding="utf-8")
     caps = json.loads(_call(server, "GET", srv.MARKER)[1])
     assert caps["prices"]["model"]["text"] == "~$9.50"
-    assert caps["prices"]["film"] == {"text": srv.FILM_PRICE_UNKNOWN, "last": None, "n": 0}
+    # Never run: the estimate, and the model the film's program says it would run on.
+    assert caps["prices"]["film"] == {"text": srv.FILM_PRICE_UNKNOWN, "last": None, "n": 0,
+                                      "model": srv._alias_name(srv.rerun_model("film"))}
     (tmp_path / srv.FILM_RUNS_FILE).write_text(
         json.dumps({"runs": [{"cost": 1.0}, {"cost": 2.0}]}), encoding="utf-8")
     caps = json.loads(_call(server, "GET", srv.MARKER)[1])

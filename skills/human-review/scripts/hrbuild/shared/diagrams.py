@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 from .actions import declare_action, rebuild_interpreter
-from .commands import (RERUN_MARK_SCRIPT, TAB_RERUN_TIP, drawio_open_html, rerun_face,
+from .commands import (RERUN_MARK_SCRIPT, CARD_RERUN_TIP, drawio_open_html, rerun_face,
                        rerun_html)
 from .folders import link_folders, only_impacted
 from .genseq import (genseq_details_at_base, genseq_details_at_render, genseq_file,
@@ -247,7 +247,7 @@ def card_rerun_html(name: str, assets: Path, root: Path) -> str:
                    f"{rebuild_interpreter()} {shlex.quote(str(REFRESH_CARD))}"
                    f" --dir {shlex.quote(rel)} --name {shlex.quote(name)}",
                    reload=True, label=f"Redraw the {name} diagram and put it back in place")
-    tip = html.escape(TAB_RERUN_TIP, quote=True)
+    tip = html.escape(CARD_RERUN_TIP, quote=True)
     return ('<span class="tabre">'
             '<button type="button" class="chip chip-rerun chip-served tabrerun" hidden '
             f'aria-disabled="true" data-rerun="__rerun__" data-card="{name}" '

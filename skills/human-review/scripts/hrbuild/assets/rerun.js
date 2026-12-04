@@ -505,15 +505,39 @@
     var kind = (btn && btn.getAttribute('data-price')) || 'model';
     return prices[kind] || null;
   }
-  // The model the quoted runs were on, out of the same ledger rows as the price — never a
-  // name typed into the markup. Eval run 8's chip said "on Sonnet" over a Haiku run. A
-  // probe that names none (an older server, an empty ledger) keeps the markup's own word.
-  function onModel(price, fallback) {
-    return ' on ' + ((price && price.model) || fallback || 'Sonnet');
+  // A paid press's bubble says what a click does and nothing else. What its last run cost
+  // is printed beside it (`.rr-cost`, `actions.cost_html`), and that figure's own bubble
+  // names the model — both out of the probe, which reads them off that program's ledger
+  // and settings, never a name typed into the markup: eval run 8's chip said "on Sonnet"
+  // over a Haiku run. The build printed what the ledgers said when it ran; this keeps the
+  // figure current. Same words as `actions.cost_text`.
+  function modelOf(price) { return (price && price.model) || 'AI'; }
+  function dollars(n) { return n < 0.01 ? 'under $0.01' : '$' + n.toFixed(2); }
+  function costOf(price) {
+    if (!price || !price.text) return null;
+    var will = price.model || '';
+    if (!price.last) {
+      return {text: price.text, est: true,
+              tip: 'Estimate: not run on this page yet' + (will ? '. Runs on ' + will : '')};
+    }
+    var ran = price.lastModel || will;
+    return {text: dollars(price.last), est: false,
+            tip: (ran ? 'Last run on ' + ran : 'Last run')
+              + (price.lastModel && will ? '. The next one runs on ' + will : '')};
   }
-  function fillPrice(fmt, price) {
-    return fmt.replace('{price} on Sonnet', price.text + onModel(price))
-      .replace('{price}', price.text);
+  function costs(root) {
+    (root || document).querySelectorAll('.rr-cost[data-price]').forEach(function (el) {
+      var c = costOf(prices[el.getAttribute('data-price')]);
+      if (!c) return;
+      el.textContent = c.text;
+      el.setAttribute('data-tip', c.tip);
+      el.classList.toggle('rr-est', c.est);
+    });
+  }
+  // The dialog's own wording of the same two facts: "with Sonnet 5.5, about $0.19".
+  function withModel(price) {
+    var about = (price && price.text) ? 'about ' + String(price.text).replace(/^~/, '') : '';
+    return 'with ' + modelOf(price) + (about ? ', ' + about : '');
   }
   function lastLine(price) {
     if (!price || !price.last) return '';
@@ -523,22 +547,21 @@
 
   function confirmSpend(btn) {
     if (!panel) return Promise.resolve(true);
-    var priced = !!(btn && btn.getAttribute('data-tip-fmt'));
+    var priced = !!(btn && btn.hasAttribute('data-price'));
     var price = priced ? priceOf(btn) : null;
     if (bodyP) {
       var own = btn && btn.getAttribute('data-confirm');
       if (own) {
-        bodyP.textContent = (price && price.text ? 'About ' + price.text + onModel(price) + '. ' : '')
-          + own;
+        var how = priced ? withModel(price) : '';
+        bodyP.textContent = (how ? how.charAt(0).toUpperCase() + how.slice(1) + '. ' : '') + own;
       } else bodyP.innerHTML = bodyDefault;
     }
     // "The last one really cost $X" is that program's own invoice. A paid press with no
-    // ledger of its own (the Review tab's re-review wears no `data-tip-fmt`) must not
-    // borrow the matrix's.
+    // ledger of its own (it wears no `data-price`) must not borrow the matrix's.
     var lastP = panel.querySelector('.hrconfirm-last');
     if (lastP) {
       var borrowed = !!(btn && btn.getAttribute('data-confirm')
-                        && !btn.getAttribute('data-tip-fmt'));
+                        && !btn.hasAttribute('data-price'));
       lastP.textContent = lastLine(price);
       lastP.hidden = borrowed || !lastP.textContent;
     }
@@ -607,9 +630,10 @@
     if (!prices.model && caps.price) prices.model = caps.price;
     var price = prices.model;
     buttons.forEach(raise);
+    costs(document);
     if (price && price.text) {
       var face = panel && panel.querySelector('.hrconfirm-price');
-      if (face) face.textContent = 'about ' + price.text + onModel(price);
+      if (face) face.textContent = withModel(price);
     }
     adopt();
   });
@@ -618,15 +642,6 @@
   function raise(btn) {
     var caps = window.HR.caps && window.HR.caps();
     if (!caps) return;
-    var fmt = btn.getAttribute('data-tip-fmt');
-    var own = priceOf(btn);
-    if (fmt && own && own.text) {
-      btn.setAttribute('data-tip', fillPrice(fmt, own));
-      btn.setAttribute('data-idle-tip', btn.getAttribute('data-tip'));
-      if (/costs about/.test(btn.getAttribute('aria-label') || '')) {
-        btn.setAttribute('aria-label', 'Rerun with AI \u2014 costs about ' + own.text + onModel(own));
-      }
-    }
     // Per button, from the probe's own answer for that verb. Inferring the paid one from
     // the free one would draw a $5 control over a server that has no model step beside it.
     if (!window.HR.can(btn.getAttribute('data-rerun'), btn.getAttribute('data-tab'),
@@ -644,6 +659,7 @@
   document.addEventListener('hr:swapped', function (ev) {
     var root = ev.detail;
     if (!root || !root.querySelectorAll) return;
+    costs(root);
     buttons = buttons.filter(function (b) { return b.isConnected; });
     [].forEach.call(root.querySelectorAll('button.chip-rerun[data-rerun]'), function (btn) {
       if (btn.__hrRerun) return;

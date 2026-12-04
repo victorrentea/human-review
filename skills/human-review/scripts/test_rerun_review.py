@@ -356,7 +356,7 @@ def test_the_review_tab_has_a_paid_press_that_runs_the_review_then_the_rebuild(t
     (tmp_path / "out").mkdir()
     got = build.declare_tab_reruns(tmp_path, tmp_path / "out", HERE, ["review"])
     info = got["review"]
-    assert info["ai"] and not info.get("priced")   # the probe's price is the matrix's
+    assert info["ai"] and info["priced"] and info["price"] == "review"   # its own ledger
     entry = build.ACTIONS["__rerun_ai__:review"]
     cmd = entry["command"]
     assert cmd.index("rerun-review.py") < cmd.index("refresh-report.py")
@@ -374,10 +374,11 @@ def test_the_review_tab_paid_press_says_what_it_costs_and_what_it_commits(tmp_pa
     assert face.count("<button") == 2
     paid = face[face.index("chip-rerun-ai"):]
     assert 'data-rerun="__rerun_ai__"' in paid and 'data-tab="review"' in paid
-    assert "data-tip-fmt" not in paid              # no borrowed matrix price
-    assert 'data-tip="costs money. About $15' in paid
+    assert 'data-price="review"' in paid           # its own ledger, not the matrix's
+    assert ('data-tip="Re-reviews the whole PR with AI; commits and pushes its fixes."'
+            in paid)
     confirm = paid.split('data-confirm="', 1)[1].split('"', 1)[0]
-    for words in ("Opus", "/code-review", "whole PR", "[auto-fix]", "review-points.md",
+    for words in ("/code-review", "whole PR", "[auto-fix]", "review-points.md",
                   "pushes", "clears the red band", "refuses", ".model-prev"):
         assert words in confirm, words
     # The free ↺ beside it still says it does *not* re-run the review.
@@ -386,5 +387,5 @@ def test_the_review_tab_paid_press_says_what_it_costs_and_what_it_commits(tmp_pa
 
 def test_the_confirmation_does_not_borrow_the_matrix_invoice():
     js = (HERE / "hrbuild" / "assets" / "rerun.js").read_text(encoding="utf-8")
-    assert ".hrconfirm-last" in js and "data-tip-fmt" in js
+    assert ".hrconfirm-last" in js and "hasAttribute('data-price')" in js
     assert "lastP.hidden = borrowed" in js
