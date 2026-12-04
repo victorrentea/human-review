@@ -184,7 +184,7 @@
     line.classList.add('mr-flash');
   });
 
-  // The masthead's ☢️ (`grade_pill_with_risk`): to the Complexity tab's row of the first
+  // The masthead's ☢️ (`grade_pill_with_risk`): to the Call graphs tab's row of the first
   // critical flow the branch changes, opened, with a brief glow (Victor, 21 Nov 2026).
   document.addEventListener('click', function (ev) {
     var mark = ev.target.closest && ev.target.closest('.titlecritical');

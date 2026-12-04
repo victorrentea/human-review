@@ -69,6 +69,13 @@ LAYOUT_PRODUCER = {"swaggerdiff": "api", "requirements-map": "rerun-model.py (th
 #: panel heading, the aria-label and the lede check keep the declared label.
 SHORT_TAB_LABELS = {"city": "City", "logging": "Logs", "owners": "Codeowners"}
 
+#: A tab whose name is the build's, whatever label the content file declared — strip, panel
+#: heading and aria-label alike. The `complexity` tab is "Call graphs" (Victor, 4 Dec 2026):
+#: it draws every entry point's call graph, and since ☢️ it also marks the sensitive ones,
+#: so complexity is one thing it shows, not what it is. Its id, its step and its files keep
+#: the old word: `#complexity` links and every content file already written stay valid.
+FIXED_TAB_LABELS = {"complexity": "Call graphs"}
+
 #: Script-owned tabs, in the default strip order. `label` is used only for a tab the build
 #: adds itself — a declared tab keeps its own, since a label is free and an id is not.
 #: `blocks` are the non-section block types
@@ -95,7 +102,7 @@ LAYOUT_TABS: dict[str, dict] = {
                      "sections": ("deployment",), "required": ()},
     "city":         {"label": "City", "blocks": ("codecity",), "sections": (),
                      "required": ()},
-    "complexity":   {"label": "Complexity", "blocks": (), "sections": ("complexity-delta",),
+    "complexity":   {"label": "Call graphs", "blocks": (), "sections": ("complexity-delta",),
                      "required": ("complexity-delta",)},
     "dsaudit":      {"label": "UX", "blocks": (), "sections": ("ds-audit",),
                      "required": ("ds-audit",)},
@@ -230,6 +237,8 @@ def own_layout(spec: dict, out_dir) -> list[str]:
         if rule is None:
             continue
         tid = tab["id"]
+        if tid in FIXED_TAB_LABELS:
+            tab["label"] = FIXED_TAB_LABELS[tid]
         if tab.get("intro"):
             warnings.append(f"tab {tid!r}: 'intro' dropped — this tab shows what its "
                             "script produced and nothing a model wrote")
@@ -278,7 +287,7 @@ def own_layout(spec: dict, out_dir) -> list[str]:
         used.add("video")
 
     # The tabs this module owns stand in its order, whatever order the content file wrote
-    # them in (Victor, 20 Oct 2026: Complexity right after City, beside the other picture of
+    # them in (Victor, 20 Oct 2026: Call graphs right after City, beside the other picture of
     # the code). A tab it does not know keeps its own slot.
     order = list(LAYOUT_TABS)
     slots = [i for i, t in enumerate(tabs) if t.get("id") in LAYOUT_TABS]

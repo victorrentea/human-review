@@ -288,7 +288,7 @@ EXPLAIN: dict[str, dict[str, object]] = {
             '<a href="https://www.archunit.org/" target="_blank" rel="noopener noreferrer">'
             'ArchUnit</a>, a test library, fails the build on an import the drawing lacks.',
             'A new arrow is new coupling: ask why.',
-            '<b>Blue fill</b> = a box\'s share of the lines added; hover it for the changed files.',
+            '<b>Blue bar</b> = a box\'s share of the lines added; all bars stack to one full bar.',
             '<b>Dimmed box</b>: nothing in it changed; <b>Impacted</b> hides those and their arrows.',
             '<b>✓ ArchUnit-tested vs code</b> after the title: click it to open that test.',
         ],
@@ -299,7 +299,7 @@ EXPLAIN: dict[str, dict[str, object]] = {
             'The frontend folders and who imports whom.',
             'A test reads every <code>import</code> and fails on one the drawing lacks.',
             'A new arrow is new coupling: ask why.',
-            '<b>Blue fill</b> = a box\'s share of the lines added; hover it for the changed files.',
+            '<b>Blue bar</b> = a box\'s share of the lines added; all bars stack to one full bar.',
             '<b>Dimmed box</b>: nothing in it changed; <b>Impacted</b> hides those and their arrows.',
             '<b>✓ Tested vs code</b> after the title names that test; click to open it.',
         ],
@@ -309,7 +309,7 @@ EXPLAIN: dict[str, dict[str, object]] = {
         "li": [
             'The Maven modules and their dependencies, from <code>mvn dependency:tree</code>.',
             'A new arrow or a cycle between modules: ask why.',
-            '<b>Blue fill</b> = a box\'s share of the lines added; hover it for the changed files.',
+            '<b>Blue bar</b> = a box\'s share of the lines added; all bars stack to one full bar.',
             '<b>Dimmed box</b>: nothing in it changed; <b>Impacted</b> hides those and their arrows.',
             '<b>✓ Generated using …</b>: the command it is redrawn with; click for the generator.',
         ],
@@ -530,19 +530,19 @@ def adopt_prompt(piece: str, title: str = "") -> str | None:
             "so and show it on a recent commit that does. Leave the changes uncommitted.")
 
 
-#: What the blue fill in a package/module box means, left of the pill on a card that has one
+#: What the blue bar in a package/module box means, left of the pill on a card that has one
 #: (Victor, 18 Oct 2026: "it's not clear what the progress bar means"). The swatch is a
-#: box drawn like the diagram's own, a third filled, so the legend looks like the thing, and
+#: box drawn like the diagram's own, its gauge a third full, so the legend looks like the thing, and
 #: no words name it (Victor, 6 Nov 2026: the label was not even understood): the swatch, "=",
-#: and what it means. The ⓘ panel does say "Blue fill", it needs a name to refer to.
+#: and what it means. The ⓘ panel does say "Blue bar", it needs a name to refer to.
 IMPACT_LEGEND = (
     '<span class="impact-legend" data-tip="Hover a box for its changed files">'
     '<svg viewBox="0 0 30 14" aria-hidden="true">'
     '<rect x=".5" y=".5" width="29" height="13" rx="2" fill="var(--dgm-box-accent)" '
     'stroke="var(--dgm-line-accent)"/>'
-    '<rect x=".5" y=".5" width="11" height="13" rx="2" fill="var(--dgm-impact)" '
-    'fill-opacity=".45"/></svg>'
-    '<span>= the box\'s share of the lines this PR added</span></span>')
+    '<rect x=".5" y=".5" width="5" height="13" fill="var(--dgm-impact)" fill-opacity=".14"/>'
+    '<rect x=".5" y="9" width="5" height="4.5" fill="var(--dgm-impact)"/></svg>'
+    '<span>= the box\'s share of the lines this PR added; the bars sum to 100%</span></span>')
 
 
 def adopt_html(piece: str, title: str = "", how: str = "in", page: bool = False,

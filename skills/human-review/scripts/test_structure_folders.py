@@ -306,8 +306,10 @@ def _box(name: str, label: str) -> str:
 
 
 def test_a_box_is_shaded_by_its_share_of_the_lines_added_and_lists_its_files(repo, monkeypatch):
-    """Victor, 14 Oct 2026: the packages the branch grew show it, as a bar behind the box as
-    wide as its share of the lines added, and hovering one lists its files, each a diff link.
+    """Victor, 14 Oct 2026: the packages the branch grew show it, as a bar in the box sized
+    by its share of the lines added, and hovering one lists its files, each a diff link.
+    Victor, 4 Dec 2026: the bar is vertical and one width in every box — boxes differ in
+    width, not in height, so the fills of a diagram stack to exactly one full box height.
     A file is counted once, in the deepest box that holds it: web/dto is not also web."""
     from hrbuild.shared import snippets
     import html as _html
@@ -323,11 +325,13 @@ def test_a_box_is_shaded_by_its_share_of_the_lines_added_and_lists_its_files(rep
     web, dto, dom = out.split("</g>")[:3]
     assert 'data-impact="0.333"' in web and 'data-impact="0.667"' in dto
     assert "data-impact" not in dom and "pkg-impact" not in dom, "a box the branch left alone"
-    assert 'class="pkg-impact" x="10" y="20" width="66.7" height="36"' in dto
+    assert 'class="pkg-impact" x="10" y="32.0" width="7" height="24.0"' in dto   # 2/3, from the bottom
+    assert 'class="pkg-impact" x="10" y="44.0" width="7" height="12.0"' in web   # 1/3: together, 36
+    assert 'class="pkg-impact-track" x="10" y="20" width="7" height="36"' in dto, "the 100%"
     # The bar is drawn over the box's own shape and under its name.
     assert dto.index('class="pkg-impact"') < dto.index("<text>")
     pop = _html.unescape(dto.split('data-tip-pop="')[1].split('"')[0])
-    assert pop.startswith('<p class="tippophead">Green bar: <b>67%</b> of the lines this PR '
+    assert pop.startswith('<p class="tippophead">Blue bar: <b>67%</b> of the lines this PR '
                           "added in this diagram are in <b>..web.dto</b><br>+6 in 1 file")
     assert ">D.java</a>" in pop, "named relative to the box the reader hovered"
     assert f'data-diff-path="{src}/web/dto/D.java"' in pop and f'data-diff-base="{base}"' in pop

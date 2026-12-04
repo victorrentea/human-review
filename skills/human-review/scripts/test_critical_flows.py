@@ -5,7 +5,7 @@ Victor, 21 Nov 2026: mark an entry point in the backend code; its whole call gra
 critical, and a PR that changes any method on it gets ☢️ in the grade pill, top right.
 The chain under test: the marker read off the source (`endpoint-complexity.py`), the
 spans each flow method carries, the diff intersected with them (`critical-flows.py`), the
-mark and its hover in the pill (`grade_pill_with_risk`), the row on the Complexity tab
+mark and its hover in the pill (`grade_pill_with_risk`), the row on the Call graphs tab
 (`endpoint-complexity-delta.py`) — and once end to end over a real git repository.
 """
 from __future__ import annotations

@@ -37,7 +37,7 @@ FOREIGN = re.compile(r"(?:jetbrains|idea)://")
 def page_sources() -> list[Path]:
     """Everything that ends up as script or markup on a page: the assets, the build package,
     and every producer next to it (the includeHtml fragments: API, Data model, Structure, UX,
-    Complexity, CODEOWNERS…). Not the server (`serve-review.py`): it opens files through the
+    Call graphs, CODEOWNERS…). Not the server (`serve-review.py`): it opens files through the
     OS, which is where IntelliJ's `idea://` belongs."""
     out = sorted(ASSETS.rglob("*.js")) + sorted((HERE / "hrbuild").rglob("*.py"))
     out += [p for p in sorted(HERE.glob("*.py"))

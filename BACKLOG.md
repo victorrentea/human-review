@@ -31,7 +31,7 @@ Status: ✅ done · 🔄 in progress · ⏸ blocked / needs a decision · 💬 d
 ## Logs tab
 - ✅ no LLM at all (`b625935`): list the added/modified log lines, each argument with an IntelliJ-style inline type hint (`[String] vet.getLastName()`), plus the expression that declared the variable
 
-## Complexity tab
+## Call graphs tab
 - ✅ left-to-right call graph with cognitive/cyclomatic on each node, ▸ in front of GET, tighter gap, "HTTP /" gone, badges on methods whose complexity went up (`04acbf8`)
 
 ## UX tab

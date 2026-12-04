@@ -443,7 +443,7 @@ def _build_page(tmp_path, scope):
              "blocks": [{"type": "section", "id": "conceptual"}]},
             {"id": "packages", "label": "Structure",
              "blocks": [{"type": "puml", "src": "docs/packages.puml", "name": "packages"}]},
-            {"id": "complexity", "label": "Complexity",
+            {"id": "complexity", "label": "Call graphs",
              "blocks": [{"type": "section", "id": "complexity-delta"}]},
         ],
     }
@@ -526,7 +526,7 @@ def test_the_built_page_shows_a_script_made_tab_as_a_measured_zero(built_page):
 
 def test_the_built_page_distinguishes_an_uninstrumented_tab(built_page):
     panel = _panel(built_page)
-    assert "1 tab not measured" in panel and "Complexity" in panel
+    assert "1 tab not measured" in panel and "Call graphs" in panel
 
 
 def test_the_built_page_totals_the_run_including_the_residual(built_page):

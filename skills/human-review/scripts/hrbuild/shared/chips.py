@@ -264,7 +264,7 @@ def _is_ancestor(root: Path, older: str, newer: str) -> bool:
 def page_base(root: Path, out_dir: Path | None, named: str) -> dict | None:
     """The ONE commit every number on the page is measured from, and why that one.
 
-    A page used to carry two. The tabs a producer draws (API, Tests, Complexity, Logging)
+    A page used to carry two. The tabs a producer draws (API, Tests, Call graphs, Logging)
     measured from the base `run-steps.py` was handed — on a reviewed branch, the commit
     the review audited — while everything the build computes for itself (the files and
     lines chips, CODEOWNERS, the NEW FILE badge on a snippet, the Code City) measured from

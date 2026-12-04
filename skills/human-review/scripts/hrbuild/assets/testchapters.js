@@ -110,7 +110,7 @@
     // read as a hole (Victor, 19 Oct 2026: "remove this space"). While a sentence is
     // picked, `.rm-chhit` says how many of this kind's tests cover it - "none" included.
     // The counts close the row, in the column the card title's grand total stands in, the
-    // chapter's total last with its `+N` right before it - the Complexity tab's `+1 12`.
+    // chapter's total last with its `+N` right before it - the Call graphs tab's `+1 12`.
     sec.innerHTML = '<div class="rm-chh" role="button" tabindex="0" aria-expanded="'
       + (OPEN[c[0]] ? 'true' : 'false') + '">'
       + '<span class="rm-chev rm-chcaret" aria-hidden="true">&#9654;</span>'
@@ -339,7 +339,7 @@
         var s = r.querySelector('.rm-st[data-st]');
         if (s && s.dataset.st in st) st[s.dataset.st]++;
       });
-      // The `+N` sits right in front of the total, as the Complexity tab writes `+1 12`.
+      // The `+N` sits right in front of the total, as the Call graphs tab writes `+1 12`.
       var K = esc(LABEL[c[0]] || c[0].toUpperCase());
       sec.querySelector('.rm-chled').innerHTML = led(st, n, K, 'listed', c[0]);
       // 🧬 on the chapter, pulsing slowly, while a test a mutant survived is on show in it

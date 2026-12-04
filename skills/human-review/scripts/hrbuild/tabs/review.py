@@ -1907,7 +1907,7 @@ def grade_pill_with_risk(spec, pill: str) -> str:
 
     ☢️ leads them all when the branch changes a method a `@critical` entry point runs
     (`critical_tip`, Victor 21 Nov 2026): its own target (`.titlecritical`, tabs.js → the
-    Complexity tab's critical row), and its hover lines carry no robot — it is proven off
+    Call graphs tab's critical row), and its hover lines carry no robot — it is proven off
     the call graph and the diff, not judged by a model."""
     door, n = merge_door(spec), blast_size(spec)
     marks, lines = [], []
@@ -1984,7 +1984,7 @@ def critical_tip(spec) -> str:
         names = ", ".join(v.split("(")[0] for v in via[:3]) + (f" +{len(via) - 3}" if len(via) > 3 else "")
         lines.append(f"{t.get('name') or t.get('handler')} — via {names}")
     if len(touched) > 4:
-        lines.append(f"…and {len(touched) - 4} more, on the Complexity tab")
+        lines.append(f"…and {len(touched) - 4} more, on the Call graphs tab")
     return "\n".join(lines)
 
 

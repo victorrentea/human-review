@@ -103,7 +103,7 @@ button.adopt:focus-visible { outline:2px solid var(--adopt); outline-offset:1px;
    opens a few lines under the tab's title row (head pill) or under the pill (card pill);
    remembered per piece. */
 .adoptline:has(> .hrx-i){gap:.45rem;align-items:center}
-/* The blue fill's legend, at the left end of a package/module card's bottom row, followed by
+/* The blue bar's legend, at the left end of a package/module card's bottom row, followed by
    the "Show only impacted" filter that hides by that same measure; the pill and its (i)
    at the right end (adopt.IMPACT_LEGEND). */
 .impact-legend{display:inline-flex;align-items:center;gap:.4rem;margin-right:auto;

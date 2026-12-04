@@ -301,12 +301,12 @@ are computed, and they cap your score.
 own source — `@critical` in its Javadoc or a comment above it, or its own `@Critical`
 annotation — an entry point or any method a flow runs. Critical with it: everything it
 runs, and every call leading to it from an entry point. The complexity step
-(`critical-flows.py`) puts ☢️ in the grade pill and turns the Complexity tab's label red
+(`critical-flows.py`) puts ☢️ in the grade pill and turns the Call graphs tab's label red
 when the branch changes a line of any of them. Never add or remove such a marker yourself,
 and never argue the ☢️ away in the verdict.
 
 **Every tab after Review is the scripts', not yours — write nothing on it.** Demo, Tests,
-Sequence, API, Data, Structure, Code City, UX, Complexity, Logging and CODEOWNERS show
+Sequence, API, Data, Structure, Code City, UX, Call graphs, Logging and CODEOWNERS show
 what a step produced. List them in `tabs` with the blocks in the reference strip
 (`reference/content-schema.md`, *The tab strip*) and stop: no section of your own, no
 `intro`, no snippet, no `html` block, no re-pointing of `swaggerdiff`, `video`,

@@ -254,7 +254,7 @@ def place_tab_reruns(tab_id: str, label: str, body: str, presses: str) -> str:
     Read off the panel's markup, not off a list per tab, because five of the tabs are a
     producer's fragment pasted whole (CLAUDE.md): wherever the tab says what it is, in this
     order — the Review tab's pile line (its sticky header), a `h2.tabtitle` (Tests,
-    Sequence, City, UX, Complexity, Logging, CODEOWNERS, the Demo's film, Structure's),
+    Sequence, City, UX, Call graphs, Logging, CODEOWNERS, the Demo's film, Structure's),
     the API verdict band (after its last word), and a title row made for a tab that has none.
     A card-headed tab (Data) gets one set per card. `presses` empty: only the title."""
     if tab_id in TAB_TITLES and not _TABTITLE_OPEN.search(body):

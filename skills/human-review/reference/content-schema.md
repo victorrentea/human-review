@@ -743,7 +743,7 @@ takes them, so the page is a **tab strip over panels**, driven by a `tabs` array
   {"id":"city","label":"Code City","blocks":[{"type":"codecity"}]},
   {"id":"dsaudit","label":"UX","tip":"Native controls sitting where a standardised component belongs — found by absence, not by labelling.",
    "blocks":[{"type":"section","id":"ds-audit"}]},
-  {"id":"complexity","label":"Complexity","tip":"Cognitive complexity of the whole flow behind each entry point, read from source at both ends of the branch.",
+  {"id":"complexity","label":"Call graphs","tip":"Cognitive complexity of the whole flow behind each entry point, read from source at both ends of the branch.",
    "blocks":[{"type":"section","id":"complexity-delta"}]},
   {"id":"logging","label":"Logging","tip":"Every logging statement the change set added — found by syntax, not by grep.",
    "blocks":[{"type":"logging","base":"origin/main","paths":["petclinic-backend"],
@@ -767,7 +767,7 @@ sections, which it rebuilds from its own table whatever `sections` says:
 | `conceptual` | Data | `{{drawio:conceptual}}`, title `""` |
 | `requirements-map` | Tests | `includeHtml` `assets/requirements-map.html` (drawn by `semcov.py` at build time once `test-mapping.json` exists), `includeFirst` |
 | `ds-audit` | UX | `includeHtml` `assets/ds-audit.html` |
-| `complexity-delta` | Complexity | `includeHtml` `assets/complexity-delta.html` |
+| `complexity-delta` | Call graphs | `includeHtml` `assets/complexity-delta.html` |
 
 Anything else on a script-owned tab — a section of your own, an `intro`, an `html` block,
 the text diff or the pb33f report added to API — is dropped and named on stderr. A
@@ -780,7 +780,7 @@ sequences (derived, see `testpairs`), and not a heading that repeats the name on
 under it — `"title": "C2 Containers"` over the `C2-Containers` card is dropped.
 
 A tab's `id` becomes the panel's DOM id, so the Review tab's `intro` must **not** also carry
-`id="review"`, and the Complexity tab's section is `complexity-delta`, not `complexity`.
+`id="review"`, and the Call graphs tab's section is `complexity-delta`, not `complexity`.
 
 ⚠️ **A tab's `id` is a contract with the step ledger; its `label` is not.** The two are
 joined by nothing but the string being identical, so relabel freely — *Packages* became
@@ -798,7 +798,7 @@ table, and `test_tab_ledger_wiring.py` fails until the two agree.
 | `data`, `packages` | Data, Structure | `diagrams`, `c2` for the container view, and `c4` for the repository's own Structurizr DSL views (drawn by Structurizr in Docker; its `c4` block is added by the build, never written here) |
 | `api` | API | `api`, `specchanges` |
 | `city` | Code City | `city` |
-| `complexity` | Complexity | `complexity` |
+| `complexity` | Call graphs | `complexity` |
 | `logging` | Logging | `logging` |
 | `dsaudit` | UX | `dsaudit` |
 | `owners` | CODEOWNERS | `owners` |
@@ -807,7 +807,7 @@ table, and `test_tab_ledger_wiring.py` fails until the two agree.
 A step naming two tabs has its cost **split evenly**, so never widen a step to a tab that did
 none of the work.
 
-**Complexity is a fragment and nothing else.** Its section carries
+**Call graphs is a fragment and nothing else.** Its section carries
 `"includeHtml": "assets/complexity-delta.html"` and no `embed`. The page once framed an
 `endpoint-complexity-explained.html` that the reviewed project's own extractor test wrote
 beside the JSON; that test was deleted from the project in September 2026 and the tab went
@@ -824,7 +824,7 @@ outside the page builder. The annotated *snippets* are still gone and are not co
 the question a bar raises is "which lines", and a list answers it in a third of the height.
 
 Default order, worth departing from only with a reason — **Review, Demo, Tests,
-Sequence, API, Data, Structure, Code City, UX, Complexity, Logging, CODEOWNERS**. It is the
+Sequence, API, Data, Structure, Code City, UX, Call graphs, Logging, CODEOWNERS**. It is the
 order a review actually goes: what the passes raised, then the feature as a user meets it —
 the film, and right after it the tests that pin what the film showed (Victor, 10 Nov 2026)
 and the traces those test runs recorded (Victor, 11 Nov 2026: "I always go from Tests to

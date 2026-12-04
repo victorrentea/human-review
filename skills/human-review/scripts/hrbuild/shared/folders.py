@@ -233,7 +233,7 @@ def box_impact(targets: dict[str, tuple[str, str]], root: Path, base: str) -> di
     """Box name → `{files, adds, dels, share}`: the files the branch changed in the box's
     folder, each counted once, in the deepest box that holds it (`..rest.dto` is not also
     `..rest`). `share` is the box's part of the lines added across every box drawn — the
-    bar behind it (Victor, 14 Oct 2026: "see in what package the PR added more lines")."""
+    gauge on its left edge (Victor, 14 Oct 2026: "see in what package the PR added more lines")."""
     folders = sorted(((f.rstrip("/"), name) for name, (_, f) in targets.items()),
                      key=lambda t: -len(t[0]))
     out: dict[str, dict] = {}
@@ -251,21 +251,35 @@ def box_impact(targets: dict[str, tuple[str, str]], root: Path, base: str) -> di
     return out
 
 
+#: The gauge's width, in the diagram's own units: the same in every box, so two bars
+#: compare by height alone.
+IMPACT_GAUGE_W = 7.0
+
+
 def _impact_bar(inner: str, share: float) -> str:
-    """A bar across the bottom of the box's own shape, as wide as its share, under the
-    name: PlantUML's first `<rect>` is the box, and what comes after it is drawn on top."""
+    """A gauge down the left edge of the box's own shape, filled from the bottom as high
+    as its share, under the name: PlantUML's first `<rect>` is the box, and what comes
+    after it is drawn on top.
+
+    Vertical, and the same width in every box (Victor, 4 Dec 2026): the fill used to run
+    left to right across the box, so a wide box at 20% showed more blue than a narrow one
+    at 30%. The boxes of a diagram are one height, so the fills of all of them stack to
+    exactly one full gauge — the faint track behind each fill is that 100%."""
     m = _RECT.search(inner)
     if not m or share <= 0:
         return inner
     a = {k: float(v) for k, v in _ATTR.findall(m.group(0))}
     if not all(k in a for k in ("x", "y", "width", "height")):
         return inner
-    w = max(a["width"] * share, 3.0)
-    r = min(a.get("rx", 0.0), w / 2)
-    bar = (f'<rect class="pkg-impact" x="{a["x"]:g}" y="{a["y"]:g}" width="{w:.1f}" '
-           f'height="{a["height"]:g}" rx="{r:g}" ry="{r:g}" fill="var(--dgm-impact)" '
-           'fill-opacity=".45" pointer-events="none"/>')
-    return inner[:m.end()] + bar + inner[m.end():]
+    w = min(IMPACT_GAUGE_W, a["width"])
+    # A floor, or a 2% share is a hairline nobody sees; the hover says the real number.
+    h = min(max(a["height"] * share, 1.5), a["height"])
+    track = (f'<rect class="pkg-impact-track" x="{a["x"]:g}" y="{a["y"]:g}" width="{w:g}" '
+             f'height="{a["height"]:g}" fill="var(--dgm-impact)" fill-opacity=".14" '
+             'pointer-events="none"/>')
+    bar = (f'<rect class="pkg-impact" x="{a["x"]:g}" y="{a["y"] + a["height"] - h:.1f}" '
+           f'width="{w:g}" height="{h:.1f}" fill="var(--dgm-impact)" pointer-events="none"/>')
+    return inner[:m.end()] + track + bar + inner[m.end():]
 
 
 def _center_label(inner: str) -> str:
@@ -292,9 +306,9 @@ def _impact_pop(label: str, box: dict, base: str, root: Path, folder: str) -> st
     pct = round(box["share"] * 100)
     nums = " ".join(x for x in (f"+{box['adds']}" if box["adds"] else "",
                                 f"−{box['dels']}" if box["dels"] else "") if x)
-    # The first line says what the green is (Victor, 14 Oct 2026: "they won't get it"),
+    # The first line says what the bar is (Victor, 14 Oct 2026: "they won't get it"),
     # the second what is under it and what a click does.
-    head = (f"Green bar: <b>{pct}%</b> of the lines this PR added in this diagram are in "
+    head = (f"Blue bar: <b>{pct}%</b> of the lines this PR added in this diagram are in "
             f"<b>{html.escape(label)}</b><br>{nums} in {n} file{'s' if n != 1 else ''}"
             " · click a file for its diff")
     return files_pop(head, box["files"], base, root, strip=folder)
@@ -329,8 +343,8 @@ def link_folders(markup: str, rel: str, root: Path) -> str:
     `data-folder` / `data-folder-name`, and its shapes are wrapped in a link to the folder
     on github.com when the checkout has a remote there. Boxes already linked are left be.
 
-    A box the branch changed files in is shaded, left to right, by its share of the lines
-    added, and hovering it lists those files, each a link to its diff (`data-tip-pop`)."""
+    A box the branch changed files in carries a gauge on its left edge, filled bottom-up
+    by its share of the lines added (`_impact_bar`), and hovering it lists those files, each a link to its diff (`data-tip-pop`)."""
     targets = folder_targets(rel, root) if rel else {}
     if not targets:
         return markup

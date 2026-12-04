@@ -269,7 +269,7 @@ def render_test_ledger(rows, root: Path) -> tuple[str, int]:
     # Three slots, an empty one kept, so the chapters' counts under it (testchapters.js)
     # line up with these column by column (Victor, 14 Oct 2026). `+` last, and a blank
     # fourth: a chapter writes its total there with its `+N` right in front of it, the
-    # Complexity tab's `+1 12` (Victor, 19 Oct 2026).
+    # Call graphs tab's `+1 12` (Victor, 19 Oct 2026).
     slots = (count("removed", "−", gone, "tests gone", named=True),
              count("changed", PENCIL, edited, "tests edited"),
              count("added", "+", new, "new tests"))
@@ -1481,7 +1481,7 @@ REQMAP_CSS = """
 /* The counts are a grid of four fixed columns, `−`, ✏️, `+` and the chapter's total,
    right-aligned and empty when zero, here and in the card title's `.tmoves` alike (whose
    fourth is blank): the numbers stand in columns. The `+N` right before the total, both in
-   the Complexity tab's faces - `.cx-badge` and `.cx-n`, `+1 12` (Victor, 19 Oct 2026). */
+   the Call graphs tab's faces - `.cx-badge` and `.cx-n`, `+1 12` (Victor, 19 Oct 2026). */
 .reqmap .rm-chled,.reqmap .rm-code > .rm-tkhead .tmoves{flex:0 0 auto;display:inline-grid;
   grid-template-columns:repeat(3,43px) 34px;gap:0;justify-items:end;align-items:baseline;
   font-size:13px;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}

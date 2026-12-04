@@ -175,7 +175,7 @@ from hrbuild.shared.genseq import (
 from hrbuild.shared.folders import (
     folder_targets, link_folders, maven_modules, package_folders, puml_boxes, _artifact_id,
     _DECL, _ENTITY, _KEYWORD, _ls_files, _module_dir, _packages, _pattern, _SOURCE_DIR,
-    _STEREO, _tree_base, box_impact, _branch_files, _impact_bar, _center_label, _impact_pop, _RECT, _ATTR,
+    _STEREO, _tree_base, box_impact, _branch_files, _impact_bar, IMPACT_GAUGE_W, _center_label, _impact_pop, _RECT, _ATTR,
     _PAINTED, ONLY_IMPACTED, only_impacted
 )
 from hrbuild.shared.changes import changed_files, file_link, files_pop, _numbers
@@ -230,7 +230,7 @@ from hrbuild.shared.validate import (
 )
 from hrbuild.shared.layout import (
     _layout_overridden, _layout_section, _video_step_ran, LAYOUT_ALWAYS, LAYOUT_MODEL_KEYS, LAYOUT_PRODUCER,
-    LAYOUT_SECTIONS, LAYOUT_TABS, SHORT_TAB_LABELS, own_layout, LAYOUT_TESTPAIRS, _squash, _own_testpairs,
+    LAYOUT_SECTIONS, LAYOUT_TABS, SHORT_TAB_LABELS, FIXED_TAB_LABELS, own_layout, LAYOUT_TESTPAIRS, _squash, _own_testpairs,
     _own_diagram_title, LAYOUT_WHEN_WRITTEN, LAYOUT_BLOCK_WHEN_WRITTEN, claim_changed_diagrams, _norm_src, _deployment_above_containers,
     diagram_home, _DATA_DECL, _STRUCT_DECL, _DIAGRAM_FALLBACK
 )
@@ -1301,7 +1301,7 @@ def _main(argv=None) -> int:
             # a number on it. `tabClass` in the content file overrides, the same way
             # `badgeClass` does.
             tab_class = tab.get("tabClass") or auto_badge.get("tabClass", "")
-            # ☢️ in the grade pill is proven on the Complexity tab, so its label goes red
+            # ☢️ in the grade pill is proven on the Call graphs tab, so its label goes red
             # with it (Victor, 2 Dec 2026): the branch changes a critical method.
             nuked = tab["id"] == "complexity" and bool((spec.get("_critical") or {}).get("touched"))
             if nuked and not tab_class:

@@ -282,6 +282,15 @@ def test_complexity_stands_right_after_city_whatever_order_the_content_file_wrot
     assert got[0] == "review" and got[-1] == "cost"
 
 
+def test_the_complexity_tab_is_named_call_graphs_whatever_the_content_file_declared(tmp_path):
+    """Victor, 4 Dec 2026: the tab draws call graphs and marks the ☢️ ones, so that is its
+    name — also on a content file written before the rename, which still says Complexity."""
+    spec, _ = _own([{"id": "complexity", "label": "Complexity", "blocks": []},
+                    {"id": "cost", "label": "Cost", "blocks": []}], tmp_path)
+    assert {t["id"]: t["label"] for t in spec["tabs"]} == {"complexity": "Call graphs",
+                                                          "cost": "Cost"}
+
+
 def test_sequence_stands_right_after_tests_whatever_order_the_content_file_wrote(tmp_path):
     """Victor, 11 Nov 2026: "I always go from Tests to Sequence when presenting"."""
     ids = ["review", "behaviour", "requirements", "api", "data", "sequence", "packages", "cost"]

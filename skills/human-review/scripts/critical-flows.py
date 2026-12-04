@@ -23,13 +23,13 @@ is not let off by its own deletion.
 
 "Proven" here means: the diff hunk's line range intersects the declaration span (its
 annotations to its closing brace) of a critical method of the static call graph. The graph
-is the Complexity tab's, with its limits — interface calls fan out to every implementation
+is the Call graphs tab's, with its limits — interface calls fan out to every implementation
 (over-counting, which errs toward ☢️), and what runs only by reflection, proxies or
 generated code past its leaf is invisible. A snapshot without spans (an older one, or a
 project's own producer) proves nothing and the page shows no ☢️ rather than a guessed one.
 
 A marker no entry point's flow reaches guards nothing — the graph only exists below entry
-points — and is listed under `unreached` so the Complexity tab can say so instead of
+points — and is listed under `unreached` so the Call graphs tab can say so instead of
 letting it sit there looking like protection.
 
 Usage:
