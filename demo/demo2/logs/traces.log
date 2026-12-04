@@ -1,10 +1,10 @@
   * traces -> requirements
     $ cd petclinic-test && PW_TRACE=on COVERAGE_DIR=../.human-review/coverage ./test-on-own-stack.sh npm test
-🐳 building petclinic-a92e2b78 from a92e2b78  (this takes a few minutes the first time)
- Image petclinic-env-frontend:a92e2b78 Building 
- Image petclinic-env-reset:a92e2b78 Building 
- Image petclinic-env-backend:a92e2b78 Building 
- Image petclinic-env-notification:a92e2b78 Building 
+🐳 building petclinic-9ada7ac9 from 9ada7ac9  (this takes a few minutes the first time)
+ Image petclinic-env-frontend:9ada7ac9 Building 
+ Image petclinic-env-reset:9ada7ac9 Building 
+ Image petclinic-env-backend:9ada7ac9 Building 
+ Image petclinic-env-notification:9ada7ac9 Building 
 #1 [internal] load local bake definitions
 #1 reading from stdin 2.93kB done
 #1 DONE 0.0s
@@ -216,8 +216,8 @@
 #59 exporting config sha256:392440d8d3996ec2d7ceba4218237dceafbf3639bd8c33eb9a9f66d5994cd644 done
 #59 exporting attestation manifest sha256:a3f4af8c3be78861d374210801994263e92bf335d8df6bdc56f8276afc3fe3a2 done
 #59 exporting manifest list sha256:06454e51a33a22ed627f8a911cf22f65b763b986ae5e11d6bb05cab1f25746e5 done
-#59 naming to docker.io/library/petclinic-env-frontend:a92e2b78 done
-#59 unpacking to docker.io/library/petclinic-env-frontend:a92e2b78 done
+#59 naming to docker.io/library/petclinic-env-frontend:9ada7ac9 done
+#59 unpacking to docker.io/library/petclinic-env-frontend:9ada7ac9 done
 #59 DONE 0.1s
 
 #60 [frontend] resolving provenance for metadata file
@@ -229,15 +229,15 @@
 #61 exporting config sha256:5f0c929424a6a528a77c6afe885c6f8d3d66285e04a6b09f22086f1588d46671 done
 #61 exporting attestation manifest sha256:5d5ce34b1dc1c46657708c9d88382768752d98852f77bcd81cbbd0f3f3ff4712 0.0s done
 #61 exporting manifest list sha256:385b01a7960f9fe521eda75a3cb9437eeac342c29b258f6d398d166998d24dfd 0.0s done
-#61 naming to docker.io/library/petclinic-env-notification:a92e2b78 done
-#61 unpacking to docker.io/library/petclinic-env-notification:a92e2b78 0.0s done
+#61 naming to docker.io/library/petclinic-env-notification:9ada7ac9 done
+#61 unpacking to docker.io/library/petclinic-env-notification:9ada7ac9 0.0s done
 #61 DONE 0.1s
 
 #58 [reset] exporting to image
 #58 exporting attestation manifest sha256:27420612a1c1ce9904e9f1a932889606153c5d8a022b0e9aad56ecb223b77c0c 0.0s done
 #58 exporting manifest list sha256:fabad40e2ecd06944134196d91b3ff5b16b2ed260af06350a9691266199024ad 0.0s done
-#58 naming to docker.io/library/petclinic-env-reset:a92e2b78 done
-#58 unpacking to docker.io/library/petclinic-env-reset:a92e2b78 done
+#58 naming to docker.io/library/petclinic-env-reset:9ada7ac9 done
+#58 unpacking to docker.io/library/petclinic-env-reset:9ada7ac9 done
 #58 DONE 0.1s
 
 #62 [backend] exporting to image
@@ -246,8 +246,8 @@
 #62 exporting config sha256:4c20838d796ba48172a649274a83389ff575e7ad9500ad1086d8a2bf5fea26f2 done
 #62 exporting attestation manifest sha256:d8a1eee1075630ab55d19605cf04a4867c9518b641b32a6e32ac3f5d9eec76b8 0.0s done
 #62 exporting manifest list sha256:8714c4c5f77991d5fddba02eacb4f1ce7e24677ef3f98026a4f33d5ef3b888c1 0.0s done
-#62 naming to docker.io/library/petclinic-env-backend:a92e2b78 done
-#62 unpacking to docker.io/library/petclinic-env-backend:a92e2b78 done
+#62 naming to docker.io/library/petclinic-env-backend:9ada7ac9 done
+#62 unpacking to docker.io/library/petclinic-env-backend:9ada7ac9 done
 #62 DONE 0.1s
 
 #63 [notification] resolving provenance for metadata file
@@ -258,76 +258,76 @@
 
 #65 [backend] resolving provenance for metadata file
 #65 DONE 0.0s
- Image petclinic-env-notification:a92e2b78 Built 
- Image petclinic-env-backend:a92e2b78 Built 
- Image petclinic-env-reset:a92e2b78 Built 
- Image petclinic-env-frontend:a92e2b78 Built 
- Network petclinic-a92e2b78_default Creating 
- Volume petclinic-a92e2b78_activity Creating 
- Volume petclinic-a92e2b78_activity Creating 
- Volume petclinic-a92e2b78_seed Creating 
- Network petclinic-a92e2b78_default Creating 
- Volume petclinic-a92e2b78_pgdata Creating 
- Volume petclinic-a92e2b78_pgdata Creating 
- Volume petclinic-a92e2b78_seed Creating 
- Volume petclinic-a92e2b78_activity Created 
- Volume petclinic-a92e2b78_activity Created 
- Volume petclinic-a92e2b78_pgdata Created 
- Volume petclinic-a92e2b78_pgdata Created 
- Volume petclinic-a92e2b78_seed Created 
- Volume petclinic-a92e2b78_seed Created 
- Network petclinic-a92e2b78_default Created 
- Network petclinic-a92e2b78_default Created 
- Container petclinic-a92e2b78-notification-1 Creating 
- Container petclinic-a92e2b78-reaper-1 Creating 
- Container petclinic-a92e2b78-db-1 Creating 
- Container petclinic-a92e2b78-reaper-1 Created 
- Container petclinic-a92e2b78-notification-1 Created 
- Container petclinic-a92e2b78-db-1 Created 
- Container petclinic-a92e2b78-backend-1 Creating 
- Container petclinic-a92e2b78-backend-1 Created 
- Container petclinic-a92e2b78-reset-1 Creating 
- Container petclinic-a92e2b78-frontend-1 Creating 
- Container petclinic-a92e2b78-reset-1 Created 
- Container petclinic-a92e2b78-frontend-1 Created 
- Container petclinic-a92e2b78-notification-1 Starting 
- Container petclinic-a92e2b78-reaper-1 Starting 
- Container petclinic-a92e2b78-db-1 Starting 
- Container petclinic-a92e2b78-notification-1 Started 
- Container petclinic-a92e2b78-reaper-1 Started 
- Container petclinic-a92e2b78-db-1 Started 
- Container petclinic-a92e2b78-notification-1 Waiting 
- Container petclinic-a92e2b78-db-1 Waiting 
- Container petclinic-a92e2b78-notification-1 Healthy 
- Container petclinic-a92e2b78-db-1 Healthy 
- Container petclinic-a92e2b78-backend-1 Starting 
- Container petclinic-a92e2b78-backend-1 Started 
- Container petclinic-a92e2b78-backend-1 Waiting 
- Container petclinic-a92e2b78-backend-1 Waiting 
- Container petclinic-a92e2b78-backend-1 Healthy 
- Container petclinic-a92e2b78-frontend-1 Starting 
- Container petclinic-a92e2b78-backend-1 Healthy 
- Container petclinic-a92e2b78-reset-1 Starting 
- Container petclinic-a92e2b78-frontend-1 Started 
- Container petclinic-a92e2b78-reset-1 Started 
- Container petclinic-a92e2b78-notification-1 Waiting 
- Container petclinic-a92e2b78-frontend-1 Waiting 
- Container petclinic-a92e2b78-reset-1 Waiting 
- Container petclinic-a92e2b78-reaper-1 Waiting 
- Container petclinic-a92e2b78-db-1 Waiting 
- Container petclinic-a92e2b78-backend-1 Waiting 
- Container petclinic-a92e2b78-notification-1 Healthy 
- Container petclinic-a92e2b78-db-1 Healthy 
- Container petclinic-a92e2b78-backend-1 Healthy 
- Container petclinic-a92e2b78-reaper-1 Healthy 
- Container petclinic-a92e2b78-frontend-1 Healthy 
- Container petclinic-a92e2b78-reset-1 Healthy 
+ Image petclinic-env-notification:9ada7ac9 Built 
+ Image petclinic-env-backend:9ada7ac9 Built 
+ Image petclinic-env-reset:9ada7ac9 Built 
+ Image petclinic-env-frontend:9ada7ac9 Built 
+ Network petclinic-9ada7ac9_default Creating 
+ Volume petclinic-9ada7ac9_activity Creating 
+ Volume petclinic-9ada7ac9_activity Creating 
+ Volume petclinic-9ada7ac9_seed Creating 
+ Network petclinic-9ada7ac9_default Creating 
+ Volume petclinic-9ada7ac9_pgdata Creating 
+ Volume petclinic-9ada7ac9_pgdata Creating 
+ Volume petclinic-9ada7ac9_seed Creating 
+ Volume petclinic-9ada7ac9_activity Created 
+ Volume petclinic-9ada7ac9_activity Created 
+ Volume petclinic-9ada7ac9_pgdata Created 
+ Volume petclinic-9ada7ac9_pgdata Created 
+ Volume petclinic-9ada7ac9_seed Created 
+ Volume petclinic-9ada7ac9_seed Created 
+ Network petclinic-9ada7ac9_default Created 
+ Network petclinic-9ada7ac9_default Created 
+ Container petclinic-9ada7ac9-notification-1 Creating 
+ Container petclinic-9ada7ac9-reaper-1 Creating 
+ Container petclinic-9ada7ac9-db-1 Creating 
+ Container petclinic-9ada7ac9-reaper-1 Created 
+ Container petclinic-9ada7ac9-notification-1 Created 
+ Container petclinic-9ada7ac9-db-1 Created 
+ Container petclinic-9ada7ac9-backend-1 Creating 
+ Container petclinic-9ada7ac9-backend-1 Created 
+ Container petclinic-9ada7ac9-reset-1 Creating 
+ Container petclinic-9ada7ac9-frontend-1 Creating 
+ Container petclinic-9ada7ac9-reset-1 Created 
+ Container petclinic-9ada7ac9-frontend-1 Created 
+ Container petclinic-9ada7ac9-notification-1 Starting 
+ Container petclinic-9ada7ac9-reaper-1 Starting 
+ Container petclinic-9ada7ac9-db-1 Starting 
+ Container petclinic-9ada7ac9-notification-1 Started 
+ Container petclinic-9ada7ac9-reaper-1 Started 
+ Container petclinic-9ada7ac9-db-1 Started 
+ Container petclinic-9ada7ac9-notification-1 Waiting 
+ Container petclinic-9ada7ac9-db-1 Waiting 
+ Container petclinic-9ada7ac9-notification-1 Healthy 
+ Container petclinic-9ada7ac9-db-1 Healthy 
+ Container petclinic-9ada7ac9-backend-1 Starting 
+ Container petclinic-9ada7ac9-backend-1 Started 
+ Container petclinic-9ada7ac9-backend-1 Waiting 
+ Container petclinic-9ada7ac9-backend-1 Waiting 
+ Container petclinic-9ada7ac9-backend-1 Healthy 
+ Container petclinic-9ada7ac9-frontend-1 Starting 
+ Container petclinic-9ada7ac9-backend-1 Healthy 
+ Container petclinic-9ada7ac9-reset-1 Starting 
+ Container petclinic-9ada7ac9-frontend-1 Started 
+ Container petclinic-9ada7ac9-reset-1 Started 
+ Container petclinic-9ada7ac9-notification-1 Waiting 
+ Container petclinic-9ada7ac9-frontend-1 Waiting 
+ Container petclinic-9ada7ac9-reset-1 Waiting 
+ Container petclinic-9ada7ac9-reaper-1 Waiting 
+ Container petclinic-9ada7ac9-db-1 Waiting 
+ Container petclinic-9ada7ac9-backend-1 Waiting 
+ Container petclinic-9ada7ac9-notification-1 Healthy 
+ Container petclinic-9ada7ac9-db-1 Healthy 
+ Container petclinic-9ada7ac9-backend-1 Healthy 
+ Container petclinic-9ada7ac9-reaper-1 Healthy 
+ Container petclinic-9ada7ac9-frontend-1 Healthy 
+ Container petclinic-9ada7ac9-reset-1 Healthy 
 
-✅ petclinic-a92e2b78 ready — reaps itself after 30 idle minutes
+✅ petclinic-9ada7ac9 ready — reaps itself after 30 idle minutes
    http://localhost:50845
    (copied to the clipboard)
 📏 per-test coverage → /Users/victorrentea/workspace/petclinic-visits-paginated-v3/.human-review/coverage (JaCoCo agent on 127.0.0.1:50835)
-🧪 npm test → app http://127.0.0.1:50845, backend http://127.0.0.1:50834 (petclinic-a92e2b78)
+🧪 npm test → app http://127.0.0.1:50845, backend http://127.0.0.1:50834 (petclinic-9ada7ac9)
 
 > qa@1.0.0 test
 > playwright test
@@ -365,10 +365,10 @@ Screenshot saved: /Users/victorrentea/workspace/petclinic-visits-paginated-v3/pe
     $ git rev-parse HEAD
     $ git rev-parse --short HEAD
     $ cd petclinic-test && PW_TRACE=on COVERAGE_DIR=../.human-review/coverage ./test-on-own-stack.sh npm run test:cucumber
-↻ petclinic-a92e2b78 is already up
+↻ petclinic-9ada7ac9 is already up
 http://localhost:50845
 📏 per-test coverage → /Users/victorrentea/workspace/petclinic-visits-paginated-v3/.human-review/coverage (JaCoCo agent on 127.0.0.1:50835)
-🧪 npm run test:cucumber → app http://127.0.0.1:50845, backend http://127.0.0.1:50834 (petclinic-a92e2b78)
+🧪 npm run test:cucumber → app http://127.0.0.1:50845, backend http://127.0.0.1:50834 (petclinic-9ada7ac9)
 
 > qa@1.0.0 test:cucumber
 > SKIP_SERVER_START=1 cucumber-js

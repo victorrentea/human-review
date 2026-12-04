@@ -1,9 +1,9 @@
   * sequence -> sequence
-    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/test-changes.py --base 482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14 --out /var/folders/nj/ng0flscd55gg4kz98j2_gzmm0000gn/T/tmpjfvywr_j/test-changes.json
+    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/test-changes.py --base 878150a5bdee39b6da3b1ad649e2938933beeba3 --out /var/folders/nj/ng0flscd55gg4kz98j2_gzmm0000gn/T/tmpjfvywr_j/test-changes.json
     $ git rev-parse HEAD
     $ git rev-parse --short HEAD
-    $ ./start-docker.sh up --ref 0ff9a762ebda4c7ee0c3d0cbd7163cb7295452b1 --name petclinic-0ff9a762-otel --otel --fresh --ttl 1800
-🐳 building petclinic-0ff9a762-otel from 0ff9a762  (this takes a few minutes the first time)
+    $ ./start-docker.sh up --ref c44c0920e34cad778f002185e157091745e63146 --name petclinic-c44c0920-otel --otel --fresh --ttl 1800
+🐳 building petclinic-c44c0920-otel from c44c0920  (this takes a few minutes the first time)
 #1 [internal] load local bake definitions
 #1 reading from stdin 2.95kB done
 #1 DONE 0.0s
@@ -75,8 +75,8 @@
 #17 exporting config sha256:e5f7dced6448d78642c847bce0231e9446b2ac02f39367123876f7144b510f8a 0.0s done
 #17 exporting attestation manifest sha256:e4ca820cdb0889add1c6ad3be04a8d448b699946b55dcfeb9a380094da591c7e 0.0s done
 #17 exporting manifest list sha256:d916bf79c207b734ad3f399dbb09d5a502f1e76b5265685bbf20a58a904df785 0.0s done
-#17 naming to docker.io/library/petclinic-env-reset:0ff9a762 0.0s done
-#17 unpacking to docker.io/library/petclinic-env-reset:0ff9a762 0.0s done
+#17 naming to docker.io/library/petclinic-env-reset:c44c0920 0.0s done
+#17 unpacking to docker.io/library/petclinic-env-reset:c44c0920 0.0s done
 #17 DONE 0.2s
 
 #18 [frontend internal] load metadata for docker.io/library/nginx:1.27-alpine
@@ -242,14 +242,14 @@
 #57 exporting config sha256:323d46816776cdf83066a91829268a7019709231a2ef1b0c36f5e0d8a607846e 0.1s done
 #57 exporting attestation manifest sha256:0576f1898d356a3d49a188d6325f1fe27ef220438739c5293d2e5ba0e142415f 0.5s done
 #57 exporting manifest list sha256:0d64e5c2543497305338ce5b82081f07bc61a9ebac027e4d969be45934691bdb 0.2s done
-#57 naming to docker.io/library/petclinic-env-frontend:0ff9a762 0.0s done
-#57 unpacking to docker.io/library/petclinic-env-frontend:0ff9a762 0.0s done
+#57 naming to docker.io/library/petclinic-env-frontend:c44c0920 0.0s done
+#57 unpacking to docker.io/library/petclinic-env-frontend:c44c0920 0.0s done
 #57 DONE 1.2s
 
 #56 [backend] exporting to image
 #56 exporting manifest list sha256:515fcb57db6f0e93c0108e570406036fae2edc427635a050ce1d84c49937c3db 0.3s done
-#56 naming to docker.io/library/petclinic-env-backend:0ff9a762 0.0s done
-#56 unpacking to docker.io/library/petclinic-env-backend:0ff9a762 0.0s done
+#56 naming to docker.io/library/petclinic-env-backend:c44c0920 0.0s done
+#56 unpacking to docker.io/library/petclinic-env-backend:c44c0920 0.0s done
 #56 DONE 1.3s
 
 #58 [notification] exporting to image
@@ -258,8 +258,8 @@
 #58 exporting config sha256:9b3ad161f15c9927b2ca1817b59cbd990813c286d01c20ea9ea798fd0cd4b63f 0.1s done
 #58 exporting attestation manifest sha256:abf32f12a172cc4e33a51d7b4e25c1833391f926d85c800b7da5789bdf5015c8 0.5s done
 #58 exporting manifest list sha256:b7807bccf1aeeb3c038eed41f0b84536f8ecb7e6a38373323fe0fd9ea77d8350 0.3s done
-#58 naming to docker.io/library/petclinic-env-notification:0ff9a762 0.0s done
-#58 unpacking to docker.io/library/petclinic-env-notification:0ff9a762 0.1s done
+#58 naming to docker.io/library/petclinic-env-notification:c44c0920 0.0s done
+#58 unpacking to docker.io/library/petclinic-env-notification:c44c0920 0.1s done
 #58 DONE 1.3s
 
 #59 [frontend] resolving provenance for metadata file
@@ -271,90 +271,90 @@
 #61 [notification] resolving provenance for metadata file
 #61 DONE 0.0s
 
-✅ petclinic-0ff9a762-otel ready — reaps itself after 30 idle minutes
+✅ petclinic-c44c0920-otel ready — reaps itself after 30 idle minutes
    Grafana  http://localhost:64804  (admin/admin)
    http://localhost:64919
    (copied to the clipboard)
- Image petclinic-env-frontend:0ff9a762 Building 
- Image petclinic-env-reset:0ff9a762 Building 
- Image petclinic-env-backend:0ff9a762 Building 
- Image petclinic-env-notification:0ff9a762 Building 
- Image petclinic-env-notification:0ff9a762 Built 
- Image petclinic-env-backend:0ff9a762 Built 
- Image petclinic-env-frontend:0ff9a762 Built 
- Image petclinic-env-reset:0ff9a762 Built 
- Network petclinic-0ff9a762-otel_default Creating 
- Network petclinic-0ff9a762-otel_default Creating 
- Volume petclinic-0ff9a762-otel_activity Creating 
- Volume petclinic-0ff9a762-otel_activity Creating 
- Volume petclinic-0ff9a762-otel_pgdata Creating 
- Volume petclinic-0ff9a762-otel_pgdata Creating 
- Volume petclinic-0ff9a762-otel_seed Creating 
- Volume petclinic-0ff9a762-otel_seed Creating 
- Volume petclinic-0ff9a762-otel_activity Created 
- Volume petclinic-0ff9a762-otel_activity Created 
- Volume petclinic-0ff9a762-otel_pgdata Created 
- Volume petclinic-0ff9a762-otel_pgdata Created 
- Volume petclinic-0ff9a762-otel_seed Created 
- Volume petclinic-0ff9a762-otel_seed Created 
- Network petclinic-0ff9a762-otel_default Created 
- Network petclinic-0ff9a762-otel_default Created 
- Container petclinic-0ff9a762-otel-lgtm-1 Creating 
- Container petclinic-0ff9a762-otel-db-1 Creating 
- Container petclinic-0ff9a762-otel-reaper-1 Creating 
- Container petclinic-0ff9a762-otel-reaper-1 Created 
- Container petclinic-0ff9a762-otel-db-1 Created 
- Container petclinic-0ff9a762-otel-lgtm-1 Created 
- Container petclinic-0ff9a762-otel-notification-1 Creating 
- Container petclinic-0ff9a762-otel-notification-1 Created 
- Container petclinic-0ff9a762-otel-backend-1 Creating 
- Container petclinic-0ff9a762-otel-backend-1 Created 
- Container petclinic-0ff9a762-otel-reset-1 Creating 
- Container petclinic-0ff9a762-otel-frontend-1 Creating 
- Container petclinic-0ff9a762-otel-reset-1 Created 
- Container petclinic-0ff9a762-otel-frontend-1 Created 
- Container petclinic-0ff9a762-otel-db-1 Starting 
- Container petclinic-0ff9a762-otel-lgtm-1 Starting 
- Container petclinic-0ff9a762-otel-reaper-1 Starting 
- Container petclinic-0ff9a762-otel-db-1 Started 
- Container petclinic-0ff9a762-otel-lgtm-1 Started 
- Container petclinic-0ff9a762-otel-lgtm-1 Waiting 
- Container petclinic-0ff9a762-otel-reaper-1 Started 
- Container petclinic-0ff9a762-otel-lgtm-1 Healthy 
- Container petclinic-0ff9a762-otel-notification-1 Starting 
- Container petclinic-0ff9a762-otel-notification-1 Started 
- Container petclinic-0ff9a762-otel-notification-1 Waiting 
- Container petclinic-0ff9a762-otel-lgtm-1 Waiting 
- Container petclinic-0ff9a762-otel-db-1 Waiting 
- Container petclinic-0ff9a762-otel-lgtm-1 Healthy 
- Container petclinic-0ff9a762-otel-db-1 Healthy 
- Container petclinic-0ff9a762-otel-notification-1 Healthy 
- Container petclinic-0ff9a762-otel-backend-1 Starting 
- Container petclinic-0ff9a762-otel-backend-1 Started 
- Container petclinic-0ff9a762-otel-backend-1 Waiting 
- Container petclinic-0ff9a762-otel-backend-1 Waiting 
- Container petclinic-0ff9a762-otel-backend-1 Healthy 
- Container petclinic-0ff9a762-otel-reset-1 Starting 
- Container petclinic-0ff9a762-otel-backend-1 Healthy 
- Container petclinic-0ff9a762-otel-frontend-1 Starting 
- Container petclinic-0ff9a762-otel-reset-1 Started 
- Container petclinic-0ff9a762-otel-frontend-1 Started 
- Container petclinic-0ff9a762-otel-reaper-1 Waiting 
- Container petclinic-0ff9a762-otel-db-1 Waiting 
- Container petclinic-0ff9a762-otel-backend-1 Waiting 
- Container petclinic-0ff9a762-otel-notification-1 Waiting 
- Container petclinic-0ff9a762-otel-frontend-1 Waiting 
- Container petclinic-0ff9a762-otel-reset-1 Waiting 
- Container petclinic-0ff9a762-otel-lgtm-1 Waiting 
- Container petclinic-0ff9a762-otel-notification-1 Healthy 
- Container petclinic-0ff9a762-otel-reaper-1 Healthy 
- Container petclinic-0ff9a762-otel-db-1 Healthy 
- Container petclinic-0ff9a762-otel-lgtm-1 Healthy 
- Container petclinic-0ff9a762-otel-backend-1 Healthy 
- Container petclinic-0ff9a762-otel-reset-1 Healthy 
- Container petclinic-0ff9a762-otel-frontend-1 Healthy 
-    $ ./start-docker.sh ports petclinic-0ff9a762-otel
-    $ export BASE_URL=http://localhost:64919 API_URL=http://localhost:64919 HUMAN_REVIEW_APP_COMMIT=0ff9a762ebda4c7ee0c3d0cbd7163cb7295452b1 HUMAN_REVIEW_APP_STARTED=1 PETCLINIC_INSTANCE=petclinic-0ff9a762-otel BASE_URL=http://127.0.0.1:64919 API_BASE_URL=http://127.0.0.1:64919/api BACKEND_URL=http://127.0.0.1:64894 GRAFANA_URL=http://127.0.0.1:64804 OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:64803 NOTIFICATIONSERVICE_URL=http://127.0.0.1:64884; export PLAYWRIGHT_HTML_OUTPUT_DIR=/var/folders/nj/ng0flscd55gg4kz98j2_gzmm0000gn/T/hr-sequence-report-77bce89a19 PLAYWRIGHT_HTML_OPEN=never; cd petclinic-test && GENSEQ_SELECT='' ./run-tests-with-tracing.sh
+ Image petclinic-env-frontend:c44c0920 Building 
+ Image petclinic-env-reset:c44c0920 Building 
+ Image petclinic-env-backend:c44c0920 Building 
+ Image petclinic-env-notification:c44c0920 Building 
+ Image petclinic-env-notification:c44c0920 Built 
+ Image petclinic-env-backend:c44c0920 Built 
+ Image petclinic-env-frontend:c44c0920 Built 
+ Image petclinic-env-reset:c44c0920 Built 
+ Network petclinic-c44c0920-otel_default Creating 
+ Network petclinic-c44c0920-otel_default Creating 
+ Volume petclinic-c44c0920-otel_activity Creating 
+ Volume petclinic-c44c0920-otel_activity Creating 
+ Volume petclinic-c44c0920-otel_pgdata Creating 
+ Volume petclinic-c44c0920-otel_pgdata Creating 
+ Volume petclinic-c44c0920-otel_seed Creating 
+ Volume petclinic-c44c0920-otel_seed Creating 
+ Volume petclinic-c44c0920-otel_activity Created 
+ Volume petclinic-c44c0920-otel_activity Created 
+ Volume petclinic-c44c0920-otel_pgdata Created 
+ Volume petclinic-c44c0920-otel_pgdata Created 
+ Volume petclinic-c44c0920-otel_seed Created 
+ Volume petclinic-c44c0920-otel_seed Created 
+ Network petclinic-c44c0920-otel_default Created 
+ Network petclinic-c44c0920-otel_default Created 
+ Container petclinic-c44c0920-otel-lgtm-1 Creating 
+ Container petclinic-c44c0920-otel-db-1 Creating 
+ Container petclinic-c44c0920-otel-reaper-1 Creating 
+ Container petclinic-c44c0920-otel-reaper-1 Created 
+ Container petclinic-c44c0920-otel-db-1 Created 
+ Container petclinic-c44c0920-otel-lgtm-1 Created 
+ Container petclinic-c44c0920-otel-notification-1 Creating 
+ Container petclinic-c44c0920-otel-notification-1 Created 
+ Container petclinic-c44c0920-otel-backend-1 Creating 
+ Container petclinic-c44c0920-otel-backend-1 Created 
+ Container petclinic-c44c0920-otel-reset-1 Creating 
+ Container petclinic-c44c0920-otel-frontend-1 Creating 
+ Container petclinic-c44c0920-otel-reset-1 Created 
+ Container petclinic-c44c0920-otel-frontend-1 Created 
+ Container petclinic-c44c0920-otel-db-1 Starting 
+ Container petclinic-c44c0920-otel-lgtm-1 Starting 
+ Container petclinic-c44c0920-otel-reaper-1 Starting 
+ Container petclinic-c44c0920-otel-db-1 Started 
+ Container petclinic-c44c0920-otel-lgtm-1 Started 
+ Container petclinic-c44c0920-otel-lgtm-1 Waiting 
+ Container petclinic-c44c0920-otel-reaper-1 Started 
+ Container petclinic-c44c0920-otel-lgtm-1 Healthy 
+ Container petclinic-c44c0920-otel-notification-1 Starting 
+ Container petclinic-c44c0920-otel-notification-1 Started 
+ Container petclinic-c44c0920-otel-notification-1 Waiting 
+ Container petclinic-c44c0920-otel-lgtm-1 Waiting 
+ Container petclinic-c44c0920-otel-db-1 Waiting 
+ Container petclinic-c44c0920-otel-lgtm-1 Healthy 
+ Container petclinic-c44c0920-otel-db-1 Healthy 
+ Container petclinic-c44c0920-otel-notification-1 Healthy 
+ Container petclinic-c44c0920-otel-backend-1 Starting 
+ Container petclinic-c44c0920-otel-backend-1 Started 
+ Container petclinic-c44c0920-otel-backend-1 Waiting 
+ Container petclinic-c44c0920-otel-backend-1 Waiting 
+ Container petclinic-c44c0920-otel-backend-1 Healthy 
+ Container petclinic-c44c0920-otel-reset-1 Starting 
+ Container petclinic-c44c0920-otel-backend-1 Healthy 
+ Container petclinic-c44c0920-otel-frontend-1 Starting 
+ Container petclinic-c44c0920-otel-reset-1 Started 
+ Container petclinic-c44c0920-otel-frontend-1 Started 
+ Container petclinic-c44c0920-otel-reaper-1 Waiting 
+ Container petclinic-c44c0920-otel-db-1 Waiting 
+ Container petclinic-c44c0920-otel-backend-1 Waiting 
+ Container petclinic-c44c0920-otel-notification-1 Waiting 
+ Container petclinic-c44c0920-otel-frontend-1 Waiting 
+ Container petclinic-c44c0920-otel-reset-1 Waiting 
+ Container petclinic-c44c0920-otel-lgtm-1 Waiting 
+ Container petclinic-c44c0920-otel-notification-1 Healthy 
+ Container petclinic-c44c0920-otel-reaper-1 Healthy 
+ Container petclinic-c44c0920-otel-db-1 Healthy 
+ Container petclinic-c44c0920-otel-lgtm-1 Healthy 
+ Container petclinic-c44c0920-otel-backend-1 Healthy 
+ Container petclinic-c44c0920-otel-reset-1 Healthy 
+ Container petclinic-c44c0920-otel-frontend-1 Healthy 
+    $ ./start-docker.sh ports petclinic-c44c0920-otel
+    $ export BASE_URL=http://localhost:64919 API_URL=http://localhost:64919 HUMAN_REVIEW_APP_COMMIT=c44c0920e34cad778f002185e157091745e63146 HUMAN_REVIEW_APP_STARTED=1 PETCLINIC_INSTANCE=petclinic-c44c0920-otel BASE_URL=http://127.0.0.1:64919 API_BASE_URL=http://127.0.0.1:64919/api BACKEND_URL=http://127.0.0.1:64894 GRAFANA_URL=http://127.0.0.1:64804 OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:64803 NOTIFICATIONSERVICE_URL=http://127.0.0.1:64884; export PLAYWRIGHT_HTML_OUTPUT_DIR=/var/folders/nj/ng0flscd55gg4kz98j2_gzmm0000gn/T/hr-sequence-report-77bce89a19 PLAYWRIGHT_HTML_OPEN=never; cd petclinic-test && GENSEQ_SELECT='' ./run-tests-with-tracing.sh
 [1;36m[tracing][0m ✅ Stack reachable (Grafana+Tempo, OTLP, Postgres, backend+agent, frontend).
 [1;36m[tracing][0m Running the tagged Playwright spec…
 
@@ -395,7 +395,7 @@ Running 1 test using 1 worker
       - petclinic-test/generated/add-visit.spec.ts.add-a-visit-to-an-existing-pet-from-the-owner-detail-page.genseq.puml
       - petclinic-test/generated/owner-search.feature.searching-with-an-empty-last-name-lists-every-owner.genseq.puml
 [1;36m[tracing][0m ✅ Tests passed.
-    $ export BASE_URL=http://localhost:64919 API_URL=http://localhost:64919 HUMAN_REVIEW_APP_COMMIT=0ff9a762ebda4c7ee0c3d0cbd7163cb7295452b1 HUMAN_REVIEW_APP_STARTED=1 PETCLINIC_INSTANCE=petclinic-0ff9a762-otel BASE_URL=http://127.0.0.1:64919 API_BASE_URL=http://127.0.0.1:64919/api BACKEND_URL=http://127.0.0.1:64894 GRAFANA_URL=http://127.0.0.1:64804 OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:64803 NOTIFICATIONSERVICE_URL=http://127.0.0.1:64884; export PLAYWRIGHT_HTML_OUTPUT_DIR=/var/folders/nj/ng0flscd55gg4kz98j2_gzmm0000gn/T/hr-sequence-report-77bce89a19 PLAYWRIGHT_HTML_OPEN=never; cd petclinic-backend && mvn -o -Pgenseq test -Dgroups=genseq
+    $ export BASE_URL=http://localhost:64919 API_URL=http://localhost:64919 HUMAN_REVIEW_APP_COMMIT=c44c0920e34cad778f002185e157091745e63146 HUMAN_REVIEW_APP_STARTED=1 PETCLINIC_INSTANCE=petclinic-c44c0920-otel BASE_URL=http://127.0.0.1:64919 API_BASE_URL=http://127.0.0.1:64919/api BACKEND_URL=http://127.0.0.1:64894 GRAFANA_URL=http://127.0.0.1:64804 OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:64803 NOTIFICATIONSERVICE_URL=http://127.0.0.1:64884; export PLAYWRIGHT_HTML_OUTPUT_DIR=/var/folders/nj/ng0flscd55gg4kz98j2_gzmm0000gn/T/hr-sequence-report-77bce89a19 PLAYWRIGHT_HTML_OPEN=never; cd petclinic-backend && mvn -o -Pgenseq test -Dgroups=genseq
 [INFO] Scanning for projects...
 [INFO] 
 [INFO] -------------< victor.training.agentic:petclinic-backend >--------------
@@ -650,7 +650,7 @@ WARNING: A Java agent has been loaded dynamically (/Users/victorrentea/.m2/repos
 WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
 WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
 WARNING: Dynamic loading of agents will be disallowed by default in a future release
-    $ export BASE_URL=http://localhost:64919 API_URL=http://localhost:64919 HUMAN_REVIEW_APP_COMMIT=0ff9a762ebda4c7ee0c3d0cbd7163cb7295452b1 HUMAN_REVIEW_APP_STARTED=1 PETCLINIC_INSTANCE=petclinic-0ff9a762-otel BASE_URL=http://127.0.0.1:64919 API_BASE_URL=http://127.0.0.1:64919/api BACKEND_URL=http://127.0.0.1:64894 GRAFANA_URL=http://127.0.0.1:64804 OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:64803 NOTIFICATIONSERVICE_URL=http://127.0.0.1:64884; export PLAYWRIGHT_HTML_OUTPUT_DIR=/var/folders/nj/ng0flscd55gg4kz98j2_gzmm0000gn/T/hr-sequence-report-77bce89a19 PLAYWRIGHT_HTML_OPEN=never; cd petclinic-backend && GENSEQ_SELECT='VisitTest#book_withVet,VisitTest#book_withoutVet' mvn -o -Pgenseq test -Dtest='VisitTest#book_withVet,VisitTest#book_withoutVet' -Dsurefire.failIfNoSpecifiedTests=false
+    $ export BASE_URL=http://localhost:64919 API_URL=http://localhost:64919 HUMAN_REVIEW_APP_COMMIT=c44c0920e34cad778f002185e157091745e63146 HUMAN_REVIEW_APP_STARTED=1 PETCLINIC_INSTANCE=petclinic-c44c0920-otel BASE_URL=http://127.0.0.1:64919 API_BASE_URL=http://127.0.0.1:64919/api BACKEND_URL=http://127.0.0.1:64894 GRAFANA_URL=http://127.0.0.1:64804 OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:64803 NOTIFICATIONSERVICE_URL=http://127.0.0.1:64884; export PLAYWRIGHT_HTML_OUTPUT_DIR=/var/folders/nj/ng0flscd55gg4kz98j2_gzmm0000gn/T/hr-sequence-report-77bce89a19 PLAYWRIGHT_HTML_OPEN=never; cd petclinic-backend && GENSEQ_SELECT='VisitTest#book_withVet,VisitTest#book_withoutVet' mvn -o -Pgenseq test -Dtest='VisitTest#book_withVet,VisitTest#book_withoutVet' -Dsurefire.failIfNoSpecifiedTests=false
 [INFO] Scanning for projects...
 [INFO] 
 [INFO] -------------< victor.training.agentic:petclinic-backend >--------------
@@ -854,7 +854,7 @@ WARNING: A Java agent has been loaded dynamically (/Users/victorrentea/.m2/repos
 WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
 WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
 WARNING: Dynamic loading of agents will be disallowed by default in a future release
-    $ export BASE_URL=http://localhost:64919 API_URL=http://localhost:64919 HUMAN_REVIEW_APP_COMMIT=0ff9a762ebda4c7ee0c3d0cbd7163cb7295452b1 HUMAN_REVIEW_APP_STARTED=1 PETCLINIC_INSTANCE=petclinic-0ff9a762-otel BASE_URL=http://127.0.0.1:64919 API_BASE_URL=http://127.0.0.1:64919/api BACKEND_URL=http://127.0.0.1:64894 GRAFANA_URL=http://127.0.0.1:64804 OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:64803 NOTIFICATIONSERVICE_URL=http://127.0.0.1:64884; export PLAYWRIGHT_HTML_OUTPUT_DIR=/var/folders/nj/ng0flscd55gg4kz98j2_gzmm0000gn/T/hr-sequence-report-77bce89a19 PLAYWRIGHT_HTML_OPEN=never; cd petclinic-test && GENSEQ_REFRESH=1 npm run trace:diagram
+    $ export BASE_URL=http://localhost:64919 API_URL=http://localhost:64919 HUMAN_REVIEW_APP_COMMIT=c44c0920e34cad778f002185e157091745e63146 HUMAN_REVIEW_APP_STARTED=1 PETCLINIC_INSTANCE=petclinic-c44c0920-otel BASE_URL=http://127.0.0.1:64919 API_BASE_URL=http://127.0.0.1:64919/api BACKEND_URL=http://127.0.0.1:64894 GRAFANA_URL=http://127.0.0.1:64804 OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:64803 NOTIFICATIONSERVICE_URL=http://127.0.0.1:64884; export PLAYWRIGHT_HTML_OUTPUT_DIR=/var/folders/nj/ng0flscd55gg4kz98j2_gzmm0000gn/T/hr-sequence-report-77bce89a19 PLAYWRIGHT_HTML_OPEN=never; cd petclinic-test && GENSEQ_REFRESH=1 npm run trace:diagram
 
 > qa@1.0.0 trace:diagram
 > ts-node src/genseq/generate.ts
@@ -881,45 +881,45 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
     $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/playwright-python.sh
     $ /Users/victorrentea/.cache/human-review/shots-venv/bin/python /Users/victorrentea/workspace/human-review/skills/human-review/scripts/trace-shot.py --grafana http://127.0.0.1:64804 --since 1796246623 --out .human-review/assets/sequence.trace.png --diagram petclinic-test/generated/AddVisitApiTest.java.adds-a-visit-to-an-existing-pet.genseq.puml --diagram petclinic-test/generated/VisitTest.java.book-with-vet.genseq.puml --diagram petclinic-test/generated/VisitTest.java.book-without-vet.genseq.puml --diagram petclinic-test/generated/add-visit.spec.ts.add-a-visit-to-an-existing-pet-from-the-owner-detail-page.genseq.puml --diagram petclinic-test/generated/owner-search.feature.searching-with-an-empty-last-name-lists-every-owner.genseq.puml
 [trace-shot] .human-review/assets/sequence.trace.png: VisitTest.java.book-without-vet.genseq.puml: trace f04ad1b8349211d4823b7ea1af0fe9b2 — 18 spans, notification-service, petclinic-backend
-    $ ./start-docker.sh down petclinic-0ff9a762-otel
- Container petclinic-0ff9a762-otel-reaper-1 Stopping 
- Container petclinic-0ff9a762-otel-reset-1 Stopping 
- Container petclinic-0ff9a762-otel-frontend-1 Stopping 
- Container petclinic-0ff9a762-otel-frontend-1 Stopped 
- Container petclinic-0ff9a762-otel-frontend-1 Removing 
- Container petclinic-0ff9a762-otel-frontend-1 Removed 
- Container petclinic-0ff9a762-otel-reaper-1 Stopped 
- Container petclinic-0ff9a762-otel-reaper-1 Removing 
- Container petclinic-0ff9a762-otel-reset-1 Stopped 
- Container petclinic-0ff9a762-otel-reset-1 Removing 
- Container petclinic-0ff9a762-otel-reaper-1 Removed 
- Container petclinic-0ff9a762-otel-reset-1 Removed 
- Container petclinic-0ff9a762-otel-backend-1 Stopping 
- Container petclinic-0ff9a762-otel-backend-1 Stopped 
- Container petclinic-0ff9a762-otel-backend-1 Removing 
- Container petclinic-0ff9a762-otel-backend-1 Removed 
- Container petclinic-0ff9a762-otel-notification-1 Stopping 
- Container petclinic-0ff9a762-otel-db-1 Stopping 
- Container petclinic-0ff9a762-otel-notification-1 Stopped 
- Container petclinic-0ff9a762-otel-notification-1 Removing 
- Container petclinic-0ff9a762-otel-db-1 Stopped 
- Container petclinic-0ff9a762-otel-db-1 Removing 
- Container petclinic-0ff9a762-otel-notification-1 Removed 
- Container petclinic-0ff9a762-otel-db-1 Removed 
- Container petclinic-0ff9a762-otel-lgtm-1 Stopping 
- Container petclinic-0ff9a762-otel-lgtm-1 Stopped 
- Container petclinic-0ff9a762-otel-lgtm-1 Removing 
- Container petclinic-0ff9a762-otel-lgtm-1 Removed 
- Volume petclinic-0ff9a762-otel_seed Removing 
- Network petclinic-0ff9a762-otel_default Removing 
- Volume petclinic-0ff9a762-otel_pgdata Removing 
- Volume petclinic-0ff9a762-otel_activity Removing 
- Volume petclinic-0ff9a762-otel_pgdata Removed 
- Volume petclinic-0ff9a762-otel_activity Removed 
- Volume petclinic-0ff9a762-otel_seed Removed 
- Network petclinic-0ff9a762-otel_default Removed 
-🛑 petclinic-0ff9a762-otel
-    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/puml-diff.sh 482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14 .human-review/assets/diagrams
+    $ ./start-docker.sh down petclinic-c44c0920-otel
+ Container petclinic-c44c0920-otel-reaper-1 Stopping 
+ Container petclinic-c44c0920-otel-reset-1 Stopping 
+ Container petclinic-c44c0920-otel-frontend-1 Stopping 
+ Container petclinic-c44c0920-otel-frontend-1 Stopped 
+ Container petclinic-c44c0920-otel-frontend-1 Removing 
+ Container petclinic-c44c0920-otel-frontend-1 Removed 
+ Container petclinic-c44c0920-otel-reaper-1 Stopped 
+ Container petclinic-c44c0920-otel-reaper-1 Removing 
+ Container petclinic-c44c0920-otel-reset-1 Stopped 
+ Container petclinic-c44c0920-otel-reset-1 Removing 
+ Container petclinic-c44c0920-otel-reaper-1 Removed 
+ Container petclinic-c44c0920-otel-reset-1 Removed 
+ Container petclinic-c44c0920-otel-backend-1 Stopping 
+ Container petclinic-c44c0920-otel-backend-1 Stopped 
+ Container petclinic-c44c0920-otel-backend-1 Removing 
+ Container petclinic-c44c0920-otel-backend-1 Removed 
+ Container petclinic-c44c0920-otel-notification-1 Stopping 
+ Container petclinic-c44c0920-otel-db-1 Stopping 
+ Container petclinic-c44c0920-otel-notification-1 Stopped 
+ Container petclinic-c44c0920-otel-notification-1 Removing 
+ Container petclinic-c44c0920-otel-db-1 Stopped 
+ Container petclinic-c44c0920-otel-db-1 Removing 
+ Container petclinic-c44c0920-otel-notification-1 Removed 
+ Container petclinic-c44c0920-otel-db-1 Removed 
+ Container petclinic-c44c0920-otel-lgtm-1 Stopping 
+ Container petclinic-c44c0920-otel-lgtm-1 Stopped 
+ Container petclinic-c44c0920-otel-lgtm-1 Removing 
+ Container petclinic-c44c0920-otel-lgtm-1 Removed 
+ Volume petclinic-c44c0920-otel_seed Removing 
+ Network petclinic-c44c0920-otel_default Removing 
+ Volume petclinic-c44c0920-otel_pgdata Removing 
+ Volume petclinic-c44c0920-otel_activity Removing 
+ Volume petclinic-c44c0920-otel_pgdata Removed 
+ Volume petclinic-c44c0920-otel_activity Removed 
+ Volume petclinic-c44c0920-otel_seed Removed 
+ Network petclinic-c44c0920-otel_default Removed 
+🛑 petclinic-c44c0920-otel
+    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/puml-diff.sh 878150a5bdee39b6da3b1ad649e2938933beeba3 .human-review/assets/diagrams
 [puml-diff] petclinic-backend/docs/generated/DB.puml (structural, modified) -> .human-review/assets/diagrams/petclinic-backend_docs_generated_DB.diff.puml
 [puml-diff] petclinic-backend/docs/generated/DomainModel.puml (structural, modified) -> .human-review/assets/diagrams/petclinic-backend_docs_generated_DomainModel.diff.puml
 [puml-diff] petclinic-frontend/docs/frontend-packages.puml (structural, modified) -> .human-review/assets/diagrams/petclinic-frontend_docs_frontend-packages.diff.puml

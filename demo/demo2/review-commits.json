@@ -1,32 +1,32 @@
 {
- "base": "482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14",
+ "base": "878150a5bdee39b6da3b1ad649e2938933beeba3",
  "head": "HEAD",
  "points_file": "review-points.md",
  "commits": 6,
- "implementation": "d21158744e03c0b1167df0eb57be9089c71b1976",
- "review": "08f6593e35fd67c82bef5b3223bdcfd317f60dc3",
+ "implementation": "3a3549acf9d863cc332eeda63d97fbbad2dae723",
+ "review": "2a4d8da76b48d6ca6c97c027611a93c8aba0f605",
  "session": "1c2f57a0-d326-4ee3-931a-392042066103",
  "fallback": false,
  "after": [
-  "3262ac5323221c8f31b39772e08982a3823a353a",
-  "bd614ff34da70d7191ac3ca359536867bc2159b2",
-  "a92e2b7894df22d73c744009d1b3985bcdbed486"
+  "c7b9a8279743c7f3f8ff6a55bdcd8b001fa9379f",
+  "bd1f190416f241d649196e3bc1b5a10744e95907",
+  "9ada7ac92e3353d1be74ac6a30156f1c2602f305"
  ],
  "after_detail": [
   {
-   "sha": "3262ac5323221c8f31b39772e08982a3823a353a",
+   "sha": "c7b9a8279743c7f3f8ff6a55bdcd8b001fa9379f",
    "when": "2026-11-20T11:44:17+02:00",
    "subject": "visits-sort glue: the grid's selectors move into VisitsPage",
    "auto_fix": false
   },
   {
-   "sha": "bd614ff34da70d7191ac3ca359536867bc2159b2",
+   "sha": "bd1f190416f241d649196e3bc1b5a10744e95907",
    "when": "2026-12-02T21:28:53+02:00",
    "subject": "Merge origin/main: the review's base moves past @Critical on bookVisit",
    "auto_fix": false
   },
   {
-   "sha": "a92e2b7894df22d73c744009d1b3985bcdbed486",
+   "sha": "9ada7ac92e3353d1be74ac6a30156f1c2602f305",
    "when": "2026-12-02T21:29:08+02:00",
    "subject": "review-points: the recorded base follows the merge of main",
    "auto_fix": false
@@ -36,13 +36,13 @@
  "takeover": null,
  "auto_fixes": [
   {
-   "sha": "08f6593e35fd67c82bef5b3223bdcfd317f60dc3",
+   "sha": "2a4d8da76b48d6ca6c97c027611a93c8aba0f605",
    "when": "2026-11-12T00:34:46+01:00",
    "subject": "[auto-fix] Cap the visits page so its offset fits an int; settle Sonar's floating promise; sharpen the sort test"
   }
  ],
  "review_commits": [
-  "08f6593e35fd67c82bef5b3223bdcfd317f60dc3"
+  "2a4d8da76b48d6ca6c97c027611a93c8aba0f605"
  ],
  "warnings": []
 }

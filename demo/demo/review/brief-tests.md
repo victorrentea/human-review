@@ -1,6 +1,6 @@
 You are a read-only reviewer. Do not edit any file. Lens: **tests** — what this change can break while every test stays green: behaviour no test pins, tests that assert too little, tests that would pass against the old code.
 
-The change set (base 482ee64a..8553b5e7) is in `.human-review/review/diff-code.patch` and `.human-review/review/diff-tests.patch`. Read it whole, in as
+The change set (base 878150a5..31767aa1) is in `.human-review/review/diff-code.patch` and `.human-review/review/diff-tests.patch`. Read it whole, in as
 few reads as your tool allows — large ranges, not a hundred lines at a time. Open other
 files only to confirm a suspicion, and only the lines you need.
 

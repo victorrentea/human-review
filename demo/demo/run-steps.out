@@ -1,5 +1,5 @@
-[run-steps] base 482ee64a5bbd: the base the review audited (review-points.md), inside origin/main
-    $ git merge-base 482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14 HEAD
+[run-steps] base 878150a5bdee: the base the review audited (review-points.md), inside origin/main
+    $ git merge-base 878150a5bdee39b6da3b1ad649e2938933beeba3 HEAD
   > sequence: started at +0 s (log: .human-review/logs/sequence.log)
   > basestack: started at +0 s (log: .human-review/logs/basestack.log)
   > c4: started at +0 s (log: .human-review/logs/c4.log)
@@ -41,7 +41,7 @@
 
   step         status   why / what to say
   basestack    ran      
-               note     started the merge-base stack (482ee64a) early, for the design-system audit
+               note     started the merge-base stack (878150a5) early, for the design-system audit
   reviewpoints ran      
   aftermath    ran      
                note     1 commit(s) landed after the review commit and 1 of the files they touched are not generated — the Review tab opens with a red band naming them. Say in the guide what they were; everything else on this page describes the branch as the agent left it

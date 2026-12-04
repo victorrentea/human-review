@@ -1,9 +1,9 @@
   * video -> behaviour
     $ git rev-parse HEAD
     $ git rev-parse --short HEAD
-    $ ./start-docker.sh url petclinic-a92e2b78
-    $ ./start-docker.sh up --ref a92e2b7894df22d73c744009d1b3985bcdbed486 --ttl 1800
-🐳 building petclinic-a92e2b78 from a92e2b78  (this takes a few minutes the first time)
+    $ ./start-docker.sh url petclinic-9ada7ac9
+    $ ./start-docker.sh up --ref 9ada7ac92e3353d1be74ac6a30156f1c2602f305 --ttl 1800
+🐳 building petclinic-9ada7ac9 from 9ada7ac9  (this takes a few minutes the first time)
 #1 [internal] load local bake definitions
 #1 reading from stdin 2.93kB done
 #1 DONE 0.0s
@@ -154,9 +154,9 @@
 #38 exporting config sha256:bccddb8b8695aa4e063c409479d01c5b816b972125e27d110e5237d5e8e2d770 0.0s done
 #38 exporting attestation manifest sha256:e6cf1c9a124ea189da48b244ef90b5538f801ca3afcbbc4e5344c25c4c1c146c 0.1s done
 #38 exporting manifest list sha256:ea003451a6b8fb6af497516bc1e1301dfdf2aac13bbb8b3bcfc2748f11868d25 0.0s done
-#38 naming to docker.io/library/petclinic-env-reset:a92e2b78
-#38 naming to docker.io/library/petclinic-env-reset:a92e2b78 0.0s done
-#38 unpacking to docker.io/library/petclinic-env-reset:a92e2b78 0.0s done
+#38 naming to docker.io/library/petclinic-env-reset:9ada7ac9
+#38 naming to docker.io/library/petclinic-env-reset:9ada7ac9 0.0s done
+#38 unpacking to docker.io/library/petclinic-env-reset:9ada7ac9 0.0s done
 #38 DONE 0.4s
 
 #32 [backend context commons] load from client
@@ -194,9 +194,9 @@
 #44 exporting attestation manifest sha256:d780189154bb54c2ced80a3b1066cfbeafa4c53c1829a3cf26a6d47308ed9d26
 #44 exporting attestation manifest sha256:d780189154bb54c2ced80a3b1066cfbeafa4c53c1829a3cf26a6d47308ed9d26 0.1s done
 #44 exporting manifest list sha256:c24acf2801ea47d536a8adff285bb57b848b6212851a478829135bd7ac49c168 0.1s done
-#44 naming to docker.io/library/petclinic-env-notification:a92e2b78
-#44 naming to docker.io/library/petclinic-env-notification:a92e2b78 0.0s done
-#44 unpacking to docker.io/library/petclinic-env-notification:a92e2b78 0.0s done
+#44 naming to docker.io/library/petclinic-env-notification:9ada7ac9
+#44 naming to docker.io/library/petclinic-env-notification:9ada7ac9 0.0s done
+#44 unpacking to docker.io/library/petclinic-env-notification:9ada7ac9 0.0s done
 #44 DONE 0.5s
 
 #45 [backend build 7/7] RUN --mount=type=cache,target=/root/.m2,sharing=locked     mvn -q -B -f /commons/pom.xml install && mvn -q -B clean package -DskipTests
@@ -280,8 +280,8 @@
 #59 exporting config sha256:392440d8d3996ec2d7ceba4218237dceafbf3639bd8c33eb9a9f66d5994cd644 0.0s done
 #59 exporting attestation manifest sha256:ba851a6c47ae4effe7ee75254c50056ef94c9f69e867a8055c54c46480b4329d 0.0s done
 #59 exporting manifest list sha256:e036ef6e76190fa03a1a34b36667bc158eea91dc6a5bbf70cb90a3fb6ee36795 0.0s done
-#59 naming to docker.io/library/petclinic-env-frontend:a92e2b78 done
-#59 unpacking to docker.io/library/petclinic-env-frontend:a92e2b78 0.1s done
+#59 naming to docker.io/library/petclinic-env-frontend:9ada7ac9 done
+#59 unpacking to docker.io/library/petclinic-env-frontend:9ada7ac9 0.1s done
 #59 DONE 0.5s
 
 #60 [frontend] resolving provenance for metadata file
@@ -330,122 +330,122 @@
 #69 exporting config sha256:4c20838d796ba48172a649274a83389ff575e7ad9500ad1086d8a2bf5fea26f2 0.0s done
 #69 exporting attestation manifest sha256:ce62686acbacd4e9257f8022aa060a91399f9b6507bfc4f7c13309d0f150a1e1 0.0s done
 #69 exporting manifest list sha256:b3bf32e6cd76085cf30d8cbbf90c9f2a38d17d20dbbb62f4d7fc86a97dbbe146 0.0s done
-#69 naming to docker.io/library/petclinic-env-backend:a92e2b78 done
-#69 unpacking to docker.io/library/petclinic-env-backend:a92e2b78
-#69 unpacking to docker.io/library/petclinic-env-backend:a92e2b78 0.4s done
+#69 naming to docker.io/library/petclinic-env-backend:9ada7ac9 done
+#69 unpacking to docker.io/library/petclinic-env-backend:9ada7ac9
+#69 unpacking to docker.io/library/petclinic-env-backend:9ada7ac9 0.4s done
 #69 DONE 2.7s
 
 #70 [backend] resolving provenance for metadata file
 #70 DONE 0.0s
 
-✅ petclinic-a92e2b78 ready — reaps itself after 30 idle minutes
+✅ petclinic-9ada7ac9 ready — reaps itself after 30 idle minutes
    http://localhost:49483
    (copied to the clipboard)
- Image petclinic-env-notification:a92e2b78 Building 
- Image petclinic-env-frontend:a92e2b78 Building 
- Image petclinic-env-reset:a92e2b78 Building 
- Image petclinic-env-backend:a92e2b78 Building 
- Image petclinic-env-notification:a92e2b78 Built 
- Image petclinic-env-backend:a92e2b78 Built 
- Image petclinic-env-frontend:a92e2b78 Built 
- Image petclinic-env-reset:a92e2b78 Built 
- Volume petclinic-a92e2b78_activity Creating 
- Volume petclinic-a92e2b78_activity Creating 
- Volume petclinic-a92e2b78_seed Creating 
- Volume petclinic-a92e2b78_seed Creating 
- Volume petclinic-a92e2b78_pgdata Creating 
- Network petclinic-a92e2b78_default Creating 
- Volume petclinic-a92e2b78_pgdata Creating 
- Network petclinic-a92e2b78_default Creating 
- Volume petclinic-a92e2b78_seed Created 
- Volume petclinic-a92e2b78_seed Created 
- Volume petclinic-a92e2b78_pgdata Created 
- Volume petclinic-a92e2b78_pgdata Created 
- Volume petclinic-a92e2b78_activity Created 
- Volume petclinic-a92e2b78_activity Created 
- Network petclinic-a92e2b78_default Created 
- Network petclinic-a92e2b78_default Created 
- Container petclinic-a92e2b78-reaper-1 Creating 
- Container petclinic-a92e2b78-notification-1 Creating 
- Container petclinic-a92e2b78-db-1 Creating 
- Container petclinic-a92e2b78-notification-1 Created 
- Container petclinic-a92e2b78-reaper-1 Created 
- Container petclinic-a92e2b78-db-1 Created 
- Container petclinic-a92e2b78-backend-1 Creating 
- Container petclinic-a92e2b78-backend-1 Created 
- Container petclinic-a92e2b78-reset-1 Creating 
- Container petclinic-a92e2b78-frontend-1 Creating 
- Container petclinic-a92e2b78-reset-1 Created 
- Container petclinic-a92e2b78-frontend-1 Created 
- Container petclinic-a92e2b78-notification-1 Starting 
- Container petclinic-a92e2b78-reaper-1 Starting 
- Container petclinic-a92e2b78-db-1 Starting 
- Container petclinic-a92e2b78-notification-1 Started 
- Container petclinic-a92e2b78-reaper-1 Started 
- Container petclinic-a92e2b78-db-1 Started 
- Container petclinic-a92e2b78-db-1 Waiting 
- Container petclinic-a92e2b78-notification-1 Waiting 
- Container petclinic-a92e2b78-notification-1 Healthy 
- Container petclinic-a92e2b78-db-1 Healthy 
- Container petclinic-a92e2b78-backend-1 Starting 
- Container petclinic-a92e2b78-backend-1 Started 
- Container petclinic-a92e2b78-backend-1 Waiting 
- Container petclinic-a92e2b78-backend-1 Waiting 
- Container petclinic-a92e2b78-backend-1 Healthy 
- Container petclinic-a92e2b78-reset-1 Starting 
- Container petclinic-a92e2b78-backend-1 Healthy 
- Container petclinic-a92e2b78-frontend-1 Starting 
- Container petclinic-a92e2b78-reset-1 Started 
- Container petclinic-a92e2b78-frontend-1 Started 
- Container petclinic-a92e2b78-frontend-1 Waiting 
- Container petclinic-a92e2b78-reset-1 Waiting 
- Container petclinic-a92e2b78-reaper-1 Waiting 
- Container petclinic-a92e2b78-db-1 Waiting 
- Container petclinic-a92e2b78-backend-1 Waiting 
- Container petclinic-a92e2b78-notification-1 Waiting 
- Container petclinic-a92e2b78-db-1 Healthy 
- Container petclinic-a92e2b78-backend-1 Healthy 
- Container petclinic-a92e2b78-reaper-1 Healthy 
- Container petclinic-a92e2b78-notification-1 Healthy 
- Container petclinic-a92e2b78-reset-1 Healthy 
- Container petclinic-a92e2b78-frontend-1 Healthy 
+ Image petclinic-env-notification:9ada7ac9 Building 
+ Image petclinic-env-frontend:9ada7ac9 Building 
+ Image petclinic-env-reset:9ada7ac9 Building 
+ Image petclinic-env-backend:9ada7ac9 Building 
+ Image petclinic-env-notification:9ada7ac9 Built 
+ Image petclinic-env-backend:9ada7ac9 Built 
+ Image petclinic-env-frontend:9ada7ac9 Built 
+ Image petclinic-env-reset:9ada7ac9 Built 
+ Volume petclinic-9ada7ac9_activity Creating 
+ Volume petclinic-9ada7ac9_activity Creating 
+ Volume petclinic-9ada7ac9_seed Creating 
+ Volume petclinic-9ada7ac9_seed Creating 
+ Volume petclinic-9ada7ac9_pgdata Creating 
+ Network petclinic-9ada7ac9_default Creating 
+ Volume petclinic-9ada7ac9_pgdata Creating 
+ Network petclinic-9ada7ac9_default Creating 
+ Volume petclinic-9ada7ac9_seed Created 
+ Volume petclinic-9ada7ac9_seed Created 
+ Volume petclinic-9ada7ac9_pgdata Created 
+ Volume petclinic-9ada7ac9_pgdata Created 
+ Volume petclinic-9ada7ac9_activity Created 
+ Volume petclinic-9ada7ac9_activity Created 
+ Network petclinic-9ada7ac9_default Created 
+ Network petclinic-9ada7ac9_default Created 
+ Container petclinic-9ada7ac9-reaper-1 Creating 
+ Container petclinic-9ada7ac9-notification-1 Creating 
+ Container petclinic-9ada7ac9-db-1 Creating 
+ Container petclinic-9ada7ac9-notification-1 Created 
+ Container petclinic-9ada7ac9-reaper-1 Created 
+ Container petclinic-9ada7ac9-db-1 Created 
+ Container petclinic-9ada7ac9-backend-1 Creating 
+ Container petclinic-9ada7ac9-backend-1 Created 
+ Container petclinic-9ada7ac9-reset-1 Creating 
+ Container petclinic-9ada7ac9-frontend-1 Creating 
+ Container petclinic-9ada7ac9-reset-1 Created 
+ Container petclinic-9ada7ac9-frontend-1 Created 
+ Container petclinic-9ada7ac9-notification-1 Starting 
+ Container petclinic-9ada7ac9-reaper-1 Starting 
+ Container petclinic-9ada7ac9-db-1 Starting 
+ Container petclinic-9ada7ac9-notification-1 Started 
+ Container petclinic-9ada7ac9-reaper-1 Started 
+ Container petclinic-9ada7ac9-db-1 Started 
+ Container petclinic-9ada7ac9-db-1 Waiting 
+ Container petclinic-9ada7ac9-notification-1 Waiting 
+ Container petclinic-9ada7ac9-notification-1 Healthy 
+ Container petclinic-9ada7ac9-db-1 Healthy 
+ Container petclinic-9ada7ac9-backend-1 Starting 
+ Container petclinic-9ada7ac9-backend-1 Started 
+ Container petclinic-9ada7ac9-backend-1 Waiting 
+ Container petclinic-9ada7ac9-backend-1 Waiting 
+ Container petclinic-9ada7ac9-backend-1 Healthy 
+ Container petclinic-9ada7ac9-reset-1 Starting 
+ Container petclinic-9ada7ac9-backend-1 Healthy 
+ Container petclinic-9ada7ac9-frontend-1 Starting 
+ Container petclinic-9ada7ac9-reset-1 Started 
+ Container petclinic-9ada7ac9-frontend-1 Started 
+ Container petclinic-9ada7ac9-frontend-1 Waiting 
+ Container petclinic-9ada7ac9-reset-1 Waiting 
+ Container petclinic-9ada7ac9-reaper-1 Waiting 
+ Container petclinic-9ada7ac9-db-1 Waiting 
+ Container petclinic-9ada7ac9-backend-1 Waiting 
+ Container petclinic-9ada7ac9-notification-1 Waiting 
+ Container petclinic-9ada7ac9-db-1 Healthy 
+ Container petclinic-9ada7ac9-backend-1 Healthy 
+ Container petclinic-9ada7ac9-reaper-1 Healthy 
+ Container petclinic-9ada7ac9-notification-1 Healthy 
+ Container petclinic-9ada7ac9-reset-1 Healthy 
+ Container petclinic-9ada7ac9-frontend-1 Healthy 
     seed: reset (/__reset)
-    $ BASE_URL=http://localhost:49483 API_URL=http://localhost:49483 HUMAN_REVIEW_APP_COMMIT=a92e2b7894df22d73c744009d1b3985bcdbed486 HUMAN_REVIEW_APP_STARTED=1 /Users/victorrentea/workspace/human-review/skills/human-review/scripts/record-feature-video.sh .human-review/assets/feature.webm
-    $ ./start-docker.sh down petclinic-a92e2b78
- Container petclinic-a92e2b78-reaper-1 Stopping 
- Container petclinic-a92e2b78-frontend-1 Stopping 
- Container petclinic-a92e2b78-reset-1 Stopping 
- Container petclinic-a92e2b78-frontend-1 Stopped 
- Container petclinic-a92e2b78-frontend-1 Removing 
- Container petclinic-a92e2b78-frontend-1 Removed 
- Container petclinic-a92e2b78-reaper-1 Stopped 
- Container petclinic-a92e2b78-reaper-1 Removing 
- Container petclinic-a92e2b78-reset-1 Stopped 
- Container petclinic-a92e2b78-reset-1 Removing 
- Container petclinic-a92e2b78-reaper-1 Removed 
- Container petclinic-a92e2b78-reset-1 Removed 
- Container petclinic-a92e2b78-backend-1 Stopping 
- Container petclinic-a92e2b78-backend-1 Stopped 
- Container petclinic-a92e2b78-backend-1 Removing 
- Container petclinic-a92e2b78-backend-1 Removed 
- Container petclinic-a92e2b78-db-1 Stopping 
- Container petclinic-a92e2b78-notification-1 Stopping 
- Container petclinic-a92e2b78-notification-1 Stopped 
- Container petclinic-a92e2b78-notification-1 Removing 
- Container petclinic-a92e2b78-db-1 Stopped 
- Container petclinic-a92e2b78-db-1 Removing 
- Container petclinic-a92e2b78-notification-1 Removed 
- Container petclinic-a92e2b78-db-1 Removed 
- Network petclinic-a92e2b78_default Removing 
- Volume petclinic-a92e2b78_pgdata Removing 
- Volume petclinic-a92e2b78_activity Removing 
- Volume petclinic-a92e2b78_seed Removing 
- Volume petclinic-a92e2b78_pgdata Removed 
- Volume petclinic-a92e2b78_seed Removed 
- Volume petclinic-a92e2b78_activity Removed 
- Network petclinic-a92e2b78_default Removed 
-🛑 petclinic-a92e2b78
-[video] the app cannot say which commit it is; this run started it itself, from a92e2b7894df22d73c744009d1b3985bcdbed486
+    $ BASE_URL=http://localhost:49483 API_URL=http://localhost:49483 HUMAN_REVIEW_APP_COMMIT=9ada7ac92e3353d1be74ac6a30156f1c2602f305 HUMAN_REVIEW_APP_STARTED=1 /Users/victorrentea/workspace/human-review/skills/human-review/scripts/record-feature-video.sh .human-review/assets/feature.webm
+    $ ./start-docker.sh down petclinic-9ada7ac9
+ Container petclinic-9ada7ac9-reaper-1 Stopping 
+ Container petclinic-9ada7ac9-frontend-1 Stopping 
+ Container petclinic-9ada7ac9-reset-1 Stopping 
+ Container petclinic-9ada7ac9-frontend-1 Stopped 
+ Container petclinic-9ada7ac9-frontend-1 Removing 
+ Container petclinic-9ada7ac9-frontend-1 Removed 
+ Container petclinic-9ada7ac9-reaper-1 Stopped 
+ Container petclinic-9ada7ac9-reaper-1 Removing 
+ Container petclinic-9ada7ac9-reset-1 Stopped 
+ Container petclinic-9ada7ac9-reset-1 Removing 
+ Container petclinic-9ada7ac9-reaper-1 Removed 
+ Container petclinic-9ada7ac9-reset-1 Removed 
+ Container petclinic-9ada7ac9-backend-1 Stopping 
+ Container petclinic-9ada7ac9-backend-1 Stopped 
+ Container petclinic-9ada7ac9-backend-1 Removing 
+ Container petclinic-9ada7ac9-backend-1 Removed 
+ Container petclinic-9ada7ac9-db-1 Stopping 
+ Container petclinic-9ada7ac9-notification-1 Stopping 
+ Container petclinic-9ada7ac9-notification-1 Stopped 
+ Container petclinic-9ada7ac9-notification-1 Removing 
+ Container petclinic-9ada7ac9-db-1 Stopped 
+ Container petclinic-9ada7ac9-db-1 Removing 
+ Container petclinic-9ada7ac9-notification-1 Removed 
+ Container petclinic-9ada7ac9-db-1 Removed 
+ Network petclinic-9ada7ac9_default Removing 
+ Volume petclinic-9ada7ac9_pgdata Removing 
+ Volume petclinic-9ada7ac9_activity Removing 
+ Volume petclinic-9ada7ac9_seed Removing 
+ Volume petclinic-9ada7ac9_pgdata Removed 
+ Volume petclinic-9ada7ac9_seed Removed 
+ Volume petclinic-9ada7ac9_activity Removed 
+ Network petclinic-9ada7ac9_default Removed 
+🛑 petclinic-9ada7ac9
+[video] the app cannot say which commit it is; this run started it itself, from 9ada7ac92e3353d1be74ac6a30156f1c2602f305
 [video] feature-script.js: 1/1 changed screens filmed, 6 cues (5 with a box) -> /Users/victorrentea/workspace/petclinic-visits-paginated-v3/.human-review/assets/feature.raw.webm
 [video] viewport 1280x800 @ dpr 1
 [video] narration: 6/6 cues, 23.8s of speech, voice "Samantha"

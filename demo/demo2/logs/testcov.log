@@ -1,5 +1,5 @@
   * testcov -> requirements
-    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/testcov.py --base 482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14 --out .human-review/assets/test-coverage.json
+    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/testcov.py --base 878150a5bdee39b6da3b1ad649e2938933beeba3 --out .human-review/assets/test-coverage.json
 [testcov] $ (cd /Users/victorrentea/workspace/petclinic-visits-paginated-v3/petclinic-backend && ./test-on-own-db.sh mvn -o test -Dmaven.test.failure.ignore=true -Dmaven.test.additionalClasspath=/Users/victorrentea/.cache/human-review/testcov/4ea001029b8d3ddc/hr-testcov-listener.jar -Dhr.testcov.dir=/Users/victorrentea/workspace/petclinic-visits-paginated-v3/.human-review/coverage/junit-0)  > .human-review/coverage/junit-0.log
 [testcov] $ (cd /Users/victorrentea/workspace/petclinic-visits-paginated-v3/petclinic-frontend && npx ng test --watch=false --code-coverage --browsers=ChromeHeadless --karma-config=/Users/victorrentea/workspace/human-review/skills/human-review/scripts/testcov/karma/karma.conf.js)  > .human-review/coverage/karma-0.log
 [testcov] 402 test(s) in 6 suite(s); 156 changed line(s) in 11 file(s) -> .human-review/assets/test-coverage.json

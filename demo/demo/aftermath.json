@@ -1,7 +1,7 @@
 {
- "review": "10f6b4cd2104a73c289c1f2facb74551f487134d",
- "review_short": "10f6b4cd",
- "head": "0ff9a762ebda4c7ee0c3d0cbd7163cb7295452b1",
+ "review": "9c9d699e54c6c51761e10941fc40799f749a2422",
+ "review_short": "9c9d699e",
+ "head": "c44c0920e34cad778f002185e157091745e63146",
  "takeover": null,
  "generated_globs": [
   "**/generated/**",
@@ -30,8 +30,8 @@
  ],
  "commits": [
   {
-   "sha": "0ff9a762ebda4c7ee0c3d0cbd7163cb7295452b1",
-   "short": "0ff9a762",
+   "sha": "c44c0920e34cad778f002185e157091745e63146",
+   "short": "c44c0920",
    "when": "2026-12-02T23:19:15+02:00",
    "subject": "review-points: the two human decisions cite their Q&A.md lines",
    "files": [

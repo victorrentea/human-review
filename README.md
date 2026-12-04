@@ -90,11 +90,11 @@ One screenshot per tab of the demo, retaken on every publish.
 
 <sub>[open it live](https://victorrentea.github.io/human-review/demo/review.html#city) — The change lit up in a 3D Code City: every class a building, sized by lines of code, raised by complexity, coloured by churn.</sub>
 
-### [Complexity](docs/tabs/complexity.md)
+### [Call graphs](docs/tabs/call-graphs.md)
 
-<a href="docs/tabs/complexity.md"><img src="demo/demo/tour/complexity.jpg" alt="Complexity tab" width="100%"></a>
+<a href="docs/tabs/call-graphs.md"><img src="demo/demo/tour/complexity.jpg" alt="Call graphs tab" width="100%"></a>
 
-<sub>[open it live](https://victorrentea.github.io/human-review/demo/review.html#complexity) — The before → after of every entry point: cognitive complexity of the whole flow behind each REST endpoint, and what this branch added to it.</sub>
+<sub>[open it live](https://victorrentea.github.io/human-review/demo/review.html#complexity) — The call graph behind every entry point: what this branch added to its cognitive complexity, and ☢️ where it runs a method marked `@critical`.</sub>
 
 ### [UX](docs/tabs/ux.md)
 
@@ -994,7 +994,7 @@ once it is named in `CSS_FILES` — `test_build_split_identity.py` fails a file 
 where agents can still collide, and a change there is a change to every tab at once.
 
 Five tabs have no module, and that is not an omission. **API contract**, **Data model**,
-**Structure**, **UX** and **Complexity** are `includeHtml` fragments rendered whole by
+**Structure**, **UX** and **Call graphs** are `includeHtml` fragments rendered whole by
 their own producer (`openapi-compat.py`, `schema_tree.py`, `c2-from-sequence.py`,
 `ds-audit.py`, `endpoint-complexity.py`) and pasted into the panel. A change to what one
 of those tabs shows is a change to its producer.

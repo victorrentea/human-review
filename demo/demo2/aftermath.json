@@ -1,7 +1,7 @@
 {
- "review": "08f6593e35fd67c82bef5b3223bdcfd317f60dc3",
- "review_short": "08f6593e",
- "head": "a92e2b7894df22d73c744009d1b3985bcdbed486",
+ "review": "2a4d8da76b48d6ca6c97c027611a93c8aba0f605",
+ "review_short": "2a4d8da7",
+ "head": "9ada7ac92e3353d1be74ac6a30156f1c2602f305",
  "takeover": null,
  "generated_globs": [
   "**/generated/**",
@@ -30,8 +30,8 @@
  ],
  "commits": [
   {
-   "sha": "3262ac5323221c8f31b39772e08982a3823a353a",
-   "short": "3262ac53",
+   "sha": "c7b9a8279743c7f3f8ff6a55bdcd8b001fa9379f",
+   "short": "c7b9a827",
    "when": "2026-11-20T11:44:17+02:00",
    "subject": "visits-sort glue: the grid's selectors move into VisitsPage",
    "files": [
@@ -58,8 +58,8 @@
    "takeover": false
   },
   {
-   "sha": "bd614ff34da70d7191ac3ca359536867bc2159b2",
-   "short": "bd614ff3",
+   "sha": "bd1f190416f241d649196e3bc1b5a10744e95907",
+   "short": "bd1f1904",
    "when": "2026-12-02T21:28:53+02:00",
    "subject": "Merge origin/main: the review's base moves past @Critical on bookVisit",
    "files": [
@@ -492,8 +492,8 @@
    "takeover": false
   },
   {
-   "sha": "a92e2b7894df22d73c744009d1b3985bcdbed486",
-   "short": "a92e2b78",
+   "sha": "9ada7ac92e3353d1be74ac6a30156f1c2602f305",
+   "short": "9ada7ac9",
    "when": "2026-12-02T21:29:08+02:00",
    "subject": "review-points: the recorded base follows the merge of main",
    "files": [

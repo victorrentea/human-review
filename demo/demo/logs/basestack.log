@@ -1,7 +1,7 @@
   * basestack -> (no tab)
-    $ git merge-base 482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14 HEAD
-    $ git rev-parse 482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14
-    $ git rev-parse --short 482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14
-    $ ./start-docker.sh up --ref 482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14 --ttl 1800
-↻ petclinic-482ee64a is already up
+    $ git merge-base 878150a5bdee39b6da3b1ad649e2938933beeba3 HEAD
+    $ git rev-parse 878150a5bdee39b6da3b1ad649e2938933beeba3
+    $ git rev-parse --short 878150a5bdee39b6da3b1ad649e2938933beeba3
+    $ ./start-docker.sh up --ref 878150a5bdee39b6da3b1ad649e2938933beeba3 --ttl 1800
+↻ petclinic-878150a5 is already up
 http://localhost:62629

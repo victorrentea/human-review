@@ -1,3 +1,3 @@
   * owners -> owners
-    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/codeowners-check.py --base 482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14 --state
+    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/codeowners-check.py --base 878150a5bdee39b6da3b1ad649e2938933beeba3 --state
 approval_required

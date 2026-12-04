@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "commit_id": "08f6593e35fd67c82bef5b3223bdcfd317f60dc3",
+  "commit_id": "2a4d8da76b48d6ca6c97c027611a93c8aba0f605",
   "event": "COMMENT",
   "body": "**Review record** from `review-points.md` (4 read-only Sonnet reviewers (correctness, security, ticket-fit, tests) + CI/SonarCloud): 5 auto-fixed · 9 declined and still open · 8 assumptions. Each open one is on the line it is about, or quoted below with its lines when that line is not in the diff.",
   "comments": [
@@ -13,7 +13,7 @@
       "side": "RIGHT",
       "anchor": "return requested == null ? 0 : Math.clamp(requested, 0, Integer.MAX_VALUE / pageSize);",
       "body": "**Auto-fixed** — A huge page overflowed the int offset into a 500\n\n**Reviewer:** `page` was clamped only to Integer.MAX_VALUE, so `page × size` overflowed the int offset JPA takes and `?page=2147483647&size=20` threw a 500 instead of serving the last page.\n\n**Fix:** cap the page at `Integer.MAX_VALUE / size`, and clamp the size into [5, 20] before snapping so a huge negative size cannot overflow either.\n\n<sub>raised by correctness, security and tests reviewers</sub>",
-      "fix_commit": "08f6593e35fd67c82bef5b3223bdcfd317f60dc3"
+      "fix_commit": "2a4d8da76b48d6ca6c97c027611a93c8aba0f605"
     },
     {
       "hr_id": "F:navigate-promise-left-floating",
@@ -24,7 +24,7 @@
       "side": "RIGHT",
       "anchor": "void this.router.navigate([], {relativeTo: this.route, queryParams, queryParamsHandling: 'merge'});",
       "body": "**Auto-fixed** — navigate() promise left floating\n\n**Reviewer:** `router.navigate` returns a promise nobody handled; Sonar rates it a BUG and the quality gate fails on it.\n\n**Fix:** mark it explicitly ignored with `void`.\n\n<sub>raised by CI (SonarCloud typescript:S9383)</sub>",
-      "fix_commit": "08f6593e35fd67c82bef5b3223bdcfd317f60dc3"
+      "fix_commit": "2a4d8da76b48d6ca6c97c027611a93c8aba0f605"
     },
     {
       "hr_id": "F:generic-length-assertion-in-the-visits-page-spec",
@@ -35,7 +35,7 @@
       "side": "RIGHT",
       "anchor": "expect(links).toHaveSize(rows.length);",
       "body": "**Auto-fixed** — Generic length assertion in the visits page spec\n\n**Reviewer:** `expect(links.length).toBe(...)` reports worse than Jasmine's `toHaveSize`.\n\n**Fix:** use `toHaveSize`.\n\n<sub>raised by CI (SonarCloud typescript:S5906)</sub>",
-      "fix_commit": "08f6593e35fd67c82bef5b3223bdcfd317f60dc3"
+      "fix_commit": "2a4d8da76b48d6ca6c97c027611a93c8aba0f605"
     },
     {
       "hr_id": "F:sort-test-passed-even-if-sorting-ran-after-the",
@@ -46,7 +46,7 @@
       "side": "RIGHT",
       "anchor": "assertThat(values).hasSize(10).isSortedAccordingTo(order).first().isEqualTo(first);",
       "body": "**Auto-fixed** — Sort test passed even if sorting ran after the LIMIT\n\n**Reviewer:** each column's test only checked that the 10 rows shown were in order, so a sort applied to the page instead of the table would still pass.\n\n**Fix:** each case also asserts the first row is the global extreme of that column.\n\n<sub>raised by tests reviewer</sub>",
-      "fix_commit": "08f6593e35fd67c82bef5b3223bdcfd317f60dc3"
+      "fix_commit": "2a4d8da76b48d6ca6c97c027611a93c8aba0f605"
     },
     {
       "hr_id": "F:missing-space-in-the-visit-type-declaration",
@@ -57,7 +57,7 @@
       "side": "RIGHT",
       "anchor": "export type Visit = Omit<components['schemas']['VisitDto'], 'date' | 'petId'> & {",
       "body": "**Auto-fixed** — Missing space in the Visit type declaration\n\n**Reviewer:** my edit left `export type Visit =Omit<`.\n\n<sub>raised by ticket-fit reviewer</sub>",
-      "fix_commit": "08f6593e35fd67c82bef5b3223bdcfd317f60dc3"
+      "fix_commit": "2a4d8da76b48d6ca6c97c027611a93c8aba0f605"
     },
     {
       "hr_id": "I:owner-names-logged-at-info-on-every-grid-page",

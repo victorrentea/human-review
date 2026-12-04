@@ -23,8 +23,8 @@ review-points.md: 18 item(s) in 2 fixed, 10 ignored, 6 assumptions
       · POST /api/visits honours vetId too, not only the UI&#x27;s booking end   [1 ref, 1 snippet, confidence 0.7]
       · Demo seed keeps every visit without a vet   [1 ref, 1 snippet, confidence 0.5]
   fixed in     HEAD
-  ticket: victorrentea/petclinic#37 · base: 482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14 · implementation: 8553b5e754feb439b07c25f4872d20dafffb7ca8 · reviewers: 4 read-only subagents (correctness, security, tests, ticket-fit) on Claude Fable 5.2, effort high · session: 24f31849-2321-4251-85cb-b55478d4c914
+  ticket: victorrentea/petclinic#37 · base: 878150a5bdee39b6da3b1ad649e2938933beeba3 · implementation: 31767aa1d9f2c7348f0f2aa5e763759180e71c88 · reviewers: 4 read-only subagents (correctness, security, tests, ticket-fit) on Claude Fable 5.2, effort high · session: 24f31849-2321-4251-85cb-b55478d4c914
   wrote  .human-review/review-points.json
 [review-points] WARNING: Assumptions: 'Demo seed keeps every visit without a vet' (line 135) sits on the lines of the Ignored 'Deleting a vet erases them from their past visits' — one decision, two cards. Merge it into the Ignored item (its `why:` carries the reading kept) and delete the assumption.
-    $ git merge-base 482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14 HEAD
-    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/review-commits.py --base 482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14 --json
+    $ git merge-base 878150a5bdee39b6da3b1ad649e2938933beeba3 HEAD
+    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/review-commits.py --base 878150a5bdee39b6da3b1ad649e2938933beeba3 --json

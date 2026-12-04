@@ -1,4 +1,4 @@
-[video] the app cannot say which commit it is; this run started it itself, from 0ff9a762ebda4c7ee0c3d0cbd7163cb7295452b1
+[video] the app cannot say which commit it is; this run started it itself, from c44c0920e34cad778f002185e157091745e63146
 [video] feature-script.js: 4/5 changed screens filmed | FAILED to reach: /pets, 8 cues (7 with a box) -> /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/feature.raw.webm
 [video] viewport 1280x800 @ dpr 1
 [video] narration: 8/8 cues, 21.3s of speech, voice "Samantha"

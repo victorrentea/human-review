@@ -4,15 +4,15 @@
  "source": "review-points.md",
  "provenance": {
   "ticket": "victorrentea/petclinic#37",
-  "base": "482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14",
-  "auditedBase": "482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14",
-  "auditedHead": "8553b5e754feb439b07c25f4872d20dafffb7ca8",
-  "implementation": "8553b5e754feb439b07c25f4872d20dafffb7ca8",
-  "head": "8553b5e754feb439b07c25f4872d20dafffb7ca8",
+  "base": "878150a5bdee39b6da3b1ad649e2938933beeba3",
+  "auditedBase": "878150a5bdee39b6da3b1ad649e2938933beeba3",
+  "auditedHead": "31767aa1d9f2c7348f0f2aa5e763759180e71c88",
+  "implementation": "31767aa1d9f2c7348f0f2aa5e763759180e71c88",
+  "head": "31767aa1d9f2c7348f0f2aa5e763759180e71c88",
   "reviewers": "4 read-only subagents (correctness, security, tests, ticket-fit) on Claude Fable 5.2, effort high",
   "harness": "claude-code",
   "session": "24f31849-2321-4251-85cb-b55478d4c914",
-  "reviewCommit": "0ff9a762ebda4c7ee0c3d0cbd7163cb7295452b1"
+  "reviewCommit": "c44c0920e34cad778f002185e157091745e63146"
  },
  "fixed_in": "HEAD",
  "findings": [
@@ -182,7 +182,7 @@
      "ref": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VetRestController.java:49"
     }
    ],
-   "fixCommit": "10f6b4cd2104a73c289c1f2facb74551f487134d"
+   "fixCommit": "9c9d699e54c6c51761e10941fc40799f749a2422"
   },
   {
    "title": "update_changesVet read the vet back from the session, not the table",
@@ -198,7 +198,7 @@
      "ref": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:295"
     }
    ],
-   "fixCommit": "10f6b4cd2104a73c289c1f2facb74551f487134d"
+   "fixCommit": "9c9d699e54c6c51761e10941fc40799f749a2422"
   }
  ],
  "assumptions": [
@@ -293,17 +293,17 @@
  ],
  "meta": {
   "ticket": "victorrentea/petclinic#37",
-  "base": "482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14",
-  "implementation": "8553b5e754feb439b07c25f4872d20dafffb7ca8",
+  "base": "878150a5bdee39b6da3b1ad649e2938933beeba3",
+  "implementation": "31767aa1d9f2c7348f0f2aa5e763759180e71c88",
   "reviewers": "4 read-only subagents (correctness, security, tests, ticket-fit) on Claude Fable 5.2, effort high",
   "session": "24f31849-2321-4251-85cb-b55478d4c914"
  },
  "frontmatter": {
-  "base": "482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14",
-  "audited-base": "482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14",
-  "audited-head": "8553b5e754feb439b07c25f4872d20dafffb7ca8",
-  "implementation": "8553b5e754feb439b07c25f4872d20dafffb7ca8",
-  "head": "8553b5e754feb439b07c25f4872d20dafffb7ca8",
+  "base": "878150a5bdee39b6da3b1ad649e2938933beeba3",
+  "audited-base": "878150a5bdee39b6da3b1ad649e2938933beeba3",
+  "audited-head": "31767aa1d9f2c7348f0f2aa5e763759180e71c88",
+  "implementation": "31767aa1d9f2c7348f0f2aa5e763759180e71c88",
+  "head": "31767aa1d9f2c7348f0f2aa5e763759180e71c88",
   "reviewers": "4 read-only subagents (correctness, security, tests, ticket-fit) on Claude Fable 5.2, effort high",
   "harness": "claude-code",
   "session": "24f31849-2321-4251-85cb-b55478d4c914",

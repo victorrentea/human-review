@@ -1,5 +1,5 @@
 {
-  "base": "482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14",
+  "base": "878150a5bdee39b6da3b1ad649e2938933beeba3",
   "totals": {
     "added": 29,
     "modified": 4,
@@ -246,8 +246,8 @@
       "status": "deleted",
       "line": 31,
       "baseLine": 31,
-      "baseSha": "482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14",
-      "baseUrl": "https://github.com/victorrentea/petclinic/blob/482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14/petclinic-frontend/src/app/visits/visit.service.spec.ts#L31"
+      "baseSha": "878150a5bdee39b6da3b1ad649e2938933beeba3",
+      "baseUrl": "https://github.com/victorrentea/petclinic/blob/878150a5bdee39b6da3b1ad649e2938933beeba3/petclinic-frontend/src/app/visits/visit.service.spec.ts#L31"
     },
     {
       "name": "should create",
@@ -303,8 +303,8 @@
       "status": "deleted",
       "line": 57,
       "baseLine": 57,
-      "baseSha": "482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14",
-      "baseUrl": "https://github.com/victorrentea/petclinic/blob/482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14/petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts#L57"
+      "baseSha": "878150a5bdee39b6da3b1ad649e2938933beeba3",
+      "baseUrl": "https://github.com/victorrentea/petclinic/blob/878150a5bdee39b6da3b1ad649e2938933beeba3/petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts#L57"
     },
     {
       "name": "shows \"No visits found.\" when service returns empty list",
@@ -312,8 +312,8 @@
       "status": "deleted",
       "line": 62,
       "baseLine": 66,
-      "baseSha": "482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14",
-      "baseUrl": "https://github.com/victorrentea/petclinic/blob/482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14/petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts#L66"
+      "baseSha": "878150a5bdee39b6da3b1ad649e2938933beeba3",
+      "baseUrl": "https://github.com/victorrentea/petclinic/blob/878150a5bdee39b6da3b1ad649e2938933beeba3/petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts#L66"
     },
     {
       "name": "Clicking the <column> header <clicks> sorts the first page <direction>",
@@ -351,8 +351,8 @@
       "status": "deleted",
       "line": 30,
       "baseLine": 30,
-      "baseSha": "482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14",
-      "baseUrl": "https://github.com/victorrentea/petclinic/blob/482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14/petclinic-test/src/visits.spec.ts#L30"
+      "baseSha": "878150a5bdee39b6da3b1ad649e2938933beeba3",
+      "baseUrl": "https://github.com/victorrentea/petclinic/blob/878150a5bdee39b6da3b1ad649e2938933beeba3/petclinic-test/src/visits.spec.ts#L30"
     }
   ]
 }

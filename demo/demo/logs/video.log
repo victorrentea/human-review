@@ -1,9 +1,9 @@
   * video -> behaviour
     $ git rev-parse HEAD
     $ git rev-parse --short HEAD
-    $ ./start-docker.sh url petclinic-0ff9a762
-    $ ./start-docker.sh up --ref 0ff9a762ebda4c7ee0c3d0cbd7163cb7295452b1 --ttl 1800
-🐳 building petclinic-0ff9a762 from 0ff9a762  (this takes a few minutes the first time)
+    $ ./start-docker.sh url petclinic-c44c0920
+    $ ./start-docker.sh up --ref c44c0920e34cad778f002185e157091745e63146 --ttl 1800
+🐳 building petclinic-c44c0920 from c44c0920  (this takes a few minutes the first time)
 #1 [internal] load local bake definitions
 #1 reading from stdin 2.93kB done
 #1 DONE 0.0s
@@ -87,8 +87,8 @@
 #22 exporting config sha256:0f689a495b1a21714f21e9d5bc0c0ebebc8d5bc3447b9f46257ea75be58cdec3 0.0s done
 #22 exporting attestation manifest sha256:6983d1e1cf47b3f785c36bc65f26a809b0765710377609c12412fecdb45f83ba 0.0s done
 #22 exporting manifest list sha256:481ea22fa1fb72f9c90bc461519589ec2abed74a24706106f4206e63fa574615 0.0s done
-#22 naming to docker.io/library/petclinic-env-reset:0ff9a762 done
-#22 unpacking to docker.io/library/petclinic-env-reset:0ff9a762 0.0s done
+#22 naming to docker.io/library/petclinic-env-reset:c44c0920 done
+#22 unpacking to docker.io/library/petclinic-env-reset:c44c0920 0.0s done
 #22 DONE 0.1s
 
 #23 [frontend internal] load metadata for docker.io/library/nginx:1.27-alpine
@@ -206,14 +206,14 @@
 #44 exporting config sha256:ea4342186f80725e78ad751f75233382d5b34495aecf95b2fb170aa762c625b4 0.1s done
 #44 exporting attestation manifest sha256:fcb4d42006ebad42f277430ee0962df3f38810305d5ea956a6f2085e896f58cb 0.5s done
 #44 exporting manifest list sha256:3639c1f5829c707e01df35d8e59758dd16a5775018945ecfe68de285f2e964e6 0.3s done
-#44 naming to docker.io/library/petclinic-env-backend:0ff9a762 0.0s done
-#44 unpacking to docker.io/library/petclinic-env-backend:0ff9a762 0.0s done
+#44 naming to docker.io/library/petclinic-env-backend:c44c0920 0.0s done
+#44 unpacking to docker.io/library/petclinic-env-backend:c44c0920 0.0s done
 #44 DONE 1.2s
 
 #43 [notification] exporting to image
 #43 exporting manifest list sha256:93aab3d9643c5983c018a3a9a40d471879edeb2e90e021e533f09925040e1d01 0.3s done
-#43 naming to docker.io/library/petclinic-env-notification:0ff9a762 0.0s done
-#43 unpacking to docker.io/library/petclinic-env-notification:0ff9a762 0.0s done
+#43 naming to docker.io/library/petclinic-env-notification:c44c0920 0.0s done
+#43 unpacking to docker.io/library/petclinic-env-notification:c44c0920 0.0s done
 #43 DONE 1.2s
 
 #45 [frontend] exporting to image
@@ -222,8 +222,8 @@
 #45 exporting config sha256:b15b585321a4332b4fd81a133120fecb08ed9d37de4818f9fc96742ed25388f3 0.1s done
 #45 exporting attestation manifest sha256:07e49eed2eea52b4b6db263777777a1367ed38b876afb802fb00cac32a80048c 0.8s done
 #45 exporting manifest list sha256:5aa3fffb9af0d8932be3fb280e9f78b54119120478f0c79ad49e9e1e04b082e4 0.0s done
-#45 naming to docker.io/library/petclinic-env-frontend:0ff9a762 0.0s done
-#45 unpacking to docker.io/library/petclinic-env-frontend:0ff9a762 0.1s done
+#45 naming to docker.io/library/petclinic-env-frontend:c44c0920 0.0s done
+#45 unpacking to docker.io/library/petclinic-env-frontend:c44c0920 0.1s done
 #45 DONE 1.3s
 
 #46 [backend] resolving provenance for metadata file
@@ -235,114 +235,114 @@
 #48 [notification] resolving provenance for metadata file
 #48 DONE 0.0s
 
-✅ petclinic-0ff9a762 ready — reaps itself after 30 idle minutes
+✅ petclinic-c44c0920 ready — reaps itself after 30 idle minutes
    http://localhost:64834
    (copied to the clipboard)
- Image petclinic-env-backend:0ff9a762 Building 
- Image petclinic-env-notification:0ff9a762 Building 
- Image petclinic-env-frontend:0ff9a762 Building 
- Image petclinic-env-reset:0ff9a762 Building 
- Image petclinic-env-frontend:0ff9a762 Built 
- Image petclinic-env-notification:0ff9a762 Built 
- Image petclinic-env-backend:0ff9a762 Built 
- Image petclinic-env-reset:0ff9a762 Built 
- Network petclinic-0ff9a762_default Creating 
- Network petclinic-0ff9a762_default Creating 
- Volume petclinic-0ff9a762_activity Creating 
- Volume petclinic-0ff9a762_activity Creating 
- Volume petclinic-0ff9a762_pgdata Creating 
- Volume petclinic-0ff9a762_pgdata Creating 
- Volume petclinic-0ff9a762_seed Creating 
- Volume petclinic-0ff9a762_seed Creating 
- Volume petclinic-0ff9a762_pgdata Created 
- Volume petclinic-0ff9a762_pgdata Created 
- Volume petclinic-0ff9a762_activity Created 
- Volume petclinic-0ff9a762_activity Created 
- Volume petclinic-0ff9a762_seed Created 
- Volume petclinic-0ff9a762_seed Created 
- Network petclinic-0ff9a762_default Created 
- Network petclinic-0ff9a762_default Created 
- Container petclinic-0ff9a762-db-1 Creating 
- Container petclinic-0ff9a762-reaper-1 Creating 
- Container petclinic-0ff9a762-notification-1 Creating 
- Container petclinic-0ff9a762-notification-1 Created 
- Container petclinic-0ff9a762-reaper-1 Created 
- Container petclinic-0ff9a762-db-1 Created 
- Container petclinic-0ff9a762-backend-1 Creating 
- Container petclinic-0ff9a762-backend-1 Created 
- Container petclinic-0ff9a762-reset-1 Creating 
- Container petclinic-0ff9a762-frontend-1 Creating 
- Container petclinic-0ff9a762-reset-1 Created 
- Container petclinic-0ff9a762-frontend-1 Created 
- Container petclinic-0ff9a762-db-1 Starting 
- Container petclinic-0ff9a762-notification-1 Starting 
- Container petclinic-0ff9a762-reaper-1 Starting 
- Container petclinic-0ff9a762-db-1 Started 
- Container petclinic-0ff9a762-notification-1 Started 
- Container petclinic-0ff9a762-notification-1 Waiting 
- Container petclinic-0ff9a762-db-1 Waiting 
- Container petclinic-0ff9a762-reaper-1 Started 
- Container petclinic-0ff9a762-db-1 Healthy 
- Container petclinic-0ff9a762-notification-1 Healthy 
- Container petclinic-0ff9a762-backend-1 Starting 
- Container petclinic-0ff9a762-backend-1 Started 
- Container petclinic-0ff9a762-backend-1 Waiting 
- Container petclinic-0ff9a762-backend-1 Waiting 
- Container petclinic-0ff9a762-backend-1 Healthy 
- Container petclinic-0ff9a762-frontend-1 Starting 
- Container petclinic-0ff9a762-backend-1 Healthy 
- Container petclinic-0ff9a762-reset-1 Starting 
- Container petclinic-0ff9a762-frontend-1 Started 
- Container petclinic-0ff9a762-reset-1 Started 
- Container petclinic-0ff9a762-reaper-1 Waiting 
- Container petclinic-0ff9a762-db-1 Waiting 
- Container petclinic-0ff9a762-backend-1 Waiting 
- Container petclinic-0ff9a762-notification-1 Waiting 
- Container petclinic-0ff9a762-frontend-1 Waiting 
- Container petclinic-0ff9a762-reset-1 Waiting 
- Container petclinic-0ff9a762-notification-1 Healthy 
- Container petclinic-0ff9a762-db-1 Healthy 
- Container petclinic-0ff9a762-reaper-1 Healthy 
- Container petclinic-0ff9a762-backend-1 Healthy 
- Container petclinic-0ff9a762-frontend-1 Healthy 
- Container petclinic-0ff9a762-reset-1 Healthy 
+ Image petclinic-env-backend:c44c0920 Building 
+ Image petclinic-env-notification:c44c0920 Building 
+ Image petclinic-env-frontend:c44c0920 Building 
+ Image petclinic-env-reset:c44c0920 Building 
+ Image petclinic-env-frontend:c44c0920 Built 
+ Image petclinic-env-notification:c44c0920 Built 
+ Image petclinic-env-backend:c44c0920 Built 
+ Image petclinic-env-reset:c44c0920 Built 
+ Network petclinic-c44c0920_default Creating 
+ Network petclinic-c44c0920_default Creating 
+ Volume petclinic-c44c0920_activity Creating 
+ Volume petclinic-c44c0920_activity Creating 
+ Volume petclinic-c44c0920_pgdata Creating 
+ Volume petclinic-c44c0920_pgdata Creating 
+ Volume petclinic-c44c0920_seed Creating 
+ Volume petclinic-c44c0920_seed Creating 
+ Volume petclinic-c44c0920_pgdata Created 
+ Volume petclinic-c44c0920_pgdata Created 
+ Volume petclinic-c44c0920_activity Created 
+ Volume petclinic-c44c0920_activity Created 
+ Volume petclinic-c44c0920_seed Created 
+ Volume petclinic-c44c0920_seed Created 
+ Network petclinic-c44c0920_default Created 
+ Network petclinic-c44c0920_default Created 
+ Container petclinic-c44c0920-db-1 Creating 
+ Container petclinic-c44c0920-reaper-1 Creating 
+ Container petclinic-c44c0920-notification-1 Creating 
+ Container petclinic-c44c0920-notification-1 Created 
+ Container petclinic-c44c0920-reaper-1 Created 
+ Container petclinic-c44c0920-db-1 Created 
+ Container petclinic-c44c0920-backend-1 Creating 
+ Container petclinic-c44c0920-backend-1 Created 
+ Container petclinic-c44c0920-reset-1 Creating 
+ Container petclinic-c44c0920-frontend-1 Creating 
+ Container petclinic-c44c0920-reset-1 Created 
+ Container petclinic-c44c0920-frontend-1 Created 
+ Container petclinic-c44c0920-db-1 Starting 
+ Container petclinic-c44c0920-notification-1 Starting 
+ Container petclinic-c44c0920-reaper-1 Starting 
+ Container petclinic-c44c0920-db-1 Started 
+ Container petclinic-c44c0920-notification-1 Started 
+ Container petclinic-c44c0920-notification-1 Waiting 
+ Container petclinic-c44c0920-db-1 Waiting 
+ Container petclinic-c44c0920-reaper-1 Started 
+ Container petclinic-c44c0920-db-1 Healthy 
+ Container petclinic-c44c0920-notification-1 Healthy 
+ Container petclinic-c44c0920-backend-1 Starting 
+ Container petclinic-c44c0920-backend-1 Started 
+ Container petclinic-c44c0920-backend-1 Waiting 
+ Container petclinic-c44c0920-backend-1 Waiting 
+ Container petclinic-c44c0920-backend-1 Healthy 
+ Container petclinic-c44c0920-frontend-1 Starting 
+ Container petclinic-c44c0920-backend-1 Healthy 
+ Container petclinic-c44c0920-reset-1 Starting 
+ Container petclinic-c44c0920-frontend-1 Started 
+ Container petclinic-c44c0920-reset-1 Started 
+ Container petclinic-c44c0920-reaper-1 Waiting 
+ Container petclinic-c44c0920-db-1 Waiting 
+ Container petclinic-c44c0920-backend-1 Waiting 
+ Container petclinic-c44c0920-notification-1 Waiting 
+ Container petclinic-c44c0920-frontend-1 Waiting 
+ Container petclinic-c44c0920-reset-1 Waiting 
+ Container petclinic-c44c0920-notification-1 Healthy 
+ Container petclinic-c44c0920-db-1 Healthy 
+ Container petclinic-c44c0920-reaper-1 Healthy 
+ Container petclinic-c44c0920-backend-1 Healthy 
+ Container petclinic-c44c0920-frontend-1 Healthy 
+ Container petclinic-c44c0920-reset-1 Healthy 
     seed: reset (/__reset)
-    $ BASE_URL=http://localhost:64834 API_URL=http://localhost:64834 HUMAN_REVIEW_APP_COMMIT=0ff9a762ebda4c7ee0c3d0cbd7163cb7295452b1 HUMAN_REVIEW_APP_STARTED=1 /Users/victorrentea/workspace/human-review/skills/human-review/scripts/record-feature-video.sh .human-review/assets/feature.webm
-    $ ./start-docker.sh down petclinic-0ff9a762
- Container petclinic-0ff9a762-reset-1 Stopping 
- Container petclinic-0ff9a762-frontend-1 Stopping 
- Container petclinic-0ff9a762-reaper-1 Stopping 
- Container petclinic-0ff9a762-frontend-1 Stopped 
- Container petclinic-0ff9a762-frontend-1 Removing 
- Container petclinic-0ff9a762-frontend-1 Removed 
- Container petclinic-0ff9a762-reaper-1 Stopped 
- Container petclinic-0ff9a762-reaper-1 Removing 
- Container petclinic-0ff9a762-reset-1 Stopped 
- Container petclinic-0ff9a762-reset-1 Removing 
- Container petclinic-0ff9a762-reaper-1 Removed 
- Container petclinic-0ff9a762-reset-1 Removed 
- Container petclinic-0ff9a762-backend-1 Stopping 
- Container petclinic-0ff9a762-backend-1 Stopped 
- Container petclinic-0ff9a762-backend-1 Removing 
- Container petclinic-0ff9a762-backend-1 Removed 
- Container petclinic-0ff9a762-db-1 Stopping 
- Container petclinic-0ff9a762-notification-1 Stopping 
- Container petclinic-0ff9a762-notification-1 Stopped 
- Container petclinic-0ff9a762-notification-1 Removing 
- Container petclinic-0ff9a762-notification-1 Removed 
- Container petclinic-0ff9a762-db-1 Stopped 
- Container petclinic-0ff9a762-db-1 Removing 
- Container petclinic-0ff9a762-db-1 Removed 
- Network petclinic-0ff9a762_default Removing 
- Volume petclinic-0ff9a762_pgdata Removing 
- Volume petclinic-0ff9a762_activity Removing 
- Volume petclinic-0ff9a762_seed Removing 
- Volume petclinic-0ff9a762_activity Removed 
- Volume petclinic-0ff9a762_seed Removed 
- Volume petclinic-0ff9a762_pgdata Removed 
- Network petclinic-0ff9a762_default Removed 
-🛑 petclinic-0ff9a762
-[video] the app cannot say which commit it is; this run started it itself, from 0ff9a762ebda4c7ee0c3d0cbd7163cb7295452b1
+    $ BASE_URL=http://localhost:64834 API_URL=http://localhost:64834 HUMAN_REVIEW_APP_COMMIT=c44c0920e34cad778f002185e157091745e63146 HUMAN_REVIEW_APP_STARTED=1 /Users/victorrentea/workspace/human-review/skills/human-review/scripts/record-feature-video.sh .human-review/assets/feature.webm
+    $ ./start-docker.sh down petclinic-c44c0920
+ Container petclinic-c44c0920-reset-1 Stopping 
+ Container petclinic-c44c0920-frontend-1 Stopping 
+ Container petclinic-c44c0920-reaper-1 Stopping 
+ Container petclinic-c44c0920-frontend-1 Stopped 
+ Container petclinic-c44c0920-frontend-1 Removing 
+ Container petclinic-c44c0920-frontend-1 Removed 
+ Container petclinic-c44c0920-reaper-1 Stopped 
+ Container petclinic-c44c0920-reaper-1 Removing 
+ Container petclinic-c44c0920-reset-1 Stopped 
+ Container petclinic-c44c0920-reset-1 Removing 
+ Container petclinic-c44c0920-reaper-1 Removed 
+ Container petclinic-c44c0920-reset-1 Removed 
+ Container petclinic-c44c0920-backend-1 Stopping 
+ Container petclinic-c44c0920-backend-1 Stopped 
+ Container petclinic-c44c0920-backend-1 Removing 
+ Container petclinic-c44c0920-backend-1 Removed 
+ Container petclinic-c44c0920-db-1 Stopping 
+ Container petclinic-c44c0920-notification-1 Stopping 
+ Container petclinic-c44c0920-notification-1 Stopped 
+ Container petclinic-c44c0920-notification-1 Removing 
+ Container petclinic-c44c0920-notification-1 Removed 
+ Container petclinic-c44c0920-db-1 Stopped 
+ Container petclinic-c44c0920-db-1 Removing 
+ Container petclinic-c44c0920-db-1 Removed 
+ Network petclinic-c44c0920_default Removing 
+ Volume petclinic-c44c0920_pgdata Removing 
+ Volume petclinic-c44c0920_activity Removing 
+ Volume petclinic-c44c0920_seed Removing 
+ Volume petclinic-c44c0920_activity Removed 
+ Volume petclinic-c44c0920_seed Removed 
+ Volume petclinic-c44c0920_pgdata Removed 
+ Network petclinic-c44c0920_default Removed 
+🛑 petclinic-c44c0920
+[video] the app cannot say which commit it is; this run started it itself, from c44c0920e34cad778f002185e157091745e63146
 [video] feature-script.js: 4/5 changed screens filmed | FAILED to reach: /pets, 8 cues (7 with a box) -> /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/feature.raw.webm
 [video] viewport 1280x800 @ dpr 1
 [video] narration: 8/8 cues, 21.3s of speech, voice "Samantha"

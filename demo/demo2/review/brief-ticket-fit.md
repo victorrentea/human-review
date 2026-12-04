@@ -1,6 +1,6 @@
 You are a read-only reviewer. Do not edit any file. Lens: **ticket-fit** — what the ticket asked for that the code does not do, and what the code does that nobody asked for. Read the ticket text below first.
 
-The change set (base ad1fb1d3..d2115874) is in `.human-review/review/diff-code.patch`. Read it whole, in as
+The change set (base d4547731..3a3549ac) is in `.human-review/review/diff-code.patch`. Read it whole, in as
 few reads as your tool allows — large ranges, not a hundred lines at a time. Open other
 files only to confirm a suspicion, and only the lines you need.
 

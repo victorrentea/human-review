@@ -1,6 +1,6 @@
 You are a read-only reviewer. Do not edit any file. Lens: **correctness** — what input or sequence of actions makes this code return the wrong thing, lose state, or crash. Race conditions, off-by-one, null and empty cases, error paths.
 
-The change set (base ad1fb1d3..d2115874) is in `.human-review/review/diff-code.patch`. Read it whole, in as
+The change set (base d4547731..3a3549ac) is in `.human-review/review/diff-code.patch`. Read it whole, in as
 few reads as your tool allows — large ranges, not a hundred lines at a time. Open other
 files only to confirm a suspicion, and only the lines you need.
 

@@ -1,18 +1,18 @@
 {
- "base": "482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14",
+ "base": "878150a5bdee39b6da3b1ad649e2938933beeba3",
  "head": "HEAD",
  "points_file": "review-points.md",
  "commits": 4,
- "implementation": "8553b5e754feb439b07c25f4872d20dafffb7ca8",
- "review": "10f6b4cd2104a73c289c1f2facb74551f487134d",
+ "implementation": "31767aa1d9f2c7348f0f2aa5e763759180e71c88",
+ "review": "9c9d699e54c6c51761e10941fc40799f749a2422",
  "session": "24f31849-2321-4251-85cb-b55478d4c914",
  "fallback": false,
  "after": [
-  "0ff9a762ebda4c7ee0c3d0cbd7163cb7295452b1"
+  "c44c0920e34cad778f002185e157091745e63146"
  ],
  "after_detail": [
   {
-   "sha": "0ff9a762ebda4c7ee0c3d0cbd7163cb7295452b1",
+   "sha": "c44c0920e34cad778f002185e157091745e63146",
    "when": "2026-12-02T23:19:15+02:00",
    "subject": "review-points: the two human decisions cite their Q&A.md lines",
    "auto_fix": false
@@ -22,13 +22,13 @@
  "takeover": null,
  "auto_fixes": [
   {
-   "sha": "10f6b4cd2104a73c289c1f2facb74551f487134d",
+   "sha": "9c9d699e54c6c51761e10941fc40799f749a2422",
    "when": "2026-12-02T23:06:48+02:00",
    "subject": "[auto-fix] Owner admins can list vets; vet-change test reads the table"
   }
  ],
  "review_commits": [
-  "10f6b4cd2104a73c289c1f2facb74551f487134d"
+  "9c9d699e54c6c51761e10941fc40799f749a2422"
  ],
  "warnings": []
 }

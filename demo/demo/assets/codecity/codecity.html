@@ -736,14 +736,14 @@ function pickedIde() {
 }
 // The same file on github.com at the commit the city was drawn from, or "" (see
 // _github_blob_base). Used instead of VS Code when the page is not read on this machine.
-const GITHUB_BLOB = "https://github.com/victorrentea/petclinic/blob/0ff9a762ebda4c7ee0c3d0cbd7163cb7295452b1/";
+const GITHUB_BLOB = "https://github.com/victorrentea/petclinic/blob/c44c0920e34cad778f002185e157091745e63146/";
 // Read off this machine (GitHub Pages, any host but localhost): a vscode:// path is the
 // generating machine's, so a click goes to GitHub instead, or nowhere, and says so.
 const LOCAL_PAGE = location.protocol === "file:" ||
   /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 const EDITOR_LINKS = LOCAL_PAGE || !!GITHUB_BLOB;
 const HAS_CHANGES = true;  // any file in the current git change set?
-const CHANGE_SOURCE = {"kind": "branch", "label": "branch visit-has-vet-v2", "detail": "all commits since 482ee64a5bbd, plus uncommitted edits", "before": "482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14", "tooltip": "Everything visit-has-vet-v2 changes relative to 482ee64a5bbd (no open PR found), plus uncommitted edits.", "url": "https://github.com/victorrentea/petclinic/compare/482ee64a5bbd...visit-has-vet-v2"};  // what that change set is a diff OF (PR / commit / working tree)
+const CHANGE_SOURCE = {"kind": "branch", "label": "branch visit-has-vet-v2", "detail": "all commits since 878150a5bdee, plus uncommitted edits", "before": "878150a5bdee39b6da3b1ad649e2938933beeba3", "tooltip": "Everything visit-has-vet-v2 changes relative to 878150a5bdee (no open PR found), plus uncommitted edits.", "url": "https://github.com/victorrentea/petclinic/compare/878150a5bdee...visit-has-vet-v2"};  // what that change set is a diff OF (PR / commit / working tree)
 const COMMIT_CHOICES = [];   // recent commits that touched rendered code; empty unless the diff came from history
 // What the changed files measured on the other side of the diff: path -> a partial row
 // (size, LOC, complexity, commit counts). Only the change set is in here, and only the

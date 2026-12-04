@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "commit_id": "0ff9a762ebda4c7ee0c3d0cbd7163cb7295452b1",
+  "commit_id": "c44c0920e34cad778f002185e157091745e63146",
   "event": "COMMENT",
   "body": "**Review record** from `review-points.md` (4 read-only subagents (correctness, security, tests, ticket-fit) on Claude Fable 5.2, effort high): 2 auto-fixed · 10 declined and still open · 6 assumptions. Each open one is on the line it is about, or quoted below with its lines when that line is not in the diff.",
   "comments": [
@@ -13,7 +13,7 @@
       "side": "RIGHT",
       "anchor": "@PreAuthorize(\"hasAnyRole(@roles.VET_ADMIN, @roles.OWNER_ADMIN)\") // owner admins pick a vet when booking",
       "body": "**Auto-fixed** — Owner admins could not list vets, so the picker stayed empty\n\n**Reviewer:** `GET /api/vets` required VET_ADMIN, while the visit screens run as OWNER_ADMIN; with security on, the 403 was swallowed to `[]` and only \"-- none --\" was offered.\n\n**Fix:** `listVets` also admits OWNER_ADMIN.\n\n<sub>raised by security, ticket-fit, correctness reviewers</sub>",
-      "fix_commit": "10f6b4cd2104a73c289c1f2facb74551f487134d"
+      "fix_commit": "9c9d699e54c6c51761e10941fc40799f749a2422"
     },
     {
       "hr_id": "F:update-changesvet-read-the-vet-back-from-the",
@@ -24,7 +24,7 @@
       "side": "RIGHT",
       "anchor": "entityManager.flush(); // read vet_id back from the table, not from this test's persistence context",
       "body": "**Auto-fixed** — update_changesVet read the vet back from the session, not the table\n\n**Reviewer:** The class-level test transaction shares one persistence context, so a vet change that never reaches `vet_id` would still pass.\n\n**Fix:** flush and clear the EntityManager before reading the visit back.\n\n<sub>raised by tests reviewer</sub>",
-      "fix_commit": "10f6b4cd2104a73c289c1f2facb74551f487134d"
+      "fix_commit": "9c9d699e54c6c51761e10941fc40799f749a2422"
     },
     {
       "hr_id": "I:owner-s-phone-number-logged-at-info-on-every",

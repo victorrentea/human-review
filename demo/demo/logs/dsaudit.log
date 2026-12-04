@@ -1,16 +1,16 @@
   * dsaudit -> dsaudit
     $ git rev-parse --abbrev-ref HEAD
-    $ git merge-base 482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14 HEAD
-    $ git diff --name-only 482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14 HEAD -- 'petclinic-frontend/src'
+    $ git merge-base 878150a5bdee39b6da3b1ad649e2938933beeba3 HEAD
+    $ git diff --name-only 878150a5bdee39b6da3b1ad649e2938933beeba3 HEAD -- 'petclinic-frontend/src'
     $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/playwright-python.sh
     $ git rev-parse HEAD
     $ git rev-parse --short HEAD
-    $ git rev-parse 482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14
-    $ git rev-parse --short 482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14
-    $ ./start-docker.sh url petclinic-0ff9a762
+    $ git rev-parse 878150a5bdee39b6da3b1ad649e2938933beeba3
+    $ git rev-parse --short 878150a5bdee39b6da3b1ad649e2938933beeba3
+    $ ./start-docker.sh url petclinic-c44c0920
     reusing the stack already up at http://localhost:65330
     seed: reset (/__reset)
-    $ ./start-docker.sh url petclinic-482ee64a
+    $ ./start-docker.sh url petclinic-878150a5
     reusing the stack already up at http://localhost:62629
     seed: reset (/__reset)
     $ /Users/victorrentea/.cache/human-review/shots-venv/bin/python /Users/victorrentea/workspace/human-review/skills/human-review/scripts/ds-audit.py --base-new http://localhost:65330 --base-old http://localhost:62629 --label-new "visit-has-vet-v2" --label-old main --screen "Welcome=welcome" --screen "Owners=owners" --screen "Add an owner=owners/add" --screen "Owner details=owners/8" --screen "Edit an owner=owners/8/edit" --screen "Add a pet=owners/8/pets/add" --screen "Pets=pets" --screen "Edit a pet=pets/11/edit" --screen "Book a visit=pets/11/visits/add" --screen "Visits=visits" --screen "Edit a visit=visits/1/edit" --screen "Pet types=pettypes" --screen "Add a pet type=pettypes/add" --screen "Edit a pet type=pettypes/1/edit" --screen "Specialties=specialties" --screen "Edit a specialty=specialties/1/edit" --screen "Vets=vets" --screen "Add a vet=vets/add" --screen "Edit a vet=vets/1/edit" --source petclinic-frontend/src  --assets .human-review/assets --asset-prefix assets --json .human-review/assets/ds-audit.json -o .human-review/assets/ds-audit.html

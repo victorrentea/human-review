@@ -1,5 +1,5 @@
-[run-steps] base ad1fb1d35662: the base the review audited (review-points.md), inside origin/main
-    $ git merge-base ad1fb1d35662f8fd94ed202fc3572f309e185dbd HEAD
+[run-steps] base d4547731b1c2: the base the review audited (review-points.md), inside origin/main
+    $ git merge-base d4547731b1c2ccad6b0faf997aa1d292a45bb47b HEAD
   > basestack: started at +0 s (log: .human-review/logs/basestack.log)
   > sequence: started at +0 s (log: .human-review/logs/sequence.log)
   > tests: started at +0 s (log: .human-review/logs/tests.log)
@@ -41,7 +41,7 @@
 
   step         status   why / what to say
   basestack    ran      
-               note     started the merge-base stack (ad1fb1d3) early, for the design-system audit
+               note     started the merge-base stack (d4547731) early, for the design-system audit
   reviewpoints ran      
   aftermath    ran      
   diagrams     ran      
@@ -58,7 +58,7 @@
   specchanges  ran      
   logging      ran      
   dsaudit      ran      
-               note     the design-system audit compared http://localhost:50657 (this branch) against http://localhost:49668 (ad1fb1d3, the merge-base) — both started by this run, not whatever happened to be listening
+               note     the design-system audit compared http://localhost:50657 (this branch) against http://localhost:49668 (d4547731, the merge-base) — both started by this run, not whatever happened to be listening
   owners       ran      
   tests        ran      
   traces       ran      

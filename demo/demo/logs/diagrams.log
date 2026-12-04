@@ -1,10 +1,10 @@
   * diagrams -> data,packages
-    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/puml-diff.sh 482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14 .human-review/assets/diagrams
+    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/puml-diff.sh 878150a5bdee39b6da3b1ad649e2938933beeba3 .human-review/assets/diagrams
 [puml-diff] petclinic-backend/docs/generated/DB.puml (structural, modified) -> .human-review/assets/diagrams/petclinic-backend_docs_generated_DB.diff.puml
 [puml-diff] petclinic-backend/docs/generated/DomainModel.puml (structural, modified) -> .human-review/assets/diagrams/petclinic-backend_docs_generated_DomainModel.diff.puml
 [puml-diff] petclinic-frontend/docs/frontend-packages.puml (structural, modified) -> .human-review/assets/diagrams/petclinic-frontend_docs_frontend-packages.diff.puml
 [puml-diff] 3 diagram(s) -> .human-review/assets/diagrams (see MANIFEST.tsv)
-    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/drawio-diff.py --base 482ee64a5bbd325be2ce96f6bb1f4a3f7b619c14 --diagram petclinic-backend/docs/ConceptualModel.drawio.png --concepts petclinic-backend/docs/generated/DomainModel.puml --out-dir .human-review/assets --name conceptual --redraw 'python3 petclinic-backend/docs/scripts/conceptual-model-patch.py' --tested-against 'Java Domain Model'
+    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/drawio-diff.py --base 878150a5bdee39b6da3b1ad649e2938933beeba3 --diagram petclinic-backend/docs/ConceptualModel.drawio.png --concepts petclinic-backend/docs/generated/DomainModel.puml --out-dir .human-review/assets --name conceptual --redraw 'python3 petclinic-backend/docs/scripts/conceptual-model-patch.py' --tested-against 'Java Domain Model'
 .human-review/assets/conceptual-{original,new,diff}.svg  (added 0 boxes, 1 line, 1 note · removed 0 boxes, 0 lines · 0 changed · 0 moved, rendered by drawio)
   + edge Vet-Visit — red (automation's to-do)
   + annotation Please re-lay out the red elements and set their colour back to default, then delete this label. — red (automation's to-do)

@@ -1,6 +1,6 @@
 You are a read-only reviewer. Do not edit any file. Lens: **security** — what an attacker or a careless caller can do with this change: injection, missing authorization, data leaked into logs or responses, unbounded input.
 
-The change set (base ad1fb1d3..d2115874) is in `.human-review/review/diff-code.patch`. Read it whole, in as
+The change set (base d4547731..3a3549ac) is in `.human-review/review/diff-code.patch`. Read it whole, in as
 few reads as your tool allows — large ranges, not a hundred lines at a time. Open other
 files only to confirm a suspicion, and only the lines you need.
 
