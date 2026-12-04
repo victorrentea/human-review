@@ -169,6 +169,8 @@ def test_a_free_button_says_scripted_and_free_after_what_it_does():
             assert "free" not in tip, b
             assert re.search(r'aria-label="([^"]*)"', b).group(1) == tip, b
             assert "data-price=" in b, b
+        elif tip == "Apply mutation diffs and check some tests fail":
+            pass    # the 🧪's words are Victor's own, verbatim (4 Dec 2026)
         else:
             assert re.search(r"^\S.+ \(scripted, free(; takes minutes(, needs the app "
                              r"running)?)?\)$", tip), tip
@@ -180,8 +182,7 @@ def test_the_paid_bubbles_say_what_a_click_really_runs():
     assert actions.TAB_AI["requirements"][1] == actions.MODEL_TIP
     assert f'data-tip="{actions.MODEL_TIP}"' in commands.RERUN_AI_CHIP
     # `mutagent.py generate` writes the mutants; running them is the 🧪.
-    assert tests_tab.MUTAGENT_GEN_TIP == ("Rewrites the Mutagent's mutants with AI: small "
-                                          "planted bugs the tests must catch.")
+    assert tests_tab.MUTAGENT_GEN_TIP == "Rerun MutAgent: regenerate mutation diffs"
 
 
 def test_the_script_and_the_dialog_name_no_model():

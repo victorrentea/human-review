@@ -42,9 +42,9 @@
   try { D = JSON.parse(map.querySelector('.rm-data').textContent); } catch (e) { D = {}; }
   var TESTS = D.tests || {}, LABEL = D.cats || {e2e: 'E2E', api: 'API', unit: 'Unit'};
   // The subtitles, as few words as say what the badge alone does not.
-  var CH = [['e2e', 'from browser or entry API'],
-            ['api', 'black-box testing one deployment unit'],
-            ['unit', 'one component, isolated']];
+  var CH = [['e2e', 'browser / entry API'],
+            ['api', 'one black-box deployment unit'],
+            ['unit', 'one-few classes']];
   // In the page's order, not this list's: `TEST_KIND_ORDER` (shared/util.py), which the
   // Sequence tab sorts its pairs by too.
   if (D.order) CH.sort(function (a, b) { return D.order.indexOf(a[0]) - D.order.indexOf(b[0]); });
@@ -169,9 +169,9 @@
   // the one picked. No number in it: the total stands at the end of the same row (Victor,
   // 4 Dec 2026: "I see the number on the right, no need to repeat it").
   var MODE_TIP = {
-    cover: 'Tests \uD83E\uDD16 matched to a requirement line.',
-    run: 'Tests that ran through a changed line, or \uD83E\uDD16 matched to a requirement line.',
-    all: 'Every test on record, changed code or not.'
+    cover: '\uD83E\uDD16-matched to a requirement',
+    run: 'Ran through a changed line or \uD83E\uDD16-matched to a requirement',
+    all: 'Every test on record'
   };
   // The choice is a button over a list of its own, not a native <select>: an open native
   // list reports no hover on its options, so the bubble could only describe the option
@@ -769,7 +769,7 @@
       m.className = 'rm-fmg';
       m.textContent = '🧬';
       m.setAttribute('data-tip', (broke[sid] === 1 ? 'A planted bug' : broke[sid] + ' planted bugs')
-        + ' in the code behind this sentence went unnoticed by every test: see Planted bugs, below.');
+        + ' in the code behind this sentence went unnoticed by every test: see Mutation Testing, below.');
       f.parentNode.insertBefore(m, f.nextSibling);
     });
     mutSec.addEventListener('click', function (e) {

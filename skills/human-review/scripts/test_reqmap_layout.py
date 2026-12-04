@@ -113,10 +113,9 @@ def test_the_title_row_over_the_card_offers_all_tests_where_the_filters_stood(tm
     # One short sentence per option that says what it means and no number: the total is
     # at the end of the same row (Victor, 4 Dec 2026).
     tip = js.split("var MODE_TIP = {")[1].split("\n  };")[0]
-    assert "cover: 'Tests \\uD83E\\uDD16 matched to a requirement line.'," in tip
-    assert ("run: 'Tests that ran through a changed line, or \\uD83E\\uDD16 matched to a "
-            "requirement line.',") in tip
-    assert "all: 'Every test on record, changed code or not.'" in tip
+    assert "cover: '\\uD83E\\uDD16-matched to a requirement'," in tip
+    assert "run: 'Ran through a changed line or \\uD83E\\uDD16-matched to a requirement'," in tip
+    assert "all: 'Every test on record'" in tip
     assert not any(c.isdigit() for c in tip.replace("uD83E", "").replace("uDD16", "")) \
         and "function" not in tip
     # A list of its own, not a native <select>: an open native list reports no hover on
@@ -148,8 +147,8 @@ def test_the_card_is_read_in_chapters_by_kind_not_by_sentence():
     chapters holding the tests it lights."""
     js = T.REQMAP_CHAPTERS_JS
     # Victor, 4 Dec 2026: the badge already says E2E, so the words beside it do not.
-    for words in ("'from browser or entry API'", "'black-box testing one deployment unit'",
-                  "'one component, isolated'"):
+    for words in ("'browser / entry API'", "'one black-box deployment unit'",
+                  "'one-few classes'"):
         assert words in js
     assert "var OPEN = {};" in js
     assert "el.classList.contains('rm-tgroup')" in js             # sentence headings go
@@ -915,9 +914,9 @@ _SHOWN = """() => [document.querySelector('.rm-list').dataset.mode,
   document.querySelector('#rm-mode-pick .rm-modeval').textContent,
   document.querySelector('#rm-mode-pick').getAttribute('aria-expanded'),
   document.activeElement.id || document.activeElement.textContent]"""
-MEANING = {"cover": "Tests \U0001f916 matched to a requirement line.",
-           "run": "Tests that ran through a changed line, or \U0001f916 matched to a requirement line.",
-           "all": "Every test on record, changed code or not."}
+MEANING = {"cover": "\U0001f916-matched to a requirement",
+           "run": "Ran through a changed line or \U0001f916-matched to a requirement",
+           "all": "Every test on record"}
 
 
 def _over(page, sel):

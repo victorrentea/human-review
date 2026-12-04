@@ -133,7 +133,7 @@ ul.req-tests li { list-style:none; }
         outline:1px solid rgba(207,34,46,.45); border-radius:2px; }
 .rm-mgd .mg-change ins { text-decoration:none; background:var(--diff-add-gutter);
         outline:1px solid rgba(26,127,55,.45); border-radius:2px; }
-/* 🧬 Planted bugs (tests.py:mutagent_section): the left column's last block, under the
+/* 🧬 Mutation Testing (tests.py:mutagent_section): the left column's last block, under the
    requirements and their key. It was a 🧬 disc on each test row of the list on the right;
    Victor, 4 Dec 2026: by the production case mutated and not caught, not test by test.
    The title row says the state in one phrase, coloured: red while a bug got past every
@@ -154,7 +154,7 @@ ul.req-tests li { list-style:none; }
 .reqmap .rm-mutstate { margin-left:auto; text-align:right; color:var(--muted); font-weight:600; }
 .reqmap .rm-mut[data-state=survived] .rm-mutstate { color:var(--mg-red-fg); }
 .reqmap .rm-mut[data-state=caught] .rm-mutstate { color:var(--mg-green-fg); }
-.reqmap .rm-mut > details { border-top:1px solid var(--line); padding:6px 12px; }
+.reqmap .rm-mutbody > details { border-top:1px solid var(--line); padding:6px 12px; }
 .reqmap .rm-mut summary { cursor:pointer; }
 .reqmap .rm-mutm { border-left:3px solid #e5534b; background:rgba(220,60,40,.05); }
 .reqmap .rm-mutm:last-child { border-radius:0 0 7px 7px; }

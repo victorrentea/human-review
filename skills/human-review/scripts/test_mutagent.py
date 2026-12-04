@@ -368,7 +368,7 @@ def test_the_section_always_says_which_state_it_is_in(tmp_path):
     assert 'data-state="caught"' in caught and '<span class="rm-mutstate">all 2 caught</span>' in caught
     assert 'class="rm-mutm"' not in caught and "<summary>2 caught by a test</summary>" in caught
     for sec in (never, written, caught):
-        assert sec.startswith('<section class="rm-mut"') and "<b>Planted bugs</b>" in sec
+        assert sec.startswith('<section class="rm-mut"') and "<b>Mutation Testing</b>" in sec
         assert 'title="' not in sec
 
 
@@ -441,7 +441,7 @@ def test_the_two_presses_are_declared_and_drawn_after_the_paid_one(tmp_path):
     buttons = build.mutagent_buttons(info)
     assert 'data-rerun="__mutagent__"' in buttons and 'data-rerun="__mutagent_run__"' in buttons
     assert buttons.count(" hidden ") == 2 and 'data-price="mutagent"' in buttons
-    assert "data-confirm=" in buttons and 'data-tip="Rewrites the Mutagent' in buttons
+    assert "data-confirm=" in buttons and 'data-tip="Rerun MutAgent: regenerate mutation diffs"' in buttons
     tabre = build.tab_rerun_html("requirements", "Tests",
                                  {"steps": ["tests"], "ai": True, "aiTip": "x",
                                   "after": buttons})

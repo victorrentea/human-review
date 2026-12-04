@@ -206,6 +206,12 @@
     // it (the Tests tab's "Show:" choice, under the tab strip): the bubble stands in the
     // margin before it. With no room there (a phone), above or below as any other tip.
     var side = el.getAttribute('data-tip-side');
+    // A one-row bubble too wide for that margin wraps before it gives the side up: over
+    // the open list it covered the options above the one pointed at (Victor, 4 Dec 2026).
+    if (side === 'left' && r.left - b.width - 14 < 8 && bubble.classList.contains('oneline')) {
+      bubble.classList.remove('oneline');
+      b = bubble.getBoundingClientRect();
+    }
     if (side === 'left' && r.left - b.width - 14 < 8) side = null;
     if (side === 'left') {
       left = r.left - b.width - 14;

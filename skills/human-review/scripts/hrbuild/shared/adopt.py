@@ -110,7 +110,7 @@ PIECES: dict[str, tuple[str, str]] = {
         "branch", "scripts/puml-diff.sh, puml-diff/puml_diff.py, puml-diff/seq_puml_diff.py"),
     "requirements": (
         "the ticket's requirements mapped to the tests that prove each one, side by side, "
-        "with every test that runs the changed lines, each test marked by Mutagent: AI "
+        "with every test that runs the changed lines, each test marked by MutAgent: AI "
         "mutates the PR's code where a test claims something and checks that the test fails",
         "reference/matrix-prompt.md, scripts/rerun-model.py, scripts/semcov.py, "
         "scripts/testcov.py, scripts/mutagent.py, reference/mutagent-prompt.md"),
@@ -344,7 +344,7 @@ EXPLAIN: dict[str, dict[str, object]] = {
             'Name colour = kind (E2E, API weigh most); dot: the DB fixture it starts on, grey: Default',
             'Click a sentence: lines to its tests (greyed = never runs); <b>▲ ▼</b> = more scrolled away.',
             '<b>− ✏️ +</b>: deleted, edited, new, of the tests shown; <b>OFF</b>: switched off by this branch.',
-            '🧬 <b>Planted bugs</b>: AI broke the changed code; listed = no test noticed; click its sentence.',
+            '🧬 <b>Mutation Testing</b>: AI broke the changed code; listed = no test noticed.',
         ],
     },
     'sequence': {

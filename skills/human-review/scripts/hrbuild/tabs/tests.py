@@ -1473,6 +1473,22 @@ REQMAP_CSS = """
    to the other side. The shared `--rm-key-h` band goes with them: above the frames it
    kept two unequal rows on one line, and under them there is nothing to keep level. */
 .reqmap .rm-legend{min-height:0;margin:10px 2px 0}
+.reqmap .rm-ticket > .rm-legend{margin:0;padding:6px 12px;border-top:1px solid var(--line,#e2e2e2)}
+/* The left column is an accordion of two (testchapters.js, `data-rm-open` on the matrix):
+   the requirements, open by default, and Mutation Testing, whose bar is then docked at
+   the column's foot. Open the one and the other folds to its header row; a pane's caret
+   says which is open. */
+.reqmap .rm-acc{flex:none;display:inline-block;width:12px;font-size:11px;line-height:1;text-align:center;
+  color:var(--muted,#6b6b6b);transition:transform .12s ease}
+.reqmap button.rm-acc{padding:0;border:0;background:none;cursor:pointer;font-family:inherit;margin-right:2px}
+.reqmap button.rm-acc:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:3px}
+.reqmap:not([data-rm-open=mut]) .rm-ticket .rm-acc,.reqmap[data-rm-open=mut] .rm-mut .rm-acc{
+  transform:rotate(90deg)}
+.reqmap .rm-ticket > .rm-tkhead{cursor:pointer}
+.reqmap[data-rm-open=mut] .rm-ticket > :not(.rm-tkhead){display:none}
+.reqmap[data-rm-open=mut] .rm-ticket > .rm-tkhead{border-bottom:0}
+.reqmap:not([data-rm-open=mut]) .rm-mut > .rm-mutbody{display:none}
+@media (prefers-reduced-motion:reduce){.reqmap .rm-acc{transition:none}}
 /* The Unit/API/E2E key sits on the title row, over the card, in the stretch the title left
    empty; its margins are the title's, so the two read as one line. */
 .reqmap .rm-cats{grid-column:2;grid-row:1;align-self:center;min-height:0;margin:.2rem 2px .15rem}
@@ -1687,11 +1703,15 @@ REQMAP_CSS = """
     flex-direction:column;overflow:clip}
   .reqmap .rm-ticket > .rm-tkhead,.reqmap .rm-code > .rm-tkhead,.reqmap .rm-ticket > .rm-src,
   .reqmap .rm-legend{flex:none}
-  /* The planted bugs take what they ask for, one row when there is nothing to list. In
-     a column too short for both, they and the ticket above give in proportion, each
-     scrolling; the title row is never squeezed out. */
-  .reqmap .rm-mut{flex:0 1 auto;min-height:2.3rem;overflow-y:auto;overscroll-behavior:contain}
-  .reqmap .rm-issue,.reqmap .rm-list{flex:1 1 auto;min-height:0;overflow-y:auto;
+  /* Mutation Testing's bar is docked at the column's foot while the requirements are
+     open, whatever their length; open, the section takes the column under the ticket's
+     header row and its entries scroll under its own. */
+  .reqmap .rm-mut{flex:none;margin-top:auto;display:flex;flex-direction:column;overflow:clip}
+  .reqmap .rm-text > .rm-ticket{margin-bottom:10px}
+  .reqmap[data-rm-open=mut] .rm-mut{flex:1 1 auto;min-height:0;margin-top:0}
+  .reqmap[data-rm-open=mut] .rm-text > .rm-ticket{flex:none}
+  .reqmap .rm-mut > .rm-muth{flex:none}
+  .reqmap .rm-issue,.reqmap .rm-list,.reqmap .rm-mutbody{flex:1 1 auto;min-height:0;overflow-y:auto;
     overscroll-behavior:contain}
   /* The two scrollbars take no width and push nothing left (Victor, 19 Oct 2026: "the
      screen is very crowded"): the native one is hidden and rmscroll.js draws a thin thumb
@@ -1978,7 +1998,17 @@ def reqmap_layout(frag: str, spec: dict, out_dir: Path, root: Path | None = None
         return give_up(".rm-cats")
     side_col, cats = cut_cats
 
-    text_col = _append_inside(text_col, legend)
+    # The key goes inside the ticket's frame, as its last row: it folds away with the
+    # requirements it explains, and stands still at the frame's foot while they scroll
+    # (Victor, 4 Dec 2026: "inside the collapsible requirements section"). It used to
+    # float between the frame and whatever came under it.
+    at_ticket = _find(text_col, "rm-ticket")
+    span = _element(text_col, at_ticket) if at_ticket is not None else None
+    if span:
+        text_col = (text_col[:span[0]] + _append_inside(text_col[span[0]:span[1]], legend)
+                    + text_col[span[1]:])
+    else:
+        text_col = _append_inside(text_col, legend)
     # The planted bugs close the column, under the requirements they break and their key.
     text_col = _append_inside(text_col, mutagent_section(out_dir, root))
     # The switch goes on the ticket frame's header strip, at its far end.
@@ -2137,13 +2167,12 @@ MUTAGENT_RUN_MARK = "🧪"
 # The bubbles say what a click does (`shared/actions.py:TAB_AI`); the paid one's cost is
 # printed beside it (`actions.cost_html`), the free one says a script does it. The paid
 # press only WRITES the mutants; running the tests against them is the 🧪 beside it.
-MUTAGENT_GEN_TIP = ("Rewrites the Mutagent's mutants with AI: small planted bugs the "
-                    "tests must catch.")
-MUTAGENT_CONFIRM = ("Mutagent: AI reads the ticket's claimed sentences and the PR's "
+# Victor's words and his spelling, 4 Dec 2026: "Rerun MutAgent: regenerate mutation diffs".
+MUTAGENT_GEN_TIP = "Rerun MutAgent: regenerate mutation diffs"
+MUTAGENT_CONFIRM = ("MutAgent: AI reads the ticket's claimed sentences and the PR's "
                     "production code and writes up to 6 small mutants, each with the tests "
                     "that must fail. The previous mutants and their results are replaced.")
-MUTAGENT_RUN_TIP = ("Runs the tests against each Mutagent mutant, in a throwaway worktree "
-                    "(scripted, free; takes minutes)")
+MUTAGENT_RUN_TIP = "Apply mutation diffs and check some tests fail"
 
 
 def declare_mutagent(root: Path, out_dir: Path, skill_dir: Path, *,
@@ -2170,12 +2199,12 @@ def declare_mutagent(root: Path, out_dir: Path, skill_dir: Path, *,
             "generate": declare_action(
                 tab_rerun_id(MUTAGENT_ACTION, tab),
                 f"cd {here} && {mutagent} generate --dir {at} && {rebuild}", reload=True,
-                label="Mutagent: AI rewrites the mutants of this PR's code, then rebuild")}
+                label="MutAgent: AI rewrites the mutants of this PR's code, then rebuild")}
     if (out_dir / MUTAGENT_DIR / "mutants.json").is_file():
         info["run"] = declare_action(
             tab_rerun_id(MUTAGENT_RUN_ACTION, tab),
             f"cd {here} && {mutagent} run --dir {at} && {rebuild}", reload=True,
-            label="Mutagent: run each mutant's tests, then rebuild")
+            label="MutAgent: run each mutant's tests, then rebuild")
     return info
 
 
@@ -2196,7 +2225,7 @@ def mutagent_buttons(info: dict | None) -> str:
         out += ('<button type="button" class="chip chip-rerun chip-served tabrerun '
                 f'tabrerun-mutrun" hidden aria-disabled="true" '
                 f'data-rerun="{MUTAGENT_RUN_ACTION}" data-tab="{tab}" '
-                'aria-label="Run the tests against each Mutagent mutant" '
+                'aria-label="Apply mutation diffs and check some tests fail" '
                 f'data-tip="{html.escape(MUTAGENT_RUN_TIP, quote=True)}">'
                 f'{rerun_face(MUTAGENT_RUN_MARK)}</button>')
     return out
@@ -2253,15 +2282,71 @@ def _word_diff(before: str, after: str) -> tuple[str, str]:
     return "".join(left), "".join(right)
 
 
+def _word_diff_lines(dels: list[str], adds: list[str]) -> tuple[list[str], list[str]]:
+    """`_word_diff` over two runs of lines, given back line by line: a mark never spans a
+    line end, so each line can be a row of its own."""
+    import difflib
+    a, b = _MG_TOKEN.findall("\n".join(dels)), _MG_TOKEN.findall("\n".join(adds))
+
+    def marked(text: str, tag: str) -> str:
+        return "\n".join(f"<{tag}>{html.escape(x)}</{tag}>" if x else "" for x in text.split("\n"))
+    left, right = [], []
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        x, y = "".join(a[i1:i2]), "".join(b[j1:j2])
+        if op == "equal":
+            left.append(html.escape(x))
+            right.append(html.escape(y))
+            continue
+        left.append(marked(x, "del"))
+        right.append(marked(y, "ins"))
+    return "".join(left).split("\n") if dels else [], "".join(right).split("\n") if adds else []
+
+
+#: How many unchanged lines a mutation shows above and below itself.
+MG_CONTEXT = 2
+
+
 def mutation_html(text: str, rel: str, root: Path) -> str:
-    """What the mutant did, readable without opening its patch: each changed run of lines,
-    before → after in code, the changed tokens marked, under the file:line it is at."""
-    out = []
-    for at, dels, adds in _mutation_blocks(text)[:2]:
-        lines = [x for x in dels + adds if x.strip()]
-        pad = min((len(x) - len(x.lstrip()) for x in lines), default=0)
-        cut = lambda xs: "\n".join(x[pad:] for x in xs[:MG_LINES_MAX])  # noqa: E731
-        before, after = _word_diff(cut(dels), cut(adds))
+    """What the mutant did, readable without opening its patch, in the page's own diff
+    (`shared/snippets.py`, the table GitHub draws): under the file:line it is at, a `-` row
+    for each line at HEAD on the red band, a `+` row for the mutant's on the green, the
+    changed tokens marked inside them, and up to two unchanged lines around with a blank
+    sign. It was the line before over the line after with a `→` between (Victor, 4 Dec
+    2026: "closer to GitHub's diff viewer: + or - on the lines")."""
+    from ..shared.snippets import _parse_unified
+    rows = _parse_unified(text)
+    out, i, shown = [], 0, 0
+    while i < len(rows) and shown < 2:
+        if rows[i][0] not in ("del", "add"):
+            i += 1
+            continue
+        j = i
+        while j < len(rows) and rows[j][0] in ("del", "add"):
+            j += 1
+        run = rows[i:j]
+        before = [r for r in rows[max(0, i - MG_CONTEXT):i] if r[0] == "ctx"]
+        if len(before) < len(rows[max(0, i - MG_CONTEXT):i]):       # a hunk header in between
+            before = before[-1:] if rows[i - 1][0] == "ctx" else []
+        after = []
+        for r in rows[j:j + MG_CONTEXT]:
+            if r[0] != "ctx":
+                break
+            after.append(r)
+        dels = [r for r in run if r[0] == "del"][:MG_LINES_MAX]
+        adds = [r for r in run if r[0] == "add"][:MG_LINES_MAX]
+        every = [r[3] for r in before + dels + adds + after if r[3].strip()]
+        pad = min((len(x) - len(x.lstrip()) for x in every), default=0)
+        left, right = _word_diff_lines([r[3][pad:] for r in dels], [r[3][pad:] for r in adds])
+
+        def row(kind: str, no, code: str) -> str:
+            sign = {"add": "+", "del": "-", "ctx": " "}[kind]
+            return (f'<tr class="{kind}"><td class="gln">{no or ""}</td>'
+                    f'<td class="code"><span class="mg-sign">{sign}</span>{code}</td></tr>')
+        body = ([row("ctx", r[1], html.escape(r[3][pad:])) for r in before]
+                + [row("del", r[1], code) for r, code in zip(dels, left)]
+                + [row("add", r[2], code) for r, code in zip(adds, right)]
+                + [row("ctx", r[1], html.escape(r[3][pad:])) for r in after])
+        at = (dels[0][1] if dels else adds[0][2]) or 0
         where = f"{Path(rel).name}:{at}"
         tip = html.escape(f"{rel}:{at}", quote=True)
         src = root / rel
@@ -2269,10 +2354,11 @@ def mutation_html(text: str, rel: str, root: Path) -> str:
                 f'data-tip="{tip}">{html.escape(where)}</a>' if src.is_file() else
                 f'<span class="srcref mg-where" data-tip="{tip}">{html.escape(where)}</span>')
         out.append('<div class="mg-change">' + link
-                   + f'<code class="mg-before" data-tip="At HEAD">{before or "&nbsp;"}</code>'
-                   + '<span class="mg-arrow" aria-label="becomes">→</span>'
-                   + f'<code class="mg-after" data-tip="With the mutant">{after or "&nbsp;"}'
-                   + '</code></div>')
+                   + '<div class="ghdiff mg-diff"><div class="ghdiff-scroll">'
+                   + f'<table class="ghdiff-body"><tbody>{"".join(body)}</tbody></table>'
+                   + '</div></div></div>')
+        shown += 1
+        i = j
     return "".join(out)
 
 
@@ -2328,7 +2414,7 @@ def enclosing_method(root: Path, rel: str, line: int) -> str:
 
 
 #: What the section says in its title row for each state, and on that row's hover.
-MUTAGENT_WHAT = ("Mutagent plants small bugs in the changed code, one at a time, and runs the "
+MUTAGENT_WHAT = ("MutAgent plants small bugs in the changed code, one at a time, and runs the "
                  "tests: a bug no test notices is behaviour nothing here checks.")
 MUTAGENT_NONE = ("not run yet", MUTAGENT_WHAT + " Start it with the 🧬 button over this tab, "
                  "on a served page (a paid AI run).")
@@ -2350,9 +2436,13 @@ def _mutant_test(doc: dict, root: Path, tid: str) -> str:
 
 
 def _mutant_entry(r: dict, doc: dict, out_dir: Path, root: Path, shut: bool = False) -> str:
-    """One planted bug nothing caught: what it changed and where, the requirement it
-    breaks (a link to that sentence in the pane above), and the test that stayed green."""
+    """One planted bug: what it changed and where, the requirement it breaks (a link to
+    that sentence in the pane above), and the tests that met it - the one that stayed
+    green for a bug nothing caught, the ones that failed for a bug that was caught. Both
+    read the same (Victor, 4 Dec 2026: "the killed ones with their diff too, to see the
+    mutation that was tried"); `data-how` is what colours them apart."""
     rel = r.get("file") or ""
+    how = "killed" if r["verdict"] == "killed" else "survived"
     try:
         patch = (out_dir / MUTAGENT_DIR / r["patch"]).read_text(encoding="utf-8")
     except (OSError, KeyError, TypeError):
@@ -2366,12 +2456,14 @@ def _mutant_entry(r: dict, doc: dict, out_dir: Path, root: Path, shut: bool = Fa
     if sent.get("text") and sent.get("kind") != "test":
         said = ('<button type="button" class="rm-mutreq" '
                 f'data-s="{html.escape(str(sent.get("id") or ""), quote=True)}" '
-                'data-tip="The requirement this bug breaks: click to pick it above">'
+                'data-tip="The requirement this bug breaks: show it">'
                 f'{html.escape(sent["text"])}</button>')
-    green = [_mutant_test(doc, root, t) for t, st in r["states"].items() if st == "pass"]
-    tests = ('<span class="rm-mutgreen">still green: ' + ", ".join(green) + '</span>') if green else ""
+    met = [_mutant_test(doc, root, t) for t, st in r["states"].items()
+           if st == ("fail" if how == "killed" else "pass")]
+    word = "caught by" if how == "killed" else "still green"
+    tests = (f'<span class="rm-mutgreen">{word}: ' + ", ".join(met) + '</span>') if met else ""
     foot = f'<p class="rm-mutfoot">{said}{tests}</p>' if said or tests else ""
-    return (f'<details class="rm-mutm" data-how="survived"{"" if shut else " open"}>'
+    return (f'<details class="rm-mutm" data-how="{how}"{"" if shut else " open"}>'
             f'<summary><b>{html.escape(r.get("title") or r.get("id") or "")}</b>{where}</summary>'
             + (f'<p class="rm-mutwhy">{html.escape(why)}</p>' if why else "")
             + (f'<div class="rm-mgd">{mutation_html(patch, rel, root)}</div>' if patch else "")
@@ -2395,10 +2487,20 @@ def mutagent_section(out_dir: Path, root: Path | None = None) -> str:
     got = _mutagent_rows(out_dir)
 
     def section(state: str, face: str, tip: str, body: str = "") -> str:
-        return (f'<section class="rm-mut" data-state="{state}" aria-label="Planted bugs">'
-                f'<p class="rm-muth" data-tip="{html.escape(tip, quote=True)}">'
-                '<span class="rm-muti" aria-hidden="true">🧬</span><b>Planted bugs</b>'
-                f'<span class="rm-mutstate">{face}</span></p>{body}</section>')
+        # The title row stands still and the entries scroll under it, as the ticket above
+        # does under its author row (Victor, 4 Dec 2026): `.rm-mutbody` is the scroller.
+        # The row is a button: the section and the requirements above it are an accordion
+        # of two, one open at a time (testchapters.js), and this bar is what stays docked
+        # at the foot of the column while the requirements are the open one. With nothing
+        # to list, opened it says in a sentence what the state on the bar means.
+        inner = body or f'<p class="rm-mutnone">{html.escape(tip)}</p>'
+        return (f'<section class="rm-mut" data-state="{state}" aria-label="Mutation Testing">'
+                '<button type="button" class="rm-muth" aria-expanded="false" '
+                f'aria-controls="rm-mutbody" data-tip="{html.escape(tip, quote=True)}">'
+                '<span class="rm-acc" aria-hidden="true">&#9654;</span>'
+                '<span class="rm-muti" aria-hidden="true">🧬</span><b>Mutation Testing</b>'
+                f'<span class="rm-mutstate">{face}</span></button>'
+                f'<div class="rm-mutbody rm-ovs" id="rm-mutbody">{inner}</div></section>')
 
     if got is None:
         return section("none", *MUTAGENT_NONE)
@@ -2414,12 +2516,11 @@ def mutagent_section(out_dir: Path, root: Path | None = None) -> str:
     body = "".join(_mutant_entry(r, doc, out_dir, at, shut=len(alive) > 2 and i > 0)
                    for i, r in enumerate(alive))
     if killed:
-        items = "".join(
-            f'<li><b>{html.escape(r.get("title") or r.get("id") or "")}</b> '
-            + "".join(_mutant_test(doc, at, t) for t, st in r["states"].items() if st == "fail")
-            + '</li>' for r in killed)
+        # Each caught one folds open on the mutation that was tried, as a bug nothing caught
+        # reads, with the tests that caught it; shut, since a caught bug is no news.
+        items = "".join(_mutant_entry(r, doc, out_dir, at, shut=True) for r in killed)
         body += (f'<details class="rm-mutk"><summary>{len(killed)} caught by a test</summary>'
-                 f'<ul>{items}</ul></details>')
+                 f'{items}</details>')
     if other:
         items = "".join(f'<li><b>{html.escape(r.get("title") or r.get("id") or "")}</b> '
                         f'{html.escape(r["why"] or r["verdict"])}</li>' for r in other)
