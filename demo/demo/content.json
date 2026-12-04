@@ -212,7 +212,6 @@
  "verdict": {
   "score": 5,
   "bullets": [
-   "The feature film exited 3: the `/pets` screen, which the film was meant to reach, was never reached, so the owner-page vet column has no evidence it works.",
    "The human commit changed the review points to cite `Q&A.md` lines for two decisions, including logging the owner's phone at INFO, which is only documentation but leaves a medium PII item open."
   ]
  },
@@ -228,5 +227,11 @@
    "title": "Link Visit with Vet",
    "url": "https://github.com/victorrentea/petclinic/issues/37"
   }
+ },
+ "mergeRisk": {
+  "door": "two-way",
+  "blast": "visits API",
+  "blastSize": 1,
+  "why": "a nullable vet column that a revert simply stops using; but a PUT that omits vetId clears the vet"
  }
 }

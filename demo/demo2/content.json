@@ -228,5 +228,11 @@
    "title": "Add pagination to Visits grid",
    "url": "https://github.com/victorrentea/petclinic/issues/52"
   }
+ },
+ "mergeRisk": {
+  "door": "two-way",
+  "blast": "visits grid and its API",
+  "blastSize": 1,
+  "why": "no migration, no data written; GET /api/visits answers a page instead of a list, and its one client, the grid, ships with it"
  }
 }

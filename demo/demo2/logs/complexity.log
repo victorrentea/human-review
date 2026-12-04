@@ -1,12 +1,1 @@
-  * complexity -> complexity
-    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/endpoint-complexity.py --base 878150a5bdee39b6da3b1ad649e2938933beeba3 --out .human-review/assets/complexity-before.json
-[complexity-engine] 101 files, 489 methods, 53 entry points, 0 calls not followed
-[complexity] 53 entry points (javaparser) -> .human-review/assets/complexity-before.json
-    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/endpoint-complexity.py --out .human-review/assets/complexity-after.json
-[complexity-engine] 104 files, 499 methods, 53 entry points, 0 calls not followed
-[complexity] 53 entry points (javaparser) -> .human-review/assets/complexity-after.json
-    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/critical-flows.py .human-review/assets/complexity-before.json .human-review/assets/complexity-after.json --base 878150a5bdee39b6da3b1ad649e2938933beeba3 --out .human-review/assets/critical-flows.json
-[critical] 1 critical flow(s), 0 touched -> .human-review/assets/critical-flows.json
-    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/endpoint-complexity-delta.py .human-review/assets/complexity-before.json .human-review/assets/complexity-after.json --critical .human-review/assets/critical-flows.json --out .human-review/assets/complexity-delta.html
-[complexity-delta] wrote .human-review/assets/complexity-delta.html
-    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/endpoint-complexity-delta.py --css > .human-review/assets/complexity-delta.css
+  = complexity: unchanged, 6.4 s saved

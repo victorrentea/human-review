@@ -37,6 +37,12 @@ module.exports = async ({page, say, pause, get, app, apiUrl}) => {
       await cell.waitFor();
       await say("The owner's pets list the vet beside each visit.", cell);
     },
+    "/pets": async () => {
+      // A routed pet card with no heading: its visit table is what the change touched.
+      const head = page.locator("app-visit-list th", {hasText: "Vet"});
+      await head.waitFor();
+      await say("A pet's own visit table has the vet column too.", head);
+    },
   };
 
   // Opening: the end state, cold.
@@ -63,7 +69,7 @@ module.exports = async ({page, say, pause, get, app, apiUrl}) => {
       await page.goto(`${app}${url}`);
       if (handlers[r]) await handlers[r]();
       else {
-        const h = page.locator("h2").first();
+        const h = page.locator("h1, h2, h3, th, label").first(); // not every screen has an h2
         await h.waitFor();
         await say("This screen changed too.", h);
       }

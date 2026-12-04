@@ -1,6 +1,6 @@
 [
  {
-  "t": 7.335,
+  "t": 1.62,
   "text": "Each visit now records the vet who saw the pet.",
   "box": {
    "x": 1168,
@@ -151,7 +151,7 @@
   "hold": 4.53
  },
  {
-  "t": 19.233,
+  "t": 6.98,
   "text": "Until now nobody could tell who treated a pet. So how did it get there?",
   "box": {
    "x": 1168,
@@ -172,7 +172,7 @@
    },
    {
     "w": "nobody",
-    "t": 0.531
+    "t": 0.542
    },
    {
     "w": "could",
@@ -220,7 +220,7 @@
    },
    {
     "w": "there?",
-    "t": 3.596
+    "t": 3.607
    }
   ],
   "alts": {
@@ -359,10 +359,10 @@
     "voice": "fish:5860c08729ef4623a05addbf5fa543ec"
    }
   },
-  "hold": 6.527000000000001
+  "hold": 6.526999999999999
  },
  {
-  "t": 31.42,
+  "t": 15.115,
   "text": "The owner's pets list the vet beside each visit.",
   "box": {
    "x": 825,
@@ -399,7 +399,7 @@
    },
    {
     "w": "beside",
-    "t": 1.403
+    "t": 1.392
    },
    {
     "w": "each",
@@ -407,7 +407,7 @@
    },
    {
     "w": "visit.",
-    "t": 1.996
+    "t": 1.984
    }
   ],
   "alts": {
@@ -498,10 +498,161 @@
     "voice": "fish:5860c08729ef4623a05addbf5fa543ec"
    }
   },
-  "hold": 4.436999999999998
+  "hold": 4.436999999999999
  },
  {
-  "t": 72.579,
+  "t": 28.152,
+  "text": "A pet's own visit table has the vet column too.",
+  "box": {
+   "x": 1052,
+   "y": 106,
+   "width": 80,
+   "height": 31
+  },
+  "audio": "feature.narration/cue03.wav",
+  "speech": 2.6205895691609977,
+  "words": [
+   {
+    "w": "A",
+    "t": 0.008
+   },
+   {
+    "w": "pet's",
+    "t": 0.078
+   },
+   {
+    "w": "own",
+    "t": 0.426
+   },
+   {
+    "w": "visit",
+    "t": 0.624
+   },
+   {
+    "w": "table",
+    "t": 0.926
+   },
+   {
+    "w": "has",
+    "t": 1.309
+   },
+   {
+    "w": "the",
+    "t": 1.518
+   },
+   {
+    "w": "vet",
+    "t": 1.611
+   },
+   {
+    "w": "column",
+    "t": 1.831
+   },
+   {
+    "w": "too.",
+    "t": 2.237
+   }
+  ],
+  "alts": {
+   "trump": {
+    "audio": "feature.narration/fish/trump/cue03.wav",
+    "speech": 3.947,
+    "words": [
+     {
+      "w": "A",
+      "t": 0
+     },
+     {
+      "w": "pet's",
+      "t": 0.143
+     },
+     {
+      "w": "own",
+      "t": 0.5
+     },
+     {
+      "w": "visit",
+      "t": 0.785
+     },
+     {
+      "w": "table",
+      "t": 1.213
+     },
+     {
+      "w": "has",
+      "t": 1.642
+     },
+     {
+      "w": "the",
+      "t": 1.927
+     },
+     {
+      "w": "vet",
+      "t": 2.213
+     },
+     {
+      "w": "column",
+      "t": 2.498
+     },
+     {
+      "w": "too.",
+      "t": 2.998
+     }
+    ],
+    "voice": "fish:e58b0d7efca34eb38d5c4985e378abcb"
+   },
+   "discovery": {
+    "audio": "feature.narration/fish/discovery/cue03.wav",
+    "speech": 3.901,
+    "words": [
+     {
+      "w": "A",
+      "t": 0.05
+     },
+     {
+      "w": "pet's",
+      "t": 0.193
+     },
+     {
+      "w": "own",
+      "t": 0.55
+     },
+     {
+      "w": "visit",
+      "t": 0.835
+     },
+     {
+      "w": "table",
+      "t": 1.263
+     },
+     {
+      "w": "has",
+      "t": 1.692
+     },
+     {
+      "w": "the",
+      "t": 1.977
+     },
+     {
+      "w": "vet",
+      "t": 2.263
+     },
+     {
+      "w": "column",
+      "t": 2.548
+     },
+     {
+      "w": "too.",
+      "t": 3.048
+     }
+    ],
+    "voice": "fish:5860c08729ef4623a05addbf5fa543ec"
+   }
+  },
+  "hold": 4.296999999999997
+ },
+ {
+  "t": 34.428,
   "text": "Booking a new visit asks for the vet.",
   "box": {
    "x": 248,
@@ -509,7 +660,7 @@
    "width": 987,
    "height": 34
   },
-  "audio": "feature.narration/cue03.wav",
+  "audio": "feature.narration/cue04.wav",
   "speech": 1.850204081632653,
   "words": [
    {
@@ -534,7 +685,7 @@
    },
    {
     "w": "for",
-    "t": 1.27
+    "t": 1.258
    },
    {
     "w": "the",
@@ -547,7 +698,7 @@
   ],
   "alts": {
    "trump": {
-    "audio": "feature.narration/fish/trump/cue03.wav",
+    "audio": "feature.narration/fish/trump/cue04.wav",
     "speech": 3.065,
     "words": [
      {
@@ -586,7 +737,7 @@
     "voice": "fish:e58b0d7efca34eb38d5c4985e378abcb"
    },
    "discovery": {
-    "audio": "feature.narration/fish/discovery/cue03.wav",
+    "audio": "feature.narration/fish/discovery/cue04.wav",
     "speech": 4.412,
     "words": [
      {
@@ -628,7 +779,7 @@
   "hold": 4.7620000000000005
  },
  {
-  "t": 83.552,
+  "t": 40.702,
   "text": "Every visit now shows which vet attended it.",
   "box": {
    "x": 1168,
@@ -636,7 +787,7 @@
    "width": 52,
    "height": 37
   },
-  "audio": "feature.narration/cue04.wav",
+  "audio": "feature.narration/cue05.wav",
   "speech": 2.318639455782313,
   "words": [
    {
@@ -653,7 +804,7 @@
    },
    {
     "w": "shows",
-    "t": 0.856
+    "t": 0.844
    },
    {
     "w": "which",
@@ -661,7 +812,7 @@
    },
    {
     "w": "vet",
-    "t": 1.448
+    "t": 1.46
    },
    {
     "w": "attended",
@@ -674,7 +825,7 @@
   ],
   "alts": {
    "trump": {
-    "audio": "feature.narration/fish/trump/cue04.wav",
+    "audio": "feature.narration/fish/trump/cue05.wav",
     "speech": 3.762,
     "words": [
      {
@@ -713,7 +864,7 @@
     "voice": "fish:e58b0d7efca34eb38d5c4985e378abcb"
    },
    "discovery": {
-    "audio": "feature.narration/fish/discovery/cue04.wav",
+    "audio": "feature.narration/fish/discovery/cue05.wav",
     "speech": 3.39,
     "words": [
      {
@@ -752,10 +903,10 @@
     "voice": "fish:5860c08729ef4623a05addbf5fa543ec"
    }
   },
-  "hold": 4.111999999999995
+  "hold": 4.112000000000002
  },
  {
-  "t": 94.649,
+  "t": 45.607,
   "text": "Older visits, booked before vets were tracked, say none.",
   "box": {
    "x": 1176,
@@ -763,7 +914,7 @@
    "width": 34,
    "height": 16
   },
-  "audio": "feature.narration/cue05.wav",
+  "audio": "feature.narration/cue06.wav",
   "speech": 3.487891156462585,
   "words": [
    {
@@ -805,7 +956,7 @@
   ],
   "alts": {
    "trump": {
-    "audio": "feature.narration/fish/trump/cue05.wav",
+    "audio": "feature.narration/fish/trump/cue06.wav",
     "speech": 4.551,
     "words": [
      {
@@ -848,7 +999,7 @@
     "voice": "fish:e58b0d7efca34eb38d5c4985e378abcb"
    },
    "discovery": {
-    "audio": "feature.narration/fish/discovery/cue05.wav",
+    "audio": "feature.narration/fish/discovery/cue06.wav",
     "speech": 4.319,
     "words": [
      {
@@ -891,10 +1042,10 @@
     "voice": "fish:5860c08729ef4623a05addbf5fa543ec"
    }
   },
-  "hold": 4.900999999999996
+  "hold": 4.901000000000003
  },
  {
-  "t": 106.623,
+  "t": 51.805,
   "text": "Editing a visit lets you change the vet, or leave none.",
   "box": {
    "x": 248,
@@ -902,7 +1053,7 @@
    "width": 987,
    "height": 34
   },
-  "audio": "feature.narration/cue06.wav",
+  "audio": "feature.narration/cue07.wav",
   "speech": 2.9571428571428573,
   "words": [
    {
@@ -911,11 +1062,11 @@
    },
    {
     "w": "a",
-    "t": 0.368
+    "t": 0.357
    },
    {
     "w": "visit",
-    "t": 0.415
+    "t": 0.426
    },
    {
     "w": "lets",
@@ -939,7 +1090,7 @@
    },
    {
     "w": "or",
-    "t": 2.144
+    "t": 2.156
    },
    {
     "w": "leave",
@@ -952,7 +1103,7 @@
   ],
   "alts": {
    "trump": {
-    "audio": "feature.narration/fish/trump/cue06.wav",
+    "audio": "feature.narration/fish/trump/cue07.wav",
     "speech": 4.365,
     "words": [
      {
@@ -1003,7 +1154,7 @@
     "voice": "fish:e58b0d7efca34eb38d5c4985e378abcb"
    },
    "discovery": {
-    "audio": "feature.narration/fish/discovery/cue06.wav",
+    "audio": "feature.narration/fish/discovery/cue07.wav",
     "speech": 4.458,
     "words": [
      {
@@ -1054,12 +1205,12 @@
     "voice": "fish:5860c08729ef4623a05addbf5fa543ec"
    }
   },
-  "hold": 4.807999999999993
+  "hold": 4.808
  },
  {
-  "t": 117.463,
+  "t": 57.418,
   "text": "That is how every visit got its vet.",
-  "audio": "feature.narration/cue07.wav",
+  "audio": "feature.narration/cue08.wav",
   "speech": 1.8791836734693879,
   "words": [
    {
@@ -1097,7 +1248,7 @@
   ],
   "alts": {
    "trump": {
-    "audio": "feature.narration/fish/trump/cue07.wav",
+    "audio": "feature.narration/fish/trump/cue08.wav",
     "speech": 3.111,
     "words": [
      {
@@ -1136,7 +1287,7 @@
     "voice": "fish:e58b0d7efca34eb38d5c4985e378abcb"
    },
    "discovery": {
-    "audio": "feature.narration/fish/discovery/cue07.wav",
+    "audio": "feature.narration/fish/discovery/cue08.wav",
     "speech": 4.737,
     "words": [
      {

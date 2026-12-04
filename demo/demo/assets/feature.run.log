@@ -1,17 +1,16 @@
-[video] the app cannot say which commit it is; this run started it itself, from c44c0920e34cad778f002185e157091745e63146
-[video] feature-script.js: 4/5 changed screens filmed | FAILED to reach: /pets, 8 cues (7 with a box) -> /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/feature.raw.webm
+[video] the app cannot say which commit it is; this run started it itself, from 7d5674d8843fc8c0c73bf86173fcd4b4dd60f88d
+[video] feature-script.js: 5/5 changed screens filmed, 9 cues (8 with a box) -> /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/feature.raw.webm
 [video] viewport 1280x800 @ dpr 1
-[video] narration: 8/8 cues, 21.3s of speech, voice "Samantha"
-[video] NOTE: the feature did NOT hold — the film says so out loud. Embed it anyway and lead the review with it.
-[video] cut 65.7s of still footage (16 stretches): 122.5s -> 56.8s
-[annotate] 142 caption states from 142 frames
-[annotate] 8 captions, 7 spotlights, 8 spoken -> /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/feature.webm
-[video] cut 54.5s of still footage (12 stretches): 122.5s -> 68.0s
-[annotate] 153 caption states from 153 frames
-[annotate] 8 captions, 7 spotlights, 8 spoken -> /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/feature.voice-trump.webm
+[video] narration: 9/9 cues, 23.9s of speech, voice "Samantha"
+[video] cut 32.5s of still footage (18 stretches): 62.4s -> 29.9s
+[annotate] 160 caption states from 160 frames
+[annotate] 9 captions, 8 spotlights, 9 spoken -> /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/feature.webm
+[video] cut 19.9s of still footage (13 stretches): 62.4s -> 42.5s
+[annotate] 172 caption states from 172 frames
+[annotate] 9 captions, 8 spotlights, 9 spoken -> /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/feature.voice-trump.webm
 [video] 🐘 voice -> /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/feature.voice-trump.webm
-[video] cut 52.2s of still footage (11 stretches): 122.5s -> 70.3s
-[annotate] 154 caption states from 154 frames
-[annotate] 8 captions, 7 spotlights, 8 spoken -> /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/feature.voice-discovery.webm
+[video] cut 17.7s of still footage (12 stretches): 62.4s -> 44.7s
+[annotate] 173 caption states from 173 frames
+[annotate] 9 captions, 8 spotlights, 9 spoken -> /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/feature.voice-discovery.webm
 [video] Discovery voice -> /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/feature.voice-discovery.webm
-[video] 56.800000s, 2.3M
+[video] 30.000000s, 2.3M
