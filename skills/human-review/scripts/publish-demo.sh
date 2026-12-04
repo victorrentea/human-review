@@ -271,6 +271,38 @@ else
   # the single largest file in a snapshot. It would sit in git history forever.
   find "$dest" -name '*.raw.webm' -delete
 
+  # No path of the machine that built it (Victor, 5 Dec 2026: ~1,500 `/Users/<name>/…` in
+  # each published page). The checkout's root becomes `/checkout` everywhere, in its plain
+  # and its URL-encoded spelling alike, so the page's own arithmetic still holds (the root
+  # it strips to get a repository path is rewritten with the paths under it); what is left
+  # of the home folder becomes `~`. Text files only; the snapshot beside the checkout, the
+  # one a local server reads, keeps its real paths and its working editor links.
+  python3 - "$dest" "$(cd "$src/.." && pwd -P)" "$HOME" <<'PY'
+import sys, urllib.parse
+from pathlib import Path
+dest, root, home = Path(sys.argv[1]), sys.argv[2].rstrip("/"), sys.argv[3].rstrip("/")
+enc = lambda t: urllib.parse.quote(t, safe="")
+pairs = [(root, "/checkout"), (enc(root), enc("/checkout")),
+         (root.replace("/", "\\/"), "\\/checkout"),
+         (home, "~"), (enc(home), "~"), (home.replace("/", "\\/"), "~")]
+pairs = [(a, b) for a, b in pairs if len(a) > 1]
+n = 0
+for f in dest.rglob("*"):
+    if not f.is_file() or f.stat().st_size > 60_000_000:
+        continue
+    try:
+        text = f.read_text(encoding="utf-8")
+    except (UnicodeDecodeError, OSError):
+        continue
+    new = text
+    for a, b in pairs:
+        new = new.replace(a, b)
+    if new != text:
+        f.write_text(new, encoding="utf-8")
+        n += 1
+print(f"Scrubbed this machine's paths from {n} file(s)")
+PY
+
   skipped=$(cd "$src" && ls -A | grep '^\.' | tr '\n' ' ' || true)
   size=$(du -sh "$dest" | cut -f1)
   echo "Copied $src -> $dest ($size)"

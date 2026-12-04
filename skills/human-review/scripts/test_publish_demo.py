@@ -185,3 +185,29 @@ def test_the_warnings_come_once_per_snapshot_when_several_are_published(tmp_path
     assert p.returncode == 0, p.stdout + p.stderr
     assert p.stderr.count("one: the PR adds no end-to-end test") == 1
     assert p.stderr.count("two: Mutagent did not run") == 1
+
+
+def test_a_published_snapshot_carries_no_path_of_the_machine_that_built_it(tmp_path):
+    """Victor, 5 Dec 2026: each published page had ~1,500 `/Users/<name>/…` paths. The
+    checkout's root becomes `/checkout` (encoded spellings too), so the page's own root and
+    the paths under it still agree; the source beside the checkout is left as it was."""
+    import urllib.parse
+    repo, _ = _repo(tmp_path)
+    checkout = tmp_path / "petclinic-x"
+    snap = checkout / ".human-review"
+    snap.mkdir(parents=True)
+    (snap / "content.json").write_text("{}", encoding="utf-8")
+    root = str(checkout.resolve())
+    page = (f'<html data-hr-root="{root}"><a href="vscode://file/{root}/src/A.java:3:1">A</a>'
+            f'<a href="x?file={urllib.parse.quote(root + "/src/A.java", safe="")}">B</a>'
+            f'<p>{os.path.expanduser("~")}/.m2/repository/x.jar</p></html>')
+    (snap / "review.html").write_text(page, encoding="utf-8")
+    (snap / "film.webm").write_bytes(b"\x1a\x45\xdf\xa3\xff\xfe" + root.encode())
+    done = _publish(repo, "--push", f"demo9={snap}")
+    assert done.returncode == 0, done.stderr
+    out = (repo / "demo" / "demo9" / "review.html").read_text(encoding="utf-8")
+    assert root not in out and os.path.expanduser("~") not in out and "%2FUsers" not in out
+    assert 'data-hr-root="/checkout"' in out and "vscode://file//checkout/src/A.java:3:1" in out
+    assert "file=%2Fcheckout%2Fsrc%2FA.java" in out and "~/.m2/repository/x.jar" in out
+    assert root in (snap / "review.html").read_text(encoding="utf-8"), "the source keeps its paths"
+    assert (repo / "demo" / "demo9" / "film.webm").read_bytes().endswith(root.encode()), "binaries untouched"
