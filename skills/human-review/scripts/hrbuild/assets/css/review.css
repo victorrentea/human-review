@@ -333,3 +333,6 @@ li.gh-resolved { opacity:.55; }
     currentColor calc(50% - .05em), currentColor calc(50% + .05em),
     transparent calc(50% + .05em)); }
 .gh-res-n s { text-decoration-thickness:2px; }
+/* "re-publish" needs a server to take the press: on a page that has none (a published
+   copy, `html.hr-online`, server.js) it was drawn and did nothing (5 Dec 2026). */
+html.hr-online .pr-repub { display:none; }

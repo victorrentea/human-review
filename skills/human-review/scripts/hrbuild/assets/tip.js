@@ -188,8 +188,15 @@
   document.body.appendChild(bubble);
   var timer = null, current = null;
 
+  // The pin's state, one per window (see `data-tip-pin` below).
+  // The copy that listens is the first one whose `document` is the page's own: the API
+  // viewer's copy runs with `document` bound to its shadow root, and cannot place a bubble
+  // on a masthead pill.
+  var PIN = window.__hrTipPin || (window.__hrTipPin = {el: null, passing: false, owner: false});
+  var first = document === window.document && !PIN.owner;
+  if (first) PIN.owner = true;
   function hide() {
-    if (pinned) return;                      // a pinned bubble leaves only by `unpin`
+    if (PIN.el) return;                      // a pinned bubble leaves only by `unpin`
     clearTimeout(timer);
     current = null;
     bubble.classList.remove('visible');
@@ -273,7 +280,7 @@
     // says about what it would do (server.js, `data-local`).
     var off = window.HR && window.HR.localOnly && window.HR.localOnly(ev.target);
     var el = off || (ev.target.closest && ev.target.closest('[data-tip],[data-tip-html]'));
-    if (!el || el === current || pinned) return;
+    if (!el || el === current || PIN.el) return;
     hide();
     show(el, off ? window.HR.localHint(off) : null);
   }
@@ -287,11 +294,15 @@
   // do moves into the rows: a row with `data-tip-click="<selector>"` clicks that element
   // inside the owner (`self`: the owner), with the pin out of the way.
   // On `window`, capturing: ahead of every handler the page hangs on `document`.
-  var pinned = null, passing = false;
+  // This file is on a page twice when the API tab's viewer is embedded (it inlines its own
+  // copy), so the pin is one per window, not one per copy: the state is shared, only the
+  // first copy listens, and a pin clears every copy's plain bubble first. Two listening
+  // copies undid each other: the second took the click a row forwards to the pill and
+  // pinned again, so no row went anywhere (5 Dec 2026).
   function unpin(refocus) {
-    var was = pinned;
+    var was = PIN.el;
     if (!was) return;
-    pinned = null;
+    PIN.el = null;
     bubble.classList.remove('pinned');
     bubble.removeAttribute('tabindex');
     was.removeAttribute('aria-expanded');
@@ -300,7 +311,7 @@
   }
   function pin(el) {
     unpin(false);
-    hide();
+    window.dispatchEvent(new Event('hr-tip-clear'));
     show(el, null);
     clearTimeout(timer);
     place(el);
@@ -311,19 +322,22 @@
       row.setAttribute('role', 'link');
     });
     el.setAttribute('aria-expanded', 'true');
-    pinned = el;
+    PIN.el = el;
   }
   function follow(row) {
-    var sel = row.getAttribute('data-tip-click'), owner = pinned;
+    var sel = row.getAttribute('data-tip-click'), owner = PIN.el;
     var to = sel === 'self' ? owner : owner.querySelector(sel);
     unpin(false);
     if (!to) return;
-    passing = true;
-    try { to.click(); } finally { passing = false; }
+    PIN.passing = true;
+    try { to.click(); } finally { PIN.passing = false; }
   }
-  window.addEventListener('click', function (ev) {
-    if (passing || !ev.target.closest) return;
-    if (pinned && bubble.contains(ev.target)) {
+  window.addEventListener('hr-tip-clear', function () {
+    clearTimeout(timer); current = null; bubble.classList.remove('visible');
+  });
+  if (first) window.addEventListener('click', function (ev) {
+    if (PIN.passing || !ev.target.closest) return;
+    if (PIN.el && bubble.contains(ev.target)) {
       var row = ev.target.closest('[data-tip-click]');
       if (row) follow(row);
       return;
@@ -332,7 +346,7 @@
     if (el) {
       ev.preventDefault();
       ev.stopPropagation();
-      if (pinned === el) { unpin(false); return; }
+      if (PIN.el === el) { unpin(false); return; }
       pin(el);
       // From the keyboard (Enter on the pill is a click with no pointer): into the bubble.
       if (ev.detail === 0) (bubble.querySelector('[data-tip-click]') || bubble).focus();
@@ -340,8 +354,8 @@
     }
     unpin(false);
   }, true);
-  window.addEventListener('keydown', function (ev) {
-    if (!pinned) return;
+  if (first) window.addEventListener('keydown', function (ev) {
+    if (!PIN.el) return;
     if (ev.key === 'Escape') { ev.stopPropagation(); unpin(true); return; }
     var row = document.activeElement && bubble.contains(document.activeElement)
       && document.activeElement.closest('[data-tip-click]');

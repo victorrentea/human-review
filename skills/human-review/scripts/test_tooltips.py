@@ -239,6 +239,25 @@ def test_a_click_pins_the_bubble_until_a_click_elsewhere(bubble_page):
     assert _hover(page, "#fill")["tail"] == "bottom", "plain hovers work again after a pin"
 
 
+def test_two_copies_of_the_script_on_one_page_still_pin_once(bubble_page, tmp_path):
+    """The API tab's embedded viewer inlines its own copy of tip.js. Two listening copies
+    undid each other: a row's forwarded click was taken by the second copy, which pinned
+    again, so no row of the grade pill went anywhere (5 Dec 2026)."""
+    path = tmp_path / "twice.html"
+    path.write_text(BUBBLE_PAGE.replace("__TIP__", TIP_JS).replace(
+        "</body>", "<script>" + TIP_JS + "</script></body>"), encoding="utf-8")
+    page = bubble_page.context.browser.new_page(viewport={"width": 1200, "height": 800})
+    try:
+        page.goto(path.as_uri())
+        page.click("#pill")
+        assert page.evaluate("document.querySelectorAll('.tip.pinned.visible').length") == 1
+        page.click(".tip.pinned [data-tip-click='self']")
+        assert page.evaluate("[window.went.slice(), document.querySelectorAll('.tip.pinned').length]") \
+            == [["pill"], 0], "the row reached the pill's own click, and nothing pinned again"
+    finally:
+        page.close()
+
+
 def test_a_box_placed_by_other_code_wears_the_same_bubble(bubble_page):
     """The Tests tab's shield popover is drawn by testchapters.js, not by tip.js; it is the
     same bubble because it calls `HR.tipAim` once placed. That is the whole design system:
