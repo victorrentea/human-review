@@ -1106,6 +1106,10 @@
                   off:ev.off};});});
     list.dataset.sel='yes';outline(null);
     Array.prototype.forEach.call(list.querySelectorAll('.rm-t'),function(row){
+      // The OFF chapter's rows (testchapters.js) are a list of names, not test rows: no
+      // badge, no link, nothing to light. Without this a sentence click died on them and
+      // the gap note under the sentence never came (demo 2, 5 Dec 2026).
+      if(row.closest('.rm-choff'))return;
       var h=hit[row.dataset.id],b=row.querySelector('.rm-cat');
       row.dataset.hit=h?'yes':'no';
       row.dataset.link='no';
