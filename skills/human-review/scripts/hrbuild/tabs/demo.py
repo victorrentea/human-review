@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import html
+import sys
 import json
 import re
 import shlex
@@ -396,6 +397,11 @@ def video_html(s, out_dir: Path) -> str:
                     for i, p in enumerate(paragraphs))
     if intro:
         head += f'<div class="vidintro">{intro}</div>'
+    else:
+        # Both demos lost these two lines when they were re-implemented (5 Dec 2026): a
+        # content file without `intro` on its `video` section is a film nobody introduces.
+        print("[review] WARNING: the film has no intro — give the `video` section an `intro` "
+              "(two short sentences, reference/content-schema.md)", file=sys.stderr)
     return (head + video_verdict_html(rel, out_dir)
             + f'<div class="vidwrap">{player}<div class="vidside">'
             f'<div class="vidhead"><h2 class="tabtitle">&#127916; Intro</h2>{switch}</div>'
