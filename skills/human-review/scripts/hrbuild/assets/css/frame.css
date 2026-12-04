@@ -216,3 +216,7 @@ body.showall .panel:first-of-type { border-top:0; }
   .panel[hidden] { display:block !important; }
   .paneltag { display:block; }
 }
+/* On a phone a tab's own wide thing (the Cost table, a Sequence card's file row, a Data
+   card's provenance line: 406-472px at 390px, 4 Dec 2026) scrolls inside its panel; the page
+   itself never scrolls sideways. */
+@media (max-width:700px) { .panel { overflow-x:auto; } }
