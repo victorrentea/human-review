@@ -8,7 +8,7 @@ checkout's own files where the artifact is the code itself). Prints one line per
     MISSING  the build ran, the signal is not there
     NO DATA  the artifact the check reads was never produced
 
-    demo/slop/check.py demo2                       # ~/workspace/petclinic-visits-paginated
+    demo/slop/check.py demo2                       # ~/workspace/petclinic-visits-paginated-v3
     demo/slop/check.py demo2 --checkout DIR
     demo/slop/check.py demo --all                  # also the optional rows (F, G)
 
@@ -27,8 +27,8 @@ from pathlib import Path
 HOME = Path.home()
 HR = Path(__file__).resolve().parents[2]
 CHECKOUT = {
-    "demo": HOME / "workspace/petclinic-pr-visit-has-vet",
-    "demo2": HOME / "workspace/petclinic-visits-paginated",
+    "demo": HOME / "workspace/petclinic-visit-has-vet-v2",
+    "demo2": HOME / "workspace/petclinic-visits-paginated-v3",
 }
 
 

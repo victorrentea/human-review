@@ -57,6 +57,9 @@
 .masthead .scopebar { flex-wrap:nowrap; min-width:0; }
 .masthead .scopebar > * { flex:0 0 auto; white-space:nowrap; }
 .masthead .scopebar > :first-child { flex:0 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; }
+/* …on a laptop. On a phone the row is wider than the screen and the whole page scrolled
+   sideways with it, on every tab (4 Dec 2026, 390px: 687px of page): there the chips wrap. */
+@media (max-width:700px) { .masthead .scopebar { flex-wrap:wrap; } }
 /* Header chips ~30% shorter than the body's (28px -> ~20px): tighter padding and a 1.1
    line box. Scoped to the scopebar so chips elsewhere keep their size; 1.1 still clears
    the emoji glyph height at .82rem. */
@@ -131,7 +134,7 @@ a.titlescore:hover { filter:brightness(1.06); box-shadow:0 0 0 1px currentColor 
 .titlescore .titleblast { font-size:18px; line-height:1; position:relative; top:-2px; }
 /* ☢️ — the branch changes a method a `@critical` entry point runs (`critical_tip`). First in
    the pill, before the door and the circle: it is the one mark here that is proven, not
-   judged. Its click goes to the Complexity tab's critical row (tabs.js). */
+   judged. Its click goes to the Call graphs tab's critical row (tabs.js). */
 .titlescore .titlecritical { font-size:13px; line-height:1; margin-right:3px; cursor:pointer; }
 .tip .tipindent { display:inline-block; width:1.35em; }
 .titlescore.ts-alone { background:var(--card); }

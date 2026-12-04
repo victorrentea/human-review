@@ -64,6 +64,36 @@ def test_the_window_has_no_horizontal_scrollbar(width, tmp_path):
     assert sx == 0, f"a sideways wheel moved the page {sx}px at {width}px"
 
 
+def test_on_a_phone_the_chips_wrap_instead_of_widening_the_page(tmp_path):
+    """4 Dec 2026: at 390px the demo's one-row scope bar made every tab 687px wide. The row
+    stays one row on a laptop; under 700px it wraps."""
+    sync = pytest.importorskip("playwright.sync_api")
+    chips = "".join(f'<a class="chip chip-link"><span>chip number {i} with words</span></a>'
+                    for i in range(6))
+    page_file = tmp_path / "page.html"
+    page_file.write_text(PAGE.replace('<nav class="tabstrip">',
+                                      f'<div class="scopebar">{chips}</div><nav class="tabstrip">'),
+                         encoding="utf-8")
+    with sync.sync_playwright() as p:
+        try:
+            browser = p.chromium.launch()
+        except Exception as e:
+            pytest.skip(f"chromium unavailable: {e}")
+        try:
+            widths = {}
+            for width in (390, 1280):
+                page = browser.new_page(viewport={"width": width, "height": 800})
+                page.goto(page_file.as_uri())
+                widths[width] = page.evaluate(
+                    "() => [document.documentElement.scrollWidth, "
+                    "new Set([...document.querySelectorAll('.scopebar > *')]"
+                    ".map(e => e.getBoundingClientRect().top)).size]")
+        finally:
+            browser.close()
+    assert widths[390][0] <= 390, f"the page is {widths[390][0]}px wide on a 390px phone"
+    assert widths[390][1] > 1 and widths[1280][1] == 1, "wrapped on the phone, one row on a laptop"
+
+
 # ---------------------------------------------------------------------------------------- #
 # Eval run 10: the masthead keeps one row of chips. The review chip wrapped to a second row
 # and "8 earlier commits outside the review ▸" took a third: 164px of sticky header on every
