@@ -74,6 +74,12 @@ summary. A gap in the film's coverage is the one thing a reviewer cannot see for
 Give a screen a handler only to make its beat better: a screen with none is still filmed. The
 default has to be *filmed plainly*, because "no handler" must never quietly mean "not visited".
 
+**The default beat must not assert a layout.** Wait for something every screen renders (the
+first of `h1, h2, h3, th, label`), not for one tag. Demo 1's script waited for an `h2` on
+every screen without a handler; petclinic's `/pets` is a routed pet card with no heading at
+all, so the wait timed out, the screen was reported `FAILED to reach`, and the film exited 3
+("the feature did not hold") over a feature that held on all five screens (2-4 Dec 2026).
+
 ## Every cue waits for what it asserts, before it says it
 
 A `say()` is a claim about what is on screen, spoken over the frame and burnt into it. So the

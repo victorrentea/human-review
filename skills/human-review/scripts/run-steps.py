@@ -1401,6 +1401,29 @@ def bytes_restored(paths):
 #: `serve-review.py` scrapes with, for the same reason and against the same commands.
 APP_URL = re.compile(r"https?://(?:localhost|127\.0\.0\.1)(?::[0-9]{1,5})?(?:/\S*)?")
 
+#: What the recorder appends to the script's note on the same line: `, 8 cues (7 with a box)
+#: -> <raw film>`. Read as part of the note it made the last missed screen
+#: `/pets, 8 cues (7 with a box) -> /Users/…/feature.raw.webm` on a published page.
+RECORDER_TAIL = re.compile(r",\s*\d+ cues \(\d+ with a box\) -> .*$")
+
+
+def _film_words(text: str, root: Path | None = None) -> str:
+    """The recorder's output with this checkout's absolute path taken out of it: a verdict
+    is printed on a page that gets published, and `/Users/<name>/…` is not for it."""
+    root = (root or Path.cwd()).resolve()
+    return text.replace(str(root) + "/", "").replace(str(root), ".")
+
+
+def film_missed(note: str) -> list[str]:
+    """The screens a film's note names as missed, under its two labels, nothing else."""
+    missed = []
+    for part in RECORDER_TAIL.sub("", note).split(" | "):
+        for label in ("FAILED to reach: ", "not filmable: "):
+            if label in part:
+                missed += [p.strip() for p in part.split(label, 1)[1].split(";") if p.strip()]
+    return missed
+
+
 #: How many lines of the recorder's own output a verdict carries. Enough for the note, the
 #: exit reason and the two or three lines before them; not the whole run.
 VERDICT_TAIL = 30
@@ -1696,16 +1719,13 @@ def _video(ctx: Ctx):
         verdict_path.unlink(missing_ok=True)
         return
 
-    lines = [l for l in tail.splitlines() if l.strip()]
-    note = next((l for l in reversed(lines) if "changed screens filmed" in l), "")
+    lines = [l for l in _film_words(tail).splitlines() if l.strip()]
+    note = RECORDER_TAIL.sub("", next(
+        (l for l in reversed(lines) if "changed screens filmed" in l), ""))
     # Only exit 3 carries a film's own account of what it missed. Exit 2's output is the
     # recorder's help text, which *explains* the marker — and read for it, that text put
     # a false "Never reached: …`, which is the string run-steps.py reads back…" on the page.
-    missed = []
-    for label in ("FAILED to reach: ", "not filmable: ") if r.returncode == 3 else ():
-        for line in lines:
-            if label in line:
-                missed += [p.strip() for p in line.split(label, 1)[1].split(";") if p.strip()]
+    missed = film_missed(note) if r.returncode == 3 else []
     verdict_path.write_text(json.dumps({
         "exit": r.returncode,
         "note": note,

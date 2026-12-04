@@ -7,8 +7,7 @@
 .vidverdict p { margin:0; font-size:.9rem; line-height:1.6; }
 .vidverdict p + p, .vidverdict details { margin-top:.4rem; }
 .vidverdict .vv-head b { color:#c62828; }
-.vidverdict .vv-missed, .vidverdict .vv-note { color:var(--muted); font-size:.85rem; }
-.vidverdict .vv-missed code { font-size:.95em; }
+.vidverdict .vv-head code { font-size:.95em; }
 .vidverdict summary { cursor:pointer; color:var(--muted); font-size:.82rem; }
 .vidverdict pre { margin:.4rem 0 0; max-height:12rem; overflow:auto; white-space:pre-wrap;
             font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.78rem;

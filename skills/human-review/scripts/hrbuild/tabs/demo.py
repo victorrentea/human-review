@@ -62,21 +62,15 @@ def _link_captions(cues, links, drive=False):
 #: film so two sections cannot read each other's verdict.
 VIDEO_VERDICT = ".verdict.json"
 
-#: What the recorder's exit codes mean, in the words the banner uses. Exit 3 is the one
-#: worth the machinery: the film was made, it is on the page, and it shows the feature not
-#: working. Nothing about the footage says so — it is a normal-looking demo of a screen
+#: What the recorder's exit codes mean, as the one sentence the banner prints: the bold
+#: start, then what follows its colon when the film names no missed screen. Exit 3 is the
+#: one worth the machinery: the film was made, it is on the page, and it shows the feature
+#: not working. Nothing about the footage says so — it is a normal-looking demo of a screen
 #: that did not do what the caption claims — which is why the page has to.
 VERDICT_FACE = {
-    3: ("The feature did not hold on film.",
-        "The recorder drove this branch's own walkthrough and it did not complete. "
-        "Everything below is the film of that: watch it before reading anything else "
-        "on this page."),
-    2: ("Nothing was filmed.",
-        "The recorder refused: no feature script, or the application answering was not "
-        "the commit under review. A film of another branch's screens under this branch's "
-        "narration is worse than no film."),
+    3: ("The feature did not hold on film", "the walkthrough did not complete"),
+    2: ("Nothing was filmed", "no film script, or the app answering was not this commit"),
 }
-
 
 def video_verdict_html(rel: str, out_dir: Path) -> str:
     """The recorder's non-zero exit, said over the player — or nothing at all.
@@ -92,30 +86,42 @@ def video_verdict_html(rel: str, out_dir: Path) -> str:
 
     So the step writes the verdict next to the film and this draws it. Missing file means
     the recorder exited 0, which is the common case and renders nothing.
+
+    One sentence and the folded log, nothing between: the box used to name the missed
+    screens and then print the recorder's raw line, which named them again — with the
+    checkout's absolute path in it, on a page that gets published (Victor, 4 Dec 2026).
     """
     path = out_dir / (rel.replace(".webm", "") + VIDEO_VERDICT)
     try:
         doc = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return ""
+    # The recorder's own tail on the note's line (`run-steps.py` cuts it since 4 Dec 2026; a
+    # verdict written before still carries it), and paths made relative to the checkout —
+    # with anybody's home folder the root did not account for cut to `~/`.
+    root = str(Path(out_dir).resolve().parent)
+
+    def words(text: str, screen: bool = False) -> str:
+        if screen:
+            text = re.sub(r",\s*\d+ cues \(\d+ with a box\) -> .*$", "", text)
+        return re.sub(r"/(?:Users|home)/[^/\s]+/", "~/",
+                      text.replace(root + "/", "").replace(root, "."))
+
     code = doc.get("exit")
     title, why = VERDICT_FACE.get(code, (
-        f"The recorder failed (exit {code}).",
-        "There is no complete film of this change. Treat whatever plays below as partial."))
-    missed = [m for m in (doc.get("missed") or []) if isinstance(m, str)]
-    parts = [f'<p class="vv-head"><b>{html.escape(title)}</b> {html.escape(why)}</p>']
+        f"The recorder failed (exit {code})", "whatever plays below is partial"))
+    missed = [words(m, screen=True).strip() for m in (doc.get("missed") or []) if isinstance(m, str)]
     if missed:
         # Named, not counted: "three screens missed" sends the reader back to the log,
         # and the names are what tells them whether the gap is the one that matters.
-        parts.append('<p class="vv-missed"><b>Never reached:</b> '
-                     + " · ".join(f'<code>{html.escape(m)}</code>' for m in missed)
-                     + "</p>")
-    if doc.get("note"):
-        parts.append(f'<p class="vv-note">{html.escape(str(doc["note"]))}</p>')
-    log = [str(l) for l in (doc.get("log") or [])]
+        tail = "never reached " + " · ".join(f"<code>{html.escape(m)}</code>" for m in missed)
+    else:
+        tail = html.escape(why)
+    parts = [f'<p class="vv-head"><b>{html.escape(title)}:</b> {tail}.</p>']
+    log = [words(str(l)) for l in (doc.get("log") or [])]
     if log:
         # Folded: the lines are the answer for whoever is fixing it and furniture for
-        # everybody else, and the summary above already says what happened.
+        # everybody else, and the sentence above already says what happened.
         parts.append('<details class="vv-log"><summary>the recorder’s last words'
                      "</summary><pre>"
                      + html.escape("\n".join(log[-14:])) + "</pre></details>")

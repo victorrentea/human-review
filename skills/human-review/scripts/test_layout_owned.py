@@ -88,7 +88,7 @@ def test_a_demo_tab_declared_empty_still_says_why_there_is_no_film(tmp_path):
     _assets(tmp_path)
     page, _ = _build(tmp_path, COPILOT)
     demo = _panel(page, "behaviour")
-    assert "Nothing was filmed." in demo
+    assert "Nothing was filmed:" in demo
     assert "no feature script" in demo
 
 
@@ -97,7 +97,7 @@ def test_a_demo_tab_left_out_is_put_back_when_the_video_step_ran(tmp_path):
     content = {**COPILOT, "tabs": [t for t in COPILOT["tabs"] if t["id"] != "behaviour"]}
     page, _ = _build(tmp_path, content)
     assert 'id="tabbtn-behaviour"' in page
-    assert "Nothing was filmed." in _panel(page, "behaviour")
+    assert "Nothing was filmed:" in _panel(page, "behaviour")
 
 
 def test_a_typed_chip_does_not_reach_the_scope_bar(tmp_path):

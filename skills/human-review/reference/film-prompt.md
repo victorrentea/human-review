@@ -65,7 +65,10 @@ module.exports = async ({page, say, pause, get, app, apiUrl}) => {
   `human-review.json` (default `origin/main`).
 - **Visit every screen.** A screen with no hand-written handler is still filmed, by a plain
   default beat (navigate, spotlight the heading, say the screen changed). A handler exists
-  only to make a beat *better*; "no handler" must never mean "not visited".
+  only to make a beat *better*; "no handler" must never mean "not visited". The default beat
+  waits for something **every** screen renders (`h1, h2, h3, th, label`, first match), never
+  for one tag: a routed card with no `h2` (petclinic's `/pets`) is not a missed screen, and
+  waiting for an `h2` there failed a film whose feature held.
 - **`say()` what is new on each screen, and only after waiting for it.** `say()` takes the
   element only to draw a spotlight; a locator that matches nothing still speaks the
   sentence over a screen that does not contain it. So `await locator.waitFor()` first, and

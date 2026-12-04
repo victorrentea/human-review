@@ -308,6 +308,26 @@ def test_a_non_zero_exit_leaves_a_verdict_beside_the_film(tmp_path, monkeypatch)
     assert any("EXIT 3" in n and "3 screen(s) missed" in n for n in ctx.notes)
 
 
+def test_the_recorders_own_tail_is_not_a_missed_screen_and_no_path_is_absolute(
+        tmp_path, monkeypatch):
+    """Demo 1, 2-4 Dec 2026: the recorder ends the note's line with `, 8 cues (7 with a
+    box) -> <raw film>`, the last missed screen swallowed it, and the published page read
+    "Never reached: /pets, 8 cues (7 with a box) -> /Users/<name>/…/feature.raw.webm"."""
+    root = tmp_path.resolve()
+    log = (f"[video] feature-script.js: 3/5 changed screens filmed | FAILED to reach: /pets "
+           f"| not filmable: /x/:a/:b, 8 cues (7 with a box) -> "
+           f"{root}/.human-review/assets/feature.raw.webm\n"
+           f"[annotate] 8 captions -> {root}/.human-review/assets/feature.webm\n")
+    ctx, _ = _ctx(tmp_path, monkeypatch, film=(3, log))
+    steps._video(ctx)
+    text = (tmp_path / ".human-review/assets/feature.verdict.json").read_text(encoding="utf-8")
+    verdict = json.loads(text)
+    assert verdict["missed"] == ["/pets", "/x/:a/:b"]
+    assert verdict["note"].endswith("not filmable: /x/:a/:b")
+    assert str(root) not in text
+    assert "-> .human-review/assets/feature.webm" in verdict["log"][-1]
+
+
 def test_a_film_that_worked_takes_the_previous_verdict_away(tmp_path, monkeypatch):
     """A stale verdict is worse than none: it draws a red band over a film that is fine."""
     ctx, _ = _ctx(tmp_path, monkeypatch, film=(3, EXIT3_LOG))
@@ -415,13 +435,32 @@ def test_exit_three_is_drawn_over_the_player(tmp_path):
     out = _section(tmp_path, {"exit": 3, "note": "1/4 changed screens filmed",
                               "missed": ["visits (Timeout)", "visits/:id/edit (nope)"],
                               "log": ["[video] NOTE: the feature did NOT hold"]})
-    assert "The feature did not hold on film." in out
+    assert "The feature did not hold on film:" in out
     assert "visits/:id/edit" in out
-    assert "1/4 changed screens filmed" in out
     assert "the feature did NOT hold" in out
     # Above the player, not below it: anything under the picture is read after the reader
     # has already believed it.
     assert out.index("vidverdict") < out.index("<video")
+
+
+def test_the_band_is_one_sentence_and_the_folded_log_with_no_absolute_path(tmp_path):
+    """Victor, 4 Dec 2026, on the published demo: the box named the missed screen, printed
+    the recorder's raw line under it (the same thing again), and both carried
+    `/Users/<name>/workspace/…` onto a public page. A verdict written before `run-steps.py`
+    cleaned its own is still read clean."""
+    raw = f"{tmp_path.resolve()}/assets/feature.raw.webm"
+    line = ("[video] feature-script.js: 4/5 changed screens filmed | FAILED to reach: "
+            f"/pets, 8 cues (7 with a box) -> {raw}")
+    out = _section(tmp_path, {"exit": 3, "note": line,
+                              "missed": [f"/pets, 8 cues (7 with a box) -> {raw}"],
+                              "log": [line, "[annotate] -> /Users/somebody/else/feature.webm"]})
+    band = out[out.index('<div class="vidverdict"'):out.index("<video")]
+    assert ('<p class="vv-head"><b>The feature did not hold on film:</b> never reached '
+            "<code>/pets</code>.</p>") in band
+    assert band.count("<p ") == 1, "one sentence; the rest is folded"
+    assert band.count("FAILED to reach") == 1 and "<details" in band, "only inside the log"
+    assert str(tmp_path.resolve().parent) not in band and "/Users/" not in band
+    assert "-> assets/feature.raw.webm" in band or "feature.raw.webm" in band
 
 
 def test_an_exit_code_nobody_wrote_a_sentence_for_still_says_something(tmp_path):
