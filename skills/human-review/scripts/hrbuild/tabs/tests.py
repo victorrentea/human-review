@@ -1485,6 +1485,10 @@ REQMAP_CSS = """
 .reqmap:not([data-rm-open=mut]) .rm-ticket .rm-acc,.reqmap[data-rm-open=mut] .rm-mut .rm-acc{
   transform:rotate(90deg)}
 .reqmap .rm-ticket > .rm-tkhead{cursor:pointer}
+/* With its title the strip is four things; on a phone the date folded to a column of
+   words and the switch ran off the frame. The date stays whole and the strip wraps. */
+.reqmap .rm-ticket > .rm-tkhead{flex-wrap:wrap;row-gap:2px}
+.reqmap .rm-ticket > .rm-tkhead > .rm-when{white-space:nowrap}
 .reqmap[data-rm-open=mut] .rm-ticket > :not(.rm-tkhead){display:none}
 .reqmap[data-rm-open=mut] .rm-ticket > .rm-tkhead{border-bottom:0}
 .reqmap:not([data-rm-open=mut]) .rm-mut > .rm-mutbody{display:none}
