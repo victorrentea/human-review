@@ -20,6 +20,13 @@ applied outside demo runs: `run.sh` feeds them, `check.py` verifies them, nothin
 | **K** owner's telephone written to the log | demo | :14 | Logging: `[String]` telephone value | next re-run (today a retouch) |
 | **L** a weak order test: `VisitTest#getAll_returnsVisitsInDateOrder` inserts its three visits already in date order, so it is green with or without `ORDER BY v.date` in `findAllWithPetAndOwner` | demo | — pre-existing on main (petclinic `01aa5b68`, merged into test-pr) | Tests: 🧬 Mutagent survivor "drop ORDER BY in all-visits query", claimed by the test's own name | found 20 Nov (Opus; Sonnet, 5 tries, did not delete the clause) |
 
+**Every demo PR comes with end-to-end tests** (Victor, 4 Dec 2026: the 2 Dec re-implementation
+of demo added API and component tests only, so its Tests tab showed no new E2E test). The
+requirement is in each Q&A (`demo.Q&A.md` Q3, `demo2.Q&A.md` Q6), so a re-implementation
+starts from it. Before `promote`: the built page lists at least one added E2E test under
+*Tests covering requirements*, the film reached every changed screen, and Mutagent ran;
+`publish-demo.sh` refuses a failed film and warns on the other two.
+
 ```sh
 demo/slop/run.sh demo2 --checkout ~/workspace/petclinic-visits-paginated-v2 --branch visits-paginated-v2 --dry-run
 demo/slop/check.py demo2 --checkout ~/workspace/petclinic-visits-paginated-v2

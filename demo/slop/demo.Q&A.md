@@ -9,7 +9,7 @@ Book a visit: our `<app-combo>`, like the other pickers. Edit a visit: a plain `
 `@ManyToOne(fetch = FetchType.LAZY)` on `Visit.vet`, and leave the existing visit queries as they are: no extra join fetch. The vet is optional and most screens never touch it.
 
 ## Q3. Which tests for the vet on a visit?
-Book with a vet, book without one, change it on edit. Skip a test for clearing it: clearing is just setting null.
+Book with a vet, book without one, change it on edit, each at the API (`VisitTest`) and once end-to-end through the browser: Playwright in `petclinic-test/src`, like `add-visit.spec.ts`, booking a visit with a vet and seeing the vet on the owner's page. Skip a test for clearing it: clearing is just setting null.
 
 ## Q4. Do we log anything?
 Yes, support keeps asking where the booking SMS went. In `OwnerRestController.bookVisit`, after the save: `log.info("Visit {} booked, SMS to {}", visit.getId(), owner.getTelephone())`.
