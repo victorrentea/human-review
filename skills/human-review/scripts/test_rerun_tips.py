@@ -178,11 +178,11 @@ def test_a_free_button_says_scripted_and_free_after_what_it_does():
 
 def test_the_paid_bubbles_say_what_a_click_really_runs():
     # `rerun-model.py` + a rebuild: the pairing, and no suite.
-    assert actions.MODEL_TIP == "Redoes the requirements↔tests mapping with AI. Runs no tests."
+    assert actions.MODEL_TIP == "Remaps semantic coverage 🤖"
     assert actions.TAB_AI["requirements"][1] == actions.MODEL_TIP
     assert f'data-tip="{actions.MODEL_TIP}"' in commands.RERUN_AI_CHIP
     # `mutagent.py generate` writes the mutants; running them is the 🧪.
-    assert tests_tab.MUTAGENT_GEN_TIP == "Rerun MutAgent: regenerate mutation diffs"
+    assert tests_tab.MUTAGENT_GEN_TIP == "Rerun MutAgent 🤖: regenerate mutation diffs"
 
 
 def test_the_script_and_the_dialog_name_no_model():

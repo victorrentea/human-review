@@ -287,7 +287,8 @@ def tab_steps(skill_dir: Path) -> dict[str, list[str]]:
 #: A paid bubble says only what a click does (Victor, 4 Dec 2026): no cost and no model.
 #: The cost is printed beside the button, always visible (`cost_html`), and the model is
 #: that figure's own bubble — both out of the program's ledger, never typed here.
-MODEL_TIP = "Redoes the requirements↔tests mapping with AI. Runs no tests."
+# Victor's words, 4 Dec 2026. It runs no tests: only the sentence↔test pairing is redone.
+MODEL_TIP = "Remaps semantic coverage 🤖"
 TAB_AI = {
     # `rerun-model.py` and a rebuild: the pairing is re-judged, no test is run.
     "requirements": ("model", MODEL_TIP,

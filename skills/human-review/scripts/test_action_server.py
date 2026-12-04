@@ -1124,7 +1124,8 @@ def test_a_running_chip_turns_its_glyph_rather_than_growing_a_word():
     assert "data-face" not in build.RERUN_JS
     assert "button.chip-rerun.running .rr-ring { animation:hrspin" in build.CSS
     # The emoji stays still inside the ring: only `.rr-ring` turns.
-    assert build.RERUN_AI_CHIP.index("rr-ring") < build.RERUN_AI_CHIP.index("\U0001F916")
+    # The mark in the face, not the 🤖 the bubble's own words now end on (4 Dec 2026).
+    assert build.RERUN_AI_CHIP.index("rr-ring") < build.RERUN_AI_CHIP.index('rr-mark">\U0001F916')
 
 
 def test_where_the_reader_was_survives_the_rebuild():
@@ -1689,7 +1690,7 @@ def test_the_paid_button_says_the_price_before_it_is_pressed(tmp_path):
     (`test_rerun_tips.py`); the hover says only what a click does (Victor, 4 Dec 2026).
     With no run in the ledger the figure is the estimate."""
     tip = re.search(r'data-tip="([^"]*)"', build.RERUN_AI_CHIP).group(1)
-    assert tip == "Redoes the requirements↔tests mapping with AI. Runs no tests."
+    assert tip == "Remaps semantic coverage 🤖"
     from hrbuild.shared import actions, commands
     actions.load_prices(tmp_path, tmp_path, HERE)
     try:
@@ -1707,7 +1708,7 @@ def test_the_paid_button_says_the_price_before_it_is_pressed(tmp_path):
     assert build.CMD_RUN not in build.RERUN_AI_CHIP
     assert "Rerun" not in build.RERUN_AI_CHIP[build.RERUN_AI_CHIP.index('data-tip'):]
     # The words are in the accessibility tree, where a glyph-only control has to put them.
-    assert 'aria-label="Redoes the requirements↔tests mapping with AI' in build.RERUN_AI_CHIP
+    assert 'aria-label="Remaps semantic coverage' in build.RERUN_AI_CHIP
 
 
 def test_the_confirmation_is_the_pages_own_and_defaults_to_not_spending():

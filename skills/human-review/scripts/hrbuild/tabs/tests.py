@@ -2173,8 +2173,8 @@ MUTAGENT_RUN_MARK = "🧪"
 # The bubbles say what a click does (`shared/actions.py:TAB_AI`); the paid one's cost is
 # printed beside it (`actions.cost_html`), the free one says a script does it. The paid
 # press only WRITES the mutants; running the tests against them is the 🧪 beside it.
-# Victor's words and his spelling, 4 Dec 2026: "Rerun MutAgent: regenerate mutation diffs".
-MUTAGENT_GEN_TIP = "Rerun MutAgent: regenerate mutation diffs"
+# Victor's words and his spelling, 4 Dec 2026: "Rerun MutAgent 🤖: regenerate mutation diffs".
+MUTAGENT_GEN_TIP = "Rerun MutAgent 🤖: regenerate mutation diffs"
 MUTAGENT_CONFIRM = ("MutAgent: AI reads the ticket's claimed sentences and the PR's "
                     "production code and writes up to 6 small mutants, each with the tests "
                     "that must fail. The previous mutants and their results are replaced.")
