@@ -88,6 +88,11 @@ def test_the_colour_legend_moves_under_the_ticket_it_explains(tmp_path):
     # …and still inside the ticket's own column, not stranded at the foot of the page.
     col = out[out.index('class="rm-text"'):out.index('class="rm-side"')]
     assert 'class="rm-legend"' in col
+    # Inside the ticket's frame, its last row (Victor, 4 Dec 2026): it folds away with the
+    # requirements when Mutation Testing is the open pane, and no longer floats between.
+    frame = T._element(col, T._find(col, "rm-ticket"))
+    assert 'class="rm-legend"' in col[frame[0]:frame[1]]
+    assert col[frame[0]:frame[1]].rstrip().endswith("fully covered</span></div></div>")
 
 
 def test_the_title_row_over_the_card_offers_all_tests_where_the_filters_stood(tmp_path):
@@ -100,13 +105,14 @@ def test_the_title_row_over_the_card_offers_all_tests_where_the_filters_stood(tm
                               'class="rm-side"')
     assert head < cats < side
     js = T.REQMAP_CHAPTERS_JS
-    # Victor, 29 Oct 2026: "tests" inside each option, no "Tests:" label. What the choice
-    # means is its hover, not a line beside it: "🤖 matched to the ticket" wrapped into a
-    # tall column that broke the row. The probe counts changed lines, so the option says
-    # lines, as its hover does.
-    assert "var MODES = [['cover', 'Tests covering \\uD83E\\uDD16 requirements'," in js
-    assert "['run', 'Tests running through changed lines'," in js
-    assert "['all', 'All tests'," in js
+    # Victor, 4 Dec 2026: the label is the pane's title, "Tests", and an option goes on
+    # from it without saying the word again: "Tests [running through changed lines]". What
+    # the choice means is its hover, not a line beside it. The probe counts changed lines,
+    # so the option says lines.
+    assert "var MODES = [['cover', 'semantic covering requirements \\uD83E\\uDD16'," in js
+    assert "['run', 'running through changed lines'," in js
+    assert "['all', 'All'," in js
+    assert "lbl.textContent = 'Tests ';" in js
     assert "who.hidden = true;" in js
     assert "rm-mode-why" not in js and "rm-mode-why" not in T.REQMAP_CSS
     assert "matched to the ticket'" not in js
@@ -426,8 +432,12 @@ def test_the_card_names_the_pairing_as_the_ai_part_not_the_tests(tmp_path):
     card = out[out.index('<aside class="rm-code">'):out.index("</aside>")]
     assert "Covering tests" not in card and "as matched by AI" not in card
     assert '<span class="rm-who">Semantic test coverage</span>' in card
-    # The ticket's own strip is not the card's: its byline stays the author's.
-    assert '<span class="rm-who">victorrentea</span>' in out
+    # The ticket's own strip is not the card's: it is titled Requirements, and its author
+    # is the face alone, the name on its hover (Victor, 4 Dec 2026).
+    assert ('<div class="rm-tkhead"><b class="rm-ptitle">Requirements</b>'
+            '<img class="rm-av" src="x" alt="victorrentea" data-tip="victorrentea">'
+            '<span class="rm-when">') in out
+    assert '<span class="rm-who">victorrentea</span>' not in out
 
 
 def test_the_card_head_is_left_alone_without_a_strip():
@@ -855,9 +865,15 @@ def test_a_chapters_counts_follow_the_filter_not_the_whole_branch():
     assert "sec.querySelectorAll('.rm-t .rm-st[data-st]')" not in js
 
 
-def test_the_choice_wears_a_show_label_and_semcov_the_authors_type():
+def test_the_three_pane_titles_are_one_weight_and_semcov_the_authors_type():
     js = (HERE / "hrbuild" / "assets" / "testchapters.js").read_text(encoding="utf-8")
-    assert "lbl.textContent = 'Show: ';" in js
+    assert "lbl.textContent = 'Tests ';" in js
+    assert (".reqmap .rm-ptitle,.reqmap .rm-showlbl,.reqmap .rm-muth > b{font-weight:700;"
+            in T.REQMAP_CSS)
+    # A strip with no face to carry the name keeps the name, after the title.
+    bare = T.requirements_head('<div class="rm-tkhead"><span class="rm-who">ann</span>')
+    assert bare == ('<div class="rm-tkhead"><b class="rm-ptitle">Requirements</b>'
+                    '<span class="rm-who">ann</span>')
     assert "font:inherit;font-size:13px;font-weight:600" in (HERE / "hrbuild" / "tabs" / "tests.py").read_text(encoding="utf-8")
 
 
@@ -947,7 +963,7 @@ def test_the_show_choice_explains_the_option_pointed_at_from_its_left(scheme, tm
             errors = []
             page.on("pageerror", lambda e: errors.append(str(e)))
             page.goto(page_file.as_uri())
-            assert page.evaluate(_SHOWN)[:3] == ["cover", 2, "Tests covering \U0001f916 requirements"]
+            assert page.evaluate(_SHOWN)[:3] == ["cover", 2, "semantic covering requirements \U0001f916"]
             assert page.locator("select").count() == 0
 
             # Closed: the picked option's meaning, left of the button, tail towards it.
@@ -969,7 +985,7 @@ def test_the_show_choice_explains_the_option_pointed_at_from_its_left(scheme, tm
 
             # Esc: closed, nothing chosen, the focus back on the button.
             page.keyboard.press("Escape")
-            assert page.evaluate(_SHOWN) == ["cover", 2, "Tests covering \U0001f916 requirements",
+            assert page.evaluate(_SHOWN) == ["cover", 2, "semantic covering requirements \U0001f916",
                                              "false", "rm-mode-pick"]
 
             # The keys, the pointer still resting where the third option will open: the
@@ -980,7 +996,7 @@ def test_the_show_choice_explains_the_option_pointed_at_from_its_left(scheme, tm
                                    " return b && b.textContent === t; }", arg=MEANING["run"])
             assert page.evaluate(_TIP)["tail"] == "right"
             page.keyboard.press("Enter")
-            assert page.evaluate(_SHOWN) == ["run", 3, "Tests running through changed lines",
+            assert page.evaluate(_SHOWN) == ["run", 3, "running through changed lines",
                                              "false", "rm-mode-pick"]
             # The button's bubble now says the new choice.
             page.wait_for_function("t => { const b = document.querySelector('.tip.visible');"
@@ -988,11 +1004,11 @@ def test_the_show_choice_explains_the_option_pointed_at_from_its_left(scheme, tm
             page.keyboard.press("Enter")                  # the button's own key opens it
             page.keyboard.press("End")
             page.keyboard.press(" ")
-            assert page.evaluate(_SHOWN)[:3] == ["all", 5, "All tests"]
+            assert page.evaluate(_SHOWN)[:3] == ["all", 5, "All"]
             page.keyboard.press("ArrowUp")
             page.keyboard.press("Home")
             page.mouse.click(5, 5)                        # a click outside closes, choosing nothing
-            assert page.evaluate(_SHOWN)[:4] == ["all", 5, "All tests", "false"]
+            assert page.evaluate(_SHOWN)[:4] == ["all", 5, "All", "false"]
             assert not errors, errors
         finally:
             browser.close()

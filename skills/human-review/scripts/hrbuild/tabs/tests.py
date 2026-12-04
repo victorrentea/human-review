@@ -1606,8 +1606,10 @@ REQMAP_CSS = """
 .reqmap .rm-code > .rm-tkhead > .rm-mode > .rm-modecaret{flex:0 0 auto;color:var(--muted,#6b6b6b)}
 .reqmap .rm-code > .rm-tkhead > .rm-mode[aria-expanded=true]{border-color:var(--link)}
 .reqmap .rm-code > .rm-tkhead > .rm-mode:hover{border-color:var(--link)}
-.reqmap .rm-code > .rm-tkhead > .rm-showlbl{flex:0 0 auto;align-self:center;font-weight:600;
-  color:var(--muted,#6b6b6b);margin-right:4px;white-space:nowrap}
+.reqmap .rm-code > .rm-tkhead > .rm-showlbl{flex:0 0 auto;align-self:center;
+  margin-right:4px;white-space:nowrap}
+/* The three pane titles, one weight: Requirements, Mutation Testing, Tests. */
+.reqmap .rm-ptitle,.reqmap .rm-showlbl,.reqmap .rm-muth > b{font-weight:700;color:var(--fg,#1c1c1c)}
 /* The choice starts where the rows' content does, level with the chapters' carets: the
    strip's 16px padding, the emptied title before it and its own margin had set it 24px in
    (Victor, 29 Oct 2026: "move it to the left"). What it means is its hover, not a line
@@ -2009,7 +2011,7 @@ def reqmap_layout(frag: str, spec: dict, out_dir: Path, root: Path | None = None
                     + text_col[span[1]:])
     else:
         text_col = _append_inside(text_col, legend)
-    # The planted bugs close the column, under the requirements they break and their key.
+    # Mutation Testing closes the column, under the requirements its mutants break.
     text_col = _append_inside(text_col, mutagent_section(out_dir, root))
     # The switch goes on the ticket frame's header strip, at its far end.
     # The stale-pairing pill (`semcov.render`) comes out of the text column and sits right
@@ -2018,8 +2020,8 @@ def reqmap_layout(frag: str, spec: dict, out_dir: Path, root: Path | None = None
     if pill:
         text_col = text_col.replace(pill.group(0), "", 1)
     text_col = re.sub(r'(<div class="rm-tkhead">.*?)(</div>)',
-                      lambda h: h.group(1) + semcov_switch() + (pill.group(0) if pill else "")
-                      + h.group(2),
+                      lambda h: requirements_head(h.group(1)) + semcov_switch()
+                      + (pill.group(0) if pill else "") + h.group(2),
                       text_col, count=1, flags=re.S)
     # A matrix `semcov.py` drew already says what its card lists; only a model's is reworded.
     generated = 'data-generated="semcov"' in frag
@@ -2414,13 +2416,17 @@ def enclosing_method(root: Path, rel: str, line: int) -> str:
 
 
 #: What the section says in its title row for each state, and on that row's hover.
-MUTAGENT_WHAT = ("MutAgent plants small bugs in the changed code, one at a time, and runs the "
-                 "tests: a bug no test notices is behaviour nothing here checks.")
-MUTAGENT_NONE = ("not run yet", MUTAGENT_WHAT + " Start it with the 🧬 button over this tab, "
-                 "on a served page (a paid AI run).")
-MUTAGENT_PENDING = ("planted, tests not run yet", "The bugs are written; the tests have not "
-                    "been run against them. Run them with the 🧪 button over this tab, on a "
-                    "served page.")
+MUTAGENT_WHAT = ("MutAgent breaks the changed code in small ways, one mutant at a time, and runs "
+                 "the tests: a mutant no test notices is behaviour nothing here checks.")
+#: Per state: what the bar says, its one-line hover (a header about to be clicked gets a
+#: line, not a paragraph: Victor, 4 Dec 2026), and the sentence the opened pane says when
+#: it has no mutants to list.
+MUTAGENT_NONE = ("not run yet", "MutAgent has not run on this branch",
+                 MUTAGENT_WHAT + " Start it with the 🧬 button over this tab, on a served "
+                 "page (a paid AI run).")
+MUTAGENT_PENDING = ("written, tests not run yet", "The tests have not been run against the mutants",
+                    "The mutants are written; the tests have not been run against them. Run "
+                    "them with the 🧪 button over this tab, on a served page.")
 
 
 def _mutant_test(doc: dict, root: Path, tid: str) -> str:
@@ -2436,7 +2442,7 @@ def _mutant_test(doc: dict, root: Path, tid: str) -> str:
 
 
 def _mutant_entry(r: dict, doc: dict, out_dir: Path, root: Path, shut: bool = False) -> str:
-    """One planted bug: what it changed and where, the requirement it breaks (a link to
+    """One mutant: what it changed and where, the requirement it breaks (a link to
     that sentence in the pane above), and the tests that met it - the one that stayed
     green for a bug nothing caught, the ones that failed for a bug that was caught. Both
     read the same (Victor, 4 Dec 2026: "the killed ones with their diff too, to see the
@@ -2456,7 +2462,7 @@ def _mutant_entry(r: dict, doc: dict, out_dir: Path, root: Path, shut: bool = Fa
     if sent.get("text") and sent.get("kind") != "test":
         said = ('<button type="button" class="rm-mutreq" '
                 f'data-s="{html.escape(str(sent.get("id") or ""), quote=True)}" '
-                'data-tip="The requirement this bug breaks: show it">'
+                'data-tip="The requirement this mutant breaks: show it">'
                 f'{html.escape(sent["text"])}</button>')
     met = [_mutant_test(doc, root, t) for t, st in r["states"].items()
            if st == ("fail" if how == "killed" else "pass")]
@@ -2470,8 +2476,28 @@ def _mutant_entry(r: dict, doc: dict, out_dir: Path, root: Path, shut: bool = Fa
             + foot + '</details>')
 
 
+#: The left pane's title: it and "Mutation Testing" under it head the accordion's two panes.
+REQUIREMENTS_TITLE = "Requirements"
+
+
+def requirements_head(strip: str) -> str:
+    """The ticket frame's header strip, titled: `Requirements`, then the author's face
+    alone and the date (Victor, 4 Dec 2026). The login was the strip's first word and
+    read as the pane's title; it is the face's hover and its `alt` now. A strip with no
+    face to carry the name (no avatar fetched) keeps the name, after the title."""
+    title = f'<b class="rm-ptitle">{REQUIREMENTS_TITLE}</b>'
+    who = re.search(r'<span class="rm-who"[^>]*>(.*?)</span>', strip, re.S)
+    face = re.search(r'<img class="rm-av"[^>]*>', strip)
+    if who and face and who.start() > face.start():
+        name = html.escape(html.unescape(re.sub(r"<[^>]+>", "", who.group(1))).strip(), quote=True)
+        img = re.sub(r'\salt="[^"]*"', "", face.group(0))
+        img = img[:-1].rstrip("/").rstrip() + f' alt="{name}" data-tip="{name}">'
+        strip = strip.replace(who.group(0), "", 1).replace(face.group(0), img, 1)
+    return re.sub(r'(<div class="rm-tkhead">)', lambda m: m.group(1) + title, strip, count=1)
+
+
 def mutagent_section(out_dir: Path, root: Path | None = None) -> str:
-    """The planted bugs, under the requirements they break: the left column's last block.
+    """The mutants, under the requirements they break: the left column's last block.
 
     It was a 🧬 on each test a mutant met, in the list on the right (20 Nov 2026). Victor,
     4 Dec 2026: "Mutagent should not go test by test … what matters is the production case
@@ -2481,19 +2507,19 @@ def mutagent_section(out_dir: Path, root: Path | None = None) -> str:
     that stayed green named last. The ones a test caught are counted, their titles folded.
 
     The title row always says which state this is, because "never ran" and "ran, all
-    caught" both used to show nothing: not run yet / planted, tests not run yet / all N
+    caught" both used to show nothing: not run yet / N written, tests not run yet / all N
     caught / N of M not caught. Results written for other mutants count as not run."""
     at = root if root is not None else out_dir.resolve().parent
     got = _mutagent_rows(out_dir)
 
-    def section(state: str, face: str, tip: str, body: str = "") -> str:
+    def section(state: str, face: str, tip: str, body: str = "", none: str = "") -> str:
         # The title row stands still and the entries scroll under it, as the ticket above
         # does under its author row (Victor, 4 Dec 2026): `.rm-mutbody` is the scroller.
         # The row is a button: the section and the requirements above it are an accordion
         # of two, one open at a time (testchapters.js), and this bar is what stays docked
         # at the foot of the column while the requirements are the open one. With nothing
         # to list, opened it says in a sentence what the state on the bar means.
-        inner = body or f'<p class="rm-mutnone">{html.escape(tip)}</p>'
+        inner = body or f'<p class="rm-mutnone">{html.escape(none or tip)}</p>'
         return (f'<section class="rm-mut" data-state="{state}" aria-label="Mutation Testing">'
                 '<button type="button" class="rm-muth" aria-expanded="false" '
                 f'aria-controls="rm-mutbody" data-tip="{html.escape(tip, quote=True)}">'
@@ -2503,11 +2529,12 @@ def mutagent_section(out_dir: Path, root: Path | None = None) -> str:
                 f'<div class="rm-mutbody rm-ovs" id="rm-mutbody">{inner}</div></section>')
 
     if got is None:
-        return section("none", *MUTAGENT_NONE)
+        return section("none", MUTAGENT_NONE[0], MUTAGENT_NONE[1], none=MUTAGENT_NONE[2])
     doc, rows = got
     total = len(rows)
     if all(r["verdict"] == "pending" for r in rows):
-        return section("pending", f"{total} {MUTAGENT_PENDING[0]}", MUTAGENT_PENDING[1])
+        return section("pending", f"{total} {MUTAGENT_PENDING[0]}", MUTAGENT_PENDING[1],
+                       none=MUTAGENT_PENDING[2])
     alive = [r for r in rows if r["verdict"] == "survived"]
     killed = [r for r in rows if r["verdict"] == "killed"]
     other = [r for r in rows if r["verdict"] not in ("survived", "killed")]
@@ -2528,13 +2555,11 @@ def mutagent_section(out_dir: Path, root: Path | None = None) -> str:
                  f'<ul>{items}</ul></details>')
     ran = len(alive) + len(killed)
     if alive:
-        face = f"{len(alive)} of {ran} not caught"
-        tip = (f"{len(alive)} of the {ran} planted bugs ran past every test aimed at "
-               f"{'it' if len(alive) == 1 else 'them'}. " + MUTAGENT_WHAT)
-        return section("survived", face, tip, body)
+        return section("survived", f"{len(alive)} of {ran} not caught",
+                       f"{len(alive)} of {ran} mutants got past every test aimed at "
+                       f"{'it' if len(alive) == 1 else 'them'}", body)
     if not ran:
-        return section("pending", f"{total} planted, none could run",
-                       "None of the planted bugs could be run: open the list for why.", body)
-    face = f"all {ran} caught"
-    return section("caught", face, f"Each of the {ran} planted bugs made a test fail. "
-                   + MUTAGENT_WHAT, body)
+        return section("pending", f"{total} written, none could run",
+                       "No mutant could be run: open for why", body)
+    return section("caught", f"all {ran} caught", f"Each of the {ran} mutants made a test fail",
+                   body)

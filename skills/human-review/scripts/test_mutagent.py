@@ -329,22 +329,30 @@ def _section(out, root):
 
 def test_a_bug_nothing_caught_is_an_entry_and_the_caught_ones_a_count(tmp_path):
     """Victor, 4 Dec 2026: not test by test. The section lists the production change no
-    test noticed - title, reason, the line before → after, the sentence it breaks, the test
-    that stayed green - and only counts the ones a test caught, their titles folded."""
+    test noticed - title, reason, the diff, the sentence it breaks, the test that stayed
+    green. The ones a test caught are a count that folds open on the same entries, shut:
+    the mutation that was tried, and the test that caught it."""
     sec = _section(_review(tmp_path, results=RESULTS), tmp_path)
     assert 'data-state="survived"' in sec and '<span class="rm-mutstate">1 of 2 not caught</span>' in sec
     entry = sec[sec.index('<details class="rm-mutm"'):sec.index('<details class="rm-mutk"')]
     assert entry.startswith('<details class="rm-mutm" data-how="survived" open><summary><b>return null</b>')
     assert '<p class="rm-mutwhy">r2</p>' in entry
-    # The mutation itself: before → after, the changed token marked.
-    assert '<code class="mg-before" data-tip="At HEAD"><del>none</del>' in entry
-    assert "<ins>null</ins>" in entry and 'Search.java:1</span>' in entry
+    # The mutation itself, as a diff: `-` the line at HEAD, `+` the mutant's, the token marked.
+    assert ('<tr class="del"><td class="gln">1</td><td class="code"><span class="mg-sign">-</span>'
+            '<del>none</del></td></tr>'
+            '<tr class="add"><td class="gln">1</td><td class="code"><span class="mg-sign">+</span>'
+            '<ins>null</ins></td></tr>') in entry
+    assert 'Search.java:1</span>' in entry and "→" not in entry
     # The sentence it breaks is a button onto that sentence in the pane above.
     assert '<button type="button" class="rm-mutreq" data-s="s2"' in entry and ">Says none.</button>" in entry
     assert 'still green: <span data-tip="T.java:9">T#none</span>' in entry
     caught = sec[sec.index('<details class="rm-mutk"'):]
-    assert "<summary>1 caught by a test</summary>" in caught and "<b>drop ORDER BY</b>" in caught
-    assert "T#sorted" in caught and "mg-change" not in caught, "a caught bug shows no diff"
+    assert "<summary>1 caught by a test</summary>" in caught
+    assert ('<details class="rm-mutm" data-how="killed"><summary><b>drop ORDER BY</b></summary>'
+            '<p class="rm-mutwhy">r1</p>') in caught, "a caught mutant is an entry too, shut"
+    assert '<span class="mg-sign">-</span><del>ORDER BY name</del>' in caught
+    assert 'data-s="s1"' in caught and 'caught by: <span data-tip="T.java:3">T#sorted</span>' in caught
+    assert "still green" not in caught
 
 
 def test_the_section_always_says_which_state_it_is_in(tmp_path):
@@ -353,9 +361,13 @@ def test_the_section_always_says_which_state_it_is_in(tmp_path):
     never = _section(_review(tmp_path, mutants=False), tmp_path)
     assert 'data-state="none"' in never and '<span class="rm-mutstate">not run yet</span>' in never
     assert "🧬 button over this tab" in never and "<details" not in never
+    # The bar is a button with one line for a hover; the paragraph is what it opens on.
+    assert ('<button type="button" class="rm-muth" aria-expanded="false" aria-controls="rm-mutbody" '
+            'data-tip="MutAgent has not run on this branch">') in never
+    assert '<div class="rm-mutbody rm-ovs" id="rm-mutbody"><p class="rm-mutnone">MutAgent breaks' in never
     written = _section(_review(tmp_path / "c"), tmp_path / "c")
     assert 'data-state="pending"' in written
-    assert '<span class="rm-mutstate">2 planted, tests not run yet</span>' in written
+    assert '<span class="rm-mutstate">2 written, tests not run yet</span>' in written
     assert "🧪 button over this tab" in written and "<details" not in written
     # Results written for other mutants answer other questions: as good as not run.
     stale = _section(_review(tmp_path / "b", results={**RESULTS, "mutantsHead": "older"}),
@@ -366,7 +378,8 @@ def test_the_section_always_says_which_state_it_is_in(tmp_path):
         "02-null": {"verdict": "killed", "tests": {"T.java:9": "fail"}}}}
     caught = _section(_review(tmp_path / "d", results=clean), tmp_path / "d")
     assert 'data-state="caught"' in caught and '<span class="rm-mutstate">all 2 caught</span>' in caught
-    assert 'class="rm-mutm"' not in caught and "<summary>2 caught by a test</summary>" in caught
+    assert 'data-how="survived"' not in caught and "<summary>2 caught by a test</summary>" in caught
+    assert 'data-tip="Each of the 2 mutants made a test fail"' in caught
     for sec in (never, written, caught):
         assert sec.startswith('<section class="rm-mut"') and "<b>Mutation Testing</b>" in sec
         assert 'title="' not in sec
@@ -413,16 +426,29 @@ def test_the_entry_names_the_method_the_bug_is_in(tmp_path):
     assert build.enclosing_method(tmp_path, "Gone.java", 3) == ""
 
 
-def test_the_mutation_is_shown_word_by_word_and_wraps_instead_of_hiding():
+def test_the_mutation_is_a_github_style_diff_with_the_changed_words_marked():
+    """Victor, 4 Dec 2026: "closer to GitHub's diff viewer: + or - on the lines". The
+    page's own diff table: `-` and `+` rows on their bands, the unchanged lines around
+    with a blank sign, the changed token marked inside the line, no arrow."""
     patch = ("diff --git a/A.java b/A.java\n--- a/A.java\n+++ b/A.java\n@@ -84,3 +84,3 @@\n"
              "     ctx();\n-        put(\"description\", List.of(\"v.description\"));\n"
-             "+        put(\"description\", List.of(\"v.id\"));\n     ctx();\n")
+             "+        put(\"description\", List.of(\"v.id\"));\n     after();\n")
     out = build.mutation_html(patch, "src/A.java", Path("/nowhere"))
     assert 'A.java:85</span>' in out and 'data-tip="src/A.java:85"' in out
-    assert ('<code class="mg-before" data-tip="At HEAD">put(&quot;description&quot;, '
-            'List.of(&quot;v.<del>description</del>&quot;));</code>') in out
-    assert '<ins>id</ins>' in out and "→" in out
+    assert '<div class="ghdiff mg-diff"><div class="ghdiff-scroll"><table class="ghdiff-body">' in out
+    rows = out.split("<tbody>")[1].split("</tbody>")[0].split("</tr>")[:-1]
+    assert [r.split('"')[1] for r in rows] == ["ctx", "del", "add", "ctx"]
+    assert rows[0].endswith('<td class="gln">84</td><td class="code"><span class="mg-sign"> </span>ctx();</td>')
+    assert rows[1].endswith('<td class="gln">85</td><td class="code"><span class="mg-sign">-</span>'
+                            '    put(&quot;description&quot;, List.of(&quot;v.<del>description</del>&quot;));</td>')
+    assert rows[2].endswith('<span class="mg-sign">+</span>    put(&quot;description&quot;, '
+                            'List.of(&quot;v.<ins>id</ins>&quot;));</td>')
+    assert rows[3].endswith('<td class="gln">86</td><td class="code"><span class="mg-sign"> </span>after();</td>')
+    assert "→" not in out and "mg-before" not in out
     assert build._word_diff("a b", "a c") == ("a <del>b</del>", "a <ins>c</ins>")
+    # A mark never runs over a line end: each line is a row of its own.
+    left, right = build._word_diff_lines(["a b", "c"], ["a x", "y"])
+    assert left == ["a <del>b</del>", "<del>c</del>"] and right == ["a <ins>x</ins>", "<ins>y</ins>"]
 
 
 def test_the_two_presses_are_declared_and_drawn_after_the_paid_one(tmp_path):

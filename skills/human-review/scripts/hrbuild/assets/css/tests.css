@@ -117,21 +117,21 @@ ul.req-tests li { list-style:none; }
 .tabre > .tabrerun-mutagent { position:relative; margin-left:.5rem; }
 .tabre > .tabrerun-mutagent::before { content:""; position:absolute; left:calc(-.425rem - .5px);
          top:1px; bottom:1px; width:1px; background:var(--muted); opacity:.55; }
-/* The mutation, as a planted bug's entry shows it (tests.py:mutation_html):
-   file:line, the line at HEAD, then → and the line with the mutant, the changed tokens
-   marked; long lines wrap rather than being cut. */
-.rm-mgd .mg-change { display:grid; grid-template-columns:auto minmax(0,1fr); gap:1px 6px;
-        margin:4px 0 0; align-items:baseline; }
-.rm-mgd .mg-change > .mg-where { grid-column:1 / -1; justify-self:start; font-size:.78rem; }
-.rm-mgd .mg-change > code { grid-column:2; display:block; white-space:pre-wrap;
-        overflow-wrap:anywhere; font:.8rem/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;
-        padding:1px 6px; border-radius:4px; }
-.rm-mgd .mg-change > .mg-before { background:var(--diff-del-bg); grid-row:2; }
-.rm-mgd .mg-change > .mg-after { background:var(--diff-add-bg); grid-row:3; }
-.rm-mgd .mg-change > .mg-arrow { grid-column:1; grid-row:3; color:var(--muted); font-weight:700; }
-.rm-mgd .mg-change del { text-decoration:none; background:var(--diff-del-gutter);
+/* The mutation, as a mutant's entry shows it (tests.py:mutation_html): file:line,
+   then the page's own diff table (snippets.css `.ghdiff-body`), so a diff here reads as
+   one on the Review tab does: `-` on the line at HEAD over the red band, `+` on the
+   mutant's over the green, a blank sign on the unchanged lines around, the changed
+   tokens marked inside. One gutter of line numbers, not two: the card is narrow. */
+.rm-mgd .mg-change { margin:4px 0 0; }
+.rm-mgd .mg-change > .mg-where { display:inline-block; font-size:.78rem; margin-bottom:2px; }
+.rm-mgd .mg-diff { margin:0; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+.rm-mgd .mg-diff td.gln { min-width:2.2rem; }
+.rm-mgd .mg-diff .mg-sign { display:inline-block; width:1.2em; user-select:none; color:var(--muted); }
+.rm-mgd .mg-diff tr.del .mg-sign { color:#cf222e; }
+.rm-mgd .mg-diff tr.add .mg-sign { color:#1a7f37; }
+.rm-mgd .mg-diff del { text-decoration:none; background:var(--diff-del-gutter);
         outline:1px solid rgba(207,34,46,.45); border-radius:2px; }
-.rm-mgd .mg-change ins { text-decoration:none; background:var(--diff-add-gutter);
+.rm-mgd .mg-diff ins { text-decoration:none; background:var(--diff-add-gutter);
         outline:1px solid rgba(26,127,55,.45); border-radius:2px; }
 /* 🧬 Mutation Testing (tests.py:mutagent_section): the left column's last block, under the
    requirements and their key. It was a 🧬 disc on each test row of the list on the right;
@@ -149,7 +149,11 @@ ul.req-tests li { list-style:none; }
 .reqmap .rm-mut { margin:10px 0 0; border:1px solid var(--line); border-radius:8px;
   background:var(--card); font-size:13px; }
 .reqmap .rm-mut[data-state=survived] { border-color:var(--mg-red-edge); }
-.reqmap .rm-muth { display:flex; align-items:baseline; gap:6px; margin:0; padding:6px 12px; }
+.reqmap .rm-muth { display:flex; align-items:baseline; gap:6px; margin:0; padding:6px 12px;
+  width:100%; border:0; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; }
+.reqmap .rm-muth:hover { background:rgba(127,127,127,.07); }
+.reqmap .rm-muth:focus-visible { outline:2px solid var(--link); outline-offset:-2px; border-radius:7px; }
+.reqmap .rm-mutnone { margin:0; padding:8px 12px 10px; border-top:1px solid var(--line); color:var(--muted); }
 .reqmap .rm-muth .rm-muti { flex:none; }
 .reqmap .rm-mutstate { margin-left:auto; text-align:right; color:var(--muted); font-weight:600; }
 .reqmap .rm-mut[data-state=survived] .rm-mutstate { color:var(--mg-red-fg); }
@@ -157,6 +161,15 @@ ul.req-tests li { list-style:none; }
 .reqmap .rm-mutbody > details { border-top:1px solid var(--line); padding:6px 12px; }
 .reqmap .rm-mut summary { cursor:pointer; }
 .reqmap .rm-mutm { border-left:3px solid #e5534b; background:rgba(220,60,40,.05); }
+/* A bug a test caught reads the same, in the calm of a thing that went well. */
+.reqmap .rm-mutm[data-how=killed] { border-left-color:#2da44e; background:none; margin:4px 0 0;
+  padding:3px 0 3px 10px; }
+.reqmap .rm-mutm[data-how=killed] > summary > b { font-weight:600; }
+/* Shown from the sentence's 🧬 (testchapters.js): the entries aimed at it flash once. */
+.reqmap .rm-mutm.rm-flash, .reqmap .rm-f.rm-flash { animation:rm-flash 1.4s ease-out 1; }
+@keyframes rm-flash { 0%, 35% { box-shadow:0 0 0 3px var(--link); } 100% { box-shadow:0 0 0 3px transparent; } }
+@media (prefers-reduced-motion: reduce) {
+  .reqmap .rm-mutm.rm-flash, .reqmap .rm-f.rm-flash { animation:none; outline:2px solid var(--link); } }
 .reqmap .rm-mutm:last-child { border-radius:0 0 7px 7px; }
 .reqmap .rm-mutin { color:var(--muted); }
 .reqmap .rm-mutwhy { margin:3px 0 0; color:var(--muted); }
@@ -171,12 +184,20 @@ ul.req-tests li { list-style:none; }
 .reqmap .rm-mutreq:hover, .reqmap .rm-mutreq:focus-visible { filter:brightness(1.15);
   outline:2px solid var(--link); outline-offset:1px; }
 .reqmap .rm-mutreq[disabled] { cursor:default; border-style:dashed; }
+.reqmap .rm-mutm[data-how=killed] .rm-mutreq { border-color:var(--line); background:none; }
 .reqmap .rm-mutk > summary { color:var(--muted); }
 .reqmap .rm-mutk:not(.rm-muto) > summary { color:var(--mg-green-fg); }
-.reqmap .rm-mutk ul { margin:4px 0 0; padding-left:1.2rem; }
-.reqmap .rm-mutk li { margin:2px 0; }
-.reqmap .rm-mutk li > b { font-weight:600; margin-right:6px; }
-/* The sentence a surviving bug breaks wears a small 🧬 after it, and is ringed while its
-   name in the section is pointed at. */
-.reqmap .rm-fmg { margin-left:4px; font-size:12px; cursor:help; }
+.reqmap .rm-muto ul { margin:4px 0 0; padding-left:1.2rem; }
+.reqmap .rm-muto li { margin:2px 0; }
+.reqmap .rm-muto li > b { font-weight:600; margin-right:6px; }
+/* A sentence a mutant was aimed at wears a small 🧬 after it: a button onto those
+   bugs in Mutation Testing (testchapters.js), on a red disc while one got past every
+   test, on a green one when all were caught. The sentence is ringed while its name in
+   the section is pointed at. */
+.reqmap .rm-fmg { display:inline-flex; align-items:center; justify-content:center; vertical-align:middle;
+  width:20px; height:20px; margin-left:4px; padding:0; border:0; border-radius:50%; font-size:12px;
+  line-height:1; cursor:pointer; background:var(--mg-red-bg); box-shadow:0 0 0 1px var(--mg-red-edge); }
+.reqmap .rm-fmg[data-how=killed] { background:var(--mg-green-bg); box-shadow:0 0 0 1px var(--mg-green-edge); }
+.reqmap .rm-fmg:hover { filter:brightness(1.25); }
+.reqmap .rm-fmg:focus-visible { outline:2px solid var(--link); outline-offset:2px; }
 .reqmap .rm-f[data-mutlit=yes] { outline:2px solid #e5534b; outline-offset:2px; }

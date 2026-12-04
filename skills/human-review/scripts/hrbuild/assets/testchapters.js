@@ -156,15 +156,17 @@
     x.parentNode.removeChild(x);
   });
   // "covering" carries the 🤖: which test covers which sentence is a model's mapping, not
-  // a measurement (Victor, 20 Oct 2026); "running" is measured, so it has none. Each option
-  // says "tests" itself, with no "Tests:" in front (Victor, 29 Oct 2026). The probe counts
+  // a measurement (Victor, 20 Oct 2026); "running" is measured, so it has none. The label
+  // in front is the pane's title, "Tests", in the weight of "Requirements" across from it,
+  // and an option goes on from that word without saying it again: "Tests [running through
+  // changed lines]" (Victor, 4 Dec 2026; each option said "Tests" itself since 29 Oct). The probe counts
   // changed *lines* (tests.py `coverage_join`), so the option and its hover both say lines
   // (it said "changed files" until 4 Dec 2026). The third field is the card title's hover.
-  var MODES = [['cover', 'Tests covering \uD83E\uDD16 requirements',
+  var MODES = [['cover', 'semantic covering requirements \uD83E\uDD16',
                 'Tests paired with a sentence of the ticket, the ones wearing the fork.'],
-               ['run', 'Tests running through changed lines',
+               ['run', 'running through changed lines',
                 'Tests that ran a changed line, as captured by a coverage probe.'],
-               ['all', 'All tests', 'All tests, as captured by a coverage probe.']];
+               ['all', 'All', 'All tests, as captured by a coverage probe.']];
   // What each option means, one sentence, on its own hover and on the choice's while it is
   // the one picked. No number in it: the total stands at the end of the same row (Victor,
   // 4 Dec 2026: "I see the number on the right, no need to repeat it").
@@ -261,7 +263,7 @@
     var lbl = document.createElement('label');
     lbl.className = 'rm-showlbl';
     lbl.id = 'rm-mode-lbl';
-    lbl.textContent = 'Show: ';
+    lbl.textContent = 'Tests ';
     lbl.htmlFor = pick.id;
     head.insertBefore(pick, who.closest('.cov-head').nextSibling);
     head.insertBefore(lbl, pick);
@@ -743,7 +745,7 @@
   }
   Array.prototype.forEach.call(list.querySelectorAll('.rm-t[data-id]'), arm);
 
-  // ---- 🧬 the planted bugs, under the requirements --------------------------------------
+  // ---- 🧬 Mutation Testing, under the requirements --------------------------------------
   // The section is the build's (tests.py `mutagent_section`), in the left column: one
   // entry per bug no test caught. It used to be a 🧬 on each test row here, and the
   // mutation inside the opened row (Victor, 4 Dec 2026: "not test by test"). What is left
@@ -754,29 +756,112 @@
     var sid = el && el.dataset.s;
     return sid ? map.querySelector('.rm-f[data-s="' + (window.CSS && CSS.escape ? CSS.escape(sid) : sid) + '"]') : null;
   }
+  // The left column is an accordion of two (Victor, 4 Dec 2026: "so that both fit"): the
+  // requirements, open by default, and Mutation Testing, whose bar stays docked at the
+  // column's foot. Opening one folds the other to its header row (`data-rm-open` on the
+  // matrix, the stylesheet does the folding). The choice rides in the address as `?rm=mut`,
+  // a query parameter like the Call graphs tab's `?cx=`: the hash is the tab strip's.
   var mutSec = map.querySelector('.rm-mut');
-  if (mutSec) {
-    var broke = {};
-    Array.prototype.forEach.call(mutSec.querySelectorAll('.rm-mutreq[data-s]'), function (b) {
-      var f = sentenceOf(b);
-      if (!f) { b.disabled = true; return; }
-      broke[b.dataset.s] = (broke[b.dataset.s] || 0) + 1;
+  var mutBar = mutSec && mutSec.querySelector('.rm-muth');
+  var reqHead = map.querySelector('.rm-ticket > .rm-tkhead'), reqBtn = null;
+  function accOpen() { return map.dataset.rmOpen === 'mut' ? 'mut' : 'req'; }
+  function setAcc(which, remember) {
+    if (!mutBar) return;
+    var mut = which === 'mut';
+    // A picked sentence's wires would hang off a folded pane: unpick it first.
+    var cur = mut && map.querySelector('.rm-f[aria-current=true]');
+    if (cur) cur.click();
+    if (mut) map.dataset.rmOpen = 'mut'; else delete map.dataset.rmOpen;
+    mutBar.setAttribute('aria-expanded', mut ? 'true' : 'false');
+    if (reqBtn) reqBtn.setAttribute('aria-expanded', mut ? 'false' : 'true');
+    if (remember && history.replaceState && window.URLSearchParams) {
+      var q = new URLSearchParams(location.search);
+      if (mut) q.set('rm', 'mut'); else q.delete('rm');
+      var s = q.toString().replace(/%2F/gi, '/');
+      history.replaceState(history.state, '', location.pathname + (s ? '?' + s : '') + location.hash);
+    }
+    window.dispatchEvent(new Event('resize'));
+  }
+  if (mutBar && reqHead) {
+    if (!reqHead.querySelector('.rm-acc')) {
+      reqBtn = document.createElement('button');
+      reqBtn.type = 'button';
+      reqBtn.className = 'rm-acc';
+      reqBtn.innerHTML = '&#9654;';
+      reqBtn.setAttribute('aria-label', 'Requirements');
+      reqBtn.setAttribute('aria-expanded', 'true');
+      reqHead.insertBefore(reqBtn, reqHead.firstChild);
+    } else reqBtn = reqHead.querySelector('.rm-acc');
+    // The bar and the header each toggle between the two: shut one, the other opens.
+    mutBar.addEventListener('click', function () { setAcc(accOpen() === 'mut' ? 'req' : 'mut', true); });
+    reqHead.addEventListener('click', function (e) {
+      // Its own controls keep their click: the Semantic coverage switch, a link, a pill.
+      if (e.target.closest('label, input, a, button:not(.rm-acc), [role=button]')) return;
+      setAcc(accOpen() === 'req' ? 'mut' : 'req', true);
     });
-    Object.keys(broke).forEach(function (sid) {
+    if (window.URLSearchParams && new URLSearchParams(location.search).get('rm') === 'mut') setAcc('mut', false);
+  }
+  function flash(el) {
+    el.classList.remove('rm-flash');
+    void el.offsetWidth;                                // restart the animation
+    el.classList.add('rm-flash');
+    setTimeout(function () { el.classList.remove('rm-flash'); }, 1600);
+  }
+  if (mutSec) {
+    // Per sentence: the entries aimed at it, the ones nothing caught first.
+    var aimed = {};
+    Array.prototype.forEach.call(mutSec.querySelectorAll('.rm-mutreq[data-s]'), function (b) {
+      var f = sentenceOf(b), m = b.closest('.rm-mutm');
+      if (!f || !m) { b.disabled = true; return; }
+      (aimed[b.dataset.s] = aimed[b.dataset.s] || []).push(m);
+    });
+    Object.keys(aimed).forEach(function (sid) {
       var f = sentenceOf({dataset: {s: sid}});
       if (!f || (f.nextElementSibling && f.nextElementSibling.classList.contains('rm-fmg'))) return;
-      var m = document.createElement('span');
+      var alive = aimed[sid].filter(function (m) { return m.dataset.how === 'survived'; }).length;
+      var n = alive || aimed[sid].length;
+      var m = document.createElement('button');
+      m.type = 'button';
       m.className = 'rm-fmg';
+      m.dataset.s = sid;
+      m.dataset.how = alive ? 'survived' : 'killed';
       m.textContent = '🧬';
-      m.setAttribute('data-tip', (broke[sid] === 1 ? 'A planted bug' : broke[sid] + ' planted bugs')
-        + ' in the code behind this sentence went unnoticed by every test: see Mutation Testing, below.');
+      var say = n + (n === 1 ? ' mutant ' : ' mutants ') + (alive ? 'not caught' : 'caught')
+        + ': show ' + (n === 1 ? 'it' : 'them');
+      m.setAttribute('aria-label', say);
+      m.setAttribute('data-tip', say);
       f.parentNode.insertBefore(m, f.nextSibling);
     });
+    // The sentence's 🧬: Mutation Testing opens, on the bugs aimed at that sentence - the
+    // first nothing caught opened, or the caught group when a test caught them all - and
+    // they flash, so the eye lands on them.
+    map.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.rm-fmg[data-s]');
+      if (!b) return;
+      e.preventDefault(); e.stopPropagation();
+      var ms = aimed[b.dataset.s] || [];
+      if (!ms.length) return;
+      setAcc('mut', true);
+      var alive = ms.filter(function (m) { return m.dataset.how === 'survived'; });
+      var first = alive[0] || ms[0];
+      var group = first.closest('.rm-mutk');
+      if (group) group.open = true;
+      first.open = true;
+      first.scrollIntoView({block: 'nearest'});
+      (alive.length ? alive : ms).forEach(flash);
+      var sum = first.querySelector('summary');
+      if (sum) sum.focus({preventScroll: true});
+    }, true);
+    // And back: the sentence named in an entry opens the requirements on that sentence,
+    // picked (reqmap.js `open`, through the sentence's own click) and flashed.
     mutSec.addEventListener('click', function (e) {
       var b = e.target.closest('.rm-mutreq[data-s]'), f = sentenceOf(b);
       if (!f) return;
+      setAcc('req', true);
       f.scrollIntoView({block: 'nearest'});
       if (f.getAttribute('aria-current') !== 'true') f.click();
+      flash(f);
+      f.focus({preventScroll: true});
     });
     var lit = null;
     function light(e) {

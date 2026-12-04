@@ -320,6 +320,7 @@ from hrbuild.tabs.tests import (
     MUTAGENT_ACTION, MUTAGENT_RUN_ACTION, MUTAGENT_DIR, MUTAGENT_MARK, MUTAGENT_RUN_MARK,
     MUTAGENT_GEN_TIP, MUTAGENT_CONFIRM, MUTAGENT_RUN_TIP, declare_mutagent,
     _OFF_MARKER, off_marker, off_rows,
+    _word_diff_lines, MG_CONTEXT, REQUIREMENTS_TITLE, requirements_head,
     mutagent_buttons, _mutagent_rows, _MG_METHOD, _MG_NOT_METHOD, enclosing_method,
     MUTAGENT_WHAT, MUTAGENT_NONE, MUTAGENT_PENDING, _mutant_test, _mutant_entry, mutagent_section,
     _MUTAGENT_ORDER, _mutagent_json, _MG_TOKEN, MG_LINES_MAX, _mutation_blocks, _word_diff,
