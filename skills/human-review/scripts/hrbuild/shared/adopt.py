@@ -534,7 +534,8 @@ def adopt_prompt(piece: str, title: str = "") -> str | None:
 #: (Victor, 18 Oct 2026: "it's not clear what the progress bar means"). The swatch is a
 #: box drawn like the diagram's own, its gauge a third full, so the legend looks like the thing, and
 #: no words name it (Victor, 6 Nov 2026: the label was not even understood): the swatch, "=",
-#: and what it means. The ⓘ panel does say "Blue bar", it needs a name to refer to.
+#: and what it means. "All boxes", not "the bars": a Diff view that hides the untouched boxes
+#: shows only some of the bars, and those need not reach 100%. The ⓘ panel does say "Blue bar", it needs a name to refer to.
 IMPACT_LEGEND = (
     '<span class="impact-legend" data-tip="Hover a box for its changed files">'
     '<svg viewBox="0 0 30 14" aria-hidden="true">'
@@ -542,7 +543,7 @@ IMPACT_LEGEND = (
     'stroke="var(--dgm-line-accent)"/>'
     '<rect x=".5" y=".5" width="5" height="13" fill="var(--dgm-impact)" fill-opacity=".14"/>'
     '<rect x=".5" y="9" width="5" height="4.5" fill="var(--dgm-impact)"/></svg>'
-    '<span>= the box\'s share of the lines this PR added; the bars sum to 100%</span></span>')
+    '<span>= the box\'s share of the lines this PR added; all boxes sum to 100%</span></span>')
 
 
 def adopt_html(piece: str, title: str = "", how: str = "in", page: bool = False,
