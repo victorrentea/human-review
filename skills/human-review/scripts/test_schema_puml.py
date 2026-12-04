@@ -171,6 +171,27 @@ def test_a_new_field_is_green_and_the_rest_of_the_class_is_not():
     assert f"{GREEN}id : integer" not in text and RED not in text.split("hide")[1]
 
 
+def test_a_delta_has_no_distance_wash_and_a_legend_of_two_words():
+    """Victor, 4 Dec 2026: on a payload, only added or removed; every box the same plain
+    background, on request bodies as on responses. The Data tab keeps its ladder."""
+    after = {**SCHEMAS, "Visit": {"type": "object", "properties": {
+        "id": {"type": "integer"}, "vetId": {"type": "integer"}}}}
+    for root in ("Response", "Request"):
+        old, new = (sp.schema_puml(spec(**s), ref("Pet"), root) for s in (SCHEMAS, after))
+        text, changed = sp.delta(old, new)
+        assert changed
+        caption = next(ln for ln in text.splitlines() if ln.startswith("caption "))
+        assert caption == ("caption <color:#2E7D32>added</color> or "
+                           "<color:#C62828><s>removed</s></color>")
+        assert "back:" not in text and "<back" not in text
+        for word in ("impacted", "neighbours", *sp.puml_diff.RIPPLE):
+            assert word not in text, word
+        # The same two sides through the differ as the Data tab calls it: washed and keyed.
+        graded = sp.puml_diff.diff(sp.puml_diff.parse(old), sp.puml_diff.parse(new))
+        assert "class Visit #back:F2CF8E {" in graded and "class Pet #back:F4DCB4 {" in graded
+        assert "impacted" in graded and "neighbours" in graded
+
+
 def test_a_removed_field_is_red_and_struck():
     after = {**SCHEMAS, "Visit": {"type": "object", "properties": {}}}
     text, changed = sp.delta(*sides(SCHEMAS, after))
@@ -293,7 +314,9 @@ plantuml = pytest.mark.skipif(not shutil.which("plantuml"), reason="plantuml not
 def test_a_delta_renders_themed_and_without_its_comments():
     text, _ = sp.delta(*sides(SCHEMAS, {**SCHEMAS, "Visit": PET_TYPE}))
     svg = sp.render_svgs({"a": text})["a"]
-    assert "var(--dgm-diff-add)" in svg and "var(--dgm-ripple-1)" in svg
+    assert "var(--dgm-diff-add)" in svg and "--dgm-ripple" not in svg
+    words = re.sub(r"<[^>]+>", " ", svg.split("</defs>")[-1]).split()
+    assert words[-3:] == ["added", "or", "removed"], words[-6:]
     assert "<!--" not in svg and "<?plantuml" not in svg and "</script" not in svg.lower()
 
 
@@ -327,8 +350,7 @@ def test_a_copy_opened_alone_carries_the_page_palette():
         assert values(dark)[name] == value, name
     # What a class diagram of ours is themed to: PlantUML's box, the differ's palette.
     assert {"--dgm-bg", "--dgm-box", "--dgm-line", "--dgm-fg", "--dgm-icon", "--dgm-diff-add",
-            "--dgm-diff-del", "--dgm-ripple-1", "--dgm-ripple-2",
-            "--dgm-ripple-3"} <= set(values(mine_light))
+            "--dgm-diff-del"} <= set(values(mine_light))
 
 
 def test_no_diagrams_leaves_the_payload_without_a_switch(monkeypatch):

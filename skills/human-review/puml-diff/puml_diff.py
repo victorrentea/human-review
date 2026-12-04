@@ -611,7 +611,11 @@ def _within(old: Diagram, new: Diagram, hops: int) -> set:
     return {name for name, d in _distances(old, new).items() if d <= hops}
 
 
-def diff(old: Diagram, new: Diagram, focus=ALL) -> str:
+def diff(old: Diagram, new: Diagram, focus=ALL, wash=True) -> str:
+    """The merged delta. `wash=False` drops the distance ladder — no amber behind any box,
+    and a caption of the two words alone — for a picture that is small and whose whole is
+    never in question: the API tab's payload diagram is always "the response" (Victor,
+    4 Dec 2026: "doar added or removed… culoarea nu e nevoie să fie diferită")."""
     names = set(old.elements) | set(new.elements)
     rings = _distances(old, new)
     keep = names if focus == ALL else {n for n, d in rings.items() if d <= int(focus)}
@@ -630,7 +634,8 @@ def diff(old: Diagram, new: Diagram, focus=ALL) -> str:
     # be the same if unchanged"). The review page marks what changed in such a box itself —
     # its share of the lines the branch added — and the focus chooser still says how far
     # out the picture reaches.
-    washed = any(el.has_body for el in [*old.elements.values(), *new.elements.values()])
+    washed = wash and any(el.has_body
+                          for el in [*old.elements.values(), *new.elements.values()])
 
     def ripple(name):
         """The wash behind one element, or None past the last rung and under a paint job.
@@ -659,7 +664,9 @@ def diff(old: Diagram, new: Diagram, focus=ALL) -> str:
     # their neighbours`, each word wearing the wash of the ring it names. Said separately — a
     # hop count in prose and a swatch block after it — the caption named the same three
     # rings twice and asked the reader to line the two lists up themselves.
-    if focus != ALL:
+    if not wash:
+        pass                      # the two words are the whole legend
+    elif focus != ALL:
         hops = int(focus)
         # One word per ring the focus level asked for — `impacted + their neighbours +
         # their neighbours` at hops 2 — washed where that ring actually has a wash on screen.

@@ -9,8 +9,11 @@ box, then one class per object schema, its plain fields as members, and every ne
 referenced object (array items too) as an association.
 
 **No second differ.** The two sides are written as plain `.puml` text, and from there it is
-the Data tab's machinery, `puml-diff/puml_diff.py`, unchanged: same green, same struck red,
-same amber ripple, same caption. A body with nothing to mark is drawn plain, which is what
+the Data tab's machinery, `puml-diff/puml_diff.py`: same green, same struck red. What it
+leaves behind is the Data tab's distance ladder (`wash=False`): no amber behind the impacted
+classes and their neighbours, and a legend of two words, `added or removed`. A payload is a
+handful of classes and the whole is always "the response", so there is no wall to find the
+change in (Victor, 4 Dec 2026). A body with nothing to mark is drawn plain, which is what
 the Data tab draws for an unchanged diagram, and so is a body the base did not have at all
 (`puml-diff.sh` does the same for an added diagram: all green says "all of this changed",
 and what happened is "this is new"). An operation the branch removed has no new side and is
@@ -231,7 +234,7 @@ def delta(old: str | None, new: str | None, absent: bool = False) -> tuple:
     before, after = puml_diff.parse(old or EMPTY), puml_diff.parse(new or EMPTY)
     if not puml_diff._impacted(before, after):
         return new, False
-    return puml_diff.diff(before, after), True
+    return puml_diff.diff(before, after, wash=False), True
 
 
 def bodies(spec: dict, op: dict) -> dict:

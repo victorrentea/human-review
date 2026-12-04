@@ -1056,3 +1056,15 @@ def test_the_v3_shapes_render(tmp_path):
     got = subprocess.run(["plantuml", "-tsvg", *(str(tmp_path / f"{n}.puml") for n in files)],
                          capture_output=True, text=True)
     assert got.returncode == 0, got.stdout + got.stderr
+
+
+def test_wash_off_drops_the_ladder_and_leaves_the_two_words():
+    """The API tab's payload diagram: marks only, every box plain, `added or removed`."""
+    old = m.parse("@startuml\nclass A {\n  x\n}\nclass B {\n  y\n}\nA --> B\n@enduml\n")
+    new = m.parse("@startuml\nclass A {\n  x\n  z\n}\nclass B {\n  y\n}\nA --> B\n@enduml\n")
+    graded, plain = m.diff(old, new), m.diff(old, new, wash=False)
+    assert "class A #back:F2CF8E {" in graded and "impacted" in graded
+    assert "back:" not in plain and "<back" not in plain
+    assert "impacted" not in plain and "neighbours" not in plain
+    assert plain.splitlines()[1] == f"caption {m.legend()}"
+    assert "<color:#2E7D32>z</color>" in plain
