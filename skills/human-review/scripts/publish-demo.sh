@@ -40,6 +40,10 @@ Options:
                 snapshot.
   --stage       Stage what --push would commit, and stop. What the slug=source-dir form
                 runs once per snapshot.
+  --allow-failed-film
+                Publish a snapshot whose Demo film failed (assets/feature.verdict.json
+                with a non-zero exit, or the red box on the built page). Refused
+                otherwise: a demo does not ship with its own film failed.
 
 The featured snapshot (the README's `featured-demo` marker names it; `demo` today) is
 screenshotted tab by tab on every publish — with --card or --push — and the README, the
@@ -49,6 +53,9 @@ so none of them can show an older page than the one just published.
 Environment:
   HUMAN_REVIEW_REPO   Checkout of victorrentea/human-review to copy into.
                       Default: ~/workspace/human-review
+
+Every publish also prints, as warnings that stop nothing, when the snapshot's PR adds no
+end-to-end test and when Mutagent did not run on it.
 
 Without --push the script only copies files and prints the git commands to run once
 you have looked at the result.
@@ -62,7 +69,75 @@ push=""
 feature=""
 tour=1
 stage=""
+allow_failed_film=""
 pairs=()
+
+# Why this snapshot's film counts as failed, in a few words, or nothing. Both are read: the
+# verdict the recorder left, and the page as built, which may be older than a film that has
+# since been fixed and would still carry the red box.
+film_failed() {
+  python3 - "$1" <<'PY'
+import json, re, sys
+from pathlib import Path
+src = Path(sys.argv[1])
+try:
+    doc = json.loads((src / "assets" / "feature.verdict.json").read_text(encoding="utf-8"))
+except (OSError, ValueError):
+    doc = {}
+if isinstance(doc, dict) and doc.get("exit"):
+    missed = [re.sub(r",\s*\d+ cues \(.*$", "", str(m)) for m in doc.get("missed") or []]
+    print(f"recorder exit {doc['exit']}"
+          + (", never reached " + ", ".join(missed) if missed else ""))
+else:
+    try:
+        page = (src / "review.html").read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        page = ""
+    if '<div class="vidverdict"' in page:
+        print("review.html still carries the failed-film box: rebuild it")
+PY
+}
+
+# What a demo should show and this snapshot does not, one line each. Warnings, never a
+# refusal: the publish goes on. Read off what the run already measured, never off the code:
+# a test is end-to-end when the browser's coverage (v8) took part in its run, or it is a
+# Gherkin feature outside `src/test/` (the Tests tab's own rule, `tabs/tests.py:_cov_cat`).
+warn_thin_demo() {  # slug, source-dir
+  python3 - "$1" "$2" <<'PY' >&2
+import json, sys
+from pathlib import Path
+slug, src = sys.argv[1], Path(sys.argv[2])
+
+
+def read(rel):
+    try:
+        return json.loads((src / rel).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def warn(what):
+    print(f"publish-demo: warning, not a refusal: {slug}: {what}")
+
+
+changes, cov = read("assets/test-changes.json"), read("assets/test-coverage.json")
+browser = {t.get("file") for t in cov.get("tests") or [] if "v8" in (t.get("source") or "")}
+added = {t.get("path") or "" for t in changes.get("tests") or [] if t.get("status") == "added"}
+if not any(f in browser or (f.endswith(".feature") and "src/test/" not in f) for f in added):
+    warn("the PR adds no end-to-end test")
+if not (src / "mutagent" / "results.json").is_file():
+    warn("Mutagent did not run (no mutagent/results.json)")
+PY
+}
+
+refuse_failed_film() {  # slug, source-dir
+  [ -z "$allow_failed_film" ] || return 0
+  local why
+  why="$(film_failed "$2")"
+  [ -n "$why" ] || return 0
+  echo "publish-demo: refusing $1 — its Demo film failed ($why); re-film it, or pass --allow-failed-film" >&2
+  exit 1
+}
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -73,6 +148,7 @@ while [ $# -gt 0 ]; do
     --feature) feature=1; shift ;;
     --no-tour) tour=""; shift ;;
     --stage) stage=1; card=1; shift ;;
+    --allow-failed-film) allow_failed_film=1; shift ;;
     -*) echo "publish-demo: unknown option: $1" >&2; usage >&2; exit 2 ;;
     *=*) pairs+=("$1"); shift ;;
     *)
@@ -94,6 +170,9 @@ if [ "${#pairs[@]}" -gt 0 ]; then
   slugs=()
   retake=""
   [ -n "$tour" ] || retake="--no-tour"
+  # All of them before any is staged: one refused must not leave the other in the index.
+  for pair in "${pairs[@]}"; do refuse_failed_film "${pair%%=*}" "${pair#*=}"; done
+  [ -z "$allow_failed_film" ] || retake="$retake --allow-failed-film"
   for pair in "${pairs[@]}"; do
     "${BASH_SOURCE[0]}" "${pair%%=*}" "${pair#*=}" --stage $retake
     slugs+=("${pair%%=*}")
@@ -138,6 +217,9 @@ if [ ! -f "$src/review.html" ]; then
   echo "publish-demo: $src does not look like a snapshot (no review.html)" >&2
   exit 1
 fi
+
+refuse_failed_film "$slug" "$src"
+warn_thin_demo "$slug" "$src"
 
 if [ ! -d "$repo/.git" ]; then
   echo "publish-demo: not a git checkout: $repo" >&2

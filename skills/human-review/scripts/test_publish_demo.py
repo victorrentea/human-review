@@ -79,3 +79,109 @@ def test_one_snapshot_still_publishes_the_way_it_did(tmp_path):
     p = _publish(repo, "one", _snapshot(tmp_path, "a"), "--push")
     assert p.returncode == 0, p.stdout + p.stderr
     assert _git(remote, "log", "-1", "--format=%s", "main").strip() == "demo: publish one snapshot"
+
+
+# ── a demo does not ship with its own film failed ─────────────────────────────────
+
+def _failed_film(snapshot: Path) -> Path:
+    (snapshot / "assets").mkdir()
+    (snapshot / "assets" / "feature.verdict.json").write_text(json.dumps(
+        {"exit": 3, "missed": ["/pets, 8 cues (7 with a box) -> /Users/x/feature.raw.webm"]}),
+        encoding="utf-8")
+    return snapshot
+
+
+def test_a_snapshot_whose_film_failed_is_refused_in_one_line(tmp_path):
+    """Demo 1 was online for two days under "The feature did not hold on film" (2-4 Dec
+    2026): the recorder said exit 3 and the publish copied it out all the same."""
+    repo, remote = _repo(tmp_path)
+    before = _git(remote, "rev-parse", "main").strip()
+    p = _publish(repo, "one", _failed_film(_snapshot(tmp_path, "a")), "--push")
+    assert p.returncode == 1
+    assert p.stderr.strip() == ("publish-demo: refusing one — its Demo film failed (recorder "
+                                "exit 3, never reached /pets); re-film it, or pass "
+                                "--allow-failed-film")
+    assert not (repo / "demo" / "one").exists()
+    assert _git(remote, "rev-parse", "main").strip() == before
+
+
+def test_one_failed_film_among_several_stages_none_of_them(tmp_path):
+    repo, _ = _repo(tmp_path)
+    p = _publish(repo, "--push", f"one={_snapshot(tmp_path, 'a')}",
+                 f"two={_failed_film(_snapshot(tmp_path, 'b'))}")
+    assert p.returncode == 1 and "refusing two" in p.stderr
+    assert not (repo / "demo" / "one").exists(), "the good one was not staged on its own"
+
+
+def test_a_page_built_from_a_failed_film_is_refused_after_the_film_was_fixed(tmp_path):
+    """The verdict is gone (the re-film held) and the page was not rebuilt: it still says
+    the feature did not hold."""
+    repo, _ = _repo(tmp_path)
+    snap = _snapshot(tmp_path, "a")
+    (snap / "review.html").write_text('<div class="vidverdict" role="alert">x</div>',
+                                      encoding="utf-8")
+    p = _publish(repo, "one", snap, "--push")
+    assert p.returncode == 1 and "rebuild it" in p.stderr
+
+
+def test_the_flag_publishes_a_failed_film_on_purpose(tmp_path):
+    repo, remote = _repo(tmp_path)
+    for args in (("one", _failed_film(_snapshot(tmp_path, "a")), "--push", "--allow-failed-film"),
+                 ("--push", "--allow-failed-film",
+                  f"two={_failed_film(_snapshot(tmp_path, 'b'))}")):
+        p = _publish(repo, *args)
+        assert p.returncode == 0, p.stdout + p.stderr
+    assert "demo/two/review.html" in _git(remote, "ls-tree", "-r", "--name-only", "main")
+
+
+# ── what a demo should show and does not: said, never refused ─────────────────────
+
+NO_E2E = "publish-demo: warning, not a refusal: one: the PR adds no end-to-end test"
+NO_MUTAGENT = ("publish-demo: warning, not a refusal: one: Mutagent did not run "
+               "(no mutagent/results.json)")
+
+
+def _tests(snapshot: Path, added: list[str], browser: list[str]) -> Path:
+    """The run's own test ledger: what the PR added, and which files a browser ran."""
+    (snapshot / "assets").mkdir(exist_ok=True)
+    (snapshot / "assets" / "test-changes.json").write_text(json.dumps({"tests": [
+        {"path": f, "name": "t", "status": "added"} for f in added] + [
+        {"path": f, "name": "old", "status": "unchanged"} for f in browser]}), encoding="utf-8")
+    (snapshot / "assets" / "test-coverage.json").write_text(json.dumps({"tests": [
+        {"file": f, "source": "jacoco+v8"} for f in browser] + [
+        {"file": "be/src/test/java/VisitTest.java", "source": "jacoco"}]}), encoding="utf-8")
+    return snapshot
+
+
+def test_a_pr_with_no_added_e2e_test_and_no_mutagent_is_published_with_two_warnings(tmp_path):
+    """Demo 1, 4 Dec 2026: API tests and Angular specs only, and Mutagent never ran. An
+    existing browser test the PR did not add does not count."""
+    repo, remote = _repo(tmp_path)
+    snap = _tests(_snapshot(tmp_path, "a"),
+                  added=["be/src/test/java/VisitTest.java", "fe/src/app/x.component.spec.ts",
+                         "be/src/test/resources/features/visits.feature"],
+                  browser=["e2e/src/add-visit.spec.ts"])
+    p = _publish(repo, "one", snap, "--push")
+    assert p.returncode == 0, p.stdout + p.stderr
+    assert [l for l in p.stderr.splitlines() if "warning" in l] == [NO_E2E, NO_MUTAGENT]
+    assert "demo/one/review.html" in _git(remote, "ls-tree", "-r", "--name-only", "main")
+
+
+def test_an_added_browser_test_and_a_mutagent_run_leave_no_warning(tmp_path):
+    repo, _ = _repo(tmp_path)
+    for i, added in enumerate((["e2e/src/visits.spec.ts"], ["e2e/src/visits-sort.feature"])):
+        snap = _tests(_snapshot(tmp_path, f"s{i}"), added=added,
+                      browser=["e2e/src/visits.spec.ts"])
+        (snap / "mutagent").mkdir()
+        (snap / "mutagent" / "results.json").write_text("{}", encoding="utf-8")
+        p = _publish(repo, "one", snap)
+        assert p.returncode == 0, p.stdout + p.stderr
+        assert "warning" not in p.stderr, p.stderr
+
+
+def test_the_warnings_come_once_per_snapshot_when_several_are_published(tmp_path):
+    repo, _ = _repo(tmp_path)
+    p = _publish(repo, "--push", f"one={_snapshot(tmp_path, 'a')}", f"two={_snapshot(tmp_path, 'b')}")
+    assert p.returncode == 0, p.stdout + p.stderr
+    assert p.stderr.count("one: the PR adds no end-to-end test") == 1
+    assert p.stderr.count("two: Mutagent did not run") == 1
