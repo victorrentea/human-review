@@ -202,8 +202,30 @@ def compare(before, after):
                 "critical": cur.get("critical") or (old or {}).get("critical"),
             }
         )
-    rows.sort(key=lambda r: (-max(r["now"], r["was"] or 0), r["path"]))
+        # Whether the branch changed a critical method of this flow: the row that raised
+        # the grade pill's ☢️ (`critical-flows.py`, read into `TOUCHED` by `main`).
+        rows[-1]["hit"] = bool(rows[-1]["critical"]) and any(
+            f.get("inCritical") and f.get("method") in TOUCHED for f in cur.get("flow") or [])
+    # Critical flows lead their group, the ones the branch changed first (Victor, 4 Dec
+    # 2026: one ☢️ row below the fold of a 45-row list was never found).
+    rows.sort(key=lambda r: (not r["hit"], not r["critical"],
+                             -max(r["now"], r["was"] or 0), r["path"]))
     return rows
+
+
+#: Methods the branch changed that are critical, by id (`pkg.Class#method`): what
+#: `critical-flows.py` wrote under `touched`. Filled by `main` before the rows are built.
+TOUCHED: set[str] = set()
+
+
+def load_touched(critical_json) -> set[str]:
+    """`TOUCHED`, from critical-flows.json; empty when the step did not write one."""
+    try:
+        data = json.loads(Path(critical_json).read_text(encoding="utf-8"))
+    except (OSError, ValueError, TypeError):
+        return set()
+    return {m.get("method") for t in data.get("touched") or []
+            for m in t.get("touched") or [] if m.get("method")}
 
 
 def breakdown(cur, old):
@@ -253,13 +275,33 @@ def graph_nodes(cur, old):
     if not flow or not any("calls" in f for f in flow):
         return []
     was = {f.get("method"): f.get("cognitive") or 0 for f in (old or {}).get("flow") or []}
-    return [{"method": f.get("method", ""), "display": f.get("display") or f.get("method", ""),
-             "cognitive": f.get("cognitive") or 0,
-             "calls": f.get("calls") or [],
-             # ☢️: carries the `@critical` marker / is made critical by one (`mark_critical`).
-             "marked": f.get("critical"), "crit": bool(f.get("inCritical")),
-             "delta": ((f.get("cognitive") or 0) - was.get(f.get("method"), 0)) if old else 0}
-            for f in flow]
+    nodes = [{"method": f.get("method", ""), "display": f.get("display") or f.get("method", ""),
+              "cognitive": f.get("cognitive") or 0,
+              "calls": f.get("calls") or [],
+              # ☢️: carries the `@critical` marker / is made critical by one (`mark_critical`).
+              "marked": f.get("critical"), "crit": bool(f.get("inCritical")),
+              "delta": ((f.get("cognitive") or 0) - was.get(f.get("method"), 0)) if old else 0}
+             for f in flow]
+    # How each critical method got to be one, for its ☢️'s hover (Victor, 4 Dec 2026: "let
+    # me understand how the criticality spread"): the marked method runs it (`runs`), or it
+    # is on the way from the entry point to the marked method (`leads`). And whether the
+    # branch changed it (`hit`): that intersection is what raises the flag.
+    by = {n["method"]: n for n in nodes}
+    for src in [n for n in nodes if n["marked"]]:
+        name = _split(src["method"])[1]
+        name = name if "(" in name else name + "()"
+        stack, below = list(src["calls"]), set()
+        while stack:
+            k = stack.pop()
+            if k in by and k not in below and k != src["method"]:
+                below.add(k)
+                stack.extend(by[k]["calls"])
+        for n in nodes:
+            if n["crit"] and not n["marked"] and "why" not in n:
+                n["why"] = ("runs" if n["method"] in below else "leads", name)
+    for n in nodes:
+        n["hit"] = (n["crit"] or bool(n["marked"])) and n["method"] in TOUCHED
+    return nodes
 
 
 # How much of the flow the graph draws before it starts folding. The biggest flow in
@@ -358,7 +400,10 @@ def _graph(nodes, groups=()) -> tuple[str, set[str]]:
         point at a method the graph does not show."""
         if k not in kept:
             kept[k] = False
-            kept[k] = bool(by[k].get("marked")) or any(marked(c) for c in kids.get(k, []))
+            # …and a critical method the branch changed is drawn too, whatever it costs:
+            # it is the reason for the ☢️, and a setter costs nothing (4 Dec 2026).
+            kept[k] = (bool(by[k].get("marked")) or bool(by[k].get("hit"))
+                       or any(marked(c) for c in kids.get(k, [])))
         return kept[k]
 
     order: list[str] = []          # every drawn method, depth first: the order in a box
@@ -444,14 +489,23 @@ def _node(n, group=None, i=None, folded=None, by=None) -> str:
     opened = d > 0 and bool(hits)
     tip = (f'complexity {cog}' + (f" (+{d})" if d > 0 else f" (−{-d})" if d < 0 else "")
            + (". Click for its lines" if hits else ""))
-    # ☢️ on the method that carries the marker; a red edge on every method it makes critical
-    # (what it runs, and the calls leading to it). One mark, no distance (Victor, 2 Dec 2026).
+    # ☢️ after the name of every critical method, and a red edge on its block: whole on
+    # the method that carries the marker, dimmed on the ones it makes critical (what it
+    # runs, and the calls leading to it), with how it got there on hover; `changed` on the
+    # ones this branch touched (Victor, 4 Dec 2026). One mark, no distance (2 Dec 2026).
     nuke = ""
     if n.get("marked"):
         nuke = '<span class="cg-nuke" aria-hidden="true">\u2622\ufe0f</span>'
-        tip += "\n\u2622\ufe0f Marked @critical: a PR changing it, what it runs or a call leading to it gets \u2622\ufe0f"
+        tip += "\n\u2622\ufe0f @Critical on this method"
     elif n.get("crit"):
-        tip += "\n\u2622\ufe0f Critical: on the call path of a @critical method"
+        nuke = '<span class="cg-nuke cg-nuke-dim" aria-hidden="true">\u2622\ufe0f</span>'
+        how, src = n.get("why") or ("", "")
+        tip += ("\n\u2622\ufe0f Critical: " + (f"{src} runs it" if how == "runs" else
+                                                f"leads to {src}" if how == "leads" else
+                                                "on the call path of a @Critical method"))
+    if n.get("hit"):
+        nuke += '<b class="cg-hit">changed</b>'
+        tip += "\nChanged by this PR: the reason for the \u2622\ufe0f in the grade"
     crit = " cg-crit" if n.get("crit") or n.get("marked") else ""
     found = entry_source(n["method"])
     face = html.escape(name if "(" in name else name + "()")
@@ -472,7 +526,7 @@ def _node(n, group=None, i=None, folded=None, by=None) -> str:
     return (f'<div class="cg-n{mark}{zero}{has}{crit}{" cg-open" if opened else ""}"{at}'
             f' tabindex="0" role="button" aria-expanded="{"true" if opened else "false"}"'
             f'{_tip(tip)}><span class="cg-mh">'
-            f'<span class="cg-m">{tog}{nuke}{label}</span>'
+            f'<span class="cg-m">{tog}{label}{nuke}</span>'
             f'{more}</span><span class="cg-cog">{cog}</span>'
             f'{delta}{lines}</div>')
 
@@ -535,12 +589,15 @@ def _path_cell(r) -> str:
     crit = r.get("critical")
     nuke = ""
     if crit:
-        # ☢️ before the path: this flow runs a method the team marked `@critical` — the
-        # entry point itself, or one further down — and a branch touching a critical method
-        # of it wears ☢️ in the grade pill.
+        # ☢️ right after the path: this flow runs a method the team marked `@critical` — the
+        # entry point itself, or one further down. `changed` beside it when the branch
+        # touched a critical method of it: the row behind the grade pill's ☢️.
         nuke = '<span class="cx-nuke" aria-hidden="true">\u2622\ufe0f</span>'
         tip += "\n\u2622\ufe0f " + critical_row_tip(r)
-    return f'<span class="cx-cell"{_tip(tip)}>{nuke}{label}{_not_followed(r)}</span>'
+        if r.get("hit"):
+            nuke += '<b class="cx-hit">changed</b>'
+            tip += "\nThis PR changes a critical method of it: open the row to see which"
+    return f'<span class="cx-cell"{_tip(tip)}>{label}{nuke}{_not_followed(r)}</span>'
 
 
 def critical_row_tip(r) -> str:
@@ -1002,11 +1059,17 @@ details.cx-row.cx-same:hover { opacity:.9; }
 .cx-cell { display:flex; align-items:center; gap:3px; min-width:0; overflow:hidden; }
 /* ☢️ before the path of an entry point whose flow runs a method marked `@critical`
    (`_path_cell`): the row is where the grade pill's ☢️ lands (tabs.js). */
-.cx-cell .cx-nuke { flex:none; font-size:12px; line-height:1; margin-right:2px; }
+.cx-cell .cx-nuke { flex:none; font-size:15px; line-height:1; margin-left:5px; }
+/* `changed`: this branch touched a critical method — of the flow (row) or the method itself
+   (graph). The page's alarm red, as on the tab's own label. */
+.cx-hit, .cg-hit { flex:none; margin-left:5px; padding:0 5px; border-radius:8px; font:700 10px/15px
+  system-ui,sans-serif; letter-spacing:.02em; text-transform:uppercase; color:#fff; background:#c62828; }
+.cx-row.cx-crit > .cx-head { box-shadow:inset 3px 0 0 #c62828; }
 .cx-unreached { margin:.2rem 0 .6rem; font-size:12px; color:#c62828; }
 /* In the fold's graph: ☢️ on the method carrying the marker, a red edge on every method
    it makes critical. An edge, not a fill: green/slate already say what the branch did. */
-.cg-n .cg-nuke { font-size:11px; line-height:1; margin-right:3px; }
+.cg-n .cg-nuke { font-size:12px; line-height:1; margin-left:5px; }
+.cg-n .cg-nuke-dim { opacity:.45; filter:grayscale(.6); }
 .cg-n.cg-crit { border-left:3px solid #c62828; }
 .cx-row.cx-crit-flash { animation:cx-crit-flash 1.6s ease-out; }
 @keyframes cx-crit-flash { from { background:rgba(234,179,8,.35); } to { background:transparent; } }
@@ -1192,6 +1255,9 @@ def main(argv=None) -> int:
     if not args.before or not args.after:
         ap.error("the following arguments are required: before, after")
 
+    if args.critical:
+        TOUCHED.clear()
+        TOUCHED.update(load_touched(args.critical))
     rows = compare(*load_pair(Path(args.before), Path(args.after)))
     engines = (engine_of(Path(args.before)), engine_of(Path(args.after)))
     lost = ()

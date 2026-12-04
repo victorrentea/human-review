@@ -149,6 +149,11 @@ body{margin:0;background:#fbfbfd;color:#1c1c22;font:15px sans-serif}
 <span id="icon" data-tip="a blue shield"><svg width="16" height="16"><path d="M0 0h16v16H0z" fill="#58a6ff"/></svg></span>
 <span id="side" data-tip="beside" data-tip-side="right">side</span>
 <div id="own">its own box</div>
+<a id="pill" href="#findings" data-tip-pin style="position:absolute;left:1000px;top:20px;background:#e0a44a;padding:4px"
+ data-tip-html="&lt;span data-tip-click=&quot;.mark&quot;&gt;row one&lt;/span&gt;&lt;br&gt;&lt;span data-tip-click=&quot;self&quot;&gt;row two&lt;/span&gt;"><span class="mark">M</span> 5/10</a>
+<script>window.went = []; document.addEventListener('click', function (e) {
+  if (e.target.closest('.mark')) { e.preventDefault(); went.push('mark'); }
+  else if (e.target.closest('#pill')) { e.preventDefault(); went.push('pill'); } });</script>
 <script>__TIP__</script></body></html>"""
 
 
@@ -196,6 +201,42 @@ def test_every_tip_is_a_bubble_in_the_hovered_elements_colour(bubble_page):
     assert _hover(bubble_page, "#word")["edge"] == "#8a8f98", \
         "a word in body type has no colour of its own: the neutral grey, not the page's ink"
     assert _hover(bubble_page, "#side")["tail"] == "left", "beside it, the tail points left"
+
+
+def test_a_click_pins_the_bubble_until_a_click_elsewhere(bubble_page):
+    """Victor, 4 Dec 2026, on the grade pill: "when I click it, keep the tooltip shown so I
+    can hover it, until I click somewhere else in the page". Pinned, the bubble takes the
+    pointer and each row does what a click on that part of the pill used to do."""
+    page = bubble_page
+    state = lambda: page.evaluate("""() => { const t = document.querySelector('.tip.pinned.visible');
+      return [!!t, t ? getComputedStyle(t).pointerEvents : null, window.went.slice()]; }""")
+    page.mouse.move(1, 1)
+    page.click("#pill")
+    assert state() == [True, "auto", []], "pinned, and the pill's own click did not fire"
+    page.mouse.move(400, 600)
+    page.wait_for_timeout(250)
+    assert state()[0], "stays when the pointer leaves"
+    page.hover(".tip.pinned [data-tip-click='self']")
+    assert state()[0], "and can be walked into"
+    page.click(".tip.pinned [data-tip-click='.mark']")
+    assert state() == [False, None, ["mark"]], "a row clicks its part of the pill, pin gone"
+    page.click("#pill")
+    page.click("#plain")
+    assert not state()[0], "a click anywhere else closes it"
+    page.click("#pill")
+    page.click("#pill")
+    assert not state()[0], "so does a second click on the pill"
+    page.focus("#pill")
+    page.keyboard.press("Enter")
+    assert state()[0] and page.evaluate(
+        "document.activeElement.getAttribute('data-tip-click')") == ".mark", "keyboard: into the bubble"
+    page.keyboard.press("ArrowDown")
+    page.keyboard.press("Enter")
+    assert state() == [False, None, ["mark", "pill"]], "Enter on a row follows it"
+    page.click("#pill")
+    page.keyboard.press("Escape")
+    assert not state()[0] and page.evaluate("document.activeElement.id") == "pill"
+    assert _hover(page, "#fill")["tail"] == "bottom", "plain hovers work again after a pin"
 
 
 def test_a_box_placed_by_other_code_wears_the_same_bubble(bubble_page):

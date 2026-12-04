@@ -1776,6 +1776,41 @@ def attach_pr_body(spec: dict, out_dir: Path, root: Path | None = None) -> None:
         spec["_prBody"] = got
 
 
+def adopt_published_merge_risk(spec: dict) -> bool:
+    """`mergeRisk` read back from the PR's own description when the content file gives no
+    door: a push wrote it there between the `hr:merge-risk` markers (`merge_risk_md`), and
+    the Review tab draws that block. Without this the page said the door and the blast
+    radius under PR DESCRIPTION and dropped both from the grade pill (Victor, 4 Dec 2026:
+    "they are already here; the ones in the corner are missing"). True when it adopted."""
+    if merge_door(spec):
+        return False
+    m = _PR_BODY_MERGE_RISK.search(str((spec.get("_prBody") or {}).get("body") or ""))
+    if not m:
+        return False
+    risk: dict = {}
+    for line in m.group(1).splitlines():
+        line = line.strip().lstrip("-").strip()
+        d = re.match(r"(One|Two)-way door:\s*\S+\s*(.*)$", line)
+        if d:
+            risk["door"] = d.group(1).lower() + "-way"
+            if d.group(2).strip():
+                risk["why"] = d.group(2).strip()
+        b = re.match(r"Blast radius:\s*(.*)$", line)
+        if b:
+            rest = b.group(1)
+            glyph = next((i for i, g in enumerate(BLAST_GLYPHS) if g in rest), None)
+            if glyph is not None:
+                risk["blastSize"] = glyph
+            name = re.search(r"\*\*(.+?)\*\*", rest)
+            if name and name.group(1) not in BLAST_SIZES:
+                risk["blast"] = name.group(1)
+    if not risk.get("door"):
+        return False
+    spec["mergeRisk"] = {**risk, **{k: v for k, v in (spec.get("mergeRisk") or {}).items()
+                                    if v not in (None, "")}}
+    return True
+
+
 def _md_inline(text: str, repo_url: str) -> str:
     """One line of GitHub markdown as HTML: code, bold, links, bare URLs, `#25`."""
     keep: list[str] = []
@@ -1894,7 +1929,21 @@ def _risk_tip_line(line: str) -> str:
     mark, words = line.split(" ", 1)
     face = (f'<span class="tipblast">{mark}</span>' if mark in BLAST_GLYPHS
             else html.escape(mark))
-    return f"{face} {html.escape(words)}{AI_MARK}"
+    # No robot on a line saying nobody judged it.
+    return f"{face} {html.escape(words)}{'' if mark == RISK_UNKNOWN else AI_MARK}"
+
+
+#: In the pill and its hover where the content file gave no door or no blast size: the gap
+#: is said, not hidden (Victor, 4 Dec 2026 — both demos had lost `mergeRisk` when they were
+#: re-implemented, and their pill quietly shrank to the bare grade with a one-line hover).
+RISK_UNKNOWN = "\u2754"
+
+
+def missing_merge_risk(spec) -> list[str]:
+    """What of `mergeRisk` the pill needs and the content file does not give: "door",
+    "blastSize". The build warns with it; the pill shows ❔ for it."""
+    return [k for k, v in (("door", merge_door(spec)), ("blastSize", blast_size(spec)))
+            if v is None]
 
 
 def grade_pill_with_risk(spec, pill: str) -> str:
@@ -1902,10 +1951,11 @@ def grade_pill_with_risk(spec, pill: str) -> str:
     number: one pill reading `✅ ◔ 7/10` (Victor, 29 Oct 2026). The marks are their own
     target — `.ts-risk`, which tabs.js sends to the MERGE RISK line (`#mergerisk`), opening
     the PR description round it — while the number keeps the pill's own link. One hover for
-    the three, a line each. `pill` unchanged without a door or a size; the marks alone in a
-    plain pill when there is no grade.
+    the three, a line each, always all three: a door or a size the content file did not
+    give reads `❔ … not assessed` beside the grade, with one ❔ in the pill. The marks alone
+    in a plain pill when there is no grade; `pill` unchanged when there is nothing to say.
 
-    ☢️ leads them all when the branch changes a method a `@critical` entry point runs
+    ☢️ follows the door and the circle when the branch changes a method a `@critical` entry point runs
     (`critical_tip`, Victor 21 Nov 2026): its own target (`.titlecritical`, tabs.js → the
     Call graphs tab's critical row), and its hover lines carry no robot — it is proven off
     the call graph and the diff, not judged by a model."""
@@ -1914,9 +1964,16 @@ def grade_pill_with_risk(spec, pill: str) -> str:
     if door:
         marks.append(f'<span class="titledoor">{MERGE_DOOR_MARKS[door]}</span>')
         lines.append(f"{MERGE_DOOR_MARKS[door]} {MERGE_DOOR_TIPS[door]}")
+    elif pill:
+        marks.append(f'<span class="titledoor">{RISK_UNKNOWN}</span>')
+        lines.append(f"{RISK_UNKNOWN} Door: not assessed")
     if n is not None:
         marks.append(f'<span class="titleblast">{BLAST_GLYPHS[n]}</span>')
         lines.append(f"{BLAST_GLYPHS[n]} {blast_tip(spec)}")
+    elif pill:
+        if door:
+            marks.append(f'<span class="titledoor">{RISK_UNKNOWN}</span>')
+        lines.append(f"{RISK_UNKNOWN} Blast radius: not assessed")
     crit = critical_tip(spec)
     nuke = ""
     if crit:
@@ -1933,22 +1990,31 @@ def grade_pill_with_risk(spec, pill: str) -> str:
     risk = (f'<span class="ts-risk" role="link" aria-label="Merge risk: '
             f'{html.escape("; ".join(l.split(" ", 1)[1] for l in lines), quote=True)}">'
             f'{"".join(marks)}</span>') if marks else ""
+    # Door, blast radius, ☢️, grade: the pill's marks and the hover's rows in one order
+    # (Victor, 4 Dec 2026: "move Touches 1 critical flow under Blast radius").
+    # Each row is a way in once the hover is pinned by a click (`data-tip-pin`, tip.js):
+    # the door and the circle to the MERGE RISK line, ☢️ to its row on the Call graphs tab,
+    # the grade to the findings: what a click on each mark of the pill itself used to do.
+    def go(row: str, sel: str) -> str:
+        return f'<span data-tip-click="{sel}">{row}</span>'
+    rows = ([go(_risk_tip_line(l), ".ts-risk") for l in lines]
+            + ([go(crit_html, ".titlecritical")] if crit_html else []))
     if not pill:
-        tip = "<br>".join(([crit_html] if crit_html else []) + [_risk_tip_line(l) for l in lines])
-        return (f'<span class="titlescore ts-alone" data-tip-html="{html.escape(tip, quote=True)}">'
-                f'{nuke}{risk}</span>')
+        tip = "<br>".join(rows)
+        return (f'<span class="titlescore ts-alone" tabindex="0" role="button" data-tip-pin '
+                f'data-tip-html="{html.escape(tip, quote=True)}">{risk}{nuke}</span>')
     m = re.match(r'<(?:a|span) class="titlescore[^>]*>', pill)
     if not m:
-        return nuke + risk + pill
+        return risk + nuke + pill
     tag = m.group(0)
     said = re.search(r' data-tip="([^"]*)"', tag)
     grade = html.unescape(said.group(1)) if said else ""
     if said:
         tag = tag.replace(said.group(0), "")
     if grade:
-        lines.append(f"\U0001f50d {grade}")
-    tip = "<br>".join(([crit_html] if crit_html else []) + [_risk_tip_line(l) for l in lines])
-    return (f'{tag[:-1]} data-tip-html="{html.escape(tip, quote=True)}">{nuke}{risk}'
+        rows.append(go(_risk_tip_line(f"\U0001f50d {grade}"), "self"))
+    tip = "<br>".join(rows)
+    return (f'{tag[:-1]} data-tip-pin data-tip-html="{html.escape(tip, quote=True)}">{risk}{nuke}'
             + pill[m.end():])
 
 
@@ -1971,21 +2037,13 @@ def load_critical(out_dir) -> dict | None:
 
 
 def critical_tip(spec) -> str:
-    """The ☢️'s hover, plain text, one line per critical flow the branch reaches: what the
-    mark means first, then `POST /api/visits — via VisitService.save, Visit.check`. Empty
-    when the branch reaches none."""
+    """The ☢️'s hover, plain text: `Touches 1 critical flow`, and nothing more (Victor,
+    4 Dec 2026). Which flow, and through which methods, is what the click shows: the
+    Call graphs tab's ☢️ rows. Empty when the branch reaches none."""
     touched = ((spec or {}).get("_critical") or {}).get("touched") or []
     if not touched:
         return ""
-    lines = [f"Touches {len(touched)} critical flow{'s' if len(touched) > 1 else ''}: "
-             "it changes a method on the call path of a @critical method"]
-    for t in touched[:4]:
-        via = [m.get("display") or m.get("method") or "" for m in t.get("touched") or []]
-        names = ", ".join(v.split("(")[0] for v in via[:3]) + (f" +{len(via) - 3}" if len(via) > 3 else "")
-        lines.append(f"{t.get('name') or t.get('handler')} — via {names}")
-    if len(touched) > 4:
-        lines.append(f"…and {len(touched) - 4} more, on the Call graphs tab")
-    return "\n".join(lines)
+    return f"Touches {len(touched)} critical flow{'s' if len(touched) > 1 else ''}"
 
 
 #: `mergeRisk.blastSize`, 0–4: how much of the system the blast radius is, as a circle
@@ -2073,7 +2131,14 @@ def pr_description_html(spec) -> str:
     found = find_pull(got.get("url"))
     repo_url = found[0].repo_url if found else ""
     block = _PR_BODY_MERGE_RISK.search(raw)
-    risk = merge_risk_html((block[1].strip() if block else "") or merge_risk_md(spec), repo_url)
+    md = (block[1].strip() if block else "") or merge_risk_md(spec)
+    # The page's own third fact under the two a push wrote: the pill, its hover and this
+    # list say the same things in the same order (4 Dec 2026). Proven, so no door-style
+    # reasoning after it; not written to GitHub (`merge_risk_md` is what a push sends).
+    crit = critical_tip(spec)
+    if md and crit:
+        md += f"\n- {CRITICAL_MARK} {crit}"
+    risk = merge_risk_html(md, repo_url)
     body = _PR_BODY_BOILERPLATE.sub("", _PR_BODY_MERGE_RISK.sub("\n\n", raw)).strip()
     if not body:
         return risk

@@ -29,6 +29,16 @@
     // at a glance, which is the one job that tip has. `show()` drops the class again
     // when the row would not fit, so a paragraph-sized hint still wraps.
     '.tip.oneline{white-space:nowrap;max-width:calc(100vw - 16px)}' +
+    // A plain-text tip written on several lines keeps them: `\n` in a `data-tip` used to
+    // collapse into one run-on row (the Call graphs tab's "complexity 0 ☢️ @Critical on this
+    // method Changed by this PR…", 4 Dec 2026). Markup tips set their rows with <br>.
+    '.tip.tiptext{white-space:pre-line}.tip.tiptext.oneline{white-space:pre}' +
+    // Pinned (`data-tip-pin`, below): the bubble takes the pointer, a ring says it will
+    // stay, and a row that goes somewhere (`data-tip-click`) says so under the pointer.
+    '.tip.pinned{pointer-events:auto;outline:2px solid #a78bfa;outline-offset:2px}' +
+    '.tip.pinned [data-tip-click]{cursor:pointer;border-radius:4px}' +
+    '.tip.pinned [data-tip-click]:hover,.tip.pinned [data-tip-click]:focus-visible' +
+    '{background:rgba(255,255,255,.14);outline:none}' +
     // A tip that lists identifiers lists them: one per line, in code type, with a marker
     // -- not welded into a comma-separated sentence the reader has to parse to find out
     // whether their own library is in it. `.tipfoot` is for the sentence that genuinely
@@ -179,6 +189,7 @@
   var timer = null, current = null;
 
   function hide() {
+    if (pinned) return;                      // a pinned bubble leaves only by `unpin`
     clearTimeout(timer);
     current = null;
     bubble.classList.remove('visible');
@@ -240,6 +251,7 @@
     // word onto a row of its own (the grade pill's "visits / API", Victor, 6 Nov 2026).
     // Lists and paragraphs always wrap.
     var rows = !html || (/<br\b/i.test(html) && !/<(?:ul|ol|p)\b/i.test(html));
+    bubble.classList.toggle('tiptext', !html);
     bubble.classList.toggle('oneline', rows);
     if (rows && bubble.scrollWidth > window.innerWidth - 16) bubble.classList.remove('oneline');
     place(el);
@@ -255,10 +267,87 @@
     // says about what it would do (server.js, `data-local`).
     var off = window.HR && window.HR.localOnly && window.HR.localOnly(ev.target);
     var el = off || (ev.target.closest && ev.target.closest('[data-tip],[data-tip-html]'));
-    if (!el || el === current) return;
+    if (!el || el === current || pinned) return;
     hide();
     show(el, off ? window.HR.localHint(off) : null);
   }
+
+  // ---- `data-tip-pin`: a click keeps the bubble ---------------------------------------
+  // The grade pill's hover has rows worth reading slowly and clicking (Victor, 4 Dec 2026:
+  // "when I click the bubble up here, keep the tooltip shown so I can hover it, until I
+  // click somewhere else"). A click on an owner carrying `data-tip-pin` pins its bubble:
+  // it stays while the pointer leaves, takes the pointer, and goes on a click anywhere
+  // else, on Escape, or on a second click on the owner. What the owner's own click used to
+  // do moves into the rows: a row with `data-tip-click="<selector>"` clicks that element
+  // inside the owner (`self`: the owner), with the pin out of the way.
+  // On `window`, capturing: ahead of every handler the page hangs on `document`.
+  var pinned = null, passing = false;
+  function unpin(refocus) {
+    var was = pinned;
+    if (!was) return;
+    pinned = null;
+    bubble.classList.remove('pinned');
+    bubble.removeAttribute('tabindex');
+    was.removeAttribute('aria-expanded');
+    hide();
+    if (refocus) was.focus();
+  }
+  function pin(el) {
+    unpin(false);
+    hide();
+    show(el, null);
+    clearTimeout(timer);
+    place(el);
+    bubble.classList.add('visible', 'pinned');
+    bubble.setAttribute('tabindex', '-1');
+    Array.prototype.forEach.call(bubble.querySelectorAll('[data-tip-click]'), function (row) {
+      row.setAttribute('tabindex', '0');
+      row.setAttribute('role', 'link');
+    });
+    el.setAttribute('aria-expanded', 'true');
+    pinned = el;
+  }
+  function follow(row) {
+    var sel = row.getAttribute('data-tip-click'), owner = pinned;
+    var to = sel === 'self' ? owner : owner.querySelector(sel);
+    unpin(false);
+    if (!to) return;
+    passing = true;
+    try { to.click(); } finally { passing = false; }
+  }
+  window.addEventListener('click', function (ev) {
+    if (passing || !ev.target.closest) return;
+    if (pinned && bubble.contains(ev.target)) {
+      var row = ev.target.closest('[data-tip-click]');
+      if (row) follow(row);
+      return;
+    }
+    var el = ev.target.closest('[data-tip-pin]');
+    if (el) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      if (pinned === el) { unpin(false); return; }
+      pin(el);
+      // From the keyboard (Enter on the pill is a click with no pointer): into the bubble.
+      if (ev.detail === 0) (bubble.querySelector('[data-tip-click]') || bubble).focus();
+      return;
+    }
+    unpin(false);
+  }, true);
+  window.addEventListener('keydown', function (ev) {
+    if (!pinned) return;
+    if (ev.key === 'Escape') { ev.stopPropagation(); unpin(true); return; }
+    var row = document.activeElement && bubble.contains(document.activeElement)
+      && document.activeElement.closest('[data-tip-click]');
+    if (!row) return;
+    if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); follow(row); return; }
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+      var rows = Array.prototype.slice.call(bubble.querySelectorAll('[data-tip-click]'));
+      var next = rows[rows.indexOf(row) + (ev.key === 'ArrowDown' ? 1 : -1)];
+      ev.preventDefault();
+      if (next) next.focus();
+    }
+  }, true);
 
   // ---- `data-tip-pop`: a tip you can walk into ------------------------------------------
   // The bubble above lets the pointer through, which is right for a label and wrong for a

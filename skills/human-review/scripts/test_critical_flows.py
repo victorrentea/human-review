@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -268,20 +269,79 @@ TOUCHED = {"touched": [{"name": "POST /pay", "handler": "PayController.pay(Strin
                         "touched": [{"display": "PayService.charge(String)"}]}]}
 
 
-def test_the_grade_pill_leads_with_radioactive_and_says_why_on_hover():
+def test_the_grade_pill_wears_radioactive_after_the_door_and_says_why_on_hover():
     pill = '<a class="titlescore v-good" href="#x" data-tip="Overall quality: 8/10"><b>8</b></a>'
     out = build.grade_pill_with_risk({"_critical": TOUCHED, "mergeRisk": {"door": "two-way"}}, pill)
-    assert out.index(build.CRITICAL_MARK) < out.index("✅")
+    assert out.index("✅</span>") < out.index(build.CRITICAL_MARK + "</span>")
     assert 'class="titlecritical"' in out and 'data-cxname="POST /pay"' in out
     tip = out.split('data-tip-html="', 1)[1].split('"', 1)[0]
-    assert "Touches 1 critical flow" in tip and "POST /pay — via PayService.charge" in tip
+    assert "Touches 1 critical flow" in tip and "via" not in tip, "one short row (4 Dec 2026)"
     assert "Overall quality: 8/10" in tip
 
 
-def test_no_touched_flow_leaves_the_pill_as_it_was():
-    pill = '<span class="titlescore v-good"><b>8</b></span>'
-    assert build.grade_pill_with_risk({"_critical": {"touched": []}}, pill) == pill
-    assert build.grade_pill_with_risk({}, pill) == pill
+RISK = {"door": "two-way", "blast": "visits API", "blastSize": 1}
+PILL = '<a class="titlescore v-good" href="#x" data-tip="Overall quality: 5/10"><b>5</b></a>'
+
+
+def _rows(out):
+    import html as h
+    rows = h.unescape(out.split('data-tip-html="', 1)[1].split('"', 1)[0]).split("<br>")
+    return [re.sub(r'^<span data-tip-click="[^"]*">(.*)</span>$', r"\1", r) for r in rows]
+
+
+def test_door_blast_and_grade_are_always_in_the_pill_and_radioactive_is_added_to_them():
+    """Victor, 4 Dec 2026: "there were three elements in this tooltip… and one more should
+    have appeared: touches one critical flow". ☢️ is a fourth row, not a replacement."""
+    plain = build.grade_pill_with_risk({"mergeRisk": RISK}, PILL)
+    assert "✅" in plain and "◔" in plain and build.CRITICAL_MARK not in plain
+    rows = _rows(plain)
+    assert len(rows) == 3 and rows[0].startswith("✅ Two-way door")
+    assert "Blast radius ≈25%: visits API" in rows[1] and "Overall quality: 5/10" in rows[2]
+    crit = build.grade_pill_with_risk({"mergeRisk": RISK, "_critical": TOUCHED}, PILL)
+    marks = crit.split('data-tip-html="', 1)[1].split('"', 1)[1]
+    assert (marks.index("✅") < marks.index("◔") < marks.index(build.CRITICAL_MARK)
+            < marks.index("<b>5</b>"))
+    rows = _rows(crit)
+    assert len(rows) == 4 and rows[2] == build.CRITICAL_MARK + " Touches 1 critical flow"
+    assert rows[0].startswith("✅ Two-way door") and "Blast radius" in rows[1]
+    assert "Overall quality" in rows[3]
+
+
+def test_the_merge_risk_list_on_the_review_tab_gains_the_critical_line_after_blast_radius():
+    spec = {"mergeRisk": RISK, "_critical": TOUCHED}
+    out = build.pr_description_html(spec)
+    assert out.index("Blast radius") < out.index(build.CRITICAL_MARK + " Touches 1 critical flow")
+    assert build.CRITICAL_MARK not in build.pr_description_html({"mergeRisk": RISK})
+    assert build.CRITICAL_MARK not in build.merge_risk_md(spec), "not what a push writes to GitHub"
+
+
+def test_a_grade_without_merge_risk_says_so_instead_of_shrinking():
+    """Both demos lost `mergeRisk` when they were re-implemented and their pill quietly
+    became a bare `5/10` with a one-line hover. The gap is shown: ❔ and "not assessed"."""
+    out = build.grade_pill_with_risk({}, PILL)
+    rows = _rows(out)
+    assert out.count(build.RISK_UNKNOWN + "</span>") == 1, "one ❔ in the pill, not two"
+    assert rows[0] == "❔ Door: not assessed" and rows[1] == "❔ Blast radius: not assessed"
+    assert "🔍 Overall quality: 5/10" in rows[2]
+    assert build.missing_merge_risk({}) == ["door", "blastSize"]
+    assert build.missing_merge_risk({"mergeRisk": RISK}) == []
+    assert build.grade_pill_with_risk({}, "") == "", "no grade, nothing to flag"
+
+
+def test_merge_risk_is_read_back_from_the_pr_description_when_the_content_file_has_none():
+    """Demo 1, 4 Dec 2026: PR DESCRIPTION showed the door and the blast radius, the pill
+    neither — the block came from GitHub, `mergeRisk` was missing in content.json."""
+    body = ("Closes #37.\n\n<!-- hr:merge-risk -->\n**Merge risk**\n"
+            "- Two-way door: ✅ a nullable vet column\n"
+            "- Blast radius: ◔ **visits API** (about a quarter of the system)\n"
+            "<!-- /hr:merge-risk -->\n")
+    spec = {"_prBody": {"body": body}}
+    assert build.adopt_published_merge_risk(spec)
+    assert spec["mergeRisk"] == {"door": "two-way", "why": "a nullable vet column",
+                                 "blastSize": 1, "blast": "visits API"}
+    mine = {"mergeRisk": {"door": "one-way"}, "_prBody": {"body": body}}
+    assert not build.adopt_published_merge_risk(mine) and mine["mergeRisk"] == {"door": "one-way"}
+    assert not build.adopt_published_merge_risk({"_prBody": {"body": "no block"}})
 
 
 def test_radioactive_alone_when_there_is_no_grade_yet():
@@ -307,11 +367,43 @@ def test_the_fold_marks_the_marked_method_and_edges_the_ones_it_makes_critical()
     blocks = {b.split(">", 1)[1].split("()")[0].rsplit(">", 1)[-1]: b
               for b in html.split('<div class="cg-n')[1:]}
     # Straight-line methods, drawn all the same: the path to the marker is never folded away.
-    assert "cg-nuke" in blocks["charge"] and "cg-crit" in blocks["charge"]
-    assert "cg-crit" in blocks["pay"] and "cg-nuke" not in blocks["pay"]
-    assert "cg-crit" in blocks["send"]
+    assert "cg-crit" in blocks["charge"] and "@Critical on this method" in blocks["charge"]
+    assert 'class="cg-nuke"' in blocks["charge"].split("</span></span>")[0], "whole on the marker"
+    # Dimmed on the ones it makes critical, each saying how it got there (4 Dec 2026).
+    assert "cg-crit" in blocks["pay"] and "cg-nuke-dim" in blocks["pay"]
+    assert "Critical: leads to charge()" in blocks["pay"]
+    assert "cg-crit" in blocks["send"] and "Critical: charge() runs it" in blocks["send"]
     assert "audit" not in blocks or "cg-crit" not in blocks["audit"]
     assert "☢" not in delta.render_row(rows["/ping"], 10)
+    assert "cx-hit" not in html and "cg-hit" not in html, "this branch changed none of them"
+
+
+def test_what_the_branch_changed_of_a_critical_flow_says_changed_and_leads_the_list(monkeypatch):
+    """Victor, 4 Dec 2026: "show me where the critical flow is… and which of these methods
+    is the dangerous one". The row of a flow the branch touched leads its group and says
+    `changed`; so does the method, drawn even though a straight-line callee costs nothing."""
+    snap = _snap(DEEP)
+    keyed = {(e["kind"], e["httpMethod"], e["path"]): e for e in snap}
+    pay = next(e for e in snap if e["path"] == "/pay")
+    send = next(f["method"] for f in pay["flow"] if f["method"].endswith("#send"))
+    monkeypatch.setattr(delta, "TOUCHED", {send})
+    rows = delta.compare(keyed, keyed)
+    assert rows[0]["path"] == "/pay" and rows[0]["hit"], "the touched critical flow first"
+    assert not any(r["hit"] for r in rows[1:])
+    html = delta.render_row(rows[0], 10)
+    assert html.index("cx-path") < html.index("cx-nuke") < html.index("cx-hit"), "after the path"
+    blocks = {b.split(">", 1)[1].split("()")[0].rsplit(">", 1)[-1]: b
+              for b in html.split('<div class="cg-n')[1:]}
+    assert "cg-hit" in blocks["send"] and "Changed by this PR" in blocks["send"]
+    assert "cg-hit" not in blocks["charge"].split('<div class="cg-k')[0]
+
+
+def test_touched_methods_are_read_from_critical_flows_json(tmp_path):
+    f = tmp_path / "critical-flows.json"
+    f.write_text(json.dumps({"touched": [{"name": "POST /pay", "touched": [
+        {"method": "demo.PayService#send"}, {"method": "demo.Gateway#post"}]}]}))
+    assert delta.load_touched(f) == {"demo.PayService#send", "demo.Gateway#post"}
+    assert delta.load_touched(tmp_path / "none.json") == set()
 
 
 def test_the_complexity_tab_label_turns_red_when_the_branch_changes_a_critical_method():

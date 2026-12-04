@@ -1325,7 +1325,7 @@ def test_the_score_opens_the_tab_that_holds_the_findings_behind_it(tmp_path):
                "blocks": [{"type": "findings"}]}]))
     row = page[page.index('<div class="titlerow'):page.index("</div>")]
     assert '<a class="titlescore v-mid" href="#verdicts"' in row
-    assert 'data-tip="Overall quality: 5/10"' in row, "the hover says what the number is"
+    assert "Overall quality: 5/10" in row, "the hover says what the number is"
     assert "🤖" not in row.split("data-tip=")[1][:40], "and says it without the emoji"
 
 
@@ -1336,7 +1336,7 @@ def test_a_score_on_a_page_with_no_findings_tab_stays_a_plain_pill(tmp_path):
         {k: v for k, v in BARE.items() if k != "tabs"},
         summary="<p>no tabs here</p>",
         verdict={"score": 9, "label": "ship it", "bullets": ["why"]}))
-    assert '<span class="titlescore v-good">' in page
+    assert '<span class="titlescore v-good"' in page and '<a class="titlescore' not in page
     assert "titlescore" in page and 'href="#' not in page[page.index("titlescore"):
                                                           page.index("</h1>") + 200]
 

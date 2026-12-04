@@ -389,8 +389,8 @@ EXPLAIN: dict[str, dict[str, object]] = {
             'Cognitive complexity per endpoint: its whole call graph summed; a nesting level adds one.',
             'Green = added by this PR; hover a number for what it counts.',
             'A faded box is a class, its blocks the methods; click a name to open it, the rest unfolds.',
-            '☢️ = <code>@critical</code> on any method; critical too: all it runs and the calls leading to it.',
-            'A PR changing any of those: ☢️ in the grade, this tab red; a signal, it caps no grade.',
+            '☢️ = <code>@critical</code> on a method; dimmed ☢️: what it runs and the calls leading to it.',
+            'A PR changing one: <b>changed</b> on it, ☢️ in the grade, this tab red; it caps no grade.',
             'Helpers it runs count at any depth, so mark sparingly; reflection, config, SQL go unseen.',
         ],
         "code": (

@@ -441,7 +441,7 @@ def test_the_two_presses_are_declared_and_drawn_after_the_paid_one(tmp_path):
     buttons = build.mutagent_buttons(info)
     assert 'data-rerun="__mutagent__"' in buttons and 'data-rerun="__mutagent_run__"' in buttons
     assert buttons.count(" hidden ") == 2 and 'data-price="mutagent"' in buttons
-    assert "data-confirm=" in buttons and 'data-tip="costs money.' in buttons
+    assert "data-confirm=" in buttons and 'data-tip="Rewrites the Mutagent' in buttons
     tabre = build.tab_rerun_html("requirements", "Tests",
                                  {"steps": ["tests"], "ai": True, "aiTip": "x",
                                   "after": buttons})

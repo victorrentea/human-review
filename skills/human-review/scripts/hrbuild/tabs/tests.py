@@ -2055,8 +2055,9 @@ def run_tests_steps(skill_dir: Path) -> list[str]:
 def declare_run_tests_rerun(root: Path, out_dir: Path, skill_dir: Path, *,
                             tab: str = LEDGER_TAB, then: tuple[str, ...] = (),
                             label: str = "Re-run the tests, then re-derive the Tests tab",
-                            tip: str = "Re-run the tests. Free, takes minutes, needs the app "
-                                       "running.") -> dict | None:
+                            tip: str = "Reruns the tests, then regenerates this tab "
+                                       "(scripted, free; takes minutes, needs the app "
+                                       "running)") -> dict | None:
     """Declare `__rerun_tests__:<tab>` in the page's action manifest and return
     `{"id", "steps", "tip", "tab", "label"}` for the button — or None where the page
     cannot offer it.
@@ -2133,13 +2134,16 @@ MUTAGENT_RUN_ACTION = "__mutagent_run__"
 MUTAGENT_DIR = "mutagent"
 MUTAGENT_MARK = "🧬"
 MUTAGENT_RUN_MARK = "🧪"
-MUTAGENT_GEN_TIP = ("Mutagent: AI writes a few small mutants of this PR's code, each aimed "
-                    "at a sentence a test claims to prove, and the tests that must catch it.")
-MUTAGENT_CONFIRM = ("Mutagent: AI (Sonnet) reads the ticket's claimed sentences and the PR's "
+# The bubbles say what a click does (`shared/actions.py:TAB_AI`); the paid one's cost is
+# printed beside it (`actions.cost_html`), the free one says a script does it. The paid
+# press only WRITES the mutants; running the tests against them is the 🧪 beside it.
+MUTAGENT_GEN_TIP = ("Rewrites the Mutagent's mutants with AI: small planted bugs the "
+                    "tests must catch.")
+MUTAGENT_CONFIRM = ("Mutagent: AI reads the ticket's claimed sentences and the PR's "
                     "production code and writes up to 6 small mutants, each with the tests "
                     "that must fail. The previous mutants and their results are replaced.")
-MUTAGENT_RUN_TIP = ("Mutagent: apply each mutant in a throwaway worktree and run the tests "
-                    "expected to catch it. Free, takes minutes; your checkout is not touched.")
+MUTAGENT_RUN_TIP = ("Runs the tests against each Mutagent mutant, in a throwaway worktree "
+                    "(scripted, free; takes minutes)")
 
 
 def declare_mutagent(root: Path, out_dir: Path, skill_dir: Path, *,
@@ -2166,7 +2170,7 @@ def declare_mutagent(root: Path, out_dir: Path, skill_dir: Path, *,
             "generate": declare_action(
                 tab_rerun_id(MUTAGENT_ACTION, tab),
                 f"cd {here} && {mutagent} generate --dir {at} && {rebuild}", reload=True,
-                label="Mutagent: AI writes mutants of this PR's code, then rebuild")}
+                label="Mutagent: AI rewrites the mutants of this PR's code, then rebuild")}
     if (out_dir / MUTAGENT_DIR / "mutants.json").is_file():
         info["run"] = declare_action(
             tab_rerun_id(MUTAGENT_RUN_ACTION, tab),
@@ -2180,20 +2184,19 @@ def mutagent_buttons(info: dict | None) -> str:
     rerun markup so `rerun.js` drives them; hidden until the probe says they can run."""
     if not info:
         return ""
-    from ..shared.commands import rerun_face
+    from ..shared.actions import cost_html
+    from ..shared.commands import paid_tip_attrs, rerun_face
     tab = html.escape(info.get("tab") or LEDGER_TAB, quote=True)
-    gen_tip = html.escape(MUTAGENT_GEN_TIP, quote=True)
     out = ('<button type="button" class="chip chip-rerun chip-rerun-ai chip-served tabrerun '
            f'tabrerun-mutagent" hidden aria-disabled="true" data-rerun="{MUTAGENT_ACTION}" '
-           f'data-tab="{tab}" aria-label="Mutagent: AI writes mutants — costs money" '
-           f'data-confirm="{html.escape(MUTAGENT_CONFIRM, quote=True)}" '
-           f'data-tip-fmt="costs money: {{price}} on Sonnet. {gen_tip}" data-price="mutagent" '
-           f'data-tip="costs money. {gen_tip}">{rerun_face(MUTAGENT_MARK)}</button>')
+           f'data-tab="{tab}" data-confirm="{html.escape(MUTAGENT_CONFIRM, quote=True)}" '
+           + paid_tip_attrs(MUTAGENT_GEN_TIP, "mutagent")
+           + f'>{rerun_face(MUTAGENT_MARK)}</button>' + cost_html("mutagent", MUTAGENT_MARK))
     if info.get("run"):
         out += ('<button type="button" class="chip chip-rerun chip-served tabrerun '
                 f'tabrerun-mutrun" hidden aria-disabled="true" '
                 f'data-rerun="{MUTAGENT_RUN_ACTION}" data-tab="{tab}" '
-                'aria-label="Mutagent: run the tests against each mutant" '
+                'aria-label="Run the tests against each Mutagent mutant" '
                 f'data-tip="{html.escape(MUTAGENT_RUN_TIP, quote=True)}">'
                 f'{rerun_face(MUTAGENT_RUN_MARK)}</button>')
     return out

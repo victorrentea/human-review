@@ -61,6 +61,7 @@ from hrbuild.shared.actions import (
     ACTIONS, ACTIONS_FILE, declare_action, declare_rerun_actions, declare_rerun_tests_action,
     declare_tab_reruns, slow_steps, RERUN_TESTS_ACTION,
     tab_rerun_id, tab_steps, TAB_AI, TAB_TIPS, AI_STEPS, PRICED, _load,
+    MODEL_TIP, PRICES, cost_html, cost_text, free_tip, load_prices,
     RERUN_ACTION, RERUN_AI_ACTION, write_actions, rebuild_interpreter
 )
 from hrbuild.shared.assets import (
@@ -133,7 +134,8 @@ from hrbuild.shared.commands import (
     regenerate_html, RERUN_AI_CHIP, RERUN_AI_CONFIRM, RERUN_CHIP, RERUN_DONE, RERUN_FAIL,
     PROGRESS_BUILD_SECONDS, PROGRESS_STEP_DEFAULT, rerun_progress_html, step_expectations,
     rerun_face, RERUN_MARK_AI, RERUN_MARK_SCRIPT, RERUN_MARK_SLOW, _RERUN_RING,
-    rerun_html, rerun_tests_chip, RUN_TESTS_FACE, tab_rerun_html, TAB_RERUN_TIP,
+    rerun_ai_chip, rerun_html, rerun_tests_chip, RUN_TESTS_FACE, tab_rerun_html, TAB_RERUN_TIP,
+    CARD_RERUN_TIP, MASTHEAD_RERUN_TIP, paid_tip_attrs,
     place_tab_reruns, TABRE_SLOT, tab_title_row, TAB_TITLES, CARD_HEADED_TABS, _TABTITLE_OPEN, _CARD_TITLE,
     reveal_html, runtime_html, running_db_html, DB_TOOLS, DBEAVER_LOGO, SQLDEVELOPER_LOGO, fixtures_row_html, SEED_OFFLINE_TIP, STATIC_RUN_TIP,
     _app_anchor
@@ -251,7 +253,7 @@ from hrbuild.tabs.review import (
     gh_comment_link, prepare_pr_push, attach_pr_body, pr_description_html, pr_body_html,
     MERGE_DOORS, merge_risk_html, merge_risk_md, BLAST_GLYPHS, BLAST_SIZES, blast_size, blast_tip,
     blast_glyph_html, MERGE_DOOR_MARKS, MERGE_DOOR_TIPS, merge_door, door_mark_html,
-    grade_pill_with_risk, AI_MARK, _risk_tip_line,
+    grade_pill_with_risk, AI_MARK, _risk_tip_line, RISK_UNKNOWN, missing_merge_risk, adopt_published_merge_risk,
     CRITICAL_FLOWS_JSON, CRITICAL_MARK, load_critical, critical_tip,
     _md_inline, PR_BODY_JSON, _PR_BODY_BOILERPLATE, _PR_BODY_MERGE_RISK, pr_comment_slug,
     PR_COMMENTS_JSON,
@@ -465,6 +467,9 @@ def _main(argv=None) -> int:
     resolve_review_points(spec, out_dir)
     prepare_pr_push(spec, out_dir, root, HERE)
     attach_pr_body(spec, out_dir, root)
+    if adopt_published_merge_risk(spec):
+        print("[review] content.json gives no mergeRisk door: read back from the PR description's "
+              "Merge risk block", file=sys.stderr)
     # The Tests tab's matrix is drawn from its inputs here, before `own_layout` looks for
     # the fragment: the ticket, the coverage and the pairing (tests.py:scripted_reqmap).
     scripted_reqmap(spec, out_dir, root)
@@ -919,7 +924,10 @@ def _main(argv=None) -> int:
             if target else f'<span class="titlescore {band}">{face}</span>')
     # The merge's door, ✅ or ⚠️, and the blast radius's circle, inside the grade pill in
     # front of the number (Victor, 29 Oct 2026): door, reach, grade, read as one before
-    # anything else. Nothing without a `mergeRisk`.
+    # anything else. A grade without one of them says so: ❔ in the pill, and here.
+    if title_score and missing_merge_risk(spec):
+        print(f"[review] WARNING: content.json gives no mergeRisk.{' / mergeRisk.'.join(missing_merge_risk(spec))} — "
+              "the grade pill shows ❔ for it (reference/content-schema.md, mergeRisk)", file=sys.stderr)
     title_score = grade_pill_with_risk(spec, title_score)
 
     extra_css = "".join((out_dir / c).read_text(encoding="utf-8")
@@ -1471,7 +1479,7 @@ def _main(argv=None) -> int:
         # it. Side by side and in that order, because the cheap answer is the one a reader
         # should reach first and the expensive one should be the deliberate second look.
         # ↺⏳ right after the ↺ — the same free verb, the slow one — and the paid one last.
-        mode_html += RERUN_CHIP + rerun_tests_chip(rerun_tests) + RERUN_AI_CHIP
+        mode_html += RERUN_CHIP + rerun_tests_chip(rerun_tests) + rerun_ai_chip()
         rerun_fail_html = (rerun_progress_html(step_expectations(out_dir))
                        + RERUN_DONE + RERUN_FAIL + RERUN_AI_CONFIRM)
         # The one control at the foot, at the end of the second line, after the page's path

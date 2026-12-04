@@ -167,13 +167,19 @@ def test_the_door_and_the_circle_ride_inside_the_grade_pill_with_one_hover_for_a
             '<b>7</b><small>/10</small><i></i></a>')
     out = review.grade_pill_with_risk(spec, pill)
     bot = "&lt;sup&gt;🤖&lt;/sup&gt;"
-    assert out.startswith('<a class="titlescore v-mid" href="#review" data-tip-html="✅ Two-way '
-                          f'door: revertable{bot}&lt;br&gt;&lt;span class=&quot;tipblast&quot;&gt;◔&lt;/span&gt; Blast radius ≈25%: visits '
-                          f'API{bot}&lt;br&gt;🔍 Overall quality: 7/10{bot}"')
+    import html as _h
+    assert out.startswith('<a class="titlescore v-mid" href="#review" data-tip-pin data-tip-html="')
+    tip = _h.unescape(out.split('data-tip-html="', 1)[1].split('"', 1)[0])
+    # Each row is a way in once the hover is pinned by a click (4 Dec 2026).
+    assert tip == ('<span data-tip-click=".ts-risk">✅ Two-way door: revertable<sup>🤖</sup></span><br>'
+                   '<span data-tip-click=".ts-risk"><span class="tipblast">◔</span> Blast radius '
+                   '≈25%: visits API<sup>🤖</sup></span><br>'
+                   '<span data-tip-click="self">🔍 Overall quality: 7/10<sup>🤖</sup></span>')
     assert 'data-tip="' not in out, "one hover, not the grade's alone"
     assert ('<span class="titledoor">✅</span><span class="titleblast">◔</span></span>'
             '<b>7</b><small>/10</small>') in out and out.count('class="ts-risk"') == 1
-    assert review.grade_pill_with_risk({}, pill) == pill
+    # No `mergeRisk`: the gap is said (❔), the pill does not shrink (4 Dec 2026).
+    assert "❔ Door: not assessed" in review.grade_pill_with_risk({}, pill)
     alone = review.grade_pill_with_risk({"mergeRisk": {"door": "one-way"}}, "")
     assert alone.startswith('<span class="titlescore ts-alone"') and alone.count(bot) == 1
     # The line the marks go to.
