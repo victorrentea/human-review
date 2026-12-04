@@ -490,6 +490,66 @@
   if (pick) pick.setAttribute('data-tip', MODE_TIP[pick.dataset.value]);
   setMode(pick ? pick.dataset.value : 'run');
 
+  // ---- the tests this branch switched off, a last chapter ---------------------------------
+  // The ledger (tests.py `render_test_ledger`) counted them on a row of its own under the
+  // title, "3 stopped running": what stopped, against what, and which, it left to a hover
+  // (Victor, 4 Dec 2026: "what is this?"). They are a chapter now, under the kinds and in
+  // their furniture: an OFF badge, a subtitle that says against what, the count where the
+  // kinds keep theirs, and opened, one row a test with the marker that switched it off as
+  // the source spells it. Whatever the choice above lists: they run nothing, so no filter
+  // of what ran applies. The ledger block is written after the matrix, so on a first load
+  // this waits for the document; swapped in by a rebuild, it is already there.
+  var OFFS = {stopped: 'ran before this branch, switched off by it',
+              unborn: 'new on this branch, written switched off: never ran'};
+  var OFF_TIP = {
+    stopped: 'Still in the code, but skipped: it ran on the base branch and this branch '
+      + 'switched it off. Counted in the masthead’s −N with the tests deleted.',
+    unborn: 'Written on this branch already switched off, so it has never run and pins nothing.'
+  };
+  function offRow(t) {
+    var file = t.file || '', why = t.why
+      || 'no marker on the test itself: look on its class, its Feature or the runner’s config';
+    var link = t.href
+      ? '<a class="rm-tw srcref" href="' + esc(t.href) + '" data-tip="' + esc(file + ':' + t.line)
+        + ' — Open in VS Code" target="_blank" rel="noopener" data-ext-only="">'
+        + esc(ext(file.split('/').pop())) + '</a>'
+      : '<span class="rm-tw" data-tip="' + esc(file + (t.line ? ':' + t.line : '')) + '">'
+        + esc(ext(file.split('/').pop())) + '</span>';
+    return '<div class="rm-t rm-other rm-offt" data-shut="yes" data-open="no" data-file="'
+      + esc(file) + '" data-test-name="' + esc(t.name) + '"><div class="rm-thead">'
+      + '<button class="rm-link" type="button" aria-disabled="true" tabindex="-1" data-tip="'
+      + NOLINK + '"></button>'
+      + '<span class="rm-tt">' + esc(human(t.name)) + '</span>'
+      + '<span class="rm-offwhy" data-tip="' + esc(why) + '">' + esc(why) + '</span>'
+      + link + '</div></div>';
+  }
+  function offChapters() {
+    if (list.querySelector('.rm-choff')) return;
+    var led = document.getElementById('test-ledger');
+    if (!led) return;
+    Array.prototype.forEach.call(led.querySelectorAll('.toff[data-off]'), function (el) {
+      var rows = [], kind = OFFS[el.dataset.kind] ? el.dataset.kind : 'stopped';
+      try { rows = JSON.parse(el.dataset.off) || []; } catch (e) { rows = []; }
+      if (!rows.length) return;
+      var sec = document.createElement('section');
+      sec.className = 'rm-ch rm-choff';
+      sec.dataset.cat = 'off';
+      sec.dataset.open = 'no';
+      sec.innerHTML = '<div class="rm-chh" role="button" tabindex="0" aria-expanded="false" '
+        + 'data-tip="' + esc(OFF_TIP[kind]) + '">'
+        + '<span class="rm-chev rm-chcaret" aria-hidden="true">&#9654;</span>'
+        + '<span class="rm-cat" data-cat="off">OFF</span>'
+        + '<span class="rm-chsub">' + esc(OFFS[kind]) + '</span>'
+        + '<span class="rm-chled"><span></span><span></span><span></span>'
+        + '<span class="rm-chn">' + rows.length + '</span></span></div>'
+        + '<div class="rm-chb">' + rows.map(offRow).join('') + '</div>';
+      list.appendChild(sec);
+    });
+    window.dispatchEvent(new Event('resize'));
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', offChapters);
+  else offChapters();
+
   list.addEventListener('click', function (e) {
     if (e.target.closest && e.target.closest('.rm-link[aria-disabled=true]')) {
       e.preventDefault(); e.stopPropagation();

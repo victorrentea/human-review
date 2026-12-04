@@ -215,6 +215,52 @@ def _names_by_file(rows) -> str:
     return "; ".join(f"{f}: {', '.join(ns)}" for f, ns in by.items())
 
 
+#: What switches a test off, as written in the source: the annotation, the `.skip`, the
+#: tag. Read off the test's own lines for the card's "off" chapter, so the reviewer sees
+#: the reason the author gave (`@Disabled("visits are paged now - revisit")`) without
+#: opening the file.
+_OFF_MARKER = re.compile(
+    r"""@(?:Disabled|Ignore)\b(?:\s*\((?:[^()"]|"(?:[^"\\]|\\.)*")*\))?"""
+    r"""|\b(?:it|test|describe|context|specify)\.(?:skip|todo)\b|\bx(?:it|describe|test)\b"""
+    r"""|\bt\.Skip\w*\([^)]*\)|@pytest\.mark\.skip\w*(?:\([^)]*\))?|@unittest\.skip\w*(?:\([^)]*\))?"""
+    r"""|(?i:@(?:ignore|skip|wip|disabled|manual))\b""")
+
+
+def off_marker(root: Path, row: dict) -> str:
+    """The marker that switches `row`'s test off, off its declaration or the lines right
+    above it (annotations, tags); "" when it is not there - a marker on the class or the
+    Feature around it, or a runner's configuration, which this does not go looking for."""
+    try:
+        lines = (root / (row.get("path") or "")).read_text(encoding="utf-8").splitlines()
+        at = int(row.get("line") or 0)
+    except (OSError, ValueError, UnicodeDecodeError):
+        return ""
+    if not 1 <= at <= len(lines):
+        return ""
+    for i in range(at - 1, max(at - 8, -1), -1):
+        text = lines[i].strip()
+        if i < at - 1 and (not text or text.endswith(("}", ";", "{"))):
+            break                                   # the test above this one
+        m = _OFF_MARKER.search(text)
+        if m:
+            return m.group(0)
+    return ""
+
+
+def off_rows(items: list, root: Path) -> str:
+    """The switched-off tests as data for the card's "off" chapter (testchapters.js): each
+    one's name, its file, where it opens, and the marker that switched it off."""
+    out = []
+    for r in items:
+        path, line = r.get("path") or "", r.get("line")
+        src = root / path
+        out.append({"name": (r.get("name") or "").strip() or f"line {line or '?'}",
+                    "file": path, "line": line, "why": off_marker(root, r),
+                    "href": f"vscode://file/{src.resolve()}:{line}:1"
+                    if path and line and src.is_file() else ""})
+    return json.dumps(out)
+
+
 def render_test_ledger(rows, root: Path) -> tuple[str, int]:
     """What the change set did to the tests, as one line of counts — `(html, how many it
     moved)`: `+54 −9 ✏️7`, each sign's meaning on its hover, and the untouched rest counted
@@ -225,7 +271,10 @@ def render_test_ledger(rows, root: Path) -> tuple[str, int]:
     already list the tests, so the list was the same names a second time. The two groups
     no list on the page shows — tests that stopped running and tests that are gone, which
     run nothing and so cover nothing — keep their names, on their count's hover.
-    `root` is unused since the list went; the callers still pass it.
+    On the covering card they are a chapter of their own under the kinds, one row a test
+    with the marker that switched it off (`off_rows`, drawn by testchapters.js), since a
+    bare "3 stopped running" over the list said neither what stopped nor against what
+    (Victor, 4 Dec 2026: "what is this?").
 
     "Stopped running" means it ran at the base and does not now — the same test the chip's
     `disabled` total counts (test-changes.py:totals). A test switched off at the base and
@@ -275,17 +324,19 @@ def render_test_ledger(rows, root: Path) -> tuple[str, int]:
              count("added", "+", new, "new tests"))
     moves = (f'<span class="tmoves">{"".join(x or "<span></span>" for x in slots)}'
              '<span></span></span>' if any(slots) else "")
-    def silenced(items: list, face: str, why: str) -> str:
+    def silenced(items: list, face: str, why: str, kind: str) -> str:
         if not items:
             return ""
         tip = f"{why}: {_names_by_file(items)}"
-        return (f'<span class="toff" data-tip="{html.escape(tip, quote=True)}">'
+        return (f'<span class="toff" data-kind="{kind}" '
+                f'data-off="{html.escape(off_rows(items, root), quote=True)}" '
+                f'data-tip="{html.escape(tip, quote=True)}">'
                 f'{len(items)} {face}</span>')
-    stopped = silenced(off, "stopped running",
+    stopped = silenced(off, "stopped running", kind="stopped", why=
                        "Ran at the base; this branch switched it off (@Disabled, .skip, "
                        "a tag like @wip), so it is still written and never runs")
     unborn = silenced(born_off, f"new, never run{'s' if len(born_off) == 1 else ''}",
-                      "Written on this branch already switched off (@Disabled, .skip, a tag "
+                      kind="unborn", why="Written on this branch already switched off (@Disabled, .skip, a tag "
                       "like @wip), so it has never run and pins nothing")
     # No dot between them: the counts sit at the row's right end, under the chapters'
     # columns, and "stopped running" at its left (CSS), so a dot would float between.
@@ -1565,14 +1616,28 @@ REQMAP_CSS = """
   min-width:max-content}
 .reqmap .rm-grand > .rm-chn{font-weight:700}
 /* One row, always (Victor, 19 Oct 2026): on a narrow card the totals wrapped under the
-   title. The title gives way instead, cut with an ellipsis; its hover keeps the rest. A
-   page with the changed-tests ledger keeps the wrap that ledger's own row needs. */
-.reqmap .rm-code > .rm-tkhead:not(:has(> .tledger .toff)){flex-wrap:nowrap}
+   title. The title gives way instead, cut with an ellipsis; its hover keeps the rest.
+   The ledger's "3 stopped running" used to keep a row of its own under it, and the wrap
+   it needed sent the totals to a row of their own too on a narrow card: three rows, two
+   of them almost empty (Victor, 4 Dec 2026: "all this empty space must go"). */
+.reqmap .rm-code > .rm-tkhead:has(> .rm-grand){flex-wrap:nowrap}
 /* The grand total says the ledger's `− ✏️ +` again, one row up (Victor, 20 Oct 2026: "why
-   do I see these numbers twice?"): under it the ledger keeps only "N stopped running",
-   and with nothing of that goes altogether. */
+   do I see these numbers twice?"), so under it the ledger goes altogether. */
 .reqmap .rm-code > .rm-tkhead:has(> .rm-grand) > .tledger .tmoves{display:none}
-.reqmap .rm-code > .rm-tkhead:has(> .rm-grand) > .tledger:not(:has(.toff)){display:none}
+.reqmap .rm-code > .rm-tkhead:has(> .rm-grand) > .tledger{display:none}
+/* What the ledger's row said is the list's last chapter (testchapters.js `offChapters`):
+   the tests this branch switched off, in the kinds' own furniture, amber for "off". A
+   row there is a name, the marker that switched it off in code type, and its file. */
+.reqmap .rm-cat[data-cat=off]{background:rgba(178,106,0,.16);color:#8a5200}
+.reqmap .rm-choff .rm-chn{color:#b26a00}
+.reqmap .rm-offt .rm-thead{cursor:default}
+.reqmap .rm-offt .rm-tt{flex:0 1 auto}
+.reqmap .rm-offwhy{flex:1 1 4em;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+  font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted,#6b6b6b)}
+@media (prefers-color-scheme:dark){
+  .reqmap .rm-cat[data-cat=off]{background:rgba(224,164,88,.18);color:#e0a458}
+  .reqmap .rm-choff .rm-chn{color:#e0a458}
+}
 .reqmap .rm-code > .rm-tkhead > .cov-head{flex:0 0 auto}
 /* "Tests:" is never cut (Victor, 20 Oct 2026): on a narrow card the choice gives way. */
 .reqmap .rm-code > .rm-tkhead > .cov-head .rm-who{overflow:visible;text-overflow:clip}

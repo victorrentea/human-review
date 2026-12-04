@@ -343,7 +343,7 @@ EXPLAIN: dict[str, dict[str, object]] = {
             '<b>green</b> = proven · <b>orange</b> = partly · <b>red</b> = no test; AI-matched, may be wrong.',
             'Name colour = kind (E2E, API weigh most); dot: the DB fixture it starts on, grey: Default',
             'Click a sentence: lines to its tests (greyed = never runs); <b>▲ ▼</b> = more scrolled away.',
-            '<b>− ✏️ +</b> before a total: deleted, edited, new, of the tests shown; hover <b>−</b>: in the IDE.',
+            '<b>− ✏️ +</b>: deleted, edited, new, of the tests shown; <b>OFF</b>: switched off by this branch.',
             '🧬 AI broke code this test runs: <b>green</b> = it failed, as it should; <b>red</b> = still passed.',
         ],
     },

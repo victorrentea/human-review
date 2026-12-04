@@ -229,9 +229,12 @@ def test_the_title_row_carries_the_grand_total():
     assert "grand.innerHTML = led(sum, total, '', 'listed, all kinds');" in js
     assert ".reqmap .rm-code > .rm-tkhead > .rm-grand{flex:0 0 auto;margin-left:auto;" in css
     # One row: the totals never wrap under the title, the title is cut instead.
-    assert ".reqmap .rm-code > .rm-tkhead:not(:has(> .tledger .toff)){flex-wrap:nowrap}" in css
-    # The ledger's own counts under it would say the same numbers twice.
-    assert ".reqmap .rm-code > .rm-tkhead:has(> .rm-grand) > .tledger .tmoves{display:none}" in css
+    # Whatever the ledger holds (Victor, 4 Dec 2026): its "3 stopped running" kept a row of
+    # its own under the title and the wrap it needed sent the totals to a third.
+    assert ".reqmap .rm-code > .rm-tkhead:has(> .rm-grand){flex-wrap:nowrap}" in css
+    # The ledger's own counts under it would say the same numbers twice; what it said of
+    # the tests switched off is the list's last chapter.
+    assert ".reqmap .rm-code > .rm-tkhead:has(> .rm-grand) > .tledger{display:none}" in css
 
 
 def test_a_picked_sentence_counts_its_tests_on_every_chapter_heading():
@@ -871,7 +874,7 @@ def _row(i: int, cat: str, name: str, paired: bool, fold: bool = False) -> str:
             f'<span class="rm-tt">{name}</span><span class="rm-tw"></span></div></div>')
 
 
-def _choice_page(tmp_path) -> Path:
+def _choice_page(tmp_path, after: str = "") -> Path:
     """Two paired tests, one that only ran a changed line, one the card folds away, and one
     more that exists only in the run's inventory: 2 covering, 3 running, 5 in all."""
     from hrbuild.shared import assets
@@ -881,8 +884,11 @@ def _choice_page(tmp_path) -> Path:
     frag = FRAGMENT.replace('<div class="rm-list"></div>', f'<div class="rm-list">{rows}</div>') \
         .replace('<style>.reqmap{color:#111}</style>', f"<style>{css}</style>")
     # The title a measured card wears (`coverage_side`): the span the choice stands in for.
-    frag = frag.replace('<span class="rm-who">Covering tests</span>',
-                        '<span class="cov-head"><span class="rm-who">Covering tests</span></span>')
+    old = ('<div class="rm-tkhead"><span class="rm-av rm-av-ai">\U0001f916</span><span class="rm-who">'
+           'Covering tests</span><span class="rm-when">as matched by AI</span></div>')
+    assert old in frag
+    frag = frag.replace(old, '<div class="rm-tkhead"><span class="cov-head"><span class="rm-who">'
+                             'Tests covering the change set</span></span></div>')
     out = T.reqmap_layout(frag, SPEC, tmp_path)
     assert "rm-mode-pick" in out and 'class="cov-head"' in out
     inv = json.dumps({"tests": [{"cat": "unit", "title": "somethingElse", "file": "X.java", "line": 3}]})
@@ -893,7 +899,7 @@ def _choice_page(tmp_path) -> Path:
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         f'<style>{assets.CSS}</style></head><body><div class="wrap">'
         f'<script type="application/json" id="rm-all-tests">{inv}</script>'
-        f'<section class="panel">{out}</section><footer><p class="footrow">x</p></footer></div>'
+        f'<section class="panel">{out}{after}</section><footer><p class="footrow">x</p></footer></div>'
         f'<script>{tip}</script></body></html>', encoding="utf-8")
     return page
 
@@ -1016,5 +1022,110 @@ def test_on_a_phone_the_choices_bubble_stays_on_screen(scheme, tmp_path):
             menu = page.evaluate(_BOX, "#rm-mode-list")
             assert menu["left"] >= 0 and menu["right"] <= 390
             assert page.evaluate("document.documentElement.scrollWidth") <= 390
+        finally:
+            browser.close()
+
+
+# --- the tests the branch switched off: a chapter, not a line under the title -------------
+
+def _switched_off(tmp_path) -> tuple[Path, list]:
+    """A checkout with two tests the branch switched off, one by an annotation that says
+    why and one by nothing this build can see (its class is `@Disabled`), and one deleted."""
+    root = tmp_path / "repo"
+    (root / "src").mkdir(parents=True)
+    (root / "src" / "VisitTest.java").write_text(
+        "class VisitTest {\n"
+        "    @Test\n"
+        "    void stays() {}\n"
+        "\n"
+        "    @Test\n"
+        '    @Disabled("visits are paged now - revisit")\n'
+        "    void getAll() {}\n"
+        "}\n", encoding="utf-8")
+    (root / "src" / "a.spec.ts").write_text("describe('a', () => {\n  it('loads', () => {});\n});\n",
+                                            encoding="utf-8")
+    rows = [{"name": "stays", "path": "src/VisitTest.java", "status": "unchanged", "line": 3},
+            {"name": "getAll", "path": "src/VisitTest.java", "status": "modified", "line": 7,
+             "silenced": "disabled"},
+            {"name": "loads", "path": "src/a.spec.ts", "status": "unchanged", "line": 2,
+             "silenced": "disabled"},
+            {"name": "gone", "path": "src/a.spec.ts", "status": "deleted", "line": 3}]
+    return root, rows
+
+
+def test_a_switched_off_test_carries_the_marker_that_switched_it_off(tmp_path):
+    """Victor, 4 Dec 2026, on "3 stopped running": "what is this?". Each test the branch
+    switched off travels with the marker as the source spells it, the author's reason
+    included; a test with no marker of its own (its class, the runner's config) says
+    nothing rather than guess. A test above it is not searched: `stays` has no marker."""
+    root, rows = _switched_off(tmp_path)
+    assert T.off_marker(root, rows[1]) == '@Disabled("visits are paged now - revisit")'
+    assert T.off_marker(root, rows[2]) == "" and T.off_marker(root, rows[0]) == ""
+    assert T.off_marker(root, {"path": "nowhere.java", "line": 3}) == ""
+    (root / "src" / "b.spec.ts").write_text("it.skip('later', () => {});\n@wip\nScenario: x\n",
+                                            encoding="utf-8")
+    assert T.off_marker(root, {"path": "src/b.spec.ts", "line": 1}) == "it.skip"
+    assert T.off_marker(root, {"path": "src/b.spec.ts", "line": 3}) == "@wip"
+    led, _ = T.render_test_ledger(rows, root)
+    import html as _html
+    data = json.loads(_html.unescape(led.split('data-off="')[1].split('"')[0]))
+    assert [(d["name"], d["why"], d["line"]) for d in data] == [
+        ("getAll", '@Disabled("visits are paged now - revisit")', 7), ("loads", "", 2)]
+    assert data[0]["href"].endswith("/src/VisitTest.java:7:1") and 'data-kind="stopped"' in led
+    assert ">2 stopped running</span>" in led, "off the card, the ledger's line is as it was"
+
+
+@pytest.mark.parametrize("width", [1400, 390])
+def test_the_card_title_is_one_row_and_the_switched_off_tests_a_last_chapter(width, tmp_path):
+    """Victor, 4 Dec 2026: the title was three rows on demo 2, the choice, the totals alone
+    at the far right, "3 stopped running" alone at the left: "all this empty space must
+    go". One row at any width; the tests switched off are a chapter under the kinds that
+    says against what, counts them where the kinds count theirs, and opens on their names
+    and the marker that switched each off."""
+    sync = pytest.importorskip("playwright.sync_api")
+    root, rows = _switched_off(tmp_path)
+    led, _ = T.render_test_ledger(rows, root)
+    page_file = _choice_page(tmp_path, after=led)
+    with sync.sync_playwright() as p:
+        try:
+            browser = p.chromium.launch()
+        except Exception as e:
+            pytest.skip(f"chromium unavailable: {e}")
+        try:
+            page = browser.new_page(viewport={"width": width, "height": 800})
+            errors = []
+            page.on("pageerror", lambda e: errors.append(str(e)))
+            page.goto(page_file.as_uri())
+            head = page.evaluate("""() => { const h = document.querySelector('.rm-code > .rm-tkhead');
+              const y = e => { const b = e.getBoundingClientRect(); return [b.top, b.bottom, b.right]; };
+              return {head: y(h), pick: y(h.querySelector('.rm-mode')), grand: y(h.querySelector('.rm-grand')),
+                      ledger: getComputedStyle(h.querySelector('.tledger')).display,
+                      wide: document.documentElement.scrollWidth}; }""")
+            assert head["ledger"] == "none" and head["wide"] <= width
+            assert head["grand"][0] < head["pick"][1] and head["pick"][0] < head["grand"][1], \
+                f"the totals left the choice's row: {head}"
+            assert head["head"][1] - head["head"][0] < 50, f"more than one row: {head}"
+            assert head["grand"][2] <= head["head"][2] and head["pick"][2] <= head["grand"][2]
+            off = page.locator(".rm-list > .rm-choff")
+            assert off.count() == 1
+            assert page.evaluate("document.querySelector('.rm-list').lastElementChild.className") \
+                == "rm-ch rm-choff"
+            assert off.locator(".rm-cat").inner_text() == "OFF"
+            assert off.locator(".rm-chn").inner_text() == "2"
+            assert off.locator(".rm-chsub").text_content() == "ran before this branch, switched off by it"
+            assert not off.locator(".rm-chb").is_visible()
+            off.locator(".rm-chh").click()
+            got = page.evaluate("""() => [...document.querySelectorAll('.rm-choff .rm-offt')].map(r =>
+              [r.querySelector('.rm-tt').textContent, r.querySelector('.rm-offwhy').textContent,
+               (r.querySelector('a.rm-tw') || {}).href || '']) """)
+            assert got[0][:2] == ["Get all", '@Disabled("visits are paged now - revisit")']
+            assert got[0][2].endswith("/src/VisitTest.java:7:1")
+            assert got[1][0] == "Loads" and got[1][1].startswith("no marker on the test itself")
+            # Whatever the choice lists: a test that runs nothing is under no filter of what ran.
+            page.click("#rm-mode-pick")
+            page.click("#rm-mode-list li:nth-child(2)")
+            assert off.is_visible() and off.locator(".rm-chn").inner_text() == "2"
+            assert page.evaluate("document.documentElement.scrollWidth") <= width
+            assert not errors, errors
         finally:
             browser.close()
