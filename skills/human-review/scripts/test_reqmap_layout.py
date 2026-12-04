@@ -874,14 +874,14 @@ def _row(i: int, cat: str, name: str, paired: bool, fold: bool = False) -> str:
             f'<span class="rm-tt">{name}</span><span class="rm-tw"></span></div></div>')
 
 
-def _choice_page(tmp_path, after: str = "") -> Path:
+def _choice_page(tmp_path, after: str = "", frag: str = FRAGMENT) -> Path:
     """Two paired tests, one that only ran a changed line, one the card folds away, and one
     more that exists only in the run's inventory: 2 covering, 3 running, 5 in all."""
     from hrbuild.shared import assets
     rows = (_row(1, "api", "books a visit", True) + _row(2, "unit", "names its vet", True)
             + _row(3, "unit", "lists visits", False) + _row(4, "unit", "its own helper", False, True))
     css = (HERE / "reqmap" / "reqmap.css").read_text(encoding="utf-8")
-    frag = FRAGMENT.replace('<div class="rm-list"></div>', f'<div class="rm-list">{rows}</div>') \
+    frag = frag.replace('<div class="rm-list"></div>', f'<div class="rm-list">{rows}</div>') \
         .replace('<style>.reqmap{color:#111}</style>', f"<style>{css}</style>")
     # The title a measured card wears (`coverage_side`): the span the choice stands in for.
     old = ('<div class="rm-tkhead"><span class="rm-av rm-av-ai">\U0001f916</span><span class="rm-who">'

@@ -323,29 +323,94 @@ RESULTS = {"mutantsHead": "abc", "mutants": {
     "02-null": {"verdict": "survived", "tests": {"T.java:9": "pass"}}}}
 
 
-def _marks(out, root):
-    blob = build.mutagent_marks(out, root)
-    return json.loads(blob.split(">", 1)[1].rsplit("</script>", 1)[0]) if blob else {}
+def _section(out, root):
+    return build.mutagent_section(out, root)
 
 
-def test_each_test_is_marked_by_what_it_did_against_its_mutant(tmp_path):
-    """No card any more: the verdict rides on the test's own row (testchapters.js) — a
-    killed mutant marks its test green, a survivor red, with the change before → after."""
-    got = _marks(_review(tmp_path, results=RESULTS), tmp_path)
-    assert {t: [m["how"] for m in ms] for t, ms in got.items()} == {
-        "T.java:3": ["killed"], "T.java:9": ["survived"]}
-    killed = got["T.java:3"][0]
-    assert killed["title"] == "drop ORDER BY" and killed["why"] == "r1"
+def test_a_bug_nothing_caught_is_an_entry_and_the_caught_ones_a_count(tmp_path):
+    """Victor, 4 Dec 2026: not test by test. The section lists the production change no
+    test noticed - title, reason, the line before → after, the sentence it breaks, the test
+    that stayed green - and only counts the ones a test caught, their titles folded."""
+    sec = _section(_review(tmp_path, results=RESULTS), tmp_path)
+    assert 'data-state="survived"' in sec and '<span class="rm-mutstate">1 of 2 not caught</span>' in sec
+    entry = sec[sec.index('<details class="rm-mutm"'):sec.index('<details class="rm-mutk"')]
+    assert entry.startswith('<details class="rm-mutm" data-how="survived" open><summary><b>return null</b>')
+    assert '<p class="rm-mutwhy">r2</p>' in entry
     # The mutation itself: before → after, the changed token marked.
-    assert '<code class="mg-before" data-tip="At HEAD"><del>ORDER BY name</del>' in killed["change"]
-    assert 'Search.java:1</span>' in killed["change"]
+    assert '<code class="mg-before" data-tip="At HEAD"><del>none</del>' in entry
+    assert "<ins>null</ins>" in entry and 'Search.java:1</span>' in entry
+    # The sentence it breaks is a button onto that sentence in the pane above.
+    assert '<button type="button" class="rm-mutreq" data-s="s2"' in entry and ">Says none.</button>" in entry
+    assert 'still green: <span data-tip="T.java:9">T#none</span>' in entry
+    caught = sec[sec.index('<details class="rm-mutk"'):]
+    assert "<summary>1 caught by a test</summary>" in caught and "<b>drop ORDER BY</b>" in caught
+    assert "T#sorted" in caught and "mg-change" not in caught, "a caught bug shows no diff"
 
 
-def test_no_mutants_or_old_results_mark_nothing(tmp_path):
-    assert build.mutagent_marks(_review(tmp_path, mutants=False), tmp_path) == ""
-    stale = {**RESULTS, "mutantsHead": "older"}
-    assert build.mutagent_marks(_review(tmp_path / "b", results=stale), tmp_path / "b") == ""
-    assert build.mutagent_marks(_review(tmp_path / "c"), tmp_path / "c") == ""   # not run yet
+def test_the_section_always_says_which_state_it_is_in(tmp_path):
+    """Victor, 4 Dec 2026: "Mutagent did not run here? At all? Or found nothing?" - never
+    run and all caught both showed nothing. Four states, each said in the title row."""
+    never = _section(_review(tmp_path, mutants=False), tmp_path)
+    assert 'data-state="none"' in never and '<span class="rm-mutstate">not run yet</span>' in never
+    assert "🧬 button over this tab" in never and "<details" not in never
+    written = _section(_review(tmp_path / "c"), tmp_path / "c")
+    assert 'data-state="pending"' in written
+    assert '<span class="rm-mutstate">2 planted, tests not run yet</span>' in written
+    assert "🧪 button over this tab" in written and "<details" not in written
+    # Results written for other mutants answer other questions: as good as not run.
+    stale = _section(_review(tmp_path / "b", results={**RESULTS, "mutantsHead": "older"}),
+                     tmp_path / "b")
+    assert 'data-state="pending"' in stale
+    clean = {"mutantsHead": "abc", "mutants": {
+        "01-drop": {"verdict": "killed", "tests": {"T.java:3": "fail"}},
+        "02-null": {"verdict": "killed", "tests": {"T.java:9": "fail"}}}}
+    caught = _section(_review(tmp_path / "d", results=clean), tmp_path / "d")
+    assert 'data-state="caught"' in caught and '<span class="rm-mutstate">all 2 caught</span>' in caught
+    assert 'class="rm-mutm"' not in caught and "<summary>2 caught by a test</summary>" in caught
+    for sec in (never, written, caught):
+        assert sec.startswith('<section class="rm-mut"') and "<b>Planted bugs</b>" in sec
+        assert 'title="' not in sec
+
+
+def test_a_bug_that_could_not_run_is_neither_caught_nor_missed(tmp_path):
+    odd = {"mutantsHead": "abc", "mutants": {
+        "01-drop": {"verdict": "broken", "why": "the patch no longer applies to HEAD"},
+        "02-null": {"verdict": "survived", "tests": {"T.java:9": "pass"}}}}
+    sec = _section(_review(tmp_path, results=odd), tmp_path)
+    assert '<span class="rm-mutstate">1 of 1 not caught</span>' in sec
+    assert "<summary>1 did not run</summary>" in sec and "the patch no longer applies to HEAD" in sec
+
+
+def test_past_two_survivors_only_the_first_stands_open(tmp_path):
+    out = _review(tmp_path, results=RESULTS)
+    doc = json.loads((out / "mutagent/mutants.json").read_text())
+    doc["mutants"] += [{**doc["mutants"][1], "id": f"0{i}-null", "title": f"bug {i}"} for i in (3, 4)]
+    (out / "mutagent/mutants.json").write_text(json.dumps(doc))
+    res = {"mutantsHead": "abc", "mutants": {m["id"]: {"verdict": "survived", "tests": {"T.java:9": "pass"}}
+                                             for m in doc["mutants"]}}
+    (out / "mutagent/results.json").write_text(json.dumps(res))
+    sec = _section(out, tmp_path)
+    assert "4 of 4 not caught" in sec
+    assert sec.count('data-how="survived" open>') == 1 and sec.count('data-how="survived">') == 3
+
+
+def test_the_entry_names_the_method_the_bug_is_in(tmp_path):
+    src = tmp_path / "Search.java"
+    src.write_text("class Search {\n"
+                   "    static final List<String> COLS = List.of(\n"
+                   '            "a", "b");\n'
+                   "\n"
+                   "    List<Row> find(String q) throws IOException {\n"
+                   "        if (q == null) {\n"
+                   "            return none;\n"
+                   "        }\n"
+                   "        return rows;\n"
+                   "    }\n"
+                   "}\n")
+    assert build.enclosing_method(tmp_path, "Search.java", 7) == "find"
+    assert build.enclosing_method(tmp_path, "Search.java", 9) == "find"
+    assert build.enclosing_method(tmp_path, "Search.java", 3) == "", "a field's initialiser is in none"
+    assert build.enclosing_method(tmp_path, "Gone.java", 3) == ""
 
 
 def test_the_mutation_is_shown_word_by_word_and_wraps_instead_of_hiding():
@@ -457,28 +522,20 @@ def test_an_unclaimed_pre_existing_test_is_attacked_on_what_its_name_claims(
     assert doc["mutants"][0]["sentence"] == {"id": "t:" + LEGACY_ID, "kind": "test",
                                              "text": "names come back sorted"}
     assert doc["tests"][LEGACY_ID]["label"] == "SearchTest#namesComeBackSorted"
-    assert build.mutagent_marks(repo / ".human-review", repo) == ""   # generated, not run
+    assert 'data-state="pending"' in build.mutagent_section(repo / ".human-review", repo)
 
 
-def test_a_test_row_carries_the_mutations_it_met(tmp_path):
-    """The ledger's row opens on its mutants (testchapters.js): the title and the change,
-    before → after; its 🧬 is red with one survivor, green when it caught them all."""
-    got = _marks(_review(tmp_path, results=RESULTS), tmp_path)
-    how, title, change = (got["T.java:9"][0][k] for k in ("how", "title", "change"))
-    assert (how, title) == ("survived", "return null")
-    assert '<div class="mg-change">' in change and "<ins>null</ins>" in change
+def test_the_test_rows_no_longer_wear_the_mutants(tmp_path):
+    """It was a 🧬 disc on each test a mutant met, pulsing on its chapter, and the mutation
+    inside the opened row (20 Nov 2026). The section under the requirements replaced it."""
     js = (Path(build.__file__).parent / "hrbuild/assets/testchapters.js").read_text()
-    assert "rm-chmg" in js and "mutDetails" in js and "mutColour" in js
+    for gone in ("rm-chmg", "mutDetails", "mutColour", "mutBadge", "rm-mutagent"):
+        assert gone not in js, gone
     css = (Path(build.__file__).parent / "hrbuild/assets/css/tests.css").read_text()
-    assert "rm-mg-pulse" in css and "prefers-reduced-motion" in css
-    assert ".rm-mg[data-mg=green]" in css
-
-
-def test_a_test_that_stayed_green_while_another_caught_the_mutant_is_not_red(tmp_path):
-    out = _review(tmp_path, results={"mutantsHead": "abc", "mutants": {
-        "01-drop": {"verdict": "killed", "tests": {"T.java:3": "pass", "T.java:9": "fail"}}}})
-    got = _marks(out, tmp_path)
-    assert got["T.java:3"][0]["how"] == "missed" and got["T.java:9"][0]["how"] == "killed"
+    assert "rm-mg-pulse" not in css and ".rm-mg[" not in css
+    assert not hasattr(build, "mutagent_marks")
+    # What the script keeps: the tie from an entry to the sentence it breaks.
+    assert "'.rm-mutreq[data-s]'" in js and "f.click()" in js and "rm-fmg" in js
 
 
 def test_the_card_is_gone_from_the_tests_tab():

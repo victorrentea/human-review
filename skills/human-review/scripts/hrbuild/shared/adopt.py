@@ -344,7 +344,7 @@ EXPLAIN: dict[str, dict[str, object]] = {
             'Name colour = kind (E2E, API weigh most); dot: the DB fixture it starts on, grey: Default',
             'Click a sentence: lines to its tests (greyed = never runs); <b>▲ ▼</b> = more scrolled away.',
             '<b>− ✏️ +</b>: deleted, edited, new, of the tests shown; <b>OFF</b>: switched off by this branch.',
-            '🧬 AI broke code this test runs: <b>green</b> = it failed, as it should; <b>red</b> = still passed.',
+            '🧬 <b>Planted bugs</b>: AI broke the changed code; listed = no test noticed; click its sentence.',
         ],
     },
     'sequence': {

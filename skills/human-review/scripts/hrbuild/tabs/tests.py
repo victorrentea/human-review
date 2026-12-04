@@ -1687,6 +1687,10 @@ REQMAP_CSS = """
     flex-direction:column;overflow:clip}
   .reqmap .rm-ticket > .rm-tkhead,.reqmap .rm-code > .rm-tkhead,.reqmap .rm-ticket > .rm-src,
   .reqmap .rm-legend{flex:none}
+  /* The planted bugs take what they ask for, one row when there is nothing to list. In
+     a column too short for both, they and the ticket above give in proportion, each
+     scrolling; the title row is never squeezed out. */
+  .reqmap .rm-mut{flex:0 1 auto;min-height:2.3rem;overflow-y:auto;overscroll-behavior:contain}
   .reqmap .rm-issue,.reqmap .rm-list{flex:1 1 auto;min-height:0;overflow-y:auto;
     overscroll-behavior:contain}
   /* The two scrollbars take no width and push nothing left (Victor, 19 Oct 2026: "the
@@ -1975,6 +1979,8 @@ def reqmap_layout(frag: str, spec: dict, out_dir: Path, root: Path | None = None
     side_col, cats = cut_cats
 
     text_col = _append_inside(text_col, legend)
+    # The planted bugs close the column, under the requirements they break and their key.
+    text_col = _append_inside(text_col, mutagent_section(out_dir, root))
     # The switch goes on the ticket frame's header strip, at its far end.
     # The stale-pairing pill (`semcov.render`) comes out of the text column and sits right
     # after the checkbox, in the same strip.
@@ -2003,8 +2009,7 @@ def reqmap_layout(frag: str, spec: dict, out_dir: Path, root: Path | None = None
                              root if root is not None else out_dir.resolve().parent)
     out = relabel_cats(out)
     at = root if root is not None else out_dir.resolve().parent
-    inventory = (all_tests_inventory(out, doc, at) + test_cover_files(out, doc, at)
-                 + mutagent_marks(out_dir, at))
+    inventory = all_tests_inventory(out, doc, at) + test_cover_files(out, doc, at)
     # The matrix's own renderer (`reqmap/reqmap.js`) re-renders a fresh matrix and may run
     # again (`data-hr-swap="rerun"`); semcov.py says so, and a fragment written before it
     # did is told here.
@@ -2291,48 +2296,141 @@ def _mutagent_rows(out_dir: Path) -> tuple[dict, list[dict]] | None:
     return doc, rows
 
 
-#: The test rows' 🧬, keyed like `rm-data`'s tests (`path:line`): written here, drawn by
-#: testchapters.js.
-MUTAGENT_MARKS_ID = "rm-mutagent"
-#: What one mutant did to one test, worst first: the order the row lists them in.
-_MARK_ORDER = ("survived", "missed", "killed")
+#: A block opener that is a method or a function, with its name: `void parse(String a) {`,
+#: `async load(): Promise<void> {`, `function sort(a, b) {`. Not a control statement.
+_MG_METHOD = re.compile(r"(?<![.\w])(\w+)\s*\([^;{}]*\)\s*(?:throws\s+[\w.,\s]+|:\s*[^={]+)?\s*(?:=>\s*)?\{\s*$")
+_MG_NOT_METHOD = frozenset("if for while switch catch synchronized try else do with return new".split())
 
 
-def mutagent_marks(out_dir: Path, root: Path | None = None) -> str:
-    """Every test a Mutagent mutant was run against, with what came of it:
-    `{"path:line": [{"how", "title", "change", "why"}, …]}`, worst first.
-
-    `how` is the test's own outcome: `killed` — it failed with the code broken, as it
-    should; `survived` — it stayed green and so did every other test aimed at that mutant;
-    `missed` — it stayed green but another test caught the mutant. `change` is the mutation
-    before → after (`mutation_html`), shown when the row is opened; `why` the model's reason
-    for it, on its hover. The row's 🧬 is red with one survivor, green when it only killed
-    (Victor, 20 Nov 2026: "a single mutant failed makes that test RED mutant"). This replaced
-    the Mutagent card at the foot of the column: the verdict sits on the test it is about.
-    Mutants not run, or that did not apply, mark nothing. Empty without results."""
-    got = _mutagent_rows(out_dir)
-    at = root if root is not None else out_dir.resolve().parent
-    out: dict[str, list] = {}
-    for r in (got[1] if got else []):
-        if r["verdict"] not in ("killed", "survived"):
-            continue
-        try:
-            change = mutation_html((out_dir / MUTAGENT_DIR / r["patch"]).read_text(
-                encoding="utf-8"), r.get("file") or "", at)
-        except (OSError, KeyError, TypeError):
-            change = ""
-        for tid, state in r["states"].items():
-            if state == "fail":
-                how = "killed"
-            elif state == "pass":
-                how = "survived" if r["verdict"] == "survived" else "missed"
-            else:
-                continue
-            out.setdefault(tid, []).append({"how": how, "title": r.get("title") or r.get("id"),
-                                            "change": change, "why": r.get("rationale") or ""})
-    if not out:
+def enclosing_method(root: Path, rel: str, line: int) -> str:
+    """The method or function `line` of `rel` sits in, by its braces; "" for a line in none
+    (a field's initialiser, a file without braces) or under a signature this cannot read."""
+    try:
+        lines = (root / rel).read_text(encoding="utf-8").splitlines()
+    except (OSError, UnicodeDecodeError):
         return ""
-    for marks in out.values():
-        marks.sort(key=lambda m: _MARK_ORDER.index(m["how"]))
-    body = json.dumps(out, ensure_ascii=False).replace("</", "<\\/")
-    return f'<script type="application/json" id="{MUTAGENT_MARKS_ID}">{body}</script>'
+    depth = 0
+    for i in range(min(line, len(lines)) - 2, -1, -1):
+        text = lines[i].split("//", 1)[0]
+        depth += text.count("}") - text.count("{")
+        if depth >= 0:
+            continue
+        if re.search(r"\b(?:class|interface|enum|record)\b", text):
+            return ""
+        m = _MG_METHOD.search(text.strip())
+        if m and m.group(1) not in _MG_NOT_METHOD:
+            return m.group(1)
+        depth = 0                                    # a block inside the method: keep climbing
+    return ""
+
+
+#: What the section says in its title row for each state, and on that row's hover.
+MUTAGENT_WHAT = ("Mutagent plants small bugs in the changed code, one at a time, and runs the "
+                 "tests: a bug no test notices is behaviour nothing here checks.")
+MUTAGENT_NONE = ("not run yet", MUTAGENT_WHAT + " Start it with the 🧬 button over this tab, "
+                 "on a served page (a paid AI run).")
+MUTAGENT_PENDING = ("planted, tests not run yet", "The bugs are written; the tests have not "
+                    "been run against them. Run them with the 🧪 button over this tab, on a "
+                    "served page.")
+
+
+def _mutant_test(doc: dict, root: Path, tid: str) -> str:
+    """A test a mutant was run against, as a link by its own name: `VisitGridTest#sorts`."""
+    t = (doc.get("tests") or {}).get(tid) or {}
+    file, _, line = tid.rpartition(":")
+    label = html.escape(t.get("label") or Path(file).name + ":" + line)
+    src = root / file
+    if file and line.isdigit() and src.is_file():
+        return (f'<a class="srcref" href="vscode://file/{src.resolve()}:{line}:1" '
+                f'data-tip="{html.escape(tid, quote=True)}">{label}</a>')
+    return f'<span data-tip="{html.escape(tid, quote=True)}">{label}</span>'
+
+
+def _mutant_entry(r: dict, doc: dict, out_dir: Path, root: Path, shut: bool = False) -> str:
+    """One planted bug nothing caught: what it changed and where, the requirement it
+    breaks (a link to that sentence in the pane above), and the test that stayed green."""
+    rel = r.get("file") or ""
+    try:
+        patch = (out_dir / MUTAGENT_DIR / r["patch"]).read_text(encoding="utf-8")
+    except (OSError, KeyError, TypeError):
+        patch = ""
+    blocks = _mutation_blocks(patch) if patch else []
+    method = enclosing_method(root, rel, blocks[0][0]) if blocks else ""
+    where = f' <span class="rm-mutin">in <code>{html.escape(method)}()</code></span>' if method else ""
+    why = r.get("rationale") or ""
+    sent = r.get("sentence") or {}
+    said = ""
+    if sent.get("text") and sent.get("kind") != "test":
+        said = ('<button type="button" class="rm-mutreq" '
+                f'data-s="{html.escape(str(sent.get("id") or ""), quote=True)}" '
+                'data-tip="The requirement this bug breaks: click to pick it above">'
+                f'{html.escape(sent["text"])}</button>')
+    green = [_mutant_test(doc, root, t) for t, st in r["states"].items() if st == "pass"]
+    tests = ('<span class="rm-mutgreen">still green: ' + ", ".join(green) + '</span>') if green else ""
+    foot = f'<p class="rm-mutfoot">{said}{tests}</p>' if said or tests else ""
+    return (f'<details class="rm-mutm" data-how="survived"{"" if shut else " open"}>'
+            f'<summary><b>{html.escape(r.get("title") or r.get("id") or "")}</b>{where}</summary>'
+            + (f'<p class="rm-mutwhy">{html.escape(why)}</p>' if why else "")
+            + (f'<div class="rm-mgd">{mutation_html(patch, rel, root)}</div>' if patch else "")
+            + foot + '</details>')
+
+
+def mutagent_section(out_dir: Path, root: Path | None = None) -> str:
+    """The planted bugs, under the requirements they break: the left column's last block.
+
+    It was a 🧬 on each test a mutant met, in the list on the right (20 Nov 2026). Victor,
+    4 Dec 2026: "Mutagent should not go test by test … what matters is the production case
+    that was mutated and not caught". So one entry per bug nothing caught, by what it did
+    to the code - its title, the method, the line before → after, the model's reason - with
+    the sentence of the ticket it breaks as a link to that sentence above, and the test
+    that stayed green named last. The ones a test caught are counted, their titles folded.
+
+    The title row always says which state this is, because "never ran" and "ran, all
+    caught" both used to show nothing: not run yet / planted, tests not run yet / all N
+    caught / N of M not caught. Results written for other mutants count as not run."""
+    at = root if root is not None else out_dir.resolve().parent
+    got = _mutagent_rows(out_dir)
+
+    def section(state: str, face: str, tip: str, body: str = "") -> str:
+        return (f'<section class="rm-mut" data-state="{state}" aria-label="Planted bugs">'
+                f'<p class="rm-muth" data-tip="{html.escape(tip, quote=True)}">'
+                '<span class="rm-muti" aria-hidden="true">🧬</span><b>Planted bugs</b>'
+                f'<span class="rm-mutstate">{face}</span></p>{body}</section>')
+
+    if got is None:
+        return section("none", *MUTAGENT_NONE)
+    doc, rows = got
+    total = len(rows)
+    if all(r["verdict"] == "pending" for r in rows):
+        return section("pending", f"{total} {MUTAGENT_PENDING[0]}", MUTAGENT_PENDING[1])
+    alive = [r for r in rows if r["verdict"] == "survived"]
+    killed = [r for r in rows if r["verdict"] == "killed"]
+    other = [r for r in rows if r["verdict"] not in ("survived", "killed")]
+    # Open, so the bug is read without a click; past two, only the first, or the column
+    # would be all diff and the count of the rest out of sight.
+    body = "".join(_mutant_entry(r, doc, out_dir, at, shut=len(alive) > 2 and i > 0)
+                   for i, r in enumerate(alive))
+    if killed:
+        items = "".join(
+            f'<li><b>{html.escape(r.get("title") or r.get("id") or "")}</b> '
+            + "".join(_mutant_test(doc, at, t) for t, st in r["states"].items() if st == "fail")
+            + '</li>' for r in killed)
+        body += (f'<details class="rm-mutk"><summary>{len(killed)} caught by a test</summary>'
+                 f'<ul>{items}</ul></details>')
+    if other:
+        items = "".join(f'<li><b>{html.escape(r.get("title") or r.get("id") or "")}</b> '
+                        f'{html.escape(r["why"] or r["verdict"])}</li>' for r in other)
+        body += (f'<details class="rm-mutk rm-muto"><summary>{len(other)} did not run</summary>'
+                 f'<ul>{items}</ul></details>')
+    ran = len(alive) + len(killed)
+    if alive:
+        face = f"{len(alive)} of {ran} not caught"
+        tip = (f"{len(alive)} of the {ran} planted bugs ran past every test aimed at "
+               f"{'it' if len(alive) == 1 else 'them'}. " + MUTAGENT_WHAT)
+        return section("survived", face, tip, body)
+    if not ran:
+        return section("pending", f"{total} planted, none could run",
+                       "None of the planted bugs could be run: open the list for why.", body)
+    face = f"all {ran} caught"
+    return section("caught", face, f"Each of the {ran} planted bugs made a test fail. "
+                   + MUTAGENT_WHAT, body)

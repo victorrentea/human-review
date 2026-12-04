@@ -41,21 +41,6 @@
   var D = {};
   try { D = JSON.parse(map.querySelector('.rm-data').textContent); } catch (e) { D = {}; }
   var TESTS = D.tests || {}, LABEL = D.cats || {e2e: 'E2E', api: 'API', unit: 'Unit'};
-  // The tests Mutagent ran its mutants against (`#rm-mutagent`, tests.py `mutagent_marks`):
-  // `{"path:line": [{how, title, change, why}, …]}`, worst first; `how` is killed,
-  // survived, or missed (green, but another test caught it). Read here, before the counts:
-  // a chapter wears the 🧬 while a test a mutant survived is on show in it.
-  var MUT = {};
-  try { MUT = JSON.parse(document.getElementById('rm-mutagent').textContent) || {}; }
-  catch (e) { MUT = {}; }
-  function mutsOf(row) { return MUT[(row.dataset.id || '').replace(/@base$/, '')]; }
-  // Red with one survivor; green when it caught every mutant aimed at it; grey otherwise.
-  function mutColour(ms) {
-    if (!ms) return '';
-    if (ms.some(function (m) { return m.how === 'survived'; })) return 'red';
-    return ms.every(function (m) { return m.how === 'killed'; }) ? 'green' : 'grey';
-  }
-  function survived(row) { return mutColour(mutsOf(row)) === 'red'; }
   // The subtitles, as few words as say what the badge alone does not.
   var CH = [['e2e', 'from browser or entry API'],
             ['api', 'black-box testing one deployment unit'],
@@ -117,7 +102,6 @@
       + '<span class="rm-cat" data-cat="' + c[0] + '">' + esc(LABEL[c[0]] || c[0]) + '</span>'
       + '<span class="rm-chsub">' + esc(c[1]) + '</span>'
       + '<span class="rm-chhit" hidden></span>'
-      + '<span class="rm-chmg" hidden aria-hidden="true">🧬</span>'
       + '<span class="rm-chled"></span></div>'
       + '<div class="rm-chb"><div class="rm-cho"></div></div>';
     chapters[c[0]] = sec;
@@ -455,16 +439,6 @@
       // The `+N` sits right in front of the total, as the Call graphs tab writes `+1 12`.
       var K = esc(LABEL[c[0]] || c[0].toUpperCase());
       sec.querySelector('.rm-chled').innerHTML = led(st, n, K, 'listed', c[0]);
-      // 🧬 on the chapter, pulsing slowly, while a test a mutant survived is on show in it
-      // (Victor, 20 Nov 2026: "inviting you to look for it"); a choice that hides that test
-      // takes the badge off the chapter too.
-      var mg = sec.querySelector('.rm-chmg'), m = shown.filter(survived).length;
-      mg.hidden = !m;
-      if (m) {
-        mg.setAttribute('data-tip', 'A mutant survived ' + (m === 1 ? 'a test' : m + ' tests')
-          + ' here: ' + (m === 1 ? 'it passes' : 'they pass') + ' with the code broken. Open the '
-          + 'chapter, then the test with the 🧬, to see the mutant.');
-      }
       Object.keys(st).forEach(function (k) { sum[k] += st[k]; });
       total += n;
     });
@@ -769,58 +743,52 @@
   }
   Array.prototype.forEach.call(list.querySelectorAll('.rm-t[data-id]'), arm);
 
-  // ---- 🧬 on a test Mutagent ran a mutant against -----------------------------------------
-  // Each such row wears the 🧬 just before its file link: red if one mutant survived it (it
-  // passes with the code broken), green if it failed against every mutant, as it should
-  // (Victor, 20 Nov 2026). Opened, the row says first, above the test's source, which
-  // mutants it met and what each changed, before → after. That replaced the Mutagent card
-  // at the foot of the column: the verdict sits on the test it is about. The badge is part
-  // of the row's head, so a click on it opens the row like any other.
-  var MUT_TIP = {
-    red: 'A mutant survived this test: it passes with the code broken.',
-    green: 'This test caught every mutant aimed at it: it fails when the code is broken.',
-    grey: 'Another test caught the mutant aimed at this one; this one stayed green.'};
-  var MUT_SAID = {
-    survived: 'Survived: passes even with',
-    missed: 'Stayed green, another test caught',
-    killed: 'Killed: fails, as it should, with'};
-  function mutBadge(row) {
-    var ms = mutsOf(row), colour = mutColour(ms);
-    var at = ms && row.querySelector('.rm-thead .rm-tw');
-    if (!at || row.querySelector('.rm-mg')) return;
-    var b = document.createElement('span');
-    b.className = 'rm-mg';
-    b.dataset.mg = colour;
-    b.textContent = '🧬';
-    b.setAttribute('aria-label', MUT_TIP[colour]);
-    b.setAttribute('data-tip', MUT_TIP[colour] + ' ' + ms.map(function (m) {
-      return m.how + ': ' + m.title; }).join('; ') + '. Open the test to see the mutation.');
-    row.dataset.mutant = colour;
-    at.parentNode.insertBefore(b, at);
+  // ---- 🧬 the planted bugs, under the requirements --------------------------------------
+  // The section is the build's (tests.py `mutagent_section`), in the left column: one
+  // entry per bug no test caught. It used to be a 🧬 on each test row here, and the
+  // mutation inside the opened row (Victor, 4 Dec 2026: "not test by test"). What is left
+  // for this script is the tie to the pane above: an entry names the sentence it breaks,
+  // pointing at the name lights that sentence, a click picks it (reqmap.js `open`, through
+  // the sentence's own click), and a sentence a surviving bug breaks wears a small 🧬.
+  function sentenceOf(el) {
+    var sid = el && el.dataset.s;
+    return sid ? map.querySelector('.rm-f[data-s="' + (window.CSS && CSS.escape ? CSS.escape(sid) : sid) + '"]') : null;
   }
-  Array.prototype.forEach.call(list.querySelectorAll('.rm-t[data-id]'), mutBadge);
-  function mutDetails(row) {
-    var ms = mutsOf(row), inner = row.querySelector('.rm-tinner');
-    if (!ms || !inner || inner.querySelector('.rm-mgd')) return;
-    var box = document.createElement('div');
-    box.className = 'rm-mgd';
-    box.dataset.mg = mutColour(ms);
-    box.innerHTML = ms.map(function (m) {
-      return '<div class="rm-mgm" data-how="' + esc(m.how) + '">'
-        + '<p class="rm-mgh"' + (m.why ? ' data-tip="' + esc(m.why) + '"' : '') + '>'
-        + '<span class="rm-mgi" aria-hidden="true">🧬</span> ' + MUT_SAID[m.how]
-        + ' <b>' + esc(m.title) + '</b></p>' + (m.change || '') + '</div>';
-    }).join('');
-    inner.insertBefore(box, inner.firstChild);
-  }
-  // After reqmap.js has filled the row's body (it fills it, then marks the row open).
-  if (window.MutationObserver) {
-    new MutationObserver(function (recs) {
-      recs.forEach(function (r) {
-        var t = r.target;
-        if (t.classList && t.classList.contains('rm-t') && t.dataset.open === 'yes') mutDetails(t);
-      });
-    }).observe(list, {attributes: true, subtree: true, attributeFilter: ['data-open']});
+  var mutSec = map.querySelector('.rm-mut');
+  if (mutSec) {
+    var broke = {};
+    Array.prototype.forEach.call(mutSec.querySelectorAll('.rm-mutreq[data-s]'), function (b) {
+      var f = sentenceOf(b);
+      if (!f) { b.disabled = true; return; }
+      broke[b.dataset.s] = (broke[b.dataset.s] || 0) + 1;
+    });
+    Object.keys(broke).forEach(function (sid) {
+      var f = sentenceOf({dataset: {s: sid}});
+      if (!f || (f.nextElementSibling && f.nextElementSibling.classList.contains('rm-fmg'))) return;
+      var m = document.createElement('span');
+      m.className = 'rm-fmg';
+      m.textContent = '🧬';
+      m.setAttribute('data-tip', (broke[sid] === 1 ? 'A planted bug' : broke[sid] + ' planted bugs')
+        + ' in the code behind this sentence went unnoticed by every test: see Planted bugs, below.');
+      f.parentNode.insertBefore(m, f.nextSibling);
+    });
+    mutSec.addEventListener('click', function (e) {
+      var b = e.target.closest('.rm-mutreq[data-s]'), f = sentenceOf(b);
+      if (!f) return;
+      f.scrollIntoView({block: 'nearest'});
+      if (f.getAttribute('aria-current') !== 'true') f.click();
+    });
+    var lit = null;
+    function light(e) {
+      var f = sentenceOf(e.target.closest && e.target.closest('.rm-mutreq[data-s]'));
+      if (lit && lit !== f) delete lit.dataset.mutlit;
+      lit = f;
+      if (f) f.dataset.mutlit = 'yes';
+    }
+    mutSec.addEventListener('pointerover', light);
+    mutSec.addEventListener('focusin', light);
+    mutSec.addEventListener('pointerout', function () { if (lit) { delete lit.dataset.mutlit; lit = null; } });
+    mutSec.addEventListener('focusout', function () { if (lit) { delete lit.dataset.mutlit; lit = null; } });
   }
   count();
   // On the card, not the list: the grand total's `−N` sits in the title strip above it.
