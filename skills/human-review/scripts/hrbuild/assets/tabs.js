@@ -91,10 +91,24 @@
   }
 
   // The hash is the shareable handle: a reviewer sends "look at #api" and it opens there.
-  // replaceState rather than location.hash, which would scroll the page out from under
-  // the click that caused it.
+  // pushState/replaceState rather than location.hash, which would scroll the page out
+  // from under the click that caused it. `remember` is 'push' for a move the reader makes
+  // to another tab (a click), so ← Back returns to the tab they left (Victor, 4 Dec 2026),
+  // and `true` for a move that only re-labels where they already are (an arrow key
+  // walking the strip, a click on the open tab), which must not pile up entries.
   function select(i, remember, keepScroll) {
     if (i < 0 || i >= tabs.length) return;
+    // Written before the scroll below. The entry being left keeps its own offset as
+    // `hrY`: the browser's own restoring runs while that entry's panel is still hidden and
+    // the page is only as long as the one being left, so it lands at the top.
+    var hash = '#' + tabs[i].getAttribute('aria-controls');
+    if (remember && history.replaceState && location.hash !== hash) {
+      if (remember === 'push' && history.pushState) {
+        var st = history.state && typeof history.state === 'object' ? history.state : {};
+        history.replaceState(Object.assign({}, st, {hrY: window.pageYOffset}), '');
+        history.pushState(null, '', hash);
+      } else history.replaceState(null, '', hash);
+    }
     active = i;
     paint();
     announce();
@@ -113,9 +127,6 @@
       sticky.style.position = was;
       window.scrollTo(0, Math.max(0, top));
     }
-    if (remember && history.replaceState) {
-      history.replaceState(null, '', '#' + tabs[i].getAttribute('aria-controls'));
-    }
   }
 
   function panelIndexOf(node) {
@@ -129,7 +140,8 @@
     // Clicking the tab already open is not a request to go anywhere: the reader is in
     // the middle of that panel, and the page stays where it is.
     t.addEventListener('click', function () {
-      select(i, true, i === active && !document.body.classList.contains('showall'));
+      var here = i === active && !document.body.classList.contains('showall');
+      select(i, here ? true : 'push', here);
     });
   });
 
@@ -174,7 +186,7 @@
     var i = panelIndexOf(line);
     if (i >= 0 && (i !== active || document.body.classList.contains('showall'))) {
       document.body.classList.remove('showall');
-      select(i, true, true);
+      select(i, 'push', true);
     }
     var fold = line.closest('details');
     if (fold && !fold.open) fold.open = true;
@@ -198,7 +210,7 @@
     var i = panelIndexOf(row);
     if (i >= 0 && (i !== active || document.body.classList.contains('showall'))) {
       document.body.classList.remove('showall');
-      select(i, true, true);
+      select(i, 'push', true);
     }
     if (row.tagName === 'DETAILS' && !row.open) row.open = true;
     row.scrollIntoView({block: 'center'});
@@ -207,22 +219,44 @@
     row.classList.add('cx-crit-flash');
   }, true);
 
-  // Opening on a deep link: the hash may name a tab, or anything inside one.
-  var wanted = decodeURIComponent((location.hash || '').slice(1));
-  var start = 0;
-  if (wanted) {
+  // What the address asks for: the hash may name a tab, or anything inside one. Read the
+  // same way on opening and on every ← Back / Forward.
+  function fromUrl() {
+    var wanted = decodeURIComponent((location.hash || '').slice(1));
+    var at = {wanted: wanted, tab: 0, node: null};
+    if (!wanted) return at;
     var byTab = tabs.findIndex(function (t) { return t.getAttribute('aria-controls') === wanted; });
-    if (byTab >= 0) start = byTab;
-    else {
-      var node = document.getElementById(wanted);
-      var inPanel = node ? panelIndexOf(node) : -1;
-      if (inPanel >= 0) {
-        start = inPanel;
-        setTimeout(function () { node.scrollIntoView(); }, 0);
-      }
-    }
+    if (byTab >= 0) { at.tab = byTab; return at; }
+    var node = document.getElementById(wanted);
+    var inPanel = node ? panelIndexOf(node) : -1;
+    if (inPanel >= 0) { at.tab = inPanel; at.node = node; }
+    return at;
   }
-  select(start, false, Boolean(wanted));
+
+  // Opening on a deep link.
+  var start = fromUrl();
+  if (start.node) setTimeout(function () { start.node.scrollIntoView(); }, 0);
+  select(start.tab, false, Boolean(start.wanted));
+
+  // ← Back / Forward change only the address; the page has to follow it, or the strip keeps
+  // showing the tab the reader is leaving (Victor, 4 Dec 2026). Nothing is written back —
+  // the entry being restored already says where it is — and the reader lands where they
+  // left that entry (`hrY`, filed by `select`). `hashchange` too, for a plain `#…` link or
+  // a hash typed into the address bar; either way a no-op when the address already names
+  // the open tab.
+  function follow(ev) {
+    var at = fromUrl();
+    if (at.node && at.node.tagName === 'DETAILS' && !at.node.open) at.node.open = true;
+    if (at.tab !== active) select(at.tab, false, true);
+    var y = ev && ev.type === 'popstate' && ev.state && ev.state.hrY;
+    if (typeof y !== 'number') return;
+    // Again after the browser's own restoring, which lands after this handler, measured
+    // on a page that was still the short one: it would undo this.
+    window.scrollTo(0, y);
+    requestAnimationFrame(function () { window.scrollTo(0, y); });
+  }
+  window.addEventListener('popstate', follow);
+  window.addEventListener('hashchange', follow);
 })();
 
 // The branch chip's `+N` badge (`outside_badge`) and the list of earlier commits it opens

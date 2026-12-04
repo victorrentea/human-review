@@ -799,7 +799,13 @@
       if (e.target.closest('label, input, a, button:not(.rm-acc), [role=button]')) return;
       setAcc(accOpen() === 'req' ? 'mut' : 'req', true);
     });
-    if (window.URLSearchParams && new URLSearchParams(location.search).get('rm') === 'mut') setAcc('mut', false);
+    // On opening, and on every Back / Forward: the pane the address names is the open one.
+    function accFromUrl() {
+      var want = window.URLSearchParams && new URLSearchParams(location.search).get('rm') === 'mut' ? 'mut' : 'req';
+      if (want !== accOpen()) setAcc(want, false);
+    }
+    accFromUrl();
+    window.addEventListener('popstate', accFromUrl);
   }
   function flash(el) {
     el.classList.remove('rm-flash');
