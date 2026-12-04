@@ -61,7 +61,9 @@ module.exports = async ({page, say, pause, get, app, apiUrl}) => {
   first (a changed `pet-list` resolved to `/pets` and missed `/owners/:id`). Parse with the
   TypeScript compiler, not a regex: it is on the recorder's `NODE_PATH`, and a regex over
   reformatted routing modules returns an empty list — which looks exactly like "nothing
-  changed". Read the diff with `git diff --name-only` against the base in
+  changed". Read the diff with `git diff --name-only <base>...HEAD` (three dots: the
+  merge-base, or every commit main gets after the branch forked counts as this PR's
+  screens; demo 2 "changed" 22 of them on 5 Dec 2026) against the base in
   `human-review.json` (default `origin/main`).
 - **Visit every screen.** A screen with no hand-written handler is still filmed, by a plain
   default beat (navigate, spotlight the heading, say the screen changed). A handler exists
