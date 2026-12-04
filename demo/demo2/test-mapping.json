@@ -6,72 +6,64 @@
    "coverage": "covered",
    "tests": [
     {
-     "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:138",
-     "strength": "asserted",
-     "why": "for each of date, description, pet and owner in both directions, asserts the served column is sorted and starts with the expected value",
-     "line": "assertThat(values).hasSize(10).isSortedAccordingTo(order).first().isEqualTo(first);"
-    },
-    {
      "id": "petclinic-test/src/visits-sort.feature:7",
      "strength": "asserted",
-     "why": "clicks each of the four headers once and twice and polls until the first page's values are a full page in ascending or descending order",
-     "line": "await expect.poll(verdict, {timeout: 10_000}).toBe('a full first page, in order');"
+     "why": "clicks each of the four headers once and twice and checks no adjacent pair of first-page values is out of order",
+     "line": "const inOrder = (v: string[]) => v.every((value, i) => i === 0 || sign * compare(v[i - 1], value) <= 0);"
+    },
+    {
+     "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:138",
+     "strength": "asserted",
+     "why": "requests every column in both directions and asserts the returned values are sorted with the expected first value",
+     "line": "assertThat(values).hasSize(10).isSortedAccordingTo(order).first().isEqualTo(first);"
     },
     {
      "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridParamsTest.java:52",
      "strength": "asserted",
-     "why": "asserts parse accepts date, description, pet and owner in both directions and echoes the same sort",
+     "why": "asserts every column is accepted in both directions and kept in the parsed sort",
      "line": "assertThat(VisitGridParams.parse(null, null, column + \",\" + direction).sort())"
-    },
-    {
-     "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridParamsTest.java:58",
-     "strength": "exercised",
-     "why": "asserts only that a column without a direction defaults to ascending",
-     "line": ""
     },
     {
      "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridParamsTest.java:70",
      "strength": "exercised",
-     "why": "asserts the sort chain for the pet column only (p.name, then v.id)",
-     "line": ""
+     "why": "asserts the pet sort chain and id tie-breaker, only one column"
     },
     {
      "id": "petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts:84",
      "strength": "exercised",
-     "why": "asserts that sorting the description column puts sort=description,asc in the URL; the other columns are not checked",
-     "line": ""
+     "why": "asserts the description sort goes to the URL, only one column"
     }
    ],
    "review": [
     {
      "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:138",
      "verdict": "confirm",
-     "why": "the parameterized body fetches with sort=column,direction and asserts the order for every column"
+     "why": "parameterized over all columns and directions, asserts sorted order"
     },
     {
      "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridParamsTest.java:58",
-     "verdict": "confirm",
-     "why": "parses a sort by column (pet) and checks the resulting direction, but only the default direction"
+     "verdict": "reject",
+     "why": "only checks the default direction when none is given"
     },
     {
      "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridParamsTest.java:70",
      "verdict": "confirm",
-     "why": "checks the sort properties built for the pet column, but only that one column"
+     "why": "asserts the sort order built for the pet column"
     },
     {
      "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:146",
      "verdict": "reject",
-     "why": "asserts the fallback to date,desc for an unsupported column, not that the supported columns sort"
+     "why": "checks the fallback for an unknown column, not sorting by valid ones"
     },
     {
      "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridParamsTest.java:52",
      "verdict": "confirm",
-     "why": "asserts parse accepts every column in both directions and keeps the sort"
+     "why": "asserts every column is accepted in both directions"
     },
     {
      "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:92",
      "verdict": "reject",
-     "why": "asserts the default newest-first page and its paging fields, not sorting by a chosen column"
+     "why": "checks the default newest-first page, not column sorting"
     }
    ]
   },
@@ -82,32 +74,30 @@
     {
      "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:154",
      "strength": "asserted",
-     "why": "asks for size=7 and asserts the response size is 5, so a 5-row page is served",
+     "why": "asks for size 7 and asserts 5 rows and size 5 are served",
      "line": "assertThat((Integer) JsonPath.read(json, \"$.size\")).isEqualTo(5);"
     },
     {
      "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:92",
      "strength": "asserted",
-     "why": "asserts the default response has size 10 and ten rows",
+     "why": "asserts the default page serves 10 rows with size 10",
      "line": "assertThat((Integer) JsonPath.read(json, \"$.size\")).isEqualTo(10);"
     },
     {
      "id": "petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts:93",
-     "strength": "exercised",
-     "why": "asserts that a page change with size 20 navigates with size 20 in the URL, but not that the paginator offers 5, 10 and 20",
-     "line": ""
-    },
-    {
-     "id": "petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts:57",
-     "strength": "exercised",
-     "why": "asserts that the size 5 from the URL is passed to the service, not what the paginator offers",
-     "line": ""
+     "strength": "asserted",
+     "why": "asserts choosing page size 20 in the paginator puts size 20 in the URL",
+     "line": "expect(navigate).toHaveBeenCalledWith([], jasmine.objectContaining({queryParams: {page: 3, size: 20}}));"
     },
     {
      "id": "petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts:65",
      "strength": "exercised",
-     "why": "asserts the component takes size 5 from the served page, not the set of sizes offered",
-     "line": ""
+     "why": "shows size 5 as served, never checks the offered sizes"
+    },
+    {
+     "id": "petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts:57",
+     "strength": "exercised",
+     "why": "passes size 5 to the service, does not check the page content"
     }
    ],
    "review": [
@@ -119,40 +109,70 @@
     {
      "id": "petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts:93",
      "verdict": "confirm",
-     "why": "onPage with pageSize 20 is asserted to navigate with size 20"
+     "why": "onPage with pageSize 20 is asserted in the navigation"
     },
     {
      "id": "petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts:108",
      "verdict": "reject",
-     "why": "only checks the owner links render and their href, nothing about paging"
+     "why": "checks owner links only"
     },
     {
      "id": "petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts:57",
      "verdict": "confirm",
-     "why": "asserts the service is called with page 2 and size 5 from the URL"
+     "why": "asserts size 5 is requested from the service"
     },
     {
      "id": "petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts:76",
      "verdict": "reject",
-     "why": "only counts service calls after a URL change, no page size is checked"
+     "why": "only counts service calls on URL change"
     },
     {
      "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridParamsTest.java:70",
      "verdict": "reject",
-     "why": "asserts the sort chain, not the page size"
+     "why": "asserts the sort chain, not page sizes"
     },
     {
      "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:154",
      "verdict": "confirm",
-     "why": "asserts size=7 is snapped to 5 with five rows returned"
+     "why": "asserts a non-offered size snaps to 5 rows"
     },
     {
      "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:185",
      "verdict": "reject",
-     "why": "asserts the empty-clinic page and total pages, not the page sizes"
+     "why": "checks an empty clinic, not page sizes"
     }
    ],
-   "gap": "No test asserts a 20-row page is served or that the paginator offers exactly 5, 10 and 20."
+   "gap": "No test asserts the paginator offers exactly 5, 10 and 20, or that a 20-row page is served."
+  },
+  {
+   "id": "s24e171",
+   "coverage": "partial",
+   "tests": [
+    {
+     "id": "petclinic-test/src/visits-sort.feature:7",
+     "strength": "asserted",
+     "why": "browser scenario clicks every header and asserts the first page is in order",
+     "line": "const inOrder = (v: string[]) => v.every((value, i) => i === 0 || sign * compare(v[i - 1], value) <= 0);"
+    }
+   ],
+   "review": [
+    {
+     "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:162",
+     "verdict": "reject",
+     "why": "API test, not driven through the browser"
+    },
+    {
+     "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridParamsTest.java:70",
+     "verdict": "reject",
+     "why": "unit test of parameter parsing, no browser"
+    },
+    {
+     "id": "petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts:65",
+     "verdict": "reject",
+     "why": "component spec with a stubbed service, no browser"
+    }
+   ],
+   "gap": "Sorting has a browser scenario, but no browser test changes page or page size."
   }
  ],
  "offered": [
@@ -175,10 +195,11 @@
   "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:154",
   "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:185",
   "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:106",
-  "petclinic-frontend/src/app/visits/visit.service.spec.ts:31",
+  "petclinic-frontend/src/app/visits/visit.service.spec.ts:30",
   "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:178",
+  "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridParamsTest.java:34",
   "petclinic-backend/src/test/resources/features/functional/visits.feature:6",
-  "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridParamsTest.java:34"
+  "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:162"
  ],
  "offeredDigest": {
   "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:138": "dbe98746cf5eae84",
@@ -189,7 +210,7 @@
   "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:92": "198e244860486e81",
   "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridParamsTest.java:65": "bbfddd06c11d9601",
   "petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts:65": "89ef7a5e10fd9c7e",
-  "petclinic-test/src/visits-sort.feature:7": "b998e6add5531614",
+  "petclinic-test/src/visits-sort.feature:7": "e91a385e7af300f7",
   "petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts:57": "6226e99a5bf2c487",
   "petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts:84": "384e7928cfea5ca8",
   "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridParamsTest.java:16": "84844702b96f9a35",
@@ -200,9 +221,10 @@
   "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:154": "654d1f3d46e2fc14",
   "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:185": "e0a6cd8ef97ac521",
   "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:106": "1e40904bf2fd0001",
-  "petclinic-frontend/src/app/visits/visit.service.spec.ts:31": "ef1777a7251fc830",
+  "petclinic-frontend/src/app/visits/visit.service.spec.ts:30": "ef1777a7251fc830",
   "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:178": "2cf223bc9c11f768",
+  "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridParamsTest.java:34": "7df29e85b6108f81",
   "petclinic-backend/src/test/resources/features/functional/visits.feature:6": "2025c7ca76257f90",
-  "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridParamsTest.java:34": "7df29e85b6108f81"
+  "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:162": "66ca18ee7a1f392d"
  }
 }

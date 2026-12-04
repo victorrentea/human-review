@@ -1,0 +1,159 @@
+{
+ "schema": "mutagent/1",
+ "head": "a7c16fa0f9ac4b4b6a39dd486c35405ebb77e32c",
+ "base": "d7c5ca1a6767004c3fc62c3db0f44443ab941caf",
+ "when": "2026-12-04T22:47:35+00:00",
+ "model": "sonnet",
+ "cost": 0.2887269,
+ "mutants": [
+  {
+   "id": "01-map-null-instead-of-vetid-in-visit-dto",
+   "title": "map null instead of vetId in visit DTO",
+   "sentence": {
+    "id": "sde7c7e",
+    "text": "The Visit should be linked to the vet that attended that consultation."
+   },
+   "file": "petclinic-backend/src/main/java/victor/training/petclinic/mapper/VisitMapper.java",
+   "rationale": "A visit linked to a vet must read back that vet's id, so the tests comparing vetId must fail.",
+   "expect": [
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:260",
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:282"
+   ],
+   "patch": "01-map-null-instead-of-vetid-in-visit-dto.patch"
+  },
+  {
+   "id": "02-ignore-vet-on-visit-update",
+   "title": "ignore vet on visit update",
+   "sentence": {
+    "id": "s40c393",
+    "text": "Editing a visit can change the vet, and can remove it."
+   },
+   "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java",
+   "rationale": "Editing a visit must change its vet, so the PUT with a different vetId must persist the new one.",
+   "expect": [
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:282"
+   ],
+   "patch": "02-ignore-vet-on-visit-update.patch"
+  },
+  {
+   "id": "03-dereference-vet-without-null-check",
+   "title": "dereference vet without null check",
+   "sentence": {
+    "id": "sf782ab",
+    "text": "The vet is optional: half the time the appointment is booked before anyone knows who is taking it, and forcing a choice there produces bad data rather than information."
+   },
+   "file": "petclinic-backend/src/main/java/victor/training/petclinic/mapper/VisitMapper.java",
+   "rationale": "A visit without a vet must still be readable with null vet fields, not blow up.",
+   "expect": [
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:272"
+   ],
+   "patch": "03-dereference-vet-without-null-check.patch"
+  },
+  {
+   "id": "04-owner-booking-without-vet-looks-up-vet-1",
+   "title": "owner booking without vet looks up vet -1",
+   "sentence": {
+    "id": "t:petclinic-backend/src/test/java/victor/training/petclinic/rest/AddVisitApiTest.java:74",
+    "text": "adds a visit to an existing pet",
+    "kind": "test"
+   },
+   "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/OwnerRestController.java",
+   "rationale": "Adding a visit to an existing pet without choosing a vet must still succeed and be listed under the pet.",
+   "expect": [
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/AddVisitApiTest.java:74",
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/OwnerCreateTest.java:139"
+   ],
+   "patch": "04-owner-booking-without-vet-looks-up-vet-1.patch"
+  },
+  {
+   "id": "05-update-without-vet-looks-up-vet-1",
+   "title": "update without vet looks up vet -1",
+   "sentence": {
+    "id": "t:petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:243",
+    "text": "update ok",
+    "kind": "test"
+   },
+   "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java",
+   "rationale": "Updating a visit with no vet must succeed and persist the new description; here it answers 404.",
+   "expect": [
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:243"
+   ],
+   "patch": "05-update-without-vet-looks-up-vet-1.patch"
+  },
+  {
+   "id": "06-create-without-vet-looks-up-vet-1",
+   "title": "create without vet looks up vet -1",
+   "sentence": {
+    "id": "t:petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:227",
+    "text": "create ok",
+    "kind": "test"
+   },
+   "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java",
+   "rationale": "Creating a visit without a vet must return 201 and store it; here booking fails with a missing-vet error.",
+   "expect": [
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:227",
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:272"
+   ],
+   "patch": "06-create-without-vet-looks-up-vet-1.patch"
+  }
+ ],
+ "dropped": [],
+ "tests": {
+  "petclinic-backend/src/test/java/victor/training/petclinic/rest/AddVisitApiTest.java:74": {
+   "file": "petclinic-backend/src/test/java/victor/training/petclinic/rest/AddVisitApiTest.java",
+   "line": 74,
+   "runnable": true,
+   "why": "",
+   "label": "AddVisitApiTest#addsAVisitToAnExistingPet",
+   "suite": "maven"
+  },
+  "petclinic-backend/src/test/java/victor/training/petclinic/rest/OwnerCreateTest.java:139": {
+   "file": "petclinic-backend/src/test/java/victor/training/petclinic/rest/OwnerCreateTest.java",
+   "line": 139,
+   "runnable": true,
+   "why": "",
+   "label": "OwnerCreateTest#addVisitToOwner_created",
+   "suite": "maven"
+  },
+  "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:227": {
+   "file": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
+   "line": 227,
+   "runnable": true,
+   "why": "",
+   "label": "VisitTest#create_ok",
+   "suite": "maven"
+  },
+  "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:243": {
+   "file": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
+   "line": 243,
+   "runnable": true,
+   "why": "",
+   "label": "VisitTest#update_ok",
+   "suite": "maven"
+  },
+  "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:260": {
+   "file": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
+   "line": 260,
+   "runnable": true,
+   "why": "",
+   "label": "VisitTest#book_withVet",
+   "suite": "maven"
+  },
+  "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:272": {
+   "file": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
+   "line": 272,
+   "runnable": true,
+   "why": "",
+   "label": "VisitTest#book_withoutVet",
+   "suite": "maven"
+  },
+  "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:282": {
+   "file": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
+   "line": 282,
+   "runnable": true,
+   "why": "",
+   "label": "VisitTest#update_changesVet",
+   "suite": "maven"
+  }
+ }
+}

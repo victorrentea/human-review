@@ -5,7 +5,11 @@
       "petclinic-test/generated/VisitTest.java.book-with-vet.genseq.puml",
       "petclinic-test/generated/VisitTest.java.book-without-vet.genseq.puml",
       "petclinic-test/generated/add-visit.spec.ts.add-a-visit-to-an-existing-pet-from-the-owner-detail-page.genseq.puml",
-      "petclinic-test/generated/owner-search.feature.searching-with-an-empty-last-name-lists-every-owner.genseq.puml"
+      "petclinic-test/generated/owner-search.feature.searching-with-an-empty-last-name-lists-every-owner.genseq.puml",
+      "petclinic-test/generated/visit-vet.spec.ts.book-a-visit-with-a-vet-the-vet-is-named-on-the-owner-page-and-on-the-all-visits-screen.genseq.puml",
+      "petclinic-test/generated/visit-vet.spec.ts.book-a-visit-without-a-vet-it-reads-none-on-the-owner-page-and-on-the-all-visits-screen.genseq.puml",
+      "petclinic-test/generated/visit-vet.spec.ts.edit-a-visit-to-change-its-vet-the-new-vet-is-named-on-the-owner-page-and-on-the-all-visits-screen.genseq.puml",
+      "petclinic-test/generated/visit-vet.spec.ts.edit-a-visit-to-clear-its-vet-it-reads-none-and-still-does-after-a-reload.genseq.puml"
     ],
     "nodes": {
       "Backend": {
@@ -17,7 +21,7 @@
       },
       "Browser": {
         "kind": "container",
-        "tech": "Angular 16",
+        "tech": "Angular 22",
         "descr": "",
         "inferredBy": "config",
         "decl": "participant"
@@ -50,9 +54,9 @@
         "to": "DB",
         "status": "same",
         "protocol": "SQL",
-        "operations": 9,
+        "operations": 11,
         "operationsDelta": 0,
-        "calls": 212,
+        "calls": 327,
         "detail": [
           {
             "name": "OwnerRepository.findByLastNameStartingWith",
@@ -62,12 +66,22 @@
           {
             "name": "SELECT DISTINCT v FROM Vet v LEFT JOIN FETCH v.specialties",
             "path": "",
-            "calls": 1
+            "calls": 7
           },
           {
             "name": "SELECT v FROM Vet v LEFT JOIN FETCH v.specialties WHERE v.id = :id",
             "path": "",
-            "calls": 1
+            "calls": 5
+          },
+          {
+            "name": "SELECT v FROM Visit v JOIN FETCH v.pet p JOIN FETCH p.owner ORDER BY \u2026",
+            "path": "",
+            "calls": 3
+          },
+          {
+            "name": "VisitRepository.findAllWithPetAndOwner",
+            "path": "",
+            "calls": 21
           },
           {
             "name": "insert for victor.training.petclinic.domain.Vet",
@@ -77,27 +91,27 @@
           {
             "name": "insert for victor.training.petclinic.domain.Visit",
             "path": "",
-            "calls": 4
+            "calls": 8
           },
           {
             "name": "select owners",
             "path": "",
-            "calls": 8
+            "calls": 27
           },
           {
             "name": "select pets",
             "path": "",
-            "calls": 87
+            "calls": 112
           },
           {
             "name": "select vets",
             "path": "",
-            "calls": 1
+            "calls": 9
           },
           {
             "name": "select visits",
             "path": "",
-            "calls": 106
+            "calls": 131
           }
         ],
         "toKind": "db"
@@ -109,12 +123,12 @@
         "protocol": "HTTP",
         "operations": 1,
         "operationsDelta": 0,
-        "calls": 4,
+        "calls": 8,
         "detail": [
           {
             "name": "",
             "path": "POST /api/notifications/visit-booked",
-            "calls": 4
+            "calls": 8
           }
         ],
         "toKind": "container"
@@ -124,19 +138,19 @@
         "to": "Backend",
         "status": "same",
         "protocol": "HTTP",
-        "operations": 5,
+        "operations": 8,
         "operationsDelta": 0,
-        "calls": 8,
+        "calls": 46,
         "detail": [
           {
             "name": "Add a visit for an owner's pet",
             "path": "POST /api/owners/{ownerId}/pets/{petId}/visits",
-            "calls": 1
+            "calls": 5
           },
           {
             "name": "Get an owner by ID",
             "path": "GET /api/owners/{ownerId}",
-            "calls": 3
+            "calls": 18
           },
           {
             "name": "List owners",
@@ -146,12 +160,27 @@
           {
             "name": "getPet",
             "path": "GET /api/pets/{petId}",
-            "calls": 1
+            "calls": 7
+          },
+          {
+            "name": "getVisit",
+            "path": "GET /api/visits/{visitId}",
+            "calls": 2
           },
           {
             "name": "listVets",
             "path": "GET /api/vets",
-            "calls": 1
+            "calls": 7
+          },
+          {
+            "name": "listVisits",
+            "path": "GET /api/visits",
+            "calls": 3
+          },
+          {
+            "name": "updateVisit",
+            "path": "PUT /api/visits/{visitId}",
+            "calls": 2
           }
         ],
         "toKind": "container"
@@ -163,12 +192,12 @@
         "protocol": "calls",
         "operations": 1,
         "operationsDelta": 0,
-        "calls": 4,
+        "calls": 8,
         "detail": [
           {
             "name": "send-sms",
             "path": "",
-            "calls": 4
+            "calls": 8
           }
         ],
         "toKind": "external"
@@ -191,7 +220,7 @@
       },
       "Browser": {
         "kind": "container",
-        "tech": "Angular 16",
+        "tech": "Angular 22",
         "descr": "",
         "inferredBy": "config",
         "decl": "participant"
@@ -336,7 +365,7 @@
       },
       "Browser": {
         "kind": "container",
-        "tech": "Angular 16",
+        "tech": "Angular 22",
         "descr": "",
         "inferredBy": "config",
         "decl": "participant",
@@ -373,9 +402,9 @@
         "to": "DB",
         "status": "same",
         "protocol": "SQL",
-        "operations": 9,
+        "operations": 11,
         "operationsDelta": 1,
-        "calls": 212,
+        "calls": 327,
         "detail": [
           {
             "name": "OwnerRepository.findByLastNameStartingWith",
@@ -385,12 +414,22 @@
           {
             "name": "SELECT DISTINCT v FROM Vet v LEFT JOIN FETCH v.specialties",
             "path": "",
-            "calls": 1
+            "calls": 7
           },
           {
             "name": "SELECT v FROM Vet v LEFT JOIN FETCH v.specialties WHERE v.id = :id",
             "path": "",
-            "calls": 1
+            "calls": 5
+          },
+          {
+            "name": "SELECT v FROM Visit v JOIN FETCH v.pet p JOIN FETCH p.owner ORDER BY \u2026",
+            "path": "",
+            "calls": 3
+          },
+          {
+            "name": "VisitRepository.findAllWithPetAndOwner",
+            "path": "",
+            "calls": 21
           },
           {
             "name": "insert for victor.training.petclinic.domain.Vet",
@@ -400,27 +439,27 @@
           {
             "name": "insert for victor.training.petclinic.domain.Visit",
             "path": "",
-            "calls": 4
+            "calls": 8
           },
           {
             "name": "select owners",
             "path": "",
-            "calls": 8
+            "calls": 27
           },
           {
             "name": "select pets",
             "path": "",
-            "calls": 87
+            "calls": 112
           },
           {
             "name": "select vets",
             "path": "",
-            "calls": 1
+            "calls": 9
           },
           {
             "name": "select visits",
             "path": "",
-            "calls": 106
+            "calls": 131
           }
         ],
         "toKind": "db"
@@ -432,12 +471,12 @@
         "protocol": "HTTP",
         "operations": 1,
         "operationsDelta": 0,
-        "calls": 4,
+        "calls": 8,
         "detail": [
           {
             "name": "",
             "path": "POST /api/notifications/visit-booked",
-            "calls": 4
+            "calls": 8
           }
         ],
         "toKind": "container"
@@ -447,19 +486,19 @@
         "to": "Backend",
         "status": "same",
         "protocol": "HTTP",
-        "operations": 5,
+        "operations": 8,
         "operationsDelta": 1,
-        "calls": 8,
+        "calls": 46,
         "detail": [
           {
             "name": "Add a visit for an owner's pet",
             "path": "POST /api/owners/{ownerId}/pets/{petId}/visits",
-            "calls": 1
+            "calls": 5
           },
           {
             "name": "Get an owner by ID",
             "path": "GET /api/owners/{ownerId}",
-            "calls": 3
+            "calls": 18
           },
           {
             "name": "List owners",
@@ -469,12 +508,27 @@
           {
             "name": "getPet",
             "path": "GET /api/pets/{petId}",
-            "calls": 1
+            "calls": 7
+          },
+          {
+            "name": "getVisit",
+            "path": "GET /api/visits/{visitId}",
+            "calls": 2
           },
           {
             "name": "listVets",
             "path": "GET /api/vets",
-            "calls": 1
+            "calls": 7
+          },
+          {
+            "name": "listVisits",
+            "path": "GET /api/visits",
+            "calls": 3
+          },
+          {
+            "name": "updateVisit",
+            "path": "PUT /api/visits/{visitId}",
+            "calls": 2
           }
         ],
         "toKind": "container"
@@ -486,12 +540,12 @@
         "protocol": "calls",
         "operations": 1,
         "operationsDelta": 0,
-        "calls": 4,
+        "calls": 8,
         "detail": [
           {
             "name": "send-sms",
             "path": "",
-            "calls": 4
+            "calls": 8
           }
         ],
         "toKind": "external"
@@ -505,10 +559,14 @@
       ],
       "onlyNew": [
         "petclinic-test/generated/VisitTest.java.book-with-vet.genseq.puml",
-        "petclinic-test/generated/VisitTest.java.book-without-vet.genseq.puml"
+        "petclinic-test/generated/VisitTest.java.book-without-vet.genseq.puml",
+        "petclinic-test/generated/visit-vet.spec.ts.book-a-visit-with-a-vet-the-vet-is-named-on-the-owner-page-and-on-the-all-visits-screen.genseq.puml",
+        "petclinic-test/generated/visit-vet.spec.ts.book-a-visit-without-a-vet-it-reads-none-on-the-owner-page-and-on-the-all-visits-screen.genseq.puml",
+        "petclinic-test/generated/visit-vet.spec.ts.edit-a-visit-to-change-its-vet-the-new-vet-is-named-on-the-owner-page-and-on-the-all-visits-screen.genseq.puml",
+        "petclinic-test/generated/visit-vet.spec.ts.edit-a-visit-to-clear-its-vet-it-reads-none-and-still-does-after-a-reload.genseq.puml"
       ],
       "onlyOld": []
     }
   },
-  "base": "878150a5bdee39b6da3b1ad649e2938933beeba3"
+  "base": "d7c5ca1a6767004c3fc62c3db0f44443ab941caf"
 }

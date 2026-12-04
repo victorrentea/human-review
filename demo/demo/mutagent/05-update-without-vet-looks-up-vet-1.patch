@@ -1,0 +1,12 @@
+diff --git a/petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java b/petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java
+--- a/petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java
++++ b/petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java
+@@ -85,7 +85,7 @@
+         Visit currentVisit = visitRepository.findById(visitId).orElseThrow();
+         currentVisit.setDate(visitDto.getDate());
+         currentVisit.setDescription(visitDto.getDescription());
+-        currentVisit.setVet(vetRepository.findNullable(visitDto.getVetId()));
++        currentVisit.setVet(vetRepository.findNullable(visitDto.getVetId() == null ? Integer.valueOf(-1) : visitDto.getVetId()));
+         visitRepository.save(currentVisit);
+     }
+ 

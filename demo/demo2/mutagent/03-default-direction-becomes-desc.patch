@@ -1,0 +1,12 @@
+diff --git a/petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitGridParams.java b/petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitGridParams.java
+--- a/petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitGridParams.java
++++ b/petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitGridParams.java
+@@ -71,7 +71,7 @@
+ 
+     private static String normalize(String sort) {
+         String[] parts = sort.split(",");
+-        String direction = parts.length == 1 ? "asc" : parts[1].toLowerCase();
++        String direction = parts.length == 1 ? "desc" : parts[1].toLowerCase();
+         return parts[0] + "," + direction;
+     }
+ 

@@ -1,5 +1,5 @@
 {
-  "base": "878150a5bdee39b6da3b1ad649e2938933beeba3",
+  "base": "d7c5ca1a6767004c3fc62c3db0f44443ab941caf",
   "totals": {
     "added": 29,
     "modified": 4,
@@ -208,46 +208,46 @@
       "name": "should get a page of visits, passing only the params given",
       "path": "petclinic-frontend/src/app/visits/visit.service.spec.ts",
       "status": "added",
-      "line": 31
+      "line": 30
     },
     {
       "name": "should ask for the default page when the URL names none",
       "path": "petclinic-frontend/src/app/visits/visit.service.spec.ts",
       "status": "added",
-      "line": 39
+      "line": 38
     },
     {
       "name": "should get visit by id",
       "path": "petclinic-frontend/src/app/visits/visit.service.spec.ts",
       "status": "unchanged",
-      "line": 44
+      "line": 43
     },
     {
       "name": "should add visit via owner/pet URL",
       "path": "petclinic-frontend/src/app/visits/visit.service.spec.ts",
       "status": "unchanged",
-      "line": 51
+      "line": 50
     },
     {
       "name": "should update visit",
       "path": "petclinic-frontend/src/app/visits/visit.service.spec.ts",
       "status": "unchanged",
-      "line": 59
+      "line": 58
     },
     {
       "name": "should delete visit",
       "path": "petclinic-frontend/src/app/visits/visit.service.spec.ts",
       "status": "unchanged",
-      "line": 67
+      "line": 66
     },
     {
       "name": "should return expected visits",
       "path": "petclinic-frontend/src/app/visits/visit.service.spec.ts",
       "status": "deleted",
-      "line": 31,
-      "baseLine": 31,
-      "baseSha": "878150a5bdee39b6da3b1ad649e2938933beeba3",
-      "baseUrl": "https://github.com/victorrentea/petclinic/blob/878150a5bdee39b6da3b1ad649e2938933beeba3/petclinic-frontend/src/app/visits/visit.service.spec.ts#L31"
+      "line": 30,
+      "baseLine": 30,
+      "baseSha": "d7c5ca1a6767004c3fc62c3db0f44443ab941caf",
+      "baseUrl": "https://github.com/victorrentea/petclinic/blob/d7c5ca1a6767004c3fc62c3db0f44443ab941caf/petclinic-frontend/src/app/visits/visit.service.spec.ts#L30"
     },
     {
       "name": "should create",
@@ -303,8 +303,8 @@
       "status": "deleted",
       "line": 57,
       "baseLine": 57,
-      "baseSha": "878150a5bdee39b6da3b1ad649e2938933beeba3",
-      "baseUrl": "https://github.com/victorrentea/petclinic/blob/878150a5bdee39b6da3b1ad649e2938933beeba3/petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts#L57"
+      "baseSha": "d7c5ca1a6767004c3fc62c3db0f44443ab941caf",
+      "baseUrl": "https://github.com/victorrentea/petclinic/blob/d7c5ca1a6767004c3fc62c3db0f44443ab941caf/petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts#L57"
     },
     {
       "name": "shows \"No visits found.\" when service returns empty list",
@@ -312,8 +312,8 @@
       "status": "deleted",
       "line": 62,
       "baseLine": 66,
-      "baseSha": "878150a5bdee39b6da3b1ad649e2938933beeba3",
-      "baseUrl": "https://github.com/victorrentea/petclinic/blob/878150a5bdee39b6da3b1ad649e2938933beeba3/petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts#L66"
+      "baseSha": "d7c5ca1a6767004c3fc62c3db0f44443ab941caf",
+      "baseUrl": "https://github.com/victorrentea/petclinic/blob/d7c5ca1a6767004c3fc62c3db0f44443ab941caf/petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts#L66"
     },
     {
       "name": "Clicking the <column> header <clicks> sorts the first page <direction>",
@@ -351,8 +351,8 @@
       "status": "deleted",
       "line": 30,
       "baseLine": 30,
-      "baseSha": "878150a5bdee39b6da3b1ad649e2938933beeba3",
-      "baseUrl": "https://github.com/victorrentea/petclinic/blob/878150a5bdee39b6da3b1ad649e2938933beeba3/petclinic-test/src/visits.spec.ts#L30"
+      "baseSha": "d7c5ca1a6767004c3fc62c3db0f44443ab941caf",
+      "baseUrl": "https://github.com/victorrentea/petclinic/blob/d7c5ca1a6767004c3fc62c3db0f44443ab941caf/petclinic-test/src/visits.spec.ts#L30"
     }
   ]
 }

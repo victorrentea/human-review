@@ -23,17 +23,17 @@
         }
       ]
     },
-    "1bqpdcx": {
+    "1h3y5yn": {
       "title": "Browser → Backend: GET /api/visits",
       "steps": [
         {
           "label": "request",
-          "text": "GET http://127.0.0.1:50028/api/visits\nAccept: application/json, text/plain, */*"
+          "text": "GET http://127.0.0.1:60156/api/visits\nAccept: application/json, text/plain, */*"
         }
       ],
       "request": {
         "method": "GET",
-        "url": "http://127.0.0.1:50028/api/visits",
+        "url": "http://127.0.0.1:60156/api/visits",
         "headers": {
           "Accept": "application/json, text/plain, */*"
         }

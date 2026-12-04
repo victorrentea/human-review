@@ -1,5 +1,5 @@
   * reviewpoints -> review
-    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/review-points.py --root . --out .human-review/review-points.json
+    $ ~/workspace/human-review/skills/human-review/scripts/review-points.py --root . --out .human-review/review-points.json
 review-points.md: 22 item(s) in 5 fixed, 9 ignored, 8 assumptions
   Fixed        (Fixed)
       · A huge page overflowed the int offset into a 500   [5 ref, 5 snippet, medium, from correctness, security and tests reviewers]
@@ -27,9 +27,9 @@ review-points.md: 22 item(s) in 5 fixed, 9 ignored, 8 assumptions
       · Page, size and sort live in the URL query   [1 ref, 1 snippet, confidence 0.8]
       · The response echoes the sort it actually applied   [1 ref, 1 snippet, confidence 0.85]
   fixed in     HEAD
-  ticket: victorrentea/petclinic#52 · base: 878150a5bdee39b6da3b1ad649e2938933beeba3 · implementation: 3a3549acf9d863cc332eeda63d97fbbad2dae723 · reviewers: 4 read-only Sonnet reviewers (correctness, security, ticket-fit, tests) + CI/SonarCloud · session: 1c2f57a0-d326-4ee3-931a-392042066103
+  ticket: victorrentea/petclinic#52 · base: d7c5ca1a6767004c3fc62c3db0f44443ab941caf · implementation: 3a3549acf9d863cc332eeda63d97fbbad2dae723 · reviewers: 4 read-only Sonnet reviewers (correctness, security, ticket-fit, tests) + CI/SonarCloud · session: 1c2f57a0-d326-4ee3-931a-392042066103
   wrote  .human-review/review-points.json
 [review-points] WARNING: Assumptions: 'Bad params are corrected, never answered with 400' (line 134) sits on the lines of the Ignored 'A page past the end costs a second query' — one decision, two cards. Merge it into the Ignored item (its `why:` carries the reading kept) and delete the assumption.
 [review-points] WARNING: Assumptions: 'Owner column sorts by first name, then last name' (line 140) sits on the lines of the Ignored 'Sorting is case- and accent-blind to linguistic order' — one decision, two cards. Merge it into the Ignored item (its `why:` carries the reading kept) and delete the assumption.
-    $ git merge-base 878150a5bdee39b6da3b1ad649e2938933beeba3 HEAD
-    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/review-commits.py --base 878150a5bdee39b6da3b1ad649e2938933beeba3 --json
+    $ git merge-base d7c5ca1a6767004c3fc62c3db0f44443ab941caf HEAD
+    $ ~/workspace/human-review/skills/human-review/scripts/review-commits.py --base d7c5ca1a6767004c3fc62c3db0f44443ab941caf --json

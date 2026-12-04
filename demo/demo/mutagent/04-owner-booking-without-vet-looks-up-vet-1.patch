@@ -1,0 +1,12 @@
+diff --git a/petclinic-backend/src/main/java/victor/training/petclinic/rest/OwnerRestController.java b/petclinic-backend/src/main/java/victor/training/petclinic/rest/OwnerRestController.java
+--- a/petclinic-backend/src/main/java/victor/training/petclinic/rest/OwnerRestController.java
++++ b/petclinic-backend/src/main/java/victor/training/petclinic/rest/OwnerRestController.java
+@@ -192,7 +192,7 @@
+         Pet pet = new Pet();
+         pet.setId(petId);
+         visit.setPet(pet);
+-        visit.setVet(vetRepository.findNullable(visitFieldsDto.getVetId()));
++        visit.setVet(vetRepository.findNullable(visitFieldsDto.getVetId() == null ? Integer.valueOf(-1) : visitFieldsDto.getVetId()));
+         visitRepository.save(visit);
+         Owner owner = ownerRepository.findById(ownerId).orElseThrow();
+         log.info("Visit {} booked, SMS to {}", visit.getId(), owner.getTelephone());

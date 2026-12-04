@@ -1,0 +1,12 @@
+diff --git a/petclinic-backend/src/main/java/victor/training/petclinic/mapper/VisitMapper.java b/petclinic-backend/src/main/java/victor/training/petclinic/mapper/VisitMapper.java
+--- a/petclinic-backend/src/main/java/victor/training/petclinic/mapper/VisitMapper.java
++++ b/petclinic-backend/src/main/java/victor/training/petclinic/mapper/VisitMapper.java
+@@ -47,7 +47,7 @@
+                     .setOwnerLastName(owner.getLastName());
+         }
+         Vet vet = visit.getVet();
+-        if (vet != null) {
++        if (true) {
+             visitDto.setVetId(vet.getId())
+                     .setVetFirstName(vet.getFirstName())
+                     .setVetLastName(vet.getLastName());

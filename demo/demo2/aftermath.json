@@ -1,7 +1,7 @@
 {
  "review": "2a4d8da76b48d6ca6c97c027611a93c8aba0f605",
  "review_short": "2a4d8da7",
- "head": "9ada7ac92e3353d1be74ac6a30156f1c2602f305",
+ "head": "7451ec4cd78e1f73abd9f8c9de2ac25832096225",
  "takeover": null,
  "generated_globs": [
   "**/generated/**",
@@ -511,22 +511,631 @@
    "measured": true,
    "taken_over": false,
    "takeover": false
+  },
+  {
+   "sha": "15fe5755d1e55f3224300bb7e2da47ee67109c1f",
+   "short": "15fe5755",
+   "when": "2026-12-04T19:27:55+02:00",
+   "subject": "review-points: the recorded SHAs follow main's rewritten history",
+   "files": [
+    {
+     "path": "review-cost.json",
+     "added": 2,
+     "deleted": 2,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "review-points.md",
+     "added": 5,
+     "deleted": 5,
+     "binary": false,
+     "generated": false
+    }
+   ],
+   "added": 7,
+   "deleted": 7,
+   "generated_only": false,
+   "measured": true,
+   "taken_over": false,
+   "takeover": false
+  },
+  {
+   "sha": "3dbe3b8a2e9ad47e9b875b3e5f2603c423807a40",
+   "short": "3dbe3b8a",
+   "when": "2026-12-05T00:15:46+02:00",
+   "subject": "Merge main (Angular 22) into visits-paginated",
+   "files": [
+    {
+     "path": ".claude/skills/db-cli/SKILL.md",
+     "added": 1,
+     "deleted": 1,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": ".config/eclipse-formatter.xml",
+     "added": 1,
+     "deleted": 1,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": ".githooks/pre-push",
+     "added": 1,
+     "deleted": 1,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": ".github/dependabot.yml",
+     "added": 28,
+     "deleted": 61,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": ".github/instructions/pom.instructions.md",
+     "added": 1,
+     "deleted": 1,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": ".github/workflows/ci.yml",
+     "added": 38,
+     "deleted": 4,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": ".github/workflows/openspec-apply.yml",
+     "added": 2,
+     "deleted": 2,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "AGENTS.md",
+     "added": 5,
+     "deleted": 2,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "GUARDRAILS.md",
+     "added": 1,
+     "deleted": 1,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "docker/railway/Dockerfile",
+     "added": 2,
+     "deleted": 5,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "docs/dependency-security.md",
+     "added": 58,
+     "deleted": 0,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "human-review.json",
+     "added": 1,
+     "deleted": 1,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "notification-service/pom.xml",
+     "added": 5,
+     "deleted": 1,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-backend/pom.xml",
+     "added": 12,
+     "deleted": 2,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-chatbot/pom.xml",
+     "added": 10,
+     "deleted": 1,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-commons/pom.xml",
+     "added": 1,
+     "deleted": 1,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/.eslintrc.json",
+     "added": 0,
+     "deleted": 63,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/Dockerfile",
+     "added": 2,
+     "deleted": 11,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/angular.json",
+     "added": 28,
+     "deleted": 14,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/eslint.config.js",
+     "added": 24,
+     "deleted": 0,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/package-lock.json",
+     "added": 23649,
+     "deleted": 23027,
+     "binary": false,
+     "generated": true
+    },
+    {
+     "path": "petclinic-frontend/package.json",
+     "added": 38,
+     "deleted": 37,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/app.component.ts",
+     "added": 4,
+     "deleted": 2,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/app.module.ts",
+     "added": 7,
+     "deleted": 5,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/design-system/combo.component.spec.ts",
+     "added": 4,
+     "deleted": 2,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/design-system/combo.component.ts",
+     "added": 4,
+     "deleted": 2,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/generated/api-types.ts",
+     "added": 2741,
+     "deleted": 1809,
+     "binary": false,
+     "generated": true
+    },
+    {
+     "path": "petclinic-frontend/src/app/owners/owner-add/owner-add.component.spec.ts",
+     "added": 3,
+     "deleted": 3,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/owners/owner-add/owner-add.component.ts",
+     "added": 4,
+     "deleted": 2,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/owners/owner-detail/owner-detail.component.spec.ts",
+     "added": 1,
+     "deleted": 1,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/owners/owner-detail/owner-detail.component.ts",
+     "added": 4,
+     "deleted": 2,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/owners/owner-edit/owner-edit.component.spec.ts",
+     "added": 2,
+     "deleted": 3,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/owners/owner-edit/owner-edit.component.ts",
+     "added": 3,
+     "deleted": 1,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/owners/owner-list/owner-list.component.ts",
+     "added": 4,
+     "deleted": 2,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/owners/owner.service.spec.ts",
+     "added": 3,
+     "deleted": 7,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/parts/page-not-found/page-not-found.component.ts",
+     "added": 4,
+     "deleted": 2,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/parts/welcome/welcome.component.spec.ts",
+     "added": 3,
+     "deleted": 2,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/parts/welcome/welcome.component.ts",
+     "added": 4,
+     "deleted": 2,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/pets/pet-add/pet-add.component.ts",
+     "added": 6,
+     "deleted": 5,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/pets/pet-edit/pet-edit.component.ts",
+     "added": 5,
+     "deleted": 3,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/pets/pet-list/pet-list.component.ts",
+     "added": 4,
+     "deleted": 2,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/pets/pet.service.spec.ts",
+     "added": 3,
+     "deleted": 4,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/pettypes/pettype-add/pettype-add.component.ts",
+     "added": 4,
+     "deleted": 2,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/pettypes/pettype-edit/pettype-edit.component.spec.ts",
+     "added": 1,
+     "deleted": 1,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/pettypes/pettype-edit/pettype-edit.component.ts",
+     "added": 4,
+     "deleted": 2,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/pettypes/pettype-list/pettype-list.component.spec.ts",
+     "added": 1,
+     "deleted": 1,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/pettypes/pettype-list/pettype-list.component.ts",
+     "added": 4,
+     "deleted": 2,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/pettypes/pettype.service.spec.ts",
+     "added": 3,
+     "deleted": 4,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/specialties/specialty-add/specialty-add.component.spec.ts",
+     "added": 1,
+     "deleted": 1,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/specialties/specialty-add/specialty-add.component.ts",
+     "added": 3,
+     "deleted": 0,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/specialties/specialty-edit/specialty-edit.component.ts",
+     "added": 4,
+     "deleted": 2,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/specialties/specialty-list/specialty-list.component.spec.ts",
+     "added": 1,
+     "deleted": 1,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/specialties/specialty-list/specialty-list.component.ts",
+     "added": 4,
+     "deleted": 2,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/specialties/specialty.service.spec.ts",
+     "added": 3,
+     "deleted": 4,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/testing/dummy.component.ts",
+     "added": 4,
+     "deleted": 2,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/testing/router-stubs.ts",
+     "added": 6,
+     "deleted": 2,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/vets/vet-add/vet-add.component.ts",
+     "added": 5,
+     "deleted": 4,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/vets/vet-edit/vet-edit.component.ts",
+     "added": 4,
+     "deleted": 2,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/vets/vet-list/vet-list.component.spec.ts",
+     "added": 1,
+     "deleted": 1,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/vets/vet-list/vet-list.component.ts",
+     "added": 4,
+     "deleted": 2,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/vets/vet.service.spec.ts",
+     "added": 3,
+     "deleted": 4,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/visits/visit-add/visit-add.component.ts",
+     "added": 6,
+     "deleted": 5,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/visits/visit-edit/visit-edit.component.ts",
+     "added": 5,
+     "deleted": 3,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/visits/visit-form/visit-form.component.ts",
+     "added": 4,
+     "deleted": 2,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/visits/visit-list/visit-list.component.ts",
+     "added": 4,
+     "deleted": 2,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/visits/visit.service.spec.ts",
+     "added": 3,
+     "deleted": 4,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/app/visits/visits-page/visits-page.component.ts",
+     "added": 3,
+     "deleted": 1,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/test.ts",
+     "added": 12,
+     "deleted": 5,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/tsconfig.app.json",
+     "added": 9,
+     "deleted": 2,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/src/tsconfig.spec.json",
+     "added": 9,
+     "deleted": 2,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/tsconfig.json",
+     "added": 6,
+     "deleted": 7,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-frontend/webpack.config.js",
+     "added": 0,
+     "deleted": 8,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "petclinic-test/package-lock.json",
+     "added": 69,
+     "deleted": 52,
+     "binary": false,
+     "generated": true
+    },
+    {
+     "path": "petclinic-test/package.json",
+     "added": 1,
+     "deleted": 1,
+     "binary": false,
+     "generated": false
+    },
+    {
+     "path": "scripts/check-line-length.py",
+     "added": 3,
+     "deleted": 3,
+     "binary": false,
+     "generated": false
+    }
+   ],
+   "added": 26915,
+   "deleted": 25234,
+   "generated_only": false,
+   "measured": true,
+   "taken_over": false,
+   "takeover": false
+  },
+  {
+   "sha": "408a667033221a289e98da205a082fd0395bb27f",
+   "short": "408a6670",
+   "when": "2026-12-05T00:45:43+02:00",
+   "subject": "Visits sort test expects the database's collation, not code-point order",
+   "files": [
+    {
+     "path": "petclinic-test/src/visits-sort.feature.glue.ts",
+     "added": 17,
+     "deleted": 4,
+     "binary": false,
+     "generated": false
+    }
+   ],
+   "added": 17,
+   "deleted": 4,
+   "generated_only": false,
+   "measured": true,
+   "taken_over": false,
+   "takeover": false
+  },
+  {
+   "sha": "7451ec4cd78e1f73abd9f8c9de2ac25832096225",
+   "short": "7451ec4c",
+   "when": "2026-12-05T00:51:24+02:00",
+   "subject": "review-points: the recorded base follows the merge of main (Angular 22)",
+   "files": [
+    {
+     "path": "review-points.md",
+     "added": 2,
+     "deleted": 2,
+     "binary": false,
+     "generated": false
+    }
+   ],
+   "added": 2,
+   "deleted": 2,
+   "generated_only": false,
+   "measured": true,
+   "taken_over": false,
+   "takeover": false
   }
  ],
  "totals": {
-  "commits": 3,
-  "files": 63,
-  "added": 4544,
-  "deleted": 267,
+  "commits": 7,
+  "files": 131,
+  "added": 31468,
+  "deleted": 25497,
   "code": {
-   "files": 63,
-   "added": 4544,
-   "deleted": 267
+   "files": 128,
+   "added": 5009,
+   "deleted": 609
   },
   "generated": {
-   "files": 0,
-   "added": 0,
-   "deleted": 0
+   "files": 3,
+   "added": 26459,
+   "deleted": 24888
   }
  },
  "clean": false

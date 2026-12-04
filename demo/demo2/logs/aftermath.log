@@ -4,3 +4,7 @@
     $ git show --numstat --format= c7b9a8279743c7f3f8ff6a55bdcd8b001fa9379f
     $ git show --numstat --format= bd1f190416f241d649196e3bc1b5a10744e95907
     $ git show --numstat --format= 9ada7ac92e3353d1be74ac6a30156f1c2602f305
+    $ git show --numstat --format= 15fe5755d1e55f3224300bb7e2da47ee67109c1f
+    $ git show --numstat --format= 3dbe3b8a2e9ad47e9b875b3e5f2603c423807a40
+    $ git show --numstat --format= 408a667033221a289e98da205a082fd0395bb27f
+    $ git show --numstat --format= 7451ec4cd78e1f73abd9f8c9de2ac25832096225

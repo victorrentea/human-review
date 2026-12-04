@@ -212,8 +212,7 @@
  "verdict": {
   "score": 5,
   "bullets": [
-   "The traced e2e run failed on a sort assertion where `Ștefan Mureșan` landed between `Tintin` and `Sherlock`, so the collation item is a live test failure, not just a follow-up, and CI is green anyway.",
-   "Owner sort by first name then last name was assumed at low confidence, and the failing owner-order assertion may be checking that choice, so confirm it with the human."
+   "Owner sort by first name then last name was assumed at low confidence, so confirm it with the human."
   ]
  },
  "pr": {
@@ -234,5 +233,11 @@
   "blast": "visits grid and its API",
   "blastSize": 1,
   "why": "no migration, no data written; GET /api/visits answers a page instead of a list, and its one client, the grid, ships with it"
- }
+ },
+ "sections": [
+  {
+   "id": "video",
+   "intro": "The list of all visits used to be one long scroll; now it comes in small pages.\nWatch: we flip pages, change their size and sort by any column."
+  }
+ ]
 }

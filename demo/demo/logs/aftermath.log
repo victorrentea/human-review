@@ -2,3 +2,8 @@
     $ git rev-parse HEAD
     $ git diff --numstat 9c9d699e54c6c51761e10941fc40799f749a2422..HEAD
     $ git show --numstat --format= c44c0920e34cad778f002185e157091745e63146
+    $ git show --numstat --format= 7d5674d8843fc8c0c73bf86173fcd4b4dd60f88d
+    $ git show --numstat --format= 76acb4e27aff9ae982da0e01252af40e5cad554c
+    $ git show --numstat --format= 48fd4d869e69203819bf3a86a6d7f9567edc047a
+    $ git show --numstat --format= a7c16fa0f9ac4b4b6a39dd486c35405ebb77e32c
+    $ git show --numstat --format= e505246fad7d1cc03a9708a8362179ef189c736a

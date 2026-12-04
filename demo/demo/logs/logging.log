@@ -1,6 +1,6 @@
   * logging -> logging
-    $ git merge-base 878150a5bdee39b6da3b1ad649e2938933beeba3 HEAD
-    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/logextract.py petclinic-backend --repo . --since 878150a5bdee39b6da3b1ad649e2938933beeba3 --json .human-review/assets/logging.json
+    $ git merge-base d7c5ca1a6767004c3fc62c3db0f44443ab941caf HEAD
+    $ ~/workspace/human-review/skills/human-review/scripts/logextract.py petclinic-backend --repo . --since d7c5ca1a6767004c3fc62c3db0f44443ab941caf --json .human-review/assets/logging.json
 1 logging statement(s) on added/modified lines
   petclinic-backend/src/main/java/victor/training/petclinic/rest/OwnerRestController.java:198:9  [INFO ] log.info  (SLF4J, declared)  added
         log.info("Visit {} booked, SMS to {}", visit.getId(), owner.getTelephone());

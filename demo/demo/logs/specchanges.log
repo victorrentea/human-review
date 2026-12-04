@@ -1,4 +1,4 @@
   * specchanges -> api
-    $ git merge-base 878150a5bdee39b6da3b1ad649e2938933beeba3 HEAD
-    $ openapi-changes html-report --no-logo --no-explorer --report-file .human-review/assets/openapi-changes.html '878150a5bdee39b6da3b1ad649e2938933beeba3:openapi.yaml' ./openapi.yaml
+    $ git merge-base d7c5ca1a6767004c3fc62c3db0f44443ab941caf HEAD
+    $ openapi-changes html-report --no-logo --no-explorer --report-file .human-review/assets/openapi-changes.html 'd7c5ca1a6767004c3fc62c3db0f44443ab941caf:openapi.yaml' ./openapi.yaml
 [1mreport written to '.human-review/assets/openapi-changes.html' (3071kb)[m

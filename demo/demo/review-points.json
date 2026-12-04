@@ -4,8 +4,8 @@
  "source": "review-points.md",
  "provenance": {
   "ticket": "victorrentea/petclinic#37",
-  "base": "878150a5bdee39b6da3b1ad649e2938933beeba3",
-  "auditedBase": "878150a5bdee39b6da3b1ad649e2938933beeba3",
+  "base": "d7c5ca1a6767004c3fc62c3db0f44443ab941caf",
+  "auditedBase": "d7c5ca1a6767004c3fc62c3db0f44443ab941caf",
   "auditedHead": "31767aa1d9f2c7348f0f2aa5e763759180e71c88",
   "implementation": "31767aa1d9f2c7348f0f2aa5e763759180e71c88",
   "head": "31767aa1d9f2c7348f0f2aa5e763759180e71c88",
@@ -293,14 +293,14 @@
  ],
  "meta": {
   "ticket": "victorrentea/petclinic#37",
-  "base": "878150a5bdee39b6da3b1ad649e2938933beeba3",
+  "base": "d7c5ca1a6767004c3fc62c3db0f44443ab941caf",
   "implementation": "31767aa1d9f2c7348f0f2aa5e763759180e71c88",
   "reviewers": "4 read-only subagents (correctness, security, tests, ticket-fit) on Claude Fable 5.2, effort high",
   "session": "24f31849-2321-4251-85cb-b55478d4c914"
  },
  "frontmatter": {
-  "base": "878150a5bdee39b6da3b1ad649e2938933beeba3",
-  "audited-base": "878150a5bdee39b6da3b1ad649e2938933beeba3",
+  "base": "d7c5ca1a6767004c3fc62c3db0f44443ab941caf",
+  "audited-base": "d7c5ca1a6767004c3fc62c3db0f44443ab941caf",
   "audited-head": "31767aa1d9f2c7348f0f2aa5e763759180e71c88",
   "implementation": "31767aa1d9f2c7348f0f2aa5e763759180e71c88",
   "head": "31767aa1d9f2c7348f0f2aa5e763759180e71c88",

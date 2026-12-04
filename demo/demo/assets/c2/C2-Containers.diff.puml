@@ -7,14 +7,14 @@ skinparam hyperlinkColor #1A4FA0
 title [[https://c4model.com/diagrams/container{What is a C2 diagram?} C2 Containers]]
 System_Boundary(c2_system, "PetClinic") {
   Container(Backend, "Backend", "Java 21 / Spring Boot 3.5", "")
-  Container(Browser, "Browser", "Angular 16", "")
+  Container(Browser, "Browser", "Angular 22", "")
   ContainerDb(DB, "DB", "PostgreSQL", "")
   Container(NotificationService, "NotificationService", "Java 21 / Spring Boot 3.5", "")
   System_Ext(SMS_gateway, "SMS gateway", "SMS provider (simulated)", "")
 }
 Rel(Backend, DB, "SQL", "")
 Rel(Backend, NotificationService, "[[genseq://c2-279a196c9d{Click for the calls behind this line} HTTP ⊕]]", "1 ops")
-Rel(Browser, Backend, "[[genseq://c2-fb35163739{Click for the calls behind this line} HTTP ⊕]]", "5 ops (was 4)")
+Rel(Browser, Backend, "[[genseq://c2-bc427fe23a{Click for the calls behind this line} HTTP ⊕]]", "8 ops (was 7)")
 Rel(NotificationService, SMS_gateway, "[[genseq://c2-cb01a30b7a{Click for the calls behind this line} calls ⊕]]", "1 ops")
 caption Diagram generated from [[#sequence{Open the Sequence tab} sequence diagrams]] of the test traces
 @enduml

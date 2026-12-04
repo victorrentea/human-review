@@ -2,6 +2,14 @@
  "max": 6,
  "picked": [
   {
+   "path": "petclinic-test/src/visit-vet.spec.ts",
+   "name": "Book a visit without a vet: it reads \"none\" on the owner page and on the all-visits screen",
+   "line": 57,
+   "status": "added",
+   "why": "written by this branch",
+   "suite": "e2e"
+  },
+  {
    "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
    "name": "book_withVet",
    "line": 260,
@@ -10,12 +18,28 @@
    "suite": "java"
   },
   {
+   "path": "petclinic-test/src/visit-vet.spec.ts",
+   "name": "Edit a visit to change its vet: the new vet is named on the owner page and on the all-visits screen",
+   "line": 73,
+   "status": "added",
+   "why": "written by this branch",
+   "suite": "e2e"
+  },
+  {
    "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
    "name": "book_withoutVet",
    "line": 272,
    "status": "added",
    "why": "written by this branch",
    "suite": "java"
+  },
+  {
+   "path": "petclinic-test/src/visit-vet.spec.ts",
+   "name": "Edit a visit to clear its vet: it reads \"none\", and still does after a reload",
+   "line": 89,
+   "status": "added",
+   "why": "written by this branch",
+   "suite": "e2e"
   }
  ],
  "left": [
@@ -57,7 +81,32 @@
   }
  ],
  "suites": {
-  "e2e": [],
+  "e2e": [
+   {
+    "path": "petclinic-test/src/visit-vet.spec.ts",
+    "name": "Book a visit without a vet: it reads \"none\" on the owner page and on the all-visits screen",
+    "line": 57,
+    "status": "added",
+    "why": "written by this branch",
+    "suite": "e2e"
+   },
+   {
+    "path": "petclinic-test/src/visit-vet.spec.ts",
+    "name": "Edit a visit to change its vet: the new vet is named on the owner page and on the all-visits screen",
+    "line": 73,
+    "status": "added",
+    "why": "written by this branch",
+    "suite": "e2e"
+   },
+   {
+    "path": "petclinic-test/src/visit-vet.spec.ts",
+    "name": "Edit a visit to clear its vet: it reads \"none\", and still does after a reload",
+    "line": 89,
+    "status": "added",
+    "why": "written by this branch",
+    "suite": "e2e"
+   }
+  ],
   "java": [
    {
     "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
@@ -80,20 +129,20 @@
  "runs": [
   {
    "command": "cd petclinic-test && GENSEQ_SELECT={tests.e2e} ./run-tests-with-tracing.sh",
-   "seconds": 22.5
+   "seconds": 45.8
   },
   {
    "command": "cd petclinic-backend && mvn -o -Pgenseq test -Dgroups=genseq",
-   "seconds": 14.8
+   "seconds": 36.1
   },
   {
    "command": "cd petclinic-backend && GENSEQ_SELECT={tests.java} mvn -o -Pgenseq test -Dtest={tests.java} -Dsurefire.failIfNoSpecifiedTests=false",
-   "seconds": 14.3
+   "seconds": 25.5
   },
   {
    "command": "cd petclinic-test && GENSEQ_REFRESH=1 npm run trace:diagram",
-   "seconds": 4.3
+   "seconds": 9.3
   }
  ],
- "at": "2026-12-02T21:25:58+00:00"
+ "at": "2026-12-04T22:41:58+00:00"
 }

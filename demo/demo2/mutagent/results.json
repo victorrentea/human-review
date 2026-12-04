@@ -1,45 +1,67 @@
 {
  "schema": "mutagent-results/1",
- "head": "2a4d8da76b48d6ca6c97c027611a93c8aba0f605",
- "mutantsHead": "2a4d8da76b48d6ca6c97c027611a93c8aba0f605",
- "when": "2026-11-20T05:54:53+00:00",
+ "head": "7451ec4cd78e1f73abd9f8c9de2ac25832096225",
+ "mutantsHead": "7451ec4cd78e1f73abd9f8c9de2ac25832096225",
+ "when": "2026-12-04T22:57:55+00:00",
  "baseline": {
+  "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridParamsTest.java:58": "pass",
+  "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridParamsTest.java:70": "pass",
   "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:138": "pass",
   "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:154": "pass",
   "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:92": "pass"
  },
  "mutants": {
-  "01-descending-sort-applied-as-ascending": {
+  "01-drop-the-column-from-the-sort-chain": {
    "verdict": "killed",
    "tests": {
-    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:138": "fail"
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:138": "fail",
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridParamsTest.java:70": "fail"
    },
    "messages": {
-    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:138": "group is not sorted according to ReverseComparator comparator because element 0: \"2026-01-01\" is not less or equal than element 1: \"2026-01-02\" group was: [\"2026-01-01\", \"2026-01-02\", \"2026-01-03\", \"2026-01-04\", \"2026-01-05\", \"2026-01-06\", "
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:138": "group is not sorted according to INSTANCE comparator because element 0: \"Pet12\" is not less or equal than element 1: \"Pet11\" group was: [\"Pet12\", \"Pet11\", \"Pet10\", \"Pet09\", \"Pet08\", \"Pet07\", \"Pet06\", \"Pet05\", \"Pet04\", \"Pet03\"]",
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridParamsTest.java:70": "Expecting actual: [(\"v.id\", DESC)] to contain exactly (and in same order): [(\"p.name\", DESC), (\"v.id\", DESC)] but could not find the following elements: [(\"p.name\", DESC)]"
    },
-   "why": "1 of 1 expected test(s) failed",
-   "seconds": 17.0
+   "why": "2 of 2 expected test(s) failed",
+   "seconds": 8.8
   },
-  "02-owner-sort-ignores-last-name": {
-   "verdict": "survived",
-   "tests": {
-    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:138": "pass"
-   },
-   "why": "all 1 expected test(s) stayed green with the mutant",
-   "seconds": 22.9
-  },
-  "03-default-page-size-5-instead-of-10": {
+  "02-always-sort-ascending-whatever-the-direc": {
    "verdict": "killed",
    "tests": {
-    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:92": "fail"
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:138": "fail",
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridParamsTest.java:70": "fail"
    },
    "messages": {
-    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:92": "Expecting actual: [\"visit 12\", \"visit 11\", \"visit 10\", \"visit 09\", \"visit 08\"] to contain exactly (and in same order): [\"visit 12\", \"visit 11\", \"visit 10\", \"visit 09\", \"visit 08\", \"visit 07\", \"visit 06\", \"visit 05\", \"visit 04\", \"visit 03\"] "
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:138": "group is not sorted according to ReverseComparator comparator because element 0: \"2026-01-01\" is not less or equal than element 1: \"2026-01-02\" group was: [\"2026-01-01\", \"2026-01-02\", \"2026-01-03\", \"2026-01-04\", \"2026-01-05\", \"2026-01-06\", ",
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridParamsTest.java:70": "Expecting actual: [(\"p.name\", ASC), (\"v.id\", DESC)] to contain exactly (and in same order): [(\"p.name\", DESC), (\"v.id\", DESC)] but some elements were not found: [(\"p.name\", DESC)] and others were not expected: [(\"p.name\", ASC)]"
+   },
+   "why": "2 of 2 expected test(s) failed",
+   "seconds": 8.6
+  },
+  "03-default-direction-becomes-desc": {
+   "verdict": "killed",
+   "tests": {
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridParamsTest.java:58": "fail"
+   },
+   "messages": {
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridParamsTest.java:58": "expected: \"pet,asc\" but was: \"pet,desc\""
    },
    "why": "1 of 1 expected test(s) failed",
-   "seconds": 40.2
+   "seconds": 3.3
   },
-  "04-snap-to-farthest-allowed-page-size": {
+  "04-pet-column-sorts-by-pet-id": {
+   "verdict": "killed",
+   "tests": {
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:138": "fail",
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridParamsTest.java:70": "fail"
+   },
+   "messages": {
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:138": "group is not sorted according to INSTANCE comparator because element 0: \"Pet12\" is not less or equal than element 1: \"Pet11\" group was: [\"Pet12\", \"Pet11\", \"Pet10\", \"Pet09\", \"Pet08\", \"Pet07\", \"Pet06\", \"Pet05\", \"Pet04\", \"Pet03\"]",
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridParamsTest.java:70": "Expecting actual: [(\"p.id\", DESC), (\"v.id\", DESC)] to contain exactly (and in same order): [(\"p.name\", DESC), (\"v.id\", DESC)] but some elements were not found: [(\"p.name\", DESC)] and others were not expected: [(\"p.id\", DESC)]"
+   },
+   "why": "2 of 2 expected test(s) failed",
+   "seconds": 8.8
+  },
+  "05-snap-size-to-the-farthest-offered-size": {
    "verdict": "killed",
    "tests": {
     "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:154": "fail"
@@ -48,18 +70,18 @@
     "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:154": "Expected size: 5 but was: 12 in: [\"visit 12\", \"visit 11\", \"visit 10\", \"visit 09\", \"visit 08\", \"visit 07\", \"visit 06\", \"visit 05\", \"visit 04\", \"visit 03\", \"visit 02\", \"visit 01\"]"
    },
    "why": "1 of 1 expected test(s) failed",
-   "seconds": 49.3
+   "seconds": 10.3
   },
-  "05-report-constant-size-instead-of-actual": {
+  "06-default-page-size-becomes-5": {
    "verdict": "killed",
    "tests": {
-    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:154": "fail"
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:92": "fail"
    },
    "messages": {
-    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:154": "expected: 5 but was: 10"
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:92": "Expecting actual: [\"visit 12\", \"visit 11\", \"visit 10\", \"visit 09\", \"visit 08\"] to contain exactly (and in same order): [\"visit 12\", \"visit 11\", \"visit 10\", \"visit 09\", \"visit 08\", \"visit 07\", \"visit 06\", \"visit 05\", \"visit 04\", \"visit 03\"] "
    },
    "why": "1 of 1 expected test(s) failed",
-   "seconds": 19.5
+   "seconds": 11.3
   }
  }
 }

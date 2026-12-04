@@ -1,0 +1,190 @@
+{
+  "repo": "victorrentea/petclinic",
+  "pr": 49,
+  "url": "https://github.com/victorrentea/petclinic/pull/49",
+  "head": "e505246fad7d1cc03a9708a8362179ef189c736a",
+  "payload_sha256": "3b445d155eae804ff3beb7362d9a420ce1cefb15adbb0afcf80188d9a173fabe",
+  "pushed_at": "2026-12-05T00:57:35+02:00",
+  "review_url": "https://github.com/victorrentea/petclinic/pull/49#pullrequestreview-6198029702",
+  "review_marker": "<!-- hr:review:c44c0920e34c -->",
+  "comments": {
+    "I:owner-s-phone-number-logged-at-info-on-every": {
+      "pile": "ignored",
+      "title": "Owner's phone number logged at INFO on every booking",
+      "mode": "line",
+      "html_url": "https://github.com/victorrentea/petclinic/pull/49#discussion_r4806980985",
+      "path": "petclinic-backend/src/main/java/victor/training/petclinic/rest/OwnerRestController.java",
+      "line": 198,
+      "commit_id": "e505246fad7d1cc03a9708a8362179ef189c736a"
+    },
+    "I:clearing-the-vet-has-no-test": {
+      "pile": "ignored",
+      "title": "Clearing the vet has no test",
+      "mode": "line",
+      "html_url": "https://github.com/victorrentea/petclinic/pull/49#discussion_r4806980994",
+      "path": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java",
+      "line": 88,
+      "commit_id": "e505246fad7d1cc03a9708a8362179ef189c736a"
+    },
+    "I:a-put-without-vetid-clears-the-visit-s-vet": {
+      "pile": "ignored",
+      "title": "A PUT without vetId clears the visit's vet",
+      "mode": "line",
+      "html_url": "https://github.com/victorrentea/petclinic/pull/49#discussion_r4806981004",
+      "path": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java",
+      "line": 88,
+      "commit_id": "e505246fad7d1cc03a9708a8362179ef189c736a"
+    },
+    "I:deleting-a-vet-erases-them-from-their-past": {
+      "pile": "ignored",
+      "title": "Deleting a vet erases them from their past visits",
+      "mode": "line",
+      "html_url": "https://github.com/victorrentea/petclinic/pull/49#discussion_r4806981014",
+      "path": "petclinic-backend/src/main/resources/db/migration/V4__visit_vet.sql",
+      "line": 4,
+      "commit_id": "e505246fad7d1cc03a9708a8362179ef189c736a"
+    },
+    "I:mcp-list-visits-and-create-visit-ignore-the-vet": {
+      "pile": "ignored",
+      "title": "MCP list_visits and create_visit ignore the vet",
+      "mode": "body",
+      "html_url": "https://github.com/victorrentea/petclinic/pull/49#pullrequestreview-6198029702",
+      "path": "petclinic-backend/src/main/java/victor/training/petclinic/mcp/PetClinicMcp.java",
+      "line": 124,
+      "commit_id": "e505246fad7d1cc03a9708a8362179ef189c736a",
+      "permalink": "https://github.com/victorrentea/petclinic/blob/e505246fad7d1cc03a9708a8362179ef189c736a/petclinic-backend/src/main/java/victor/training/petclinic/mcp/PetClinicMcp.java#L124"
+    },
+    "I:stale-vetid-404-is-swallowed-by-the-frontend-as": {
+      "pile": "ignored",
+      "title": "Stale vetId 404 is swallowed by the frontend as success",
+      "mode": "line",
+      "html_url": "https://github.com/victorrentea/petclinic/pull/49#discussion_r4806981022",
+      "path": "petclinic-backend/src/main/java/victor/training/petclinic/repository/VetRepository.java",
+      "line": 20,
+      "commit_id": "e505246fad7d1cc03a9708a8362179ef189c736a"
+    },
+    "I:unknown-vetid-404-is-untested": {
+      "pile": "ignored",
+      "title": "Unknown vetId 404 is untested",
+      "mode": "line",
+      "html_url": "https://github.com/victorrentea/petclinic/pull/49#discussion_r4806981034",
+      "path": "petclinic-backend/src/main/java/victor/training/petclinic/repository/VetRepository.java",
+      "line": 20,
+      "commit_id": "e505246fad7d1cc03a9708a8362179ef189c736a"
+    },
+    "I:owner-page-vet-column-asserted-nowhere": {
+      "pile": "ignored",
+      "title": "Owner page vet column asserted nowhere",
+      "mode": "line",
+      "html_url": "https://github.com/victorrentea/petclinic/pull/49#discussion_r4806981037",
+      "path": "petclinic-frontend/src/app/visits/visit-list/visit-list.component.html",
+      "line": 13,
+      "commit_id": "e505246fad7d1cc03a9708a8362179ef189c736a"
+    },
+    "I:form-specs-never-check-the-submitted-vetid": {
+      "pile": "ignored",
+      "title": "Form specs never check the submitted vetId",
+      "mode": "line",
+      "html_url": "https://github.com/victorrentea/petclinic/pull/49#discussion_r4806981045",
+      "path": "petclinic-frontend/src/app/visits/visit-form/visit-form.component.spec.ts",
+      "line": 65,
+      "commit_id": "e505246fad7d1cc03a9708a8362179ef189c736a"
+    },
+    "I:vet-names-exposed-to-a-role-denied-the-vet-list": {
+      "pile": "ignored",
+      "title": "Vet names exposed to a role denied the vet list",
+      "mode": "line",
+      "html_url": "https://github.com/victorrentea/petclinic/pull/49#discussion_r4806981049",
+      "path": "petclinic-backend/src/main/java/victor/training/petclinic/mapper/VisitMapper.java",
+      "line": 51,
+      "commit_id": "e505246fad7d1cc03a9708a8362179ef189c736a"
+    },
+    "A:vet-loaded-lazy-no-join-fetch-on-the-visit": {
+      "pile": "assumption",
+      "title": "Vet loaded LAZY, no join fetch on the visit queries",
+      "mode": "line",
+      "html_url": "https://github.com/victorrentea/petclinic/pull/49#discussion_r4806981054",
+      "path": "petclinic-backend/src/main/java/victor/training/petclinic/domain/Visit.java",
+      "line": 31,
+      "commit_id": "e505246fad7d1cc03a9708a8362179ef189c736a"
+    },
+    "A:combo-on-new-visit-plain-select-on-edit-visit": {
+      "pile": "assumption",
+      "title": "Combo on New Visit, plain select on Edit Visit",
+      "mode": "line",
+      "html_url": "https://github.com/victorrentea/petclinic/pull/49#discussion_r4806981063",
+      "path": "petclinic-frontend/src/app/visits/visit-form/visit-form.component.html",
+      "line": 31,
+      "commit_id": "e505246fad7d1cc03a9708a8362179ef189c736a"
+    },
+    "A:a-visit-without-a-vet-reads-none": {
+      "pile": "assumption",
+      "title": "A visit without a vet reads \"none\"",
+      "mode": "line",
+      "html_url": "https://github.com/victorrentea/petclinic/pull/49#discussion_r4806981070",
+      "path": "petclinic-frontend/src/app/visits/visit-vet/visit-vet.component.ts",
+      "line": 11,
+      "commit_id": "e505246fad7d1cc03a9708a8362179ef189c736a"
+    },
+    "A:the-combo-on-new-visit-also-offers-none": {
+      "pile": "assumption",
+      "title": "The combo on New Visit also offers \"-- none --\"",
+      "mode": "line",
+      "html_url": "https://github.com/victorrentea/petclinic/pull/49#discussion_r4806981086",
+      "path": "petclinic-frontend/src/app/visits/visit-form/visit-form.component.html",
+      "line": 37,
+      "commit_id": "e505246fad7d1cc03a9708a8362179ef189c736a"
+    },
+    "A:post-api-visits-honours-vetid-too-not-only-the": {
+      "pile": "assumption",
+      "title": "POST /api/visits honours vetId too, not only the UI's booking endpoint",
+      "mode": "line",
+      "html_url": "https://github.com/victorrentea/petclinic/pull/49#discussion_r4806981095",
+      "path": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java",
+      "line": 78,
+      "commit_id": "e505246fad7d1cc03a9708a8362179ef189c736a"
+    },
+    "A:demo-seed-keeps-every-visit-without-a-vet": {
+      "pile": "assumption",
+      "title": "Demo seed keeps every visit without a vet",
+      "mode": "line",
+      "html_url": "https://github.com/victorrentea/petclinic/pull/49#discussion_r4806981108",
+      "path": "petclinic-backend/src/main/resources/db/migration/V4__visit_vet.sql",
+      "line": 4,
+      "commit_id": "e505246fad7d1cc03a9708a8362179ef189c736a"
+    },
+    "F:owner-admins-could-not-list-vets-so-the-picker": {
+      "pile": "fixed",
+      "title": "Owner admins could not list vets, so the picker stayed empty",
+      "mode": "commit",
+      "html_url": "https://github.com/victorrentea/petclinic/commit/9c9d699e54c6c51761e10941fc40799f749a2422#r213485145",
+      "path": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VetRestController.java",
+      "line": 49,
+      "commit_id": "9c9d699e54c6c51761e10941fc40799f749a2422",
+      "fix_commit": "9c9d699e54c6c51761e10941fc40799f749a2422",
+      "commit_url": "https://github.com/victorrentea/petclinic/commit/9c9d699e54c6c51761e10941fc40799f749a2422"
+    },
+    "F:update-changesvet-read-the-vet-back-from-the": {
+      "pile": "fixed",
+      "title": "update_changesVet read the vet back from the session, not the table",
+      "mode": "commit",
+      "html_url": "https://github.com/victorrentea/petclinic/commit/9c9d699e54c6c51761e10941fc40799f749a2422#r213485151",
+      "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
+      "line": 295,
+      "commit_id": "9c9d699e54c6c51761e10941fc40799f749a2422",
+      "fix_commit": "9c9d699e54c6c51761e10941fc40799f749a2422",
+      "commit_url": "https://github.com/victorrentea/petclinic/commit/9c9d699e54c6c51761e10941fc40799f749a2422"
+    }
+  },
+  "expected": 18,
+  "present": 18,
+  "missing": [],
+  "duplicates": [],
+  "sent": 3,
+  "status": "complete",
+  "message": "All 18 comments are on GitHub PR #49 — 2 of them notes on fix commit 9c9d699e. The merge risk is in the PR description.",
+  "description": {
+    "fate": "update",
+    "text": "**Merge risk**\n- Two-way door: ✅ a nullable vet column that a revert simply stops using; but a PUT that omits vetId clears the vet\n- Blast radius: ◔ **visits API** (≈25% of the system)"
+  }
+}

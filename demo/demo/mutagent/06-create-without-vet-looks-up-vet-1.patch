@@ -1,0 +1,12 @@
+diff --git a/petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java b/petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java
+--- a/petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java
++++ b/petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java
+@@ -75,7 +75,7 @@
+     private int bookVisit(VisitDto visitDto) {
+         log.info("Booking visit for pet {}: {}", visitDto.getPetId(), visitDto.getDescription());
+         Visit visit = visitMapper.toVisit(visitDto);
+-        visit.setVet(vetRepository.findNullable(visitDto.getVetId()));
++        visit.setVet(vetRepository.findNullable(visitDto.getVetId() == null ? Integer.valueOf(-1) : visitDto.getVetId()));
+         visitRepository.save(visit);
+         return visit.getId();
+     }

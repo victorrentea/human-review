@@ -1,20 +1,55 @@
 {
- "base": "878150a5bdee39b6da3b1ad649e2938933beeba3",
+ "base": "d7c5ca1a6767004c3fc62c3db0f44443ab941caf",
  "head": "HEAD",
  "points_file": "review-points.md",
- "commits": 4,
+ "commits": 9,
  "implementation": "31767aa1d9f2c7348f0f2aa5e763759180e71c88",
  "review": "9c9d699e54c6c51761e10941fc40799f749a2422",
  "session": "24f31849-2321-4251-85cb-b55478d4c914",
  "fallback": false,
  "after": [
-  "c44c0920e34cad778f002185e157091745e63146"
+  "c44c0920e34cad778f002185e157091745e63146",
+  "7d5674d8843fc8c0c73bf86173fcd4b4dd60f88d",
+  "76acb4e27aff9ae982da0e01252af40e5cad554c",
+  "48fd4d869e69203819bf3a86a6d7f9567edc047a",
+  "a7c16fa0f9ac4b4b6a39dd486c35405ebb77e32c",
+  "e505246fad7d1cc03a9708a8362179ef189c736a"
  ],
  "after_detail": [
   {
    "sha": "c44c0920e34cad778f002185e157091745e63146",
    "when": "2026-12-02T23:19:15+02:00",
    "subject": "review-points: the two human decisions cite their Q&A.md lines",
+   "auto_fix": false
+  },
+  {
+   "sha": "7d5674d8843fc8c0c73bf86173fcd4b4dd60f88d",
+   "when": "2026-12-04T19:27:52+02:00",
+   "subject": "review-points: the recorded SHAs follow main's rewritten history",
+   "auto_fix": false
+  },
+  {
+   "sha": "76acb4e27aff9ae982da0e01252af40e5cad554c",
+   "when": "2026-12-05T00:15:46+02:00",
+   "subject": "Merge main (Angular 22) into test-pr",
+   "auto_fix": false
+  },
+  {
+   "sha": "48fd4d869e69203819bf3a86a6d7f9567edc047a",
+   "when": "2026-12-05T00:27:12+02:00",
+   "subject": "Prove a visit's vet end to end, through the browser (#37)",
+   "auto_fix": false
+  },
+  {
+   "sha": "a7c16fa0f9ac4b4b6a39dd486c35405ebb77e32c",
+   "when": "2026-12-05T00:30:10+02:00",
+   "subject": "review-points: the recorded base follows the merge of main (Angular 22)",
+   "auto_fix": false
+  },
+  {
+   "sha": "e505246fad7d1cc03a9708a8362179ef189c736a",
+   "when": "2026-12-05T00:49:22+02:00",
+   "subject": "Conceptual model: the Vet-Visit line is laid out",
    "auto_fix": false
   }
  ],

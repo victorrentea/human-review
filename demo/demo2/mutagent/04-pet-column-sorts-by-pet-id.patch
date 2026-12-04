@@ -1,0 +1,12 @@
+diff --git a/petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitGridParams.java b/petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitGridParams.java
+--- a/petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitGridParams.java
++++ b/petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitGridParams.java
+@@ -25,7 +25,7 @@
+     private static final Map<String, List<String>> COLUMNS = Map.of(
+             "date", List.of("v.date"),
+             "description", List.of("v.description"),
+-            "pet", List.of("p.name"),
++            "pet", List.of("p.id"),
+             "owner", List.of("o.firstName", "o.lastName"));
+ 
+     static VisitGridParams parse(String page, String size, String sort) {

@@ -1,13 +1,13 @@
   * city -> city
-    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/city-coverage.py --in .human-review/assets/test-coverage.json --out .human-review/assets/codecity-coverage.json
-[city-coverage] 130 file(s): line coverage 69.2%, acceptance 50.5% -> .human-review/assets/codecity-coverage.json
+    $ ~/workspace/human-review/skills/human-review/scripts/city-coverage.py --in .human-review/assets/test-coverage.json --out .human-review/assets/codecity-coverage.json
+[city-coverage] 130 file(s): line coverage 68.3%, acceptance 52.2% -> .human-review/assets/codecity-coverage.json
     $ git rev-parse HEAD
-    $ git merge-base 878150a5bdee39b6da3b1ad649e2938933beeba3 HEAD
-    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/regenerate-codecity.sh --out ".human-review/assets/codecity" --title "Code City" --coverage ".human-review/assets/codecity-coverage.json"
-updating the Code City generators in /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/.tools/codecity ...
-repo:  /Users/victorrentea/workspace/petclinic-visit-has-vet-v2
-out:   /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/codecity
-coverage: /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/codecity-coverage.json
+    $ git merge-base d7c5ca1a6767004c3fc62c3db0f44443ab941caf HEAD
+    $ ~/workspace/human-review/skills/human-review/scripts/regenerate-codecity.sh --out ".human-review/assets/codecity" --title "Code City" --coverage ".human-review/assets/codecity-coverage.json"
+updating the Code City generators in /checkout/.human-review/.tools/codecity ...
+repo:  /checkout
+out:   /checkout/.human-review/assets/codecity
+coverage: /checkout/.human-review/assets/codecity-coverage.json
 [1/7] cognitive complexity (tree-sitter)...
 
 === Summary ===
@@ -44,8 +44,8 @@ Top 10 files by complexity:
 [2/7] fan-in / fan-out...
 loaded 123 FQN entries across 20 packages
 scanning 100 java files
-wrote 100 rows to /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/codecity/fanio-per-file.tsv
-wrote 163 edges to /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/codecity/coupling-edges.tsv
+wrote 100 rows to /checkout/.human-review/assets/codecity/fanio-per-file.tsv
+wrote 163 edges to /checkout/.human-review/assets/codecity/coupling-edges.tsv
 
 top fan_out:
     18  petclinic-backend/src/main/java/victor/training/petclinic/rest/OwnerRestController.java
@@ -65,21 +65,21 @@ top fan_in:
 loaded 0 bug/regression issue numbers
 flagging bug commits via subject regex (default heuristic): '^(fix|fixed|fixes|bugfix)\\b'
 discovered 6 Maven/Gradle module dir(s)
-walked 1096 commits, 62 flagged as bug-linked
-touched 2558 distinct file paths (across all history)
+walked 1101 commits, 62 flagged as bug-linked
+touched 2550 distinct file paths (across all history)
 found 100 current non-test java files
 loaded complexity for 100 files
 loaded fan-in/out for 100 files
-loaded line/acceptance coverage for 130 files from /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/codecity-coverage.json
-wrote 100 rows to /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/codecity/codemap.tsv
-wrote 20 package rows to /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/codecity/codemap-packages.tsv
-wrote 6 module rows to /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/codecity/codemap-modules.tsv
-wrote 386 co-change edges to /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/codecity/cochange-edges.tsv
-wrote 4 axes of change over 55 classes to /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/codecity/change-axes.tsv
+loaded line/acceptance coverage for 130 files from /checkout/.human-review/assets/codecity-coverage.json
+wrote 100 rows to /checkout/.human-review/assets/codecity/codemap.tsv
+wrote 20 package rows to /checkout/.human-review/assets/codecity/codemap-packages.tsv
+wrote 6 module rows to /checkout/.human-review/assets/codecity/codemap-modules.tsv
+wrote 374 co-change edges to /checkout/.human-review/assets/codecity/cochange-edges.tsv
+wrote 4 axes of change over 55 classes to /checkout/.human-review/assets/codecity/change-axes.tsv
 [5/7] render interactive HTML...
-wrote /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/codecity/codemap.html (86.4 KB)
+wrote /checkout/.human-review/assets/codecity/codemap.html (86.4 KB)
 [6/7] render Code City HTML...
-/Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/.tools/codecity/render_codecity.py:1827: SyntaxWarning: "\." is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\."? A raw string is also an option.
+/checkout/.human-review/.tools/codecity/render_codecity.py:1827: SyntaxWarning: "\." is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\."? A raw string is also an option.
   /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 coupling the change set moved (class: fan-out, fan-in):
   Vet.java: out +0, in +2
@@ -88,12 +88,12 @@ coupling the change set moved (class: fan-out, fan-in):
   VisitMapper.java: out +1, in +0
   OwnerRestController.java: out +1, in +0
   VisitRestController.java: out +1, in +0
-wrote /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/codecity/codecity.html (1355.8 KB)
+wrote /checkout/.human-review/assets/codecity/codecity.html (1356.9 KB)
 [7/7] render combined side-by-side (2D codemap <-> 3D city)...
-wrote /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/codecity/combined.html (3.1 KB)
-done -> /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/codecity/codemap.html
-city -> /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/codecity/codecity.html
-both -> /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/codecity/combined.html
+wrote /checkout/.human-review/assets/codecity/combined.html (3.1 KB)
+done -> /checkout/.human-review/assets/codecity/codemap.html
+city -> /checkout/.human-review/assets/codecity/codecity.html
+both -> /checkout/.human-review/assets/codecity/combined.html
 
-open /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/codecity/codecity.html
-    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/capture-codecity.sh .human-review/assets/codecity.png highlight .human-review/assets/codecity/codecity.html
+open /checkout/.human-review/assets/codecity/codecity.html
+    $ ~/workspace/human-review/skills/human-review/scripts/capture-codecity.sh .human-review/assets/codecity.png highlight .human-review/assets/codecity/codecity.html

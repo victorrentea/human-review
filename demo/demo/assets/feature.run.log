@@ -1,16 +1,16 @@
-[video] the app cannot say which commit it is; this run started it itself, from 7d5674d8843fc8c0c73bf86173fcd4b4dd60f88d
-[video] feature-script.js: 5/5 changed screens filmed, 9 cues (8 with a box) -> /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/feature.raw.webm
+[video] the app cannot say which commit it is; this run started it itself, from a7c16fa0f9ac4b4b6a39dd486c35405ebb77e32c
+[video] feature-script.js: 5/5 changed screens filmed, 9 cues (8 with a box) -> /checkout/.human-review/assets/feature.raw.webm
 [video] viewport 1280x800 @ dpr 1
 [video] narration: 9/9 cues, 23.9s of speech, voice "Samantha"
-[video] cut 32.5s of still footage (18 stretches): 62.4s -> 29.9s
-[annotate] 160 caption states from 160 frames
-[annotate] 9 captions, 8 spotlights, 9 spoken -> /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/feature.webm
-[video] cut 19.9s of still footage (13 stretches): 62.4s -> 42.5s
+[video] cut 39.2s of still footage (18 stretches): 69.4s -> 30.2s
+[annotate] 158 caption states from 158 frames
+[annotate] 9 captions, 8 spotlights, 9 spoken -> /checkout/.human-review/assets/feature.webm
+[video] cut 26.6s of still footage (13 stretches): 69.4s -> 42.8s
 [annotate] 172 caption states from 172 frames
-[annotate] 9 captions, 8 spotlights, 9 spoken -> /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/feature.voice-trump.webm
-[video] 🐘 voice -> /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/feature.voice-trump.webm
-[video] cut 17.7s of still footage (12 stretches): 62.4s -> 44.7s
+[annotate] 9 captions, 8 spotlights, 9 spoken -> /checkout/.human-review/assets/feature.voice-trump.webm
+[video] 🐘 voice -> /checkout/.human-review/assets/feature.voice-trump.webm
+[video] cut 24.3s of still footage (12 stretches): 69.4s -> 45.0s
 [annotate] 173 caption states from 173 frames
-[annotate] 9 captions, 8 spotlights, 9 spoken -> /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/feature.voice-discovery.webm
-[video] Discovery voice -> /Users/victorrentea/workspace/petclinic-visit-has-vet-v2/.human-review/assets/feature.voice-discovery.webm
-[video] 30.000000s, 2.3M
+[annotate] 9 captions, 8 spotlights, 9 spoken -> /checkout/.human-review/assets/feature.voice-discovery.webm
+[video] Discovery voice -> /checkout/.human-review/assets/feature.voice-discovery.webm
+[video] 30.200000s, 2.3M

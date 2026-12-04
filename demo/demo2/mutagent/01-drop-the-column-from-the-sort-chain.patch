@@ -1,0 +1,11 @@
+diff --git a/petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitGridParams.java b/petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitGridParams.java
+--- a/petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitGridParams.java
++++ b/petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitGridParams.java
+@@ -79,6 +79,6 @@
+         String[] parts = appliedSort.split(",");
+         Direction direction = Direction.fromString(parts[1]);
+         Sort byColumn = Sort.by(direction, COLUMNS.get(parts[0]).toArray(String[]::new));
+-        return byColumn.and(Sort.by(direction, "v.id"));
++        return Sort.by(direction, "v.id");
+     }
+ }

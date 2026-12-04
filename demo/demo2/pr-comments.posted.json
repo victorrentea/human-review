@@ -1,0 +1,235 @@
+{
+  "repo": "victorrentea/petclinic",
+  "pr": 53,
+  "url": "https://github.com/victorrentea/petclinic/pull/53",
+  "head": "7451ec4cd78e1f73abd9f8c9de2ac25832096225",
+  "payload_sha256": "dffa45341e45b44bbf6f3ba593bf06b07b03d5acad9b4dc348892efea6e401ad",
+  "pushed_at": "2026-12-05T00:59:58+02:00",
+  "review_url": "https://github.com/victorrentea/petclinic/pull/53#pullrequestreview-6198053920",
+  "review_marker": "<!-- hr:review:2a4d8da76b48 -->",
+  "comments": {
+    "I:owner-names-logged-at-info-on-every-grid-page": {
+      "pile": "ignored",
+      "title": "Owner names logged at info on every grid page",
+      "mode": "line",
+      "html_url": "https://github.com/victorrentea/petclinic/pull/53#discussion_r4807001806",
+      "path": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java",
+      "line": 58,
+      "commit_id": "7451ec4cd78e1f73abd9f8c9de2ac25832096225"
+    },
+    "I:a-page-past-the-end-costs-a-second-query": {
+      "pile": "ignored",
+      "title": "A page past the end costs a second query",
+      "mode": "line",
+      "html_url": "https://github.com/victorrentea/petclinic/pull/53#discussion_r4807001816",
+      "path": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java",
+      "line": 66,
+      "commit_id": "7451ec4cd78e1f73abd9f8c9de2ac25832096225"
+    },
+    "I:a-backend-failure-renders-as-no-visits-found": {
+      "pile": "ignored",
+      "title": "A backend failure renders as \"No visits found.\"",
+      "mode": "line",
+      "html_url": "https://github.com/victorrentea/petclinic/pull/53#discussion_r4807001823",
+      "path": "petclinic-frontend/src/app/visits/visit.service.ts",
+      "line": 27,
+      "commit_id": "7451ec4cd78e1f73abd9f8c9de2ac25832096225"
+    },
+    "I:paginator-vanishes-when-a-page-comes-back-empty": {
+      "pile": "ignored",
+      "title": "Paginator vanishes when a page comes back empty",
+      "mode": "line",
+      "html_url": "https://github.com/victorrentea/petclinic/pull/53#discussion_r4807001836",
+      "path": "petclinic-frontend/src/app/visits/visits-page/visits-page.component.html",
+      "line": 9,
+      "commit_id": "7451ec4cd78e1f73abd9f8c9de2ac25832096225"
+    },
+    "I:sort-glue-would-fail-on-an-empty-database": {
+      "pile": "ignored",
+      "title": "Sort glue would fail on an empty database",
+      "mode": "line",
+      "html_url": "https://github.com/victorrentea/petclinic/pull/53#discussion_r4807001850",
+      "path": "petclinic-test/src/visits-sort.feature",
+      "line": 1,
+      "commit_id": "7451ec4cd78e1f73abd9f8c9de2ac25832096225"
+    },
+    "I:old-list-tests-disabled-not-replaced": {
+      "pile": "ignored",
+      "title": "Old list tests disabled, not replaced",
+      "mode": "line",
+      "html_url": "https://github.com/victorrentea/petclinic/pull/53#discussion_r4807001858",
+      "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java",
+      "line": 107,
+      "commit_id": "7451ec4cd78e1f73abd9f8c9de2ac25832096225"
+    },
+    "I:sorting-is-case-and-accent-blind-to-linguistic": {
+      "pile": "ignored",
+      "title": "Sorting is case- and accent-blind to linguistic order",
+      "mode": "line",
+      "html_url": "https://github.com/victorrentea/petclinic/pull/53#discussion_r4807001863",
+      "path": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitGridParams.java",
+      "line": 29,
+      "commit_id": "7451ec4cd78e1f73abd9f8c9de2ac25832096225"
+    },
+    "I:the-v-id-tie-breaker-has-no-test": {
+      "pile": "ignored",
+      "title": "The v.id tie-breaker has no test",
+      "mode": "line",
+      "html_url": "https://github.com/victorrentea/petclinic/pull/53#discussion_r4807001869",
+      "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridParamsTest.java",
+      "line": 70,
+      "commit_id": "7451ec4cd78e1f73abd9f8c9de2ac25832096225"
+    },
+    "I:acceptance-test-passes-for-a-client-side-sort": {
+      "pile": "ignored",
+      "title": "Acceptance test passes for a client-side sort too",
+      "mode": "body",
+      "html_url": "https://github.com/victorrentea/petclinic/pull/53#pullrequestreview-6198053920",
+      "path": "petclinic-test/src/visits-sort.feature.glue.ts",
+      "line": 39,
+      "commit_id": "2a4d8da76b48d6ca6c97c027611a93c8aba0f605",
+      "permalink": "https://github.com/victorrentea/petclinic/blob/2a4d8da76b48d6ca6c97c027611a93c8aba0f605/petclinic-test/src/visits-sort.feature.glue.ts#L39"
+    },
+    "A:newest-first-10-rows-by-default": {
+      "pile": "assumption",
+      "title": "Newest first, 10 rows by default",
+      "mode": "line",
+      "html_url": "https://github.com/victorrentea/petclinic/pull/53#discussion_r4807001876",
+      "path": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitGridParams.java",
+      "line": 22,
+      "start_line": 21,
+      "commit_id": "7451ec4cd78e1f73abd9f8c9de2ac25832096225"
+    },
+    "A:the-repository-selects-straight-into-visitrowdto": {
+      "pile": "assumption",
+      "title": "The repository selects straight into VisitRowDto",
+      "mode": "line",
+      "html_url": "https://github.com/victorrentea/petclinic/pull/53#discussion_r4807001892",
+      "path": "petclinic-backend/src/main/java/victor/training/petclinic/repository/VisitRepository.java",
+      "line": 23,
+      "commit_id": "7451ec4cd78e1f73abd9f8c9de2ac25832096225"
+    },
+    "A:bad-params-are-corrected-never-answered-with-400": {
+      "pile": "assumption",
+      "title": "Bad params are corrected, never answered with 400",
+      "mode": "line",
+      "html_url": "https://github.com/victorrentea/petclinic/pull/53#discussion_r4807001899",
+      "path": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java",
+      "line": 66,
+      "start_line": 65,
+      "commit_id": "7451ec4cd78e1f73abd9f8c9de2ac25832096225"
+    },
+    "A:owner-column-sorts-by-first-name-then-last-name": {
+      "pile": "assumption",
+      "title": "Owner column sorts by first name, then last name",
+      "mode": "line",
+      "html_url": "https://github.com/victorrentea/petclinic/pull/53#discussion_r4320197647",
+      "path": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitGridParams.java",
+      "line": 29,
+      "commit_id": "e0d51af8454134e646bdebb877c0dcab9334e879"
+    },
+    "A:a-size-equidistant-from-two-allowed-sizes-snaps": {
+      "pile": "assumption",
+      "title": "A size equidistant from two allowed sizes snaps down",
+      "mode": "line",
+      "html_url": "https://github.com/victorrentea/petclinic/pull/53#discussion_r4807001909",
+      "path": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitGridParams.java",
+      "line": 52,
+      "start_line": 50,
+      "commit_id": "7451ec4cd78e1f73abd9f8c9de2ac25832096225"
+    },
+    "A:an-unreadable-page-number-serves-the-first-page": {
+      "pile": "assumption",
+      "title": "An unreadable page number serves the first page",
+      "mode": "line",
+      "html_url": "https://github.com/victorrentea/petclinic/pull/53#discussion_r4807001916",
+      "path": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitGridParams.java",
+      "line": 41,
+      "commit_id": "7451ec4cd78e1f73abd9f8c9de2ac25832096225"
+    },
+    "A:page-size-and-sort-live-in-the-url-query": {
+      "pile": "assumption",
+      "title": "Page, size and sort live in the URL query",
+      "mode": "line",
+      "html_url": "https://github.com/victorrentea/petclinic/pull/53#discussion_r4807001925",
+      "path": "petclinic-frontend/src/app/visits/visits-page/visits-page.component.ts",
+      "line": 58,
+      "commit_id": "7451ec4cd78e1f73abd9f8c9de2ac25832096225"
+    },
+    "A:the-response-echoes-the-sort-it-actually-applied": {
+      "pile": "assumption",
+      "title": "The response echoes the sort it actually applied",
+      "mode": "line",
+      "html_url": "https://github.com/victorrentea/petclinic/pull/53#discussion_r4807001934",
+      "path": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitRestController.java",
+      "line": 59,
+      "commit_id": "7451ec4cd78e1f73abd9f8c9de2ac25832096225"
+    },
+    "F:a-huge-page-overflowed-the-int-offset-into-a-500": {
+      "pile": "fixed",
+      "title": "A huge page overflowed the int offset into a 500",
+      "mode": "commit",
+      "html_url": "https://github.com/victorrentea/petclinic/commit/2a4d8da76b48d6ca6c97c027611a93c8aba0f605#r213485511",
+      "path": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitGridParams.java",
+      "line": 41,
+      "commit_id": "2a4d8da76b48d6ca6c97c027611a93c8aba0f605",
+      "fix_commit": "2a4d8da76b48d6ca6c97c027611a93c8aba0f605",
+      "commit_url": "https://github.com/victorrentea/petclinic/commit/2a4d8da76b48d6ca6c97c027611a93c8aba0f605"
+    },
+    "F:navigate-promise-left-floating": {
+      "pile": "fixed",
+      "title": "navigate() promise left floating",
+      "mode": "commit",
+      "html_url": "https://github.com/victorrentea/petclinic/commit/2a4d8da76b48d6ca6c97c027611a93c8aba0f605#r213485523",
+      "path": "petclinic-frontend/src/app/visits/visits-page/visits-page.component.ts",
+      "line": 56,
+      "commit_id": "2a4d8da76b48d6ca6c97c027611a93c8aba0f605",
+      "fix_commit": "2a4d8da76b48d6ca6c97c027611a93c8aba0f605",
+      "commit_url": "https://github.com/victorrentea/petclinic/commit/2a4d8da76b48d6ca6c97c027611a93c8aba0f605"
+    },
+    "F:generic-length-assertion-in-the-visits-page-spec": {
+      "pile": "fixed",
+      "title": "Generic length assertion in the visits page spec",
+      "mode": "commit",
+      "html_url": "https://github.com/victorrentea/petclinic/commit/2a4d8da76b48d6ca6c97c027611a93c8aba0f605#r213485532",
+      "path": "petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts",
+      "line": 113,
+      "commit_id": "2a4d8da76b48d6ca6c97c027611a93c8aba0f605",
+      "fix_commit": "2a4d8da76b48d6ca6c97c027611a93c8aba0f605",
+      "commit_url": "https://github.com/victorrentea/petclinic/commit/2a4d8da76b48d6ca6c97c027611a93c8aba0f605"
+    },
+    "F:sort-test-passed-even-if-sorting-ran-after-the": {
+      "pile": "fixed",
+      "title": "Sort test passed even if sorting ran after the LIMIT",
+      "mode": "commit",
+      "html_url": "https://github.com/victorrentea/petclinic/commit/2a4d8da76b48d6ca6c97c027611a93c8aba0f605#r213485536",
+      "path": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java",
+      "line": 142,
+      "commit_id": "2a4d8da76b48d6ca6c97c027611a93c8aba0f605",
+      "fix_commit": "2a4d8da76b48d6ca6c97c027611a93c8aba0f605",
+      "commit_url": "https://github.com/victorrentea/petclinic/commit/2a4d8da76b48d6ca6c97c027611a93c8aba0f605"
+    },
+    "F:missing-space-in-the-visit-type-declaration": {
+      "pile": "fixed",
+      "title": "Missing space in the Visit type declaration",
+      "mode": "commit",
+      "html_url": "https://github.com/victorrentea/petclinic/commit/2a4d8da76b48d6ca6c97c027611a93c8aba0f605#r213485540",
+      "path": "petclinic-frontend/src/app/visits/visit.ts",
+      "line": 14,
+      "commit_id": "2a4d8da76b48d6ca6c97c027611a93c8aba0f605",
+      "fix_commit": "2a4d8da76b48d6ca6c97c027611a93c8aba0f605",
+      "commit_url": "https://github.com/victorrentea/petclinic/commit/2a4d8da76b48d6ca6c97c027611a93c8aba0f605"
+    }
+  },
+  "expected": 22,
+  "present": 22,
+  "missing": [],
+  "duplicates": [],
+  "sent": 7,
+  "status": "complete",
+  "message": "All 22 comments are on GitHub PR #53 — 5 of them notes on fix commit 2a4d8da7. The merge risk is in the PR description.",
+  "description": {
+    "fate": "new",
+    "text": "**Merge risk**\n- Two-way door: ✅ no migration, no data written; GET /api/visits answers a page instead of a list, and its one client, the grid, ships with it\n- Blast radius: ◔ **visits grid and its API** (≈25% of the system)"
+  }
+}

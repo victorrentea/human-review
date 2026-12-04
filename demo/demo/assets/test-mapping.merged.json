@@ -1,6 +1,6 @@
 {
  "schema": "test-mapping/1",
- "note": "0 links by script (unconfirmed), 16 by model, 27 script links rejected by the model; 0 sentences not paired yet",
+ "note": "0 links by script (unconfirmed), 38 by model, 12 script links rejected by the model; 0 sentences not paired yet",
  "sentences": [
   {
    "id": "sde7c7e",
@@ -9,127 +9,82 @@
     {
      "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:260",
      "strength": "asserted",
-     "why": "books a visit with a vet, reads it back and compares the stored vetId to the vet's id",
+     "why": "books with a vet and asserts the visit read back carries that vet's id",
      "line": "assertThat(booked.getVetId()).isEqualTo(vet.getId());",
-     "by": "model",
-     "evidence": [
-      "visit (name)",
-      "vet (name)"
-     ]
+     "by": "model"
     },
     {
      "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:282",
      "strength": "asserted",
-     "why": "updates the visit's vet and compares the read-back vetId to the new vet's id",
+     "why": "changes the vet by PUT and asserts the stored vetId is the new one",
      "line": "assertThat(callGet(visitId).getVetId()).isEqualTo(other.getId());",
-     "by": "model",
-     "evidence": [
-      "visit (name)",
-      "vet (name)"
-     ]
+     "by": "model"
     },
     {
-     "id": "petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts:90",
+     "id": "petclinic-test/src/visit-vet.spec.ts:40",
      "strength": "asserted",
-     "why": "compares the vet cells of the visit rows to the linked vet's name",
-     "line": "expect(vetCells).toEqual(['none', 'Helen Leary', 'none']);",
-     "by": "model",
-     "evidence": [
-      "visit (name)",
-      "vet (name)"
-     ]
-    },
-    {
-     "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:272",
-     "strength": "asserted",
-     "why": "a visit booked without a vet reads back with a null vetId",
-     "line": "assertThat(booked.getVetId()).isNull();",
-     "by": "model",
-     "evidence": [
-      "visit (name)",
-      "vet (name)"
-     ]
+     "why": "books with a vet in the browser and expects that vet named on the visit",
+     "line": "await expect_owner_page_shows_vet_of_visit(page, VISIT_DATE, description, JAMES);",
+     "by": "model"
     }
    ],
-   "by": "model",
-   "rejected": [
-    {
-     "id": "petclinic-frontend/src/app/visits/visit-form/visit-form.component.spec.ts:65",
-     "why": "only checks the combo's choices, not a visit-vet link"
-    },
-    {
-     "id": "petclinic-frontend/src/app/visits/visit-form/visit-form.component.spec.ts:70",
-     "why": "only checks the select's choices, not a visit-vet link"
-    }
-   ]
+   "by": "model"
   },
   {
    "id": "s076ab2",
-   "coverage": "partial",
+   "coverage": "narrowed",
+   "decision": "d11",
    "tests": [
+    {
+     "id": "petclinic-test/src/visit-vet.spec.ts:40",
+     "strength": "asserted",
+     "why": "expects the vet named on the owner page",
+     "line": "await expect_owner_page_shows_vet_of_visit(page, VISIT_DATE, description, JAMES);",
+     "by": "model"
+    },
     {
      "id": "petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts:90",
      "strength": "asserted",
-     "why": "compares the vet cells of the all-visits grid to the visits' vets",
+     "why": "compares the all-visits vet cells to the expected names and 'none'",
      "line": "expect(vetCells).toEqual(['none', 'Helen Leary', 'none']);",
-     "by": "model",
-     "evidence": [
-      "visit (name)",
-      "≈show (name)",
-      "vet (name)"
-     ]
+     "by": "model"
     }
    ],
-   "gap": "Only the all-visits screen is asserted; the owner's page vet column has no test (d14).",
+   "gap": "Display is limited to the owner's page and the all-visits screen; the MCP tools ignore the vet.",
    "by": "model",
-   "rejected": [
-    {
-     "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:260",
-     "why": "API response fields, not what a screen displays"
-    },
-    {
-     "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:272",
-     "why": "API response fields, not what a screen displays"
-    },
-    {
-     "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:282",
-     "why": "API update check, not a display"
-    },
-    {
-     "id": "petclinic-frontend/src/app/visits/visit-form/visit-form.component.spec.ts:65",
-     "why": "checks the form's choices, not a visit shown with its vet"
-    },
-    {
-     "id": "petclinic-frontend/src/app/visits/visit-form/visit-form.component.spec.ts:70",
-     "why": "checks the form's choices, not a visit shown with its vet"
-    }
-   ]
+   "decisionText": "Declined: MCP listvisits and createvisit ignore the vet — Ticket scopes display to the owner's page and the all-visits screen.",
+   "decisionRef": {
+    "where": "a declined finding on the Review tab",
+    "quote": "MCP listvisits and createvisit ignore the vet"
+   }
   },
   {
    "id": "sd7740d",
    "coverage": "covered",
    "tests": [
     {
-     "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:260",
+     "id": "petclinic-test/src/visit-vet.spec.ts:40",
      "strength": "asserted",
-     "why": "books with a chosen vet and asserts it is stored",
-     "line": "assertThat(booked.getVetId()).isEqualTo(vet.getId());",
+     "why": "chooses a vet while booking and expects it named afterwards",
+     "line": "await expect_owner_page_shows_vet_of_visit(page, VISIT_DATE, description, JAMES);",
      "by": "model",
      "evidence": [
       "book (name)",
       "visit (name)",
+      "≈choose (body)",
       "vet (name)"
      ]
     },
     {
-     "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:272",
+     "id": "petclinic-test/src/visit-vet.spec.ts:57",
      "strength": "asserted",
-     "why": "books without a vet and asserts it is stored with none",
-     "line": "assertThat(booked.getVetId()).isNull();",
+     "why": "books without choosing a vet and expects 'none' afterwards",
+     "line": "await expect_owner_page_shows_no_vet_for_visit(page, VISIT_DATE, description);",
      "by": "model",
      "evidence": [
       "book (name)",
       "visit (name)",
+      "≈choose (covered change)",
       "vet (name)",
       "≈none (name)"
      ]
@@ -137,7 +92,7 @@
     {
      "id": "petclinic-frontend/src/app/visits/visit-form/visit-form.component.spec.ts:65",
      "strength": "asserted",
-     "why": "asserts the booking combo offers '-- none --' plus the vet",
+     "why": "compares the combo's choices to '-- none --' plus the vet",
      "line": "expect(vetChoices()).toEqual(['-- none --', 'Helen Leary']);",
      "by": "model",
      "evidence": [
@@ -146,13 +101,46 @@
       "vet (name)",
       "≈none (name)"
      ]
+    },
+    {
+     "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:260",
+     "strength": "asserted",
+     "why": "books with a vet and asserts the vetId is stored",
+     "line": "assertThat(booked.getVetId()).isEqualTo(vet.getId());",
+     "by": "model",
+     "evidence": [
+      "book (name)",
+      "visit (name)",
+      "vet (name)"
+     ]
+    },
+    {
+     "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:272",
+     "strength": "asserted",
+     "why": "books without a vet and asserts vetId is null",
+     "line": "assertThat(booked.getVetId()).isNull();",
+     "by": "model",
+     "evidence": [
+      "book (name)",
+      "visit (name)",
+      "vet (name)",
+      "≈none (name)"
+     ]
     }
    ],
    "by": "model",
    "rejected": [
     {
      "id": "petclinic-frontend/src/app/visits/visit-form/visit-form.component.spec.ts:70",
-     "why": "plain select is the Edit variant, not booking"
+     "why": "covers the plain select used on Edit, not booking"
+    },
+    {
+     "id": "petclinic-test/src/visit-vet.spec.ts:89",
+     "why": "edits an existing visit; booking is not exercised"
+    },
+    {
+     "id": "petclinic-test/src/visit-vet.spec.ts:73",
+     "why": "edits an existing visit; booking is not exercised"
     }
    ]
   },
@@ -161,9 +149,21 @@
    "coverage": "covered",
    "tests": [
     {
+     "id": "petclinic-test/src/visit-vet.spec.ts:57",
+     "strength": "asserted",
+     "why": "submits with no vet chosen and expects the visit to be saved with none",
+     "line": "await expect_owner_page_shows_no_vet_for_visit(page, VISIT_DATE, description);",
+     "by": "model",
+     "evidence": [
+      "vet (name)",
+      "≈none (name)",
+      "book (name)"
+     ]
+    },
+    {
      "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:272",
      "strength": "asserted",
-     "why": "a visit booked with no vet is accepted and stored with a null vetId",
+     "why": "books without a vet and asserts the stored vetId is null",
      "line": "assertThat(booked.getVetId()).isNull();",
      "by": "model",
      "evidence": [
@@ -175,8 +175,19 @@
     {
      "id": "petclinic-frontend/src/app/visits/visit-form/visit-form.component.spec.ts:65",
      "strength": "asserted",
-     "why": "the form offers '-- none --' so no choice is forced",
+     "why": "asserts the form offers a '-- none --' choice",
      "line": "expect(vetChoices()).toEqual(['-- none --', 'Helen Leary']);",
+     "by": "model",
+     "evidence": [
+      "vet (name)",
+      "≈choose (name)",
+      "choic (assert)"
+     ]
+    },
+    {
+     "id": "petclinic-frontend/src/app/visits/visit-form/visit-form.component.spec.ts:70",
+     "strength": "exercised",
+     "why": "asserts the edit select also offers '-- none --'",
      "by": "model",
      "evidence": [
       "vet (name)",
@@ -188,54 +199,81 @@
    "by": "model",
    "rejected": [
     {
-     "id": "petclinic-frontend/src/app/visits/visit-form/visit-form.component.spec.ts:70",
-     "why": "Edit variant of the select; booking optionality is covered by the combo spec"
+     "id": "petclinic-test/src/visit-vet.spec.ts:40",
+     "why": "only books with a vet, says nothing on optionality"
     },
     {
      "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:260",
-     "why": "books with a vet, says nothing about it being optional"
+     "why": "only books with a vet, says nothing on optionality"
     }
    ]
   },
   {
    "id": "s40c393",
-   "coverage": "partial",
+   "coverage": "covered",
    "tests": [
     {
-     "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:282",
+     "id": "petclinic-test/src/visit-vet.spec.ts:73",
      "strength": "asserted",
-     "why": "PUTs another vet and compares the read-back vetId to it",
-     "line": "assertThat(callGet(visitId).getVetId()).isEqualTo(other.getId());",
+     "why": "changes James to Helen on edit and expects Helen on both screens",
+     "line": "await expect_owner_page_shows_vet_of_visit(page, VISIT_DATE, description, HELEN);",
      "by": "model",
      "evidence": [
-      "≈update (name)",
+      "edit (name)",
       "visit (name)",
       "chang (name)",
       "vet (name)"
      ]
     },
     {
-     "id": "petclinic-frontend/src/app/visits/visit-form/visit-form.component.spec.ts:70",
-     "strength": "exercised",
-     "why": "the Edit select offers '-- none --' but no test clears a vet and reads it back",
-     "by": "model"
+     "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:282",
+     "strength": "asserted",
+     "why": "PUTs another vetId and asserts it is read back",
+     "line": "assertThat(callGet(visitId).getVetId()).isEqualTo(other.getId());",
+     "by": "model",
+     "evidence": [
+      "≈update (name)",
+      "visit (name)",
+      "chang (name)",
+      "vet (name)",
+      "≈remove (body)"
+     ]
+    },
+    {
+     "id": "petclinic-test/src/visit-vet.spec.ts:89",
+     "strength": "asserted",
+     "why": "chooses no vet on edit and expects 'none' on the owner page",
+     "line": "await expect_owner_page_shows_no_vet_for_visit(page, VISIT_DATE, description);",
+     "by": "model",
+     "evidence": [
+      "edit (name)",
+      "visit (name)",
+      "≈update (name)",
+      "vet (name)",
+      "≈remove (name)"
+     ]
     }
    ],
-   "gap": "Changing the vet is asserted; removing it is not (Q&A.md:12, d8).",
    "by": "model"
   },
   {
    "id": "sff3319",
-   "coverage": "missing",
-   "tests": [],
-   "gap": "Nothing clears the vet on an existing visit and reads it back; the test was skipped on purpose (d8).",
-   "by": "model",
-   "rejected": [
+   "coverage": "covered",
+   "tests": [
     {
-     "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:272",
-     "why": "books a new visit without a vet; it never clears an existing one"
+     "id": "petclinic-test/src/visit-vet.spec.ts:89",
+     "strength": "asserted",
+     "why": "clears the vet, reloads the page and expects 'none' again",
+     "line": "await expect_owner_page_shows_no_vet_for_visit(page, VISIT_DATE, description);",
+     "by": "model",
+     "evidence": [
+      "clear (name)",
+      "field (covered change)",
+      "≈none (name)"
+     ]
     }
-   ]
+   ],
+   "by": "model"
   },
   {
    "id": "s6c9f5a",
@@ -245,56 +283,118 @@
   },
   {
    "id": "sc32ae5",
-   "coverage": "partial",
+   "coverage": "covered",
    "tests": [
+    {
+     "id": "petclinic-test/src/visit-vet.spec.ts:40",
+     "strength": "asserted",
+     "why": "expects the vet shown on the owner page and the all-visits screen",
+     "line": "await expect_all_visits_screen_shows_vet_of_visit(page, description, JAMES);",
+     "by": "model"
+    },
     {
      "id": "petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts:90",
      "strength": "asserted",
-     "why": "asserts the vet cell of each visit row in the all-visits grid",
+     "why": "compares the all-visits vet cells to the expected names",
      "line": "expect(vetCells).toEqual(['none', 'Helen Leary', 'none']);",
      "by": "model"
     }
    ],
-   "gap": "Only the all-visits screen is asserted; the owner's page vet column has no test (d14).",
    "by": "model"
   },
   {
    "id": "s3db0a8",
-   "coverage": "partial",
+   "coverage": "covered",
    "tests": [
     {
-     "id": "petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts:90",
+     "id": "petclinic-test/src/visit-vet.spec.ts:40",
      "strength": "asserted",
-     "why": "asserts the vet cells of the all-visits screen",
-     "line": "expect(vetCells).toEqual(['none', 'Helen Leary', 'none']);",
+     "why": "expects the vet on the owner page, then on the all-visits screen",
+     "line": "await expect_all_visits_screen_shows_vet_of_visit(page, description, JAMES);",
      "by": "model",
      "evidence": [
+      "owner (name)",
       "page (name)",
-      "visit (name)"
+      "visit (name)",
+      "screen (name)"
+     ]
+    },
+    {
+     "id": "petclinic-test/src/visit-vet.spec.ts:57",
+     "strength": "asserted",
+     "why": "expects 'none' on both the owner page and the all-visits screen",
+     "line": "await expect_all_visits_screen_shows_no_vet_for_visit(page, description);",
+     "by": "model",
+     "evidence": [
+      "owner (name)",
+      "page (name)",
+      "visit (name)",
+      "screen (name)"
+     ]
+    },
+    {
+     "id": "petclinic-test/src/visit-vet.spec.ts:73",
+     "strength": "asserted",
+     "why": "expects the new vet on both screens",
+     "line": "await expect_all_visits_screen_shows_vet_of_visit(page, description, HELEN);",
+     "by": "model",
+     "evidence": [
+      "owner (name)",
+      "page (name)",
+      "visit (name)",
+      "screen (name)"
+     ]
+    },
+    {
+     "id": "petclinic-test/src/visit-vet.spec.ts:89",
+     "strength": "asserted",
+     "why": "expects 'none' on both screens after clearing",
+     "line": "await expect_all_visits_screen_shows_no_vet_for_visit(page, description);",
+     "by": "model",
+     "evidence": [
+      "owner (assert)",
+      "page (assert)",
+      "visit (name)",
+      "screen (assert)"
      ]
     }
    ],
-   "gap": "The owner's page vet display is not asserted by any test.",
-   "by": "model",
-   "rejected": [
-    {
-     "id": "petclinic-test/src/add-visit.spec.ts:34",
-     "why": "adds a visit and checks date and description, never the vet"
-    },
-    {
-     "id": "petclinic-test/src/visits.spec.ts:55",
-     "why": "only clicks the owner link and checks the URL"
-    }
-   ]
+   "by": "model"
   },
   {
    "id": "s4fe019",
    "coverage": "covered",
    "tests": [
     {
+     "id": "petclinic-test/src/visit-vet.spec.ts:57",
+     "strength": "asserted",
+     "why": "expects the no-vet visit to read 'none' on both screens",
+     "line": "await expect_all_visits_screen_shows_no_vet_for_visit(page, description);",
+     "by": "model",
+     "evidence": [
+      "visit (name)",
+      "≈none (name)",
+      "vet (name)",
+      "read (name)"
+     ]
+    },
+    {
+     "id": "petclinic-test/src/visit-vet.spec.ts:89",
+     "strength": "asserted",
+     "why": "expects 'none' after clearing, also after reload",
+     "line": "await expect_all_visits_screen_shows_no_vet_for_visit(page, description);",
+     "by": "model",
+     "evidence": [
+      "visit (name)",
+      "≈none (name)",
+      "vet (name)",
+      "read (name)"
+     ]
+    },
+    {
      "id": "petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts:90",
      "strength": "asserted",
-     "why": "visits without a vet render the text 'none' in the vet cell",
+     "why": "compares vet cells, expecting 'none' for visits without a vet",
      "line": "expect(vetCells).toEqual(['none', 'Helen Leary', 'none']);",
      "by": "model",
      "evidence": [
@@ -303,30 +403,30 @@
       "vet (name)",
       "≈show (name)"
      ]
+    },
+    {
+     "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:272",
+     "strength": "asserted",
+     "why": "asserts the API returns a null vet for a visit booked without one",
+     "line": "assertThat(booked.getVetId()).isNull();",
+     "by": "model",
+     "evidence": [
+      "visit (name)",
+      "≈none (name)",
+      "vet (name)",
+      "≈show (assert)"
+     ]
     }
    ],
-   "gap": "Asserted on the all-visits screen only; the owner's page reuses the same cell component but is not tested (d14).",
    "by": "model",
    "rejected": [
     {
-     "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:272",
-     "why": "API null fields, not how a screen reads it"
-    },
-    {
      "id": "petclinic-frontend/src/app/visits/visit-form/visit-form.component.spec.ts:65",
-     "why": "form choice list, not how a visit reads"
+     "why": "checks the choices list, not how a visit reads"
     },
     {
      "id": "petclinic-frontend/src/app/visits/visit-form/visit-form.component.spec.ts:70",
-     "why": "form choice list, not how a visit reads"
-    },
-    {
-     "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:260",
-     "why": "books with a vet; no 'none' display"
-    },
-    {
-     "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:282",
-     "why": "changes a vet; no 'none' display"
+     "why": "checks the choices list, not how a visit reads"
     }
    ]
   },
@@ -337,18 +437,35 @@
     {
      "id": "petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts:90",
      "strength": "asserted",
-     "why": "the vetless cells read exactly 'none', so neither 'Unknown' nor blank",
+     "why": "cells equal exactly 'none', so not 'Unknown' nor blank",
      "line": "expect(vetCells).toEqual(['none', 'Helen Leary', 'none']);",
+     "by": "model",
+     "evidence": [
+      "≈none (name)"
+     ]
+    },
+    {
+     "id": "petclinic-test/src/visit-vet.spec.ts:57",
+     "strength": "asserted",
+     "why": "expects 'none' on both screens with no error page",
+     "line": "await expect_owner_page_shows_no_vet_for_visit(page, VISIT_DATE, description);",
      "by": "model",
      "evidence": [
       "≈none (name)"
      ]
     }
    ],
-   "gap": "'Never an error' is not asserted for the owner's page or for a deleted vet (d10).",
+   "gap": "No test asserts 'never an error' directly, e.g. a visit whose vet was deleted.",
    "downgrades": [
     {
      "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:272",
+     "by": "script",
+     "why": "the test shares no word, route or identifier of the sentence's subject with it — only the PR's common vocabulary",
+     "from": "exercised",
+     "to": "dropped"
+    },
+    {
+     "id": "petclinic-test/src/visit-vet.spec.ts:89",
      "by": "script",
      "why": "the test shares no word, route or identifier of the sentence's subject with it — only the PR's common vocabulary",
      "from": "exercised",
@@ -363,11 +480,15 @@
     },
     {
      "id": "petclinic-frontend/src/app/visits/visit-form/visit-form.component.spec.ts:65",
-     "why": "checks combo choices, not how a vetless visit reads"
+     "why": "checks the form's choices only"
+    },
+    {
+     "id": "petclinic-test/src/visit-vet.spec.ts:89",
+     "why": "script: the test shares no word, route or identifier of the sentence's subject with it — only the PR's common vocabulary"
     },
     {
      "id": "petclinic-frontend/src/app/visits/visit-form/visit-form.component.spec.ts:70",
-     "why": "checks select choices, not how a vetless visit reads"
+     "why": "checks the form's choices only"
     }
    ]
   },
@@ -375,32 +496,99 @@
    "id": "saa032f",
    "coverage": "missing",
    "tests": [],
-   "gap": "No test checks that visits existing before the change stay vetless; the seed keeps them so (d6).",
+   "gap": "No test or migration check shows existing visits stay without a vet.",
+   "by": "model"
+  },
+  {
+   "id": "s1ef0ce",
+   "coverage": "covered",
+   "tests": [
+    {
+     "id": "petclinic-test/src/visit-vet.spec.ts:40",
+     "strength": "asserted",
+     "why": "browser test of booking with a vet",
+     "line": "await expect_all_visits_screen_shows_vet_of_visit(page, description, JAMES);",
+     "by": "model"
+    },
+    {
+     "id": "petclinic-test/src/visit-vet.spec.ts:57",
+     "strength": "asserted",
+     "why": "browser test of booking without a vet",
+     "line": "await expect_all_visits_screen_shows_no_vet_for_visit(page, description);",
+     "by": "model"
+    },
+    {
+     "id": "petclinic-test/src/visit-vet.spec.ts:73",
+     "strength": "asserted",
+     "why": "browser test of changing the vet",
+     "line": "await expect_all_visits_screen_shows_vet_of_visit(page, description, HELEN);",
+     "by": "model"
+    },
+    {
+     "id": "petclinic-test/src/visit-vet.spec.ts:89",
+     "strength": "asserted",
+     "why": "browser test of clearing the vet with reload",
+     "line": "await expect_owner_page_shows_no_vet_for_visit(page, VISIT_DATE, description);",
+     "by": "model"
+    }
+   ],
+   "by": "model"
+  },
+  {
+   "id": "sc29295",
+   "coverage": "covered",
+   "tests": [
+    {
+     "id": "petclinic-test/src/visit-vet.spec.ts:40",
+     "strength": "asserted",
+     "why": "browser: books with a vet",
+     "line": "await expect_owner_page_shows_vet_of_visit(page, VISIT_DATE, description, JAMES);",
+     "by": "model"
+    },
+    {
+     "id": "petclinic-test/src/visit-vet.spec.ts:57",
+     "strength": "asserted",
+     "why": "browser: books without a vet",
+     "line": "await expect_owner_page_shows_no_vet_for_visit(page, VISIT_DATE, description);",
+     "by": "model"
+    },
+    {
+     "id": "petclinic-test/src/visit-vet.spec.ts:73",
+     "strength": "asserted",
+     "why": "browser: changes the vet on edit",
+     "line": "await expect_owner_page_shows_vet_of_visit(page, VISIT_DATE, description, HELEN);",
+     "by": "model",
+     "evidence": [
+      "book (body)",
+      "≈none (covered change)",
+      "vet (name)",
+      "chang (name)",
+      "edit (name)",
+      "component (covered change)"
+     ]
+    },
+    {
+     "id": "petclinic-test/src/visit-vet.spec.ts:89",
+     "strength": "asserted",
+     "why": "browser: clears the vet on edit",
+     "line": "await expect_owner_page_shows_no_vet_for_visit(page, VISIT_DATE, description);",
+     "by": "model",
+     "evidence": [
+      "book (body)",
+      "≈none (name)",
+      "vet (name)",
+      "≈update (name)",
+      "clear (name)",
+      "edit (name)",
+      "component (covered change)"
+     ]
+    }
+   ],
    "by": "model",
    "rejected": [
     {
      "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:282",
-     "why": "updates a newly created visit's vet; says nothing about pre-existing visits"
-    },
-    {
-     "id": "petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts:90",
-     "why": "renders stubbed visits, not data created before the change"
-    },
-    {
-     "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:272",
-     "why": "books a new visit without a vet, not a pre-existing one"
-    },
-    {
-     "id": "petclinic-frontend/src/app/visits/visit-form/visit-form.component.spec.ts:65",
-     "why": "checks combo choices only"
-    },
-    {
-     "id": "petclinic-frontend/src/app/visits/visit-form/visit-form.component.spec.ts:70",
-     "why": "checks select choices only"
-    },
-    {
-     "id": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:260",
-     "why": "books a new visit with a vet; no legacy data involved"
+     "why": "API test, not browser-driven"
     }
    ]
   },

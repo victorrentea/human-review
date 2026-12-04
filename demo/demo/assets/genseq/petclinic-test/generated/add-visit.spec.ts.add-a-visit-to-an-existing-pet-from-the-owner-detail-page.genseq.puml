@@ -13,9 +13,9 @@ participant DB
 participant NotificationService
 participant "«module»\nCommons" as Commons
 participant "SMS gateway"
-[-> Browser: [[src://petclinic-frontend/src/app/owners/owner-detail/owner-detail.component.ts:22{Click to open the line that sent this request: owner-detail.component.ts:22} OwnerService.getOwnerById ↗]]
+[-> Browser: [[src://petclinic-frontend/src/app/owners/owner-detail/owner-detail.component.ts:24{Click to open the line that sent this request: owner-detail.component.ts:24} OwnerService.getOwnerById ↗]]
 activate Browser
-Browser -> Backend: [[genseq://11ii1dq{Click for the request as it was sent} Get an owner by ID\nGET /api/owners/{ownerId} ⊕]]
+Browser -> Backend: [[genseq://1etkedi{Click for the request as it was sent} Get an owner by ID\nGET /api/owners/{ownerId} ⊕]]
 activate Backend
 Backend -> Backend: [[src://petclinic-backend/src/main/java/victor/training/petclinic/repository/OwnerRepository.java:14{Click to open OwnerRepository.findById} OwnerRepository.findById ↗]]
 activate Backend
@@ -28,9 +28,9 @@ Backend -> DB: [[genseq://1bi9192{Click for the statement behind this call} sele
 Backend --> Browser: [[genseq://1bhasc1{Click for this call’s JSON body} 200 ⊕]]
 deactivate Backend
 deactivate Browser
-[-> Browser: [[src://petclinic-frontend/src/app/visits/visit-add/visit-add.component.ts:46{Click to open the line that sent this request: visit-add.component.ts:46} PetService.getPetById ↗]]
+[-> Browser: [[src://petclinic-frontend/src/app/visits/visit-add/visit-add.component.ts:48{Click to open the line that sent this request: visit-add.component.ts:48} PetService.getPetById ↗]]
 activate Browser
-Browser -> Backend: [[genseq://1ko9i1q{Click for the request as it was sent} getPet\nGET /api/pets/{petId} ⊕]]
+Browser -> Backend: [[genseq://0viknvy{Click for the request as it was sent} getPet\nGET /api/pets/{petId} ⊕]]
 activate Backend
 Backend -> Backend: [[src://petclinic-backend/src/main/java/victor/training/petclinic/repository/PetRepository.java:16{Click to open PetRepository.findById} PetRepository.findById ↗]]
 activate Backend
@@ -42,9 +42,9 @@ Backend -> DB: [[genseq://1bi9192{Click for the statement behind this call} sele
 Backend --> Browser: [[genseq://0n1gsl8{Click for this call’s JSON body} 200 ⊕]]
 deactivate Backend
 deactivate Browser
-[-> Browser: [[src://petclinic-frontend/src/app/visits/visit-add/visit-add.component.ts:58{Click to open the line that sent this request: visit-add.component.ts:58} VetService.getVets ↗]]
+[-> Browser: [[src://petclinic-frontend/src/app/visits/visit-add/visit-add.component.ts:60{Click to open the line that sent this request: visit-add.component.ts:60} VetService.getVets ↗]]
 activate Browser
-Browser -> Backend: [[genseq://0qufmhp{Click for the request as it was sent} listVets\nGET /api/vets ⊕]]
+Browser -> Backend: [[genseq://1ur3sjh{Click for the request as it was sent} listVets\nGET /api/vets ⊕]]
 activate Backend
 Backend -> Backend: [[src://petclinic-backend/src/main/java/victor/training/petclinic/repository/VetRepository.java:13{Click to open VetRepository.findAll} VetRepository.findAll ↗]]
 activate Backend
@@ -55,9 +55,9 @@ deactivate Backend
 Backend --> Browser: [[genseq://1nmg2oo{Click for this call’s JSON body} 200 ⊕]]
 deactivate Backend
 deactivate Browser
-[-> Browser: [[src://petclinic-frontend/src/app/visits/visit-add/visit-add.component.ts:51{Click to open the line that sent this request: visit-add.component.ts:51} OwnerService.getOwnerById ↗]]
+[-> Browser: [[src://petclinic-frontend/src/app/visits/visit-add/visit-add.component.ts:53{Click to open the line that sent this request: visit-add.component.ts:53} OwnerService.getOwnerById ↗]]
 activate Browser
-Browser -> Backend: [[genseq://11ii1dq{Click for the request as it was sent} Get an owner by ID\nGET /api/owners/{ownerId} ⊕]]
+Browser -> Backend: [[genseq://1etkedi{Click for the request as it was sent} Get an owner by ID\nGET /api/owners/{ownerId} ⊕]]
 activate Backend
 Backend -> Backend: [[src://petclinic-backend/src/main/java/victor/training/petclinic/repository/OwnerRepository.java:14{Click to open OwnerRepository.findById} OwnerRepository.findById ↗]]
 activate Backend
@@ -70,9 +70,9 @@ Backend -> DB: [[genseq://1bi9192{Click for the statement behind this call} sele
 Backend --> Browser: [[genseq://1bhasc1{Click for this call’s JSON body} 200 ⊕]]
 deactivate Backend
 deactivate Browser
-[-> Browser: [[src://petclinic-frontend/src/app/visits/visit-add/visit-add.component.ts:68{Click to open the line that sent this request: visit-add.component.ts:68 ← visit-add.component.html:25 ← visit-form.component.html:1} VisitService.addVisit ↗]]
+[-> Browser: [[src://petclinic-frontend/src/app/visits/visit-add/visit-add.component.ts:69{Click to open the line that sent this request: visit-add.component.ts:69 ← visit-add.component.html:25 ← visit-form.component.html:1} VisitService.addVisit ↗]]
 activate Browser
-Browser -> Backend: [[genseq://1h2bi4p{Click for the request as it was sent} Add a visit for an owner's pet\nPOST /api/owners/{ownerId}/pets/{petId}/visits ⊕]]
+Browser -> Backend: [[genseq://02ren1d{Click for the request as it was sent} Add a visit for an owner's pet\nPOST /api/owners/{ownerId}/pets/{petId}/visits ⊕]]
 activate Backend
 Backend -> Backend: [[src://petclinic-backend/src/main/java/victor/training/petclinic/rest/OwnerRestController.java:190{Click to open OwnerRestController.bookVisit} book-visit ↗]]
 activate Backend
@@ -80,7 +80,7 @@ Backend -> Backend: [[src://petclinic-backend/src/main/java/victor/training/petc
 Backend -> Backend: [[src://petclinic-backend/src/main/java/victor/training/petclinic/repository/VisitRepository.java:14{Click to open VisitRepository.save} VisitRepository.save ↗]]
 activate Backend
 group tx [committed]
-Backend -> DB: [[genseq://01p9lej{Click for the statement behind this call} insert for victor.training.petclinic.domain.Visit ⊕]]
+Backend -> DB: [[genseq://0u1rq46{Click for the statement behind this call} insert for victor.training.petclinic.domain.Visit ⊕]]
 end
 deactivate Backend
 Backend -> Backend: [[src://petclinic-backend/src/main/java/victor/training/petclinic/repository/OwnerRepository.java:14{Click to open OwnerRepository.findById} OwnerRepository.findById ↗]]
@@ -104,9 +104,9 @@ deactivate Backend
 Backend --> Browser: 201
 deactivate Backend
 deactivate Browser
-[-> Browser: [[src://petclinic-frontend/src/app/owners/owner-detail/owner-detail.component.ts:22{Click to open the line that sent this request: owner-detail.component.ts:22} OwnerService.getOwnerById ↗]]
+[-> Browser: [[src://petclinic-frontend/src/app/owners/owner-detail/owner-detail.component.ts:24{Click to open the line that sent this request: owner-detail.component.ts:24} OwnerService.getOwnerById ↗]]
 activate Browser
-Browser -> Backend: [[genseq://11ii1dq{Click for the request as it was sent} Get an owner by ID\nGET /api/owners/{ownerId} ⊕]]
+Browser -> Backend: [[genseq://1etkedi{Click for the request as it was sent} Get an owner by ID\nGET /api/owners/{ownerId} ⊕]]
 activate Backend
 Backend -> Backend: [[src://petclinic-backend/src/main/java/victor/training/petclinic/repository/OwnerRepository.java:14{Click to open OwnerRepository.findById} OwnerRepository.findById ↗]]
 activate Backend
@@ -116,7 +116,7 @@ end
 deactivate Backend
 Backend -> DB: [[genseq://18567ho{Click for the statement behind this call} select pets ⊕]]
 Backend -> DB: [[genseq://1bi9192{Click for the statement behind this call} select visits ⊕]]
-Backend --> Browser: [[genseq://16jd02a{Click for this call’s JSON body} 200 ⊕]]
+Backend --> Browser: [[genseq://0fv3c7x{Click for this call’s JSON body} 200 ⊕]]
 deactivate Backend
 deactivate Browser
 @enduml

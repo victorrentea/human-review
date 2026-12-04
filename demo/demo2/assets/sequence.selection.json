@@ -38,7 +38,7 @@
   {
    "path": "petclinic-frontend/src/app/visits/visit.service.spec.ts",
    "name": "should get a page of visits, passing only the params given",
-   "line": 31,
+   "line": 30,
    "status": "added",
    "why": "written by this branch",
    "suite": null,
@@ -47,7 +47,7 @@
   {
    "path": "petclinic-frontend/src/app/visits/visit.service.spec.ts",
    "name": "should ask for the default page when the URL names none",
-   "line": 39,
+   "line": 38,
    "status": "added",
    "why": "written by this branch",
    "suite": null,
@@ -338,20 +338,20 @@
  "runs": [
   {
    "command": "cd petclinic-test && GENSEQ_SELECT={tests.e2e} ./run-tests-with-tracing.sh",
-   "seconds": 57.3
+   "seconds": 20.2
   },
   {
    "command": "cd petclinic-backend && mvn -o -Pgenseq test -Dgroups=genseq",
-   "seconds": 15.2
+   "seconds": 9.8
   },
   {
    "command": "cd petclinic-backend && GENSEQ_SELECT={tests.java} mvn -o -Pgenseq test -Dtest={tests.java} -Dsurefire.failIfNoSpecifiedTests=false",
-   "seconds": 13.0
+   "seconds": 9.3
   },
   {
    "command": "cd petclinic-test && GENSEQ_REFRESH=1 npm run trace:diagram",
-   "seconds": 4.3
+   "seconds": 10.5
   }
  ],
- "at": "2026-12-02T19:48:30+00:00"
+ "at": "2026-12-04T22:53:24+00:00"
 }

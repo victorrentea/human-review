@@ -1,7 +1,7 @@
 {
  "diagram": "petclinic-test/generated/VisitTest.java.book-without-vet.genseq.puml",
  "test": "VisitTest.java",
- "trace": "f04ad1b8349211d4823b7ea1af0fe9b2",
+ "trace": "86656eb5b69bd7918926c6127e87db8",
  "traces": 1,
  "spans": 18,
  "services": [
@@ -9,5 +9,5 @@
   "petclinic-backend"
  ],
  "root": "test: book without vet",
- "at": "2026-12-02T21:25:50+00:00"
+ "at": "2026-12-04T22:41:46+00:00"
 }

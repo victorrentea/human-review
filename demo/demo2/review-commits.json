@@ -1,8 +1,8 @@
 {
- "base": "878150a5bdee39b6da3b1ad649e2938933beeba3",
+ "base": "d7c5ca1a6767004c3fc62c3db0f44443ab941caf",
  "head": "HEAD",
  "points_file": "review-points.md",
- "commits": 6,
+ "commits": 10,
  "implementation": "3a3549acf9d863cc332eeda63d97fbbad2dae723",
  "review": "2a4d8da76b48d6ca6c97c027611a93c8aba0f605",
  "session": "1c2f57a0-d326-4ee3-931a-392042066103",
@@ -10,7 +10,11 @@
  "after": [
   "c7b9a8279743c7f3f8ff6a55bdcd8b001fa9379f",
   "bd1f190416f241d649196e3bc1b5a10744e95907",
-  "9ada7ac92e3353d1be74ac6a30156f1c2602f305"
+  "9ada7ac92e3353d1be74ac6a30156f1c2602f305",
+  "15fe5755d1e55f3224300bb7e2da47ee67109c1f",
+  "3dbe3b8a2e9ad47e9b875b3e5f2603c423807a40",
+  "408a667033221a289e98da205a082fd0395bb27f",
+  "7451ec4cd78e1f73abd9f8c9de2ac25832096225"
  ],
  "after_detail": [
   {
@@ -29,6 +33,30 @@
    "sha": "9ada7ac92e3353d1be74ac6a30156f1c2602f305",
    "when": "2026-12-02T21:29:08+02:00",
    "subject": "review-points: the recorded base follows the merge of main",
+   "auto_fix": false
+  },
+  {
+   "sha": "15fe5755d1e55f3224300bb7e2da47ee67109c1f",
+   "when": "2026-12-04T19:27:55+02:00",
+   "subject": "review-points: the recorded SHAs follow main's rewritten history",
+   "auto_fix": false
+  },
+  {
+   "sha": "3dbe3b8a2e9ad47e9b875b3e5f2603c423807a40",
+   "when": "2026-12-05T00:15:46+02:00",
+   "subject": "Merge main (Angular 22) into visits-paginated",
+   "auto_fix": false
+  },
+  {
+   "sha": "408a667033221a289e98da205a082fd0395bb27f",
+   "when": "2026-12-05T00:45:43+02:00",
+   "subject": "Visits sort test expects the database's collation, not code-point order",
+   "auto_fix": false
+  },
+  {
+   "sha": "7451ec4cd78e1f73abd9f8c9de2ac25832096225",
+   "when": "2026-12-05T00:51:24+02:00",
+   "subject": "review-points: the recorded base follows the merge of main (Angular 22)",
    "auto_fix": false
   }
  ],

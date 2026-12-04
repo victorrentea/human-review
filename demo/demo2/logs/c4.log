@@ -1,4 +1,4 @@
   * c4 -> packages
-    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/playwright-python.sh
-    $ /Users/victorrentea/.cache/human-review/shots-venv/bin/python /Users/victorrentea/workspace/human-review/skills/human-review/scripts/structurizr-views.py --base 878150a5bdee39b6da3b1ad649e2938933beeba3 --out-dir .human-review/assets/c4
+    $ ~/workspace/human-review/skills/human-review/scripts/playwright-python.sh
+    $ ~/.cache/human-review/shots-venv/bin/python ~/workspace/human-review/skills/human-review/scripts/structurizr-views.py --base d7c5ca1a6767004c3fc62c3db0f44443ab941caf --out-dir .human-review/assets/c4
 structurizr-views: 6 view(s) drawn from petclinic-backend/docs/c4model.c1+c2.dsl (C2-Containers=unchanged, C2-BackendOutbound=unchanged, C3-Components-All=modified, C3-Repository=modified, C3-Mapper=unchanged, C1-Context=unchanged)

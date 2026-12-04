@@ -1,11 +1,19 @@
   * diagrams -> data,packages
-    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/puml-diff.sh 878150a5bdee39b6da3b1ad649e2938933beeba3 .human-review/assets/diagrams
+    $ ~/workspace/human-review/skills/human-review/scripts/puml-diff.sh d7c5ca1a6767004c3fc62c3db0f44443ab941caf .human-review/assets/diagrams
 [puml-diff] petclinic-backend/docs/generated/DB.puml (structural, modified) -> .human-review/assets/diagrams/petclinic-backend_docs_generated_DB.diff.puml
 [puml-diff] petclinic-backend/docs/generated/DomainModel.puml (structural, modified) -> .human-review/assets/diagrams/petclinic-backend_docs_generated_DomainModel.diff.puml
 [puml-diff] petclinic-frontend/docs/frontend-packages.puml (structural, modified) -> .human-review/assets/diagrams/petclinic-frontend_docs_frontend-packages.diff.puml
-[puml-diff] 3 diagram(s) -> .human-review/assets/diagrams (see MANIFEST.tsv)
-    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/drawio-diff.py --base 878150a5bdee39b6da3b1ad649e2938933beeba3 --diagram petclinic-backend/docs/ConceptualModel.drawio.png --concepts petclinic-backend/docs/generated/DomainModel.puml --out-dir .human-review/assets --name conceptual --redraw 'python3 petclinic-backend/docs/scripts/conceptual-model-patch.py' --tested-against 'Java Domain Model'
-.human-review/assets/conceptual-{original,new,diff}.svg  (added 0 boxes, 1 line, 1 note · removed 0 boxes, 0 lines · 0 changed · 0 moved, rendered by drawio)
-  + edge Vet-Visit — red (automation's to-do)
-  + annotation Please re-lay out the red elements and set their colour back to default, then delete this label. — red (automation's to-do)
+[puml-diff] petclinic-test/generated/AddVisitApiTest.java.adds-a-visit-to-an-existing-pet.genseq.puml (sequence, modified) -> .human-review/assets/diagrams/petclinic-test_generated_AddVisitApiTest.java.adds-a-visit-to-an-existing-pet.genseq.diff.puml
+[puml-diff] petclinic-test/generated/VisitTest.java.book-with-vet.genseq.puml (sequence, added) -> .human-review/assets/diagrams/petclinic-test_generated_VisitTest.java.book-with-vet.genseq.diff.puml
+[puml-diff] petclinic-test/generated/VisitTest.java.book-without-vet.genseq.puml (sequence, added) -> .human-review/assets/diagrams/petclinic-test_generated_VisitTest.java.book-without-vet.genseq.diff.puml
+[puml-diff] petclinic-test/generated/add-visit.spec.ts.add-a-visit-to-an-existing-pet-from-the-owner-detail-page.genseq.puml (sequence, modified) -> .human-review/assets/diagrams/petclinic-test_generated_add-visit.spec.ts.add-a-visit-to-an-existing-pet-from-the-owner-detail-page.genseq.diff.puml
+[puml-diff] petclinic-test/generated/owner-search.feature.searching-with-an-empty-last-name-lists-every-owner.genseq.puml (sequence, modified) -> .human-review/assets/diagrams/petclinic-test_generated_owner-search.feature.searching-with-an-empty-last-name-lists-every-owner.genseq.diff.puml
+[puml-diff] petclinic-test/generated/visit-vet.spec.ts.book-a-visit-with-a-vet-the-vet-is-named-on-the-owner-page-and-on-the-all-visits-screen.genseq.puml (sequence, added) -> .human-review/assets/diagrams/petclinic-test_generated_visit-vet.spec.ts.book-a-visit-with-a-vet-the-vet-is-named-on-the-owner-page-and-on-the-all-visits-screen.genseq.diff.puml
+[puml-diff] petclinic-test/generated/visit-vet.spec.ts.book-a-visit-without-a-vet-it-reads-none-on-the-owner-page-and-on-the-all-visits-screen.genseq.puml (sequence, added) -> .human-review/assets/diagrams/petclinic-test_generated_visit-vet.spec.ts.book-a-visit-without-a-vet-it-reads-none-on-the-owner-page-and-on-the-all-visits-screen.genseq.diff.puml
+[puml-diff] petclinic-test/generated/visit-vet.spec.ts.edit-a-visit-to-change-its-vet-the-new-vet-is-named-on-the-owner-page-and-on-the-all-visits-screen.genseq.puml (sequence, added) -> .human-review/assets/diagrams/petclinic-test_generated_visit-vet.spec.ts.edit-a-visit-to-change-its-vet-the-new-vet-is-named-on-the-owner-page-and-on-the-all-visits-screen.genseq.diff.puml
+[puml-diff] petclinic-test/generated/visit-vet.spec.ts.edit-a-visit-to-clear-its-vet-it-reads-none-and-still-does-after-a-reload.genseq.puml (sequence, added) -> .human-review/assets/diagrams/petclinic-test_generated_visit-vet.spec.ts.edit-a-visit-to-clear-its-vet-it-reads-none-and-still-does-after-a-reload.genseq.diff.puml
+[puml-diff] 12 diagram(s) -> .human-review/assets/diagrams (see MANIFEST.tsv)
+    $ ~/workspace/human-review/skills/human-review/scripts/drawio-diff.py --base d7c5ca1a6767004c3fc62c3db0f44443ab941caf --diagram petclinic-backend/docs/ConceptualModel.drawio.png --concepts petclinic-backend/docs/generated/DomainModel.puml --out-dir .human-review/assets --name conceptual --redraw 'python3 petclinic-backend/docs/scripts/conceptual-model-patch.py' --tested-against 'Java Domain Model'
+.human-review/assets/conceptual-{original,new,diff}.svg  (added 0 boxes, 1 line · removed 0 boxes, 0 lines · 0 changed · 0 moved, rendered by drawio)
+  + edge Vet-Visit — green (new)
   8 concept(s) linked to their class

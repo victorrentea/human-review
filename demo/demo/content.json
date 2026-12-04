@@ -233,5 +233,11 @@
   "blast": "visits API",
   "blastSize": 1,
   "why": "a nullable vet column that a revert simply stops using; but a PUT that omits vetId clears the vet"
- }
+ },
+ "sections": [
+  {
+   "id": "video",
+   "intro": "Each visit can now name the vet who saw the pet.\nWatch: the vet shows in every list of visits, then we pick one when booking and when editing."
+  }
+ ]
 }

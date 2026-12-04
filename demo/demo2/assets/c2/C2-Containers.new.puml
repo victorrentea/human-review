@@ -7,7 +7,7 @@ skinparam hyperlinkColor #1A4FA0
 title [[https://c4model.com/diagrams/container{What is a C2 diagram?} C2 Containers]]
 System_Boundary(c2_system, "PetClinic") {
   Container(Backend, "Backend", "Java 21 / Spring Boot 3.5", "")
-  Container(Browser, "Browser", "Angular 16", "")
+  Container(Browser, "Browser", "Angular 22", "")
   ContainerDb(DB, "DB", "PostgreSQL", "")
   Container(NotificationService, "NotificationService", "Java 21 / Spring Boot 3.5", "")
   System_Ext(SMS_gateway, "SMS gateway", "SMS provider (simulated)", "")

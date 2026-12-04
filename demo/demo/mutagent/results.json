@@ -1,0 +1,88 @@
+{
+ "schema": "mutagent-results/1",
+ "head": "a7c16fa0f9ac4b4b6a39dd486c35405ebb77e32c",
+ "mutantsHead": "a7c16fa0f9ac4b4b6a39dd486c35405ebb77e32c",
+ "when": "2026-12-04T22:48:09+00:00",
+ "baseline": {
+  "petclinic-backend/src/test/java/victor/training/petclinic/rest/AddVisitApiTest.java:74": "pass",
+  "petclinic-backend/src/test/java/victor/training/petclinic/rest/OwnerCreateTest.java:139": "pass",
+  "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:227": "pass",
+  "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:243": "pass",
+  "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:260": "pass",
+  "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:272": "pass",
+  "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:282": "pass"
+ },
+ "mutants": {
+  "01-map-null-instead-of-vetid-in-visit-dto": {
+   "verdict": "killed",
+   "tests": {
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:260": "fail",
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:282": "fail"
+   },
+   "messages": {
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:260": "expected: 1 but was: null",
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:282": "expected: 2 but was: null"
+   },
+   "why": "2 of 2 expected test(s) failed",
+   "seconds": 9.4
+  },
+  "02-ignore-vet-on-visit-update": {
+   "verdict": "killed",
+   "tests": {
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:282": "fail"
+   },
+   "messages": {
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:282": "expected: 2 but was: 1"
+   },
+   "why": "1 of 1 expected test(s) failed",
+   "seconds": 8.7
+  },
+  "03-dereference-vet-without-null-check": {
+   "verdict": "killed",
+   "tests": {
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:272": "fail"
+   },
+   "messages": {
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:272": "Status expected:<200> but was:<500>"
+   },
+   "why": "1 of 1 expected test(s) failed",
+   "seconds": 8.5
+  },
+  "04-owner-booking-without-vet-looks-up-vet-1": {
+   "verdict": "killed",
+   "tests": {
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/AddVisitApiTest.java:74": "fail",
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/OwnerCreateTest.java:139": "fail"
+   },
+   "messages": {
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/AddVisitApiTest.java:74": "Status expected:<201> but was:<404>",
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/OwnerCreateTest.java:139": "Status expected:<201> but was:<404>"
+   },
+   "why": "2 of 2 expected test(s) failed",
+   "seconds": 8.7
+  },
+  "05-update-without-vet-looks-up-vet-1": {
+   "verdict": "killed",
+   "tests": {
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:243": "fail"
+   },
+   "messages": {
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:243": "Status expected:<200> but was:<404>"
+   },
+   "why": "1 of 1 expected test(s) failed",
+   "seconds": 8.3
+  },
+  "06-create-without-vet-looks-up-vet-1": {
+   "verdict": "killed",
+   "tests": {
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:227": "fail",
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:272": "pass"
+   },
+   "messages": {
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitTest.java:227": "Status expected:<201> but was:<404>"
+   },
+   "why": "1 of 2 expected test(s) failed",
+   "seconds": 8.4
+  }
+ }
+}

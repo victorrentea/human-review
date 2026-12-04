@@ -6,7 +6,7 @@ function walk(d) { return fs.readdirSync(d, {withFileTypes: true}).flatMap(e => 
 function changedFiles() {
   let base = "origin/main";
   try { base = JSON.parse(fs.readFileSync(path.join(root, "human-review.json"), "utf8")).base || base; } catch (e) {}
-  try { return cp.execSync(`git diff --name-only ${base}`, {cwd: root}).toString().split("\n").filter(Boolean).map(f => path.join(root, f)); } catch (e) { return []; }
+  try { return cp.execSync(`git diff --name-only ${base}...HEAD`, {cwd: root}).toString().split("\n").filter(Boolean).map(f => path.join(root, f)); } catch (e) { return []; }
 }
 module.exports = function deriveRoutes() {
   const files = walk(src).filter(f => f.endsWith(".ts") && !f.endsWith(".spec.ts"));

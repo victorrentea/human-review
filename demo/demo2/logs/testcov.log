@@ -1,11 +1,11 @@
   * testcov -> requirements
-    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/testcov.py --base 878150a5bdee39b6da3b1ad649e2938933beeba3 --out .human-review/assets/test-coverage.json
-[testcov] $ (cd /Users/victorrentea/workspace/petclinic-visits-paginated-v3/petclinic-backend && ./test-on-own-db.sh mvn -o test -Dmaven.test.failure.ignore=true -Dmaven.test.additionalClasspath=/Users/victorrentea/.cache/human-review/testcov/4ea001029b8d3ddc/hr-testcov-listener.jar -Dhr.testcov.dir=/Users/victorrentea/workspace/petclinic-visits-paginated-v3/.human-review/coverage/junit-0)  > .human-review/coverage/junit-0.log
-[testcov] $ (cd /Users/victorrentea/workspace/petclinic-visits-paginated-v3/petclinic-frontend && npx ng test --watch=false --code-coverage --browsers=ChromeHeadless --karma-config=/Users/victorrentea/workspace/human-review/skills/human-review/scripts/testcov/karma/karma.conf.js)  > .human-review/coverage/karma-0.log
+    $ ~/workspace/human-review/skills/human-review/scripts/testcov.py --base d7c5ca1a6767004c3fc62c3db0f44443ab941caf --out .human-review/assets/test-coverage.json
+[testcov] $ (cd /checkout/petclinic-backend && ./test-on-own-db.sh mvn -o test -Dmaven.test.failure.ignore=true -Dmaven.test.additionalClasspath=~/.cache/human-review/testcov/4ea001029b8d3ddc/hr-testcov-listener.jar -Dhr.testcov.dir=/checkout/.human-review/coverage/junit-0)  > .human-review/coverage/junit-0.log
+[testcov] $ (cd /checkout/petclinic-frontend && npx ng test --watch=false --code-coverage --browsers=ChromeHeadless --karma-config=~/workspace/human-review/skills/human-review/scripts/testcov/karma/karma.conf.js)  > .human-review/coverage/karma-0.log
 [testcov] 402 test(s) in 6 suite(s); 156 changed line(s) in 11 file(s) -> .human-review/assets/test-coverage.json
-[testcov]   Backend JUnit          ran       242 test(s)    40.8s  
-[testcov]   Backend Cucumber       ran         9 test(s)    40.8s  
-[testcov]   Backend ArchUnit       ran         1 test(s)    40.8s  
-[testcov]   Frontend Karma         ran       129 test(s)     7.7s  
-[testcov]   E2E Playwright         ran         6 test(s)     0.8s  
-[testcov]   E2E Cucumber           ran        15 test(s)     0.9s  
+[testcov]   Backend JUnit          ran       242 test(s)    36.0s  
+[testcov]   Backend Cucumber       ran         9 test(s)    36.0s  
+[testcov]   Backend ArchUnit       ran         1 test(s)    36.0s  
+[testcov]   Frontend Karma         ran       129 test(s)     9.6s  
+[testcov]   E2E Playwright         ran         6 test(s)     0.6s  
+[testcov]   E2E Cucumber           ran        15 test(s)     0.7s  

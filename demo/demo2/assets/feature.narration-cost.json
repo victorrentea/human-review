@@ -70,5 +70,17 @@
   "bytes": 83,
   "voice": "5860c08729ef4623a05addbf5fa543ec",
   "at": "2026-11-12T00:43:41+0100"
+ },
+ {
+  "model": "s2.1-pro-free",
+  "bytes": 24,
+  "voice": "e58b0d7efca34eb38d5c4985e378abcb",
+  "at": "2026-12-05T00:51:55+0200"
+ },
+ {
+  "model": "s2.1-pro-free",
+  "bytes": 24,
+  "voice": "5860c08729ef4623a05addbf5fa543ec",
+  "at": "2026-12-05T00:51:57+0200"
  }
 ]

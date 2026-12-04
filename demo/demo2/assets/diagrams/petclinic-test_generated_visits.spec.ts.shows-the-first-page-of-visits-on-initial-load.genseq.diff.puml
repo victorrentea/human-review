@@ -10,9 +10,9 @@ footer traced because this branch wrote it in src/visits.spec.ts — generated f
 participant Browser
 participant Backend
 participant DB
-Browser -> Browser: [[src://petclinic-frontend/src/app/visits/visits-page/visits-page.component.ts:33{Click to open the line that sent this request: visits-page.component.ts:33} VisitService.getVisitPage ↗]]
+Browser -> Browser: [[src://petclinic-frontend/src/app/visits/visits-page/visits-page.component.ts:35{Click to open the line that sent this request: visits-page.component.ts:35} VisitService.getVisitPage ↗]]
 activate Browser
-Browser -> Backend: [[genseq://1bqpdcx{Click for the request as it was sent} listVisits\nGET /api/visits ⊕]]
+Browser -> Backend: [[genseq://1h3y5yn{Click for the request as it was sent} listVisits\nGET /api/visits ⊕]]
 activate Backend
 Backend -> Backend: [[src://petclinic-backend/src/main/java/victor/training/petclinic/repository/VisitRepository.java:27{Click to open VisitRepository.findGridPage} VisitRepository.findGridPage ↗]]
 activate Backend

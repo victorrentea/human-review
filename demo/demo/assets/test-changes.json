@@ -1,7 +1,7 @@
 {
-  "base": "878150a5bdee39b6da3b1ad649e2938933beeba3",
+  "base": "d7c5ca1a6767004c3fc62c3db0f44443ab941caf",
   "totals": {
-    "added": 6,
+    "added": 10,
     "modified": 0,
     "deleted": 0,
     "unchanged": 25,
@@ -9,8 +9,8 @@
     "disabled": 0,
     "reenabled": 0,
     "runningBefore": 25,
-    "runningAfter": 31,
-    "gained": 6,
+    "runningAfter": 35,
+    "gained": 10,
     "lost": 0,
     "viaHelper": 0
   },
@@ -200,6 +200,30 @@
       "path": "petclinic-frontend/src/app/visits/visits-page/visits-page.component.spec.ts",
       "status": "added",
       "line": 90
+    },
+    {
+      "name": "Book a visit with a vet: the vet is named on the owner page and on the all-visits screen",
+      "path": "petclinic-test/src/visit-vet.spec.ts",
+      "status": "added",
+      "line": 40
+    },
+    {
+      "name": "Book a visit without a vet: it reads \"none\" on the owner page and on the all-visits screen",
+      "path": "petclinic-test/src/visit-vet.spec.ts",
+      "status": "added",
+      "line": 57
+    },
+    {
+      "name": "Edit a visit to change its vet: the new vet is named on the owner page and on the all-visits screen",
+      "path": "petclinic-test/src/visit-vet.spec.ts",
+      "status": "added",
+      "line": 73
+    },
+    {
+      "name": "Edit a visit to clear its vet: it reads \"none\", and still does after a reload",
+      "path": "petclinic-test/src/visit-vet.spec.ts",
+      "status": "added",
+      "line": 89
     }
   ]
 }

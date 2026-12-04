@@ -10,9 +10,9 @@ footer @generate_sequence in src/owner-search.feature — generated from real tr
 participant Browser
 participant Backend
 participant DB
-[-> Browser: [[src://petclinic-frontend/src/app/owners/owner-list/owner-list.component.ts:30{Click to open the line that sent this request: owner-list.component.ts:30} OwnerService.getOwners ↗]]
+[-> Browser: [[src://petclinic-frontend/src/app/owners/owner-list/owner-list.component.ts:32{Click to open the line that sent this request: owner-list.component.ts:32} OwnerService.getOwners ↗]]
 activate Browser
-Browser -> Backend: [[genseq://0u26t3p{Click for the request as it was sent} List owners\nGET /api/owners ⊕]]
+Browser -> Backend: [[genseq://0tdenzb{Click for the request as it was sent} List owners\nGET /api/owners ⊕]]
 activate Backend
 Backend -> Backend: [[src://petclinic-backend/src/main/java/victor/training/petclinic/repository/OwnerRepository.java:12{Click to open OwnerRepository.findByLastNameStartingWith} OwnerRepository.findByLastNameStartingWith ↗]]
 activate Backend
@@ -80,9 +80,9 @@ Backend -> DB: [[genseq://0chbrim{Click for the statement behind this call} sele
 Backend --> Browser: [[genseq://1c6e5b4{Click for this call’s JSON body} 200 ⊕]]
 deactivate Backend
 deactivate Browser
-[-> Browser: [[src://petclinic-frontend/src/app/owners/owner-list/owner-list.component.ts:48{Click to open the line that sent this request: owner-list.component.ts:48 ← owner-list.component.html:18} OwnerService.getOwners ↗]]
+[-> Browser: [[src://petclinic-frontend/src/app/owners/owner-list/owner-list.component.ts:50{Click to open the line that sent this request: owner-list.component.ts:50 ← owner-list.component.html:18} OwnerService.getOwners ↗]]
 activate Browser
-Browser -> Backend: [[genseq://0u26t3p{Click for the request as it was sent} List owners\nGET /api/owners ⊕]]
+Browser -> Backend: [[genseq://0tdenzb{Click for the request as it was sent} List owners\nGET /api/owners ⊕]]
 activate Backend
 Backend -> Backend: [[src://petclinic-backend/src/main/java/victor/training/petclinic/repository/OwnerRepository.java:12{Click to open OwnerRepository.findByLastNameStartingWith} OwnerRepository.findByLastNameStartingWith ↗]]
 activate Backend

@@ -1,84 +1,117 @@
 {
  "schema": "mutagent/1",
- "head": "2a4d8da76b48d6ca6c97c027611a93c8aba0f605",
- "base": "d4547731b1c2ccad6b0faf997aa1d292a45bb47b",
- "when": "2026-11-20T05:54:22+00:00",
+ "head": "7451ec4cd78e1f73abd9f8c9de2ac25832096225",
+ "base": "d7c5ca1a6767004c3fc62c3db0f44443ab941caf",
+ "when": "2026-12-04T22:57:35+00:00",
  "model": "sonnet",
- "cost": 0.1363649,
+ "cost": 0.1423888,
  "mutants": [
   {
-   "id": "01-descending-sort-applied-as-ascending",
-   "title": "descending sort applied as ascending",
+   "id": "01-drop-the-column-from-the-sort-chain",
+   "title": "drop the column from the sort chain",
    "sentence": {
     "id": "s0dda55",
     "text": "The grid should be sortable by any column"
    },
    "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitGridParams.java",
-   "rationale": "Requesting any column in descending order must return descending values, but the query now always orders ascending.",
+   "rationale": "Rows come back ordered by id only, so a test that really checks sorting by each column must fail.",
    "expect": [
-    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:138"
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:138",
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridParamsTest.java:70"
    ],
-   "patch": "01-descending-sort-applied-as-ascending.patch"
+   "patch": "01-drop-the-column-from-the-sort-chain.patch"
   },
   {
-   "id": "02-owner-sort-ignores-last-name",
-   "title": "owner sort ignores last name",
+   "id": "02-always-sort-ascending-whatever-the-direc",
+   "title": "always sort ascending whatever the direction",
    "sentence": {
     "id": "s0dda55",
     "text": "The grid should be sortable by any column"
    },
    "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitGridParams.java",
-   "rationale": "Sorting by owner must order by the full owner name, so owners sharing a first name would come back out of order.",
+   "rationale": "Descending requests are served ascending, so the descending cases must fail.",
    "expect": [
-    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:138"
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:138",
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridParamsTest.java:70"
    ],
-   "patch": "02-owner-sort-ignores-last-name.patch"
+   "patch": "02-always-sort-ascending-whatever-the-direc.patch"
   },
   {
-   "id": "03-default-page-size-5-instead-of-10",
-   "title": "default page size 5 instead of 10",
+   "id": "03-default-direction-becomes-desc",
+   "title": "default direction becomes desc",
+   "sentence": {
+    "id": "s0dda55",
+    "text": "The grid should be sortable by any column"
+   },
+   "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitGridParams.java",
+   "rationale": "A column with no direction must sort ascending, so the test for that default must fail.",
+   "expect": [
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridParamsTest.java:58"
+   ],
+   "patch": "03-default-direction-becomes-desc.patch"
+  },
+  {
+   "id": "04-pet-column-sorts-by-pet-id",
+   "title": "pet column sorts by pet id",
+   "sentence": {
+    "id": "s0dda55",
+    "text": "The grid should be sortable by any column"
+   },
+   "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitGridParams.java",
+   "rationale": "Sorting by pet no longer orders by the pet's name, so the pet sort tests must fail.",
+   "expect": [
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:138",
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridParamsTest.java:70"
+   ],
+   "patch": "04-pet-column-sorts-by-pet-id.patch"
+  },
+  {
+   "id": "05-snap-size-to-the-farthest-offered-size",
+   "title": "snap size to the farthest offered size",
    "sentence": {
     "id": "s6c13a7",
     "text": "The grid should be paginated in pages of 5, 10, or 20 rows per page"
    },
    "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitGridParams.java",
-   "rationale": "The default page must hold 10 rows and report size 10 and two total pages.",
+   "rationale": "A requested size of 7 would snap to 20 instead of the nearest size, 5.",
+   "expect": [
+    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:154"
+   ],
+   "patch": "05-snap-size-to-the-farthest-offered-size.patch"
+  },
+  {
+   "id": "06-default-page-size-becomes-5",
+   "title": "default page size becomes 5",
+   "sentence": {
+    "id": "s6c13a7",
+    "text": "The grid should be paginated in pages of 5, 10, or 20 rows per page"
+   },
+   "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitGridParams.java",
+   "rationale": "The default page would hold 5 rows rather than 10, so the default-page test must fail.",
    "expect": [
     "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:92"
    ],
-   "patch": "03-default-page-size-5-instead-of-10.patch"
-  },
-  {
-   "id": "04-snap-to-farthest-allowed-page-size",
-   "title": "snap to farthest allowed page size",
-   "sentence": {
-    "id": "s6c13a7",
-    "text": "The grid should be paginated in pages of 5, 10, or 20 rows per page"
-   },
-   "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/VisitGridParams.java",
-   "rationale": "A size outside 5/10/20 must snap to the nearest offered size, but it now snaps to the farthest (7 gives 20, not 5).",
-   "expect": [
-    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:154"
-   ],
-   "patch": "04-snap-to-farthest-allowed-page-size.patch"
-  },
-  {
-   "id": "05-report-constant-size-instead-of-actual",
-   "title": "report constant size instead of actual",
-   "sentence": {
-    "id": "s6c13a7",
-    "text": "The grid should be paginated in pages of 5, 10, or 20 rows per page"
-   },
-   "file": "petclinic-backend/src/main/java/victor/training/petclinic/rest/dto/VisitPageDto.java",
-   "rationale": "The page must report the size actually applied (5 when 7 was requested), not a fixed 10.",
-   "expect": [
-    "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:154"
-   ],
-   "patch": "05-report-constant-size-instead-of-actual.patch"
+   "patch": "06-default-page-size-becomes-5.patch"
   }
  ],
  "dropped": [],
  "tests": {
+  "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridParamsTest.java:58": {
+   "file": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridParamsTest.java",
+   "line": 58,
+   "runnable": true,
+   "why": "",
+   "label": "VisitGridParamsTest#aColumnWithoutDirectionSortsAscending",
+   "suite": "maven"
+  },
+  "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridParamsTest.java:70": {
+   "file": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridParamsTest.java",
+   "line": 70,
+   "runnable": true,
+   "why": "",
+   "label": "VisitGridParamsTest#sortsByTheColumnThenByIdForAStablePaging",
+   "suite": "maven"
+  },
   "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java:138": {
    "file": "petclinic-backend/src/test/java/victor/training/petclinic/rest/VisitGridTest.java",
    "line": 138,

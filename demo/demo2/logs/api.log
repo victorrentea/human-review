@@ -1,10 +1,10 @@
   * api -> api
-    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/openapi-compat.py --base 878150a5bdee39b6da3b1ad649e2938933beeba3 --spec openapi.yaml --out .human-review/assets/openapi-compat.html --report .human-review/assets/openapi-compat-report.html
+    $ ~/workspace/human-review/skills/human-review/scripts/openapi-compat.py --base d7c5ca1a6767004c3fc62c3db0f44443ab941caf --spec openapi.yaml --out .human-review/assets/openapi-compat.html --report .human-review/assets/openapi-compat-report.html
 [openapi-compat] wrote .human-review/assets/openapi-compat-report.html — standalone
 [openapi-compat] wrote .human-review/assets/openapi-compat.html — incompatible
-    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/openapi-compat.py --css  >  .human-review/assets/openapi-compat.css
-    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/openapi-compat.py --base 878150a5bdee39b6da3b1ad649e2938933beeba3 --spec openapi.yaml --panel --out .human-review/assets/openapi-verdict.html
+    $ ~/workspace/human-review/skills/human-review/scripts/openapi-compat.py --css  >  .human-review/assets/openapi-compat.css
+    $ ~/workspace/human-review/skills/human-review/scripts/openapi-compat.py --base d7c5ca1a6767004c3fc62c3db0f44443ab941caf --spec openapi.yaml --panel --out .human-review/assets/openapi-verdict.html
 [openapi-compat] wrote .human-review/assets/openapi-verdict.html — incompatible
-    $ /Users/victorrentea/workspace/human-review/skills/human-review/scripts/openapi-visual-diff.py --base 878150a5bdee39b6da3b1ad649e2938933beeba3 --spec openapi.yaml --out .human-review/assets/openapi-visual-diff.html
+    $ ~/workspace/human-review/skills/human-review/scripts/openapi-visual-diff.py --base d7c5ca1a6767004c3fc62c3db0f44443ab941caf --spec openapi.yaml --out .human-review/assets/openapi-visual-diff.html
 [openapi-visual-diff] 25 of 25 distinct class diagrams drawn, 118 KB
 .human-review/assets/openapi-visual-diff.html  (1 breaking  0 modified  0 added  0 removed  42 untouched)

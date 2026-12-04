@@ -1,7 +1,7 @@
 {
   "version": 3,
   "details": {
-    "0mu0rnc": {
+    "0saplnr": {
       "title": "insert for victor.training.petclinic.domain.Visit",
       "steps": [
         {
@@ -9,23 +9,23 @@
           "text": "INSERT INTO visits (visit_date, description, pet_id, visit_time, vet_id)\nVALUES (?, ?, ?, ?, ?)",
           "alternate": {
             "label": "",
-            "text": "INSERT INTO visits (visit_date, description, pet_id, visit_time, vet_id)\nVALUES ('2026-12-02', 'limping', 1, ?, ?)"
+            "text": "INSERT INTO visits (visit_date, description, pet_id, visit_time, vet_id)\nVALUES ('2026-12-05', 'limping', 1, ?, ?)"
           }
         }
       ]
     },
-    "10w1tzi": {
+    "18ereg2": {
       "title": "Backend → NotificationService: POST /api/notifications/visit-booked",
       "steps": [
         {
           "label": "request",
-          "text": "POST http://127.0.0.1:64884/api/notifications/visit-booked\n\n{\n  \"ownerPhone\": \"+11234567890\",\n  \"petName\": \"your pet\",\n  \"visitDate\": \"2026-12-02\"\n}"
+          "text": "POST http://127.0.0.1:55857/api/notifications/visit-booked\n\n{\n  \"ownerPhone\": \"+11234567890\",\n  \"petName\": \"your pet\",\n  \"visitDate\": \"2026-12-05\"\n}"
         }
       ],
       "request": {
         "method": "POST",
-        "url": "http://127.0.0.1:64884/api/notifications/visit-booked",
-        "body": "{\"ownerPhone\":\"+11234567890\",\"petName\":\"your pet\",\"visitDate\":\"2026-12-02\"}"
+        "url": "http://127.0.0.1:55857/api/notifications/visit-booked",
+        "body": "{\"ownerPhone\":\"+11234567890\",\"petName\":\"your pet\",\"visitDate\":\"2026-12-05\"}"
       }
     },
     "1uj4x2j": {

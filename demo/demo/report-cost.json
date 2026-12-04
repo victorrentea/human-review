@@ -270,6 +270,26 @@
    "at": "2026-12-04T21:07:28+00:00",
    "seconds": 23.6,
    "steps": "none"
+  },
+  {
+   "at": "2026-12-04T22:45:00+00:00",
+   "seconds": 418.4,
+   "steps": "all"
+  },
+  {
+   "at": "2026-12-04T22:46:40+00:00",
+   "seconds": 14.8,
+   "steps": "none"
+  },
+  {
+   "at": "2026-12-04T22:50:33+00:00",
+   "seconds": 42.4,
+   "steps": "diagrams,reviewpoints,aftermath"
+  },
+  {
+   "at": "2026-12-04T23:00:23+00:00",
+   "seconds": 10.9,
+   "steps": "none"
   }
  ]
 }

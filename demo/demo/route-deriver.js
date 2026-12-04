@@ -9,7 +9,7 @@ const walk = d => fs.readdirSync(d, {withFileTypes: true}).flatMap(e =>
 
 module.exports = function derive(root, base) {
   const src = path.join(root, "petclinic-frontend/src/app");
-  const changed = execSync(`git diff --name-only ${base}`, {cwd: root}).toString().split("\n")
+  const changed = execSync(`git diff --name-only ${base}...HEAD`, {cwd: root}).toString().split("\n")
     .filter(f => f.startsWith("petclinic-frontend/src/app/") && !f.endsWith(".spec.ts") && !f.includes("generated"))
     .map(f => path.join(root, f));
   const comps = {}; // class -> {selector, template, files}
