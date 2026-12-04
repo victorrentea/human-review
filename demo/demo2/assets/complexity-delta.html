@@ -143,16 +143,26 @@ RagIngestion.poll()"><a class="cx-path" href="vscode://file//Users/victorrentea/
       if (r.open) q.append(P, r.getAttribute('data-cx'));
     });
     var s = q.toString().replace(/%2F/gi, '/');         /* a path reads as a path */
-    history.replaceState(history.state, '', location.pathname + (s ? '?' + s : '') + location.hash);
+    var url = location.pathname + (s ? '?' + s : '') + location.hash;
+    if (url !== location.pathname + location.search + location.hash)
+      history.replaceState(history.state, '', url);
   }
   document.addEventListener('toggle', function (e) {
     var r = e.target;
     if (r && r.matches && r.matches('details.cx-row[data-cx]')) remember();
   }, true);
-  var wanted = window.URLSearchParams ? new URLSearchParams(location.search).getAll(P) : [];
-  Array.prototype.forEach.call(rows(), function (r) {
-    if (wanted.indexOf(r.getAttribute('data-cx')) >= 0) r.open = true;
-  });
+  /* The rows the address names are open and no others: on opening, and again on every
+     Back / Forward, which changes only the address (Victor, 4 Dec 2026). The toggles this
+     fires come back through `remember`, which finds the address already saying so. */
+  function fromUrl() {
+    var wanted = window.URLSearchParams ? new URLSearchParams(location.search).getAll(P) : [];
+    Array.prototype.forEach.call(rows(), function (r) {
+      var on = wanted.indexOf(r.getAttribute('data-cx')) >= 0;
+      if (r.open !== on) r.open = on;
+    });
+  }
+  fromUrl();
+  window.addEventListener('popstate', fromUrl);
   /* A box in the call graph is a toggle: it lights up and folds its own lines open. The
      names and every source line inside it are links and keep doing what links do. */
   function flip(n) {
