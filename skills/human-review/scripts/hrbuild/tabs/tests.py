@@ -1533,7 +1533,11 @@ REQMAP_CSS = """
 .reqmap .rm-code > .rm-tkhead > .rm-mode{flex:0 1 auto;min-width:3em;align-self:center;
   margin-left:0;padding:1px 4px;font:inherit;font-weight:600;color:var(--fg,#1c1c1c);
   background:transparent;border:1px solid var(--border,#d0d7de);border-radius:6px;
-  cursor:pointer;text-overflow:ellipsis}
+  cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-align:left}
+.reqmap .rm-code > .rm-tkhead > .rm-mode > .rm-modeval{flex:0 1 auto;min-width:0;overflow:hidden;
+  white-space:nowrap;text-overflow:ellipsis}
+.reqmap .rm-code > .rm-tkhead > .rm-mode > .rm-modecaret{flex:0 0 auto;color:var(--muted,#6b6b6b)}
+.reqmap .rm-code > .rm-tkhead > .rm-mode[aria-expanded=true]{border-color:var(--link)}
 .reqmap .rm-code > .rm-tkhead > .rm-mode:hover{border-color:var(--link)}
 .reqmap .rm-code > .rm-tkhead > .rm-showlbl{flex:0 0 auto;align-self:center;font-weight:600;
   color:var(--muted,#6b6b6b);margin-right:4px;white-space:nowrap}
@@ -1543,7 +1547,17 @@ REQMAP_CSS = """
    beside it (testchapters.js `modeTip`). */
 .reqmap .rm-code > .rm-tkhead:has(> .rm-mode){padding-left:6px}
 .reqmap .rm-code > .rm-tkhead:has(> .rm-mode) > .cov-head{display:none}
-.reqmap .rm-code > .rm-tkhead > .rm-mode option{background:var(--bg,#fff);color:var(--fg,#1c1c1c)}
+/* Its list (testchapters.js) hangs off <body>, fixed under the button, so no card edge
+   clips it. The option under the pointer or the keys is the focused one: one highlight. */
+.rm-modelist{position:fixed;z-index:9000;margin:0;padding:4px;list-style:none;box-sizing:border-box;
+  max-width:calc(100vw - 16px);font:600 13px/1.4 -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;
+  color:var(--fg,#1c1c1c);background:var(--card,#fff);border:1px solid var(--line,#d0d7de);
+  border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.rm-modelist[hidden]{display:none}
+.rm-modelist > li{padding:4px 10px 4px 26px;border-radius:5px;cursor:pointer;position:relative;
+  white-space:nowrap;outline:none}
+.rm-modelist > li[aria-selected=true]::before{content:"✓";position:absolute;left:8px}
+.rm-modelist > li:focus{background:var(--link,#0969da);color:var(--bg,#fff)}
 /* The grand total closes the title row, in the chapters' four columns and right above
    them. The strip's own 16px right padding is the headings', so the columns stand one
    over the other. */

@@ -102,20 +102,27 @@ def test_the_title_row_over_the_card_offers_all_tests_where_the_filters_stood(tm
     js = T.REQMAP_CHAPTERS_JS
     # Victor, 29 Oct 2026: "tests" inside each option, no "Tests:" label. What the choice
     # means is its hover, not a line beside it: "🤖 matched to the ticket" wrapped into a
-    # tall column that broke the row. The hover says first what the total counts, for
-    # every option, and follows the choice.
+    # tall column that broke the row. The probe counts changed lines, so the option says
+    # lines, as its hover does.
     assert "var MODES = [['cover', 'Tests covering \\uD83E\\uDD16 requirements'," in js
-    assert "['run', 'Tests running through changed files'," in js
+    assert "['run', 'Tests running through changed lines'," in js
     assert "['all', 'All tests'," in js
     assert "who.hidden = true;" in js
     assert "rm-mode-why" not in js and "rm-mode-why" not in T.REQMAP_CSS
     assert "matched to the ticket'" not in js
-    # One short sentence per option, starting with the number it explains (Victor, 30 Oct).
+    # One short sentence per option that says what it means and no number: the total is
+    # at the end of the same row (Victor, 4 Dec 2026).
     tip = js.split("var MODE_TIP = {")[1].split("\n  };")[0]
-    assert "cover: function (n) { return n + ' tests \\uD83E\\uDD16 matched to a sentence" in tip
-    assert "run: function (n) { return n + ' tests ran a changed line, or were" in tip
-    assert "all: function (n) { return n + ': every test on record.'; }" in tip
-    assert "if (pick) pick.setAttribute('data-tip', (MODE_TIP[mode] || MODE_TIP.cover)(total));" in js
+    assert "cover: 'Tests \\uD83E\\uDD16 matched to a requirement line.'," in tip
+    assert ("run: 'Tests that ran through a changed line, or \\uD83E\\uDD16 matched to a "
+            "requirement line.',") in tip
+    assert "all: 'Every test on record, changed code or not.'" in tip
+    assert not any(c.isdigit() for c in tip.replace("uD83E", "").replace("uDD16", "")) \
+        and "function" not in tip
+    # A list of its own, not a native <select>: an open native list reports no hover on
+    # its options, so the bubble could not follow the pointer.
+    assert "createElement('select')" not in js and "<option" not in js
+    assert """role="option" tabindex="-1" data-value=""" in js
     assert "tipfoot" not in tip and "MOVES_TIP" not in js
     # The choice starts where the rows' content does, level with the chapters' carets.
     assert ".reqmap .rm-code > .rm-tkhead:has(> .rm-mode){padding-left:6px}" in T.REQMAP_CSS
@@ -140,7 +147,9 @@ def test_the_card_is_read_in_chapters_by_kind_not_by_sentence():
     their own counts on the heading (a summary by kind), and a sentence click opens the
     chapters holding the tests it lights."""
     js = T.REQMAP_CHAPTERS_JS
-    for words in ("'end-to-end, from the browser'", "'calling the API directly'"):
+    # Victor, 4 Dec 2026: the badge already says E2E, so the words beside it do not.
+    for words in ("'from browser or entry API'", "'black-box testing one deployment unit'",
+                  "'one component, isolated'"):
         assert words in js
     assert "var OPEN = {};" in js
     assert "el.classList.contains('rm-tgroup')" in js             # sentence headings go
@@ -848,3 +857,164 @@ def test_the_choice_wears_a_show_label_and_semcov_the_authors_type():
     js = (HERE / "hrbuild" / "assets" / "testchapters.js").read_text(encoding="utf-8")
     assert "lbl.textContent = 'Show: ';" in js
     assert "font:inherit;font-size:13px;font-weight:600" in (HERE / "hrbuild" / "tabs" / "tests.py").read_text(encoding="utf-8")
+
+
+# --- the "Show:" choice, driven in a browser ---------------------------------------------
+
+def _row(i: int, cat: str, name: str, paired: bool, fold: bool = False) -> str:
+    """A test row as reqmap.js draws it: the wire button is disabled when the test pins
+    no sentence, and `data-own` marks one the "running" list leaves out."""
+    return (f'<div class="rm-t" data-id="T{i}.java:{i}"' + (' data-own="yes"' if fold else '') + '>'
+            f'<div class="rm-thead"><button class="rm-link" type="button"'
+            + ('' if paired else ' disabled') + '></button>'
+            f'<span class="rm-cat" data-cat="{cat}">{cat}</span>'
+            f'<span class="rm-tt">{name}</span><span class="rm-tw"></span></div></div>')
+
+
+def _choice_page(tmp_path) -> Path:
+    """Two paired tests, one that only ran a changed line, one the card folds away, and one
+    more that exists only in the run's inventory: 2 covering, 3 running, 5 in all."""
+    from hrbuild.shared import assets
+    rows = (_row(1, "api", "books a visit", True) + _row(2, "unit", "names its vet", True)
+            + _row(3, "unit", "lists visits", False) + _row(4, "unit", "its own helper", False, True))
+    css = (HERE / "reqmap" / "reqmap.css").read_text(encoding="utf-8")
+    frag = FRAGMENT.replace('<div class="rm-list"></div>', f'<div class="rm-list">{rows}</div>') \
+        .replace('<style>.reqmap{color:#111}</style>', f"<style>{css}</style>")
+    # The title a measured card wears (`coverage_side`): the span the choice stands in for.
+    frag = frag.replace('<span class="rm-who">Covering tests</span>',
+                        '<span class="cov-head"><span class="rm-who">Covering tests</span></span>')
+    out = T.reqmap_layout(frag, SPEC, tmp_path)
+    assert "rm-mode-pick" in out and 'class="cov-head"' in out
+    inv = json.dumps({"tests": [{"cat": "unit", "title": "somethingElse", "file": "X.java", "line": 3}]})
+    tip = (HERE / "hrbuild" / "assets" / "tip.js").read_text(encoding="utf-8")
+    page = tmp_path / "choice.html"
+    page.write_text(
+        '<!doctype html><html><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        f'<style>{assets.CSS}</style></head><body><div class="wrap">'
+        f'<script type="application/json" id="rm-all-tests">{inv}</script>'
+        f'<section class="panel">{out}</section><footer><p class="footrow">x</p></footer></div>'
+        f'<script>{tip}</script></body></html>', encoding="utf-8")
+    return page
+
+
+_TIP = """() => { const t = document.querySelector('.tip.visible'); if (!t) return null;
+  const b = t.getBoundingClientRect();
+  return {text: t.textContent, tail: t.dataset.tail, left: b.left, right: b.right,
+          top: b.top, bottom: b.bottom}; }"""
+_BOX = """s => { const b = document.querySelector(s).getBoundingClientRect();
+  return {left: b.left, right: b.right, top: b.top, bottom: b.bottom}; }"""
+_SHOWN = """() => [document.querySelector('.rm-list').dataset.mode,
+  document.querySelectorAll('.rm-list .rm-t:not([data-off=yes])').length,
+  document.querySelector('#rm-mode-pick .rm-modeval').textContent,
+  document.querySelector('#rm-mode-pick').getAttribute('aria-expanded'),
+  document.activeElement.id || document.activeElement.textContent]"""
+MEANING = {"cover": "Tests \U0001f916 matched to a requirement line.",
+           "run": "Tests that ran through a changed line, or \U0001f916 matched to a requirement line.",
+           "all": "Every test on record, changed code or not."}
+
+
+def _over(page, sel):
+    """The pointer onto `sel`, in real steps: the list answers only a pointer that moved."""
+    b = page.evaluate(_BOX, sel)
+    x, y = (b["left"] + b["right"]) / 2, (b["top"] + b["bottom"]) / 2
+    page.mouse.move(x - 6, y - 3)
+    page.mouse.move(x, y, steps=3)
+    page.wait_for_function("document.querySelector('.tip.visible')")
+    return page.evaluate(_TIP)
+
+
+@pytest.mark.parametrize("scheme", ["light", "dark"])
+def test_the_show_choice_explains_the_option_pointed_at_from_its_left(scheme, tmp_path):
+    """Victor, 4 Dec 2026: the bubble sat over the tab strip, repeated the row's own total,
+    and described only the option already picked. It stands left of the choice, says what
+    an option means and no number, and follows the pointer and the keys down the open
+    list. The list is the page's own (a native one reports no hover on its options)."""
+    sync = pytest.importorskip("playwright.sync_api")
+    page_file = _choice_page(tmp_path)
+    with sync.sync_playwright() as p:
+        try:
+            browser = p.chromium.launch()
+        except Exception as e:
+            pytest.skip(f"chromium unavailable: {e}")
+        try:
+            page = browser.new_page(viewport={"width": 1400, "height": 800}, color_scheme=scheme)
+            errors = []
+            page.on("pageerror", lambda e: errors.append(str(e)))
+            page.goto(page_file.as_uri())
+            assert page.evaluate(_SHOWN)[:3] == ["cover", 2, "Tests covering \U0001f916 requirements"]
+            assert page.locator("select").count() == 0
+
+            # Closed: the picked option's meaning, left of the button, tail towards it.
+            tip, pick = _over(page, "#rm-mode-pick"), page.evaluate(_BOX, "#rm-mode-pick")
+            assert tip["text"] == MEANING["cover"]
+            assert tip["right"] <= pick["left"] and tip["tail"] == "right"
+
+            # Open, pointer on the second option, which is not the picked one.
+            page.click("#rm-mode-pick")
+            assert page.get_attribute("#rm-mode-pick", "aria-expanded") == "true"
+            assert page.get_attribute("#rm-mode-list", "role") == "listbox"
+            tip = _over(page, "#rm-mode-list li:nth-child(2)")
+            opt = page.evaluate(_BOX, "#rm-mode-list li:nth-child(2)")
+            assert tip["text"] == MEANING["run"] and not any(c.isdigit() for c in tip["text"])
+            assert tip["right"] <= pick["left"] and tip["right"] <= opt["left"]
+            assert tip["tail"] == "right" and tip["top"] < opt["bottom"] and tip["bottom"] > opt["top"]
+            assert page.evaluate(_SHOWN)[:2] == ["cover", 2], "pointing is not choosing"
+            assert _over(page, "#rm-mode-list li:nth-child(3)")["text"] == MEANING["all"]
+
+            # Esc: closed, nothing chosen, the focus back on the button.
+            page.keyboard.press("Escape")
+            assert page.evaluate(_SHOWN) == ["cover", 2, "Tests covering \U0001f916 requirements",
+                                             "false", "rm-mode-pick"]
+
+            # The keys, the pointer still resting where the third option will open: the
+            # bubble names the option the keys stand on, not the one under the pointer.
+            page.keyboard.press("ArrowDown")              # opens, on the picked option
+            page.keyboard.press("ArrowDown")
+            page.wait_for_function("t => { const b = document.querySelector('.tip.visible');"
+                                   " return b && b.textContent === t; }", arg=MEANING["run"])
+            assert page.evaluate(_TIP)["tail"] == "right"
+            page.keyboard.press("Enter")
+            assert page.evaluate(_SHOWN) == ["run", 3, "Tests running through changed lines",
+                                             "false", "rm-mode-pick"]
+            # The button's bubble now says the new choice.
+            page.wait_for_function("t => { const b = document.querySelector('.tip.visible');"
+                                   " return b && b.textContent === t; }", arg=MEANING["run"])
+            page.keyboard.press("Enter")                  # the button's own key opens it
+            page.keyboard.press("End")
+            page.keyboard.press(" ")
+            assert page.evaluate(_SHOWN)[:3] == ["all", 5, "All tests"]
+            page.keyboard.press("ArrowUp")
+            page.keyboard.press("Home")
+            page.mouse.click(5, 5)                        # a click outside closes, choosing nothing
+            assert page.evaluate(_SHOWN)[:4] == ["all", 5, "All tests", "false"]
+            assert not errors, errors
+        finally:
+            browser.close()
+
+
+@pytest.mark.parametrize("scheme", ["light", "dark"])
+def test_on_a_phone_the_choices_bubble_stays_on_screen(scheme, tmp_path):
+    """390px: no margin left of the choice, so the bubble goes above or below like any
+    other tip, whole, and neither it nor the open list makes the page scroll sideways."""
+    sync = pytest.importorskip("playwright.sync_api")
+    page_file = _choice_page(tmp_path)
+    with sync.sync_playwright() as p:
+        try:
+            browser = p.chromium.launch()
+        except Exception as e:
+            pytest.skip(f"chromium unavailable: {e}")
+        try:
+            page = browser.new_page(viewport={"width": 390, "height": 800}, color_scheme=scheme)
+            page.goto(page_file.as_uri())
+            page.locator("#rm-mode-pick").scroll_into_view_if_needed()
+            page.click("#rm-mode-pick")
+            for n in (1, 2, 3):
+                tip = _over(page, f"#rm-mode-list li:nth-child({n})")
+                assert tip["tail"] in ("top", "bottom"), tip
+                assert tip["left"] >= 0 and tip["right"] <= 390 and tip["top"] >= 0, tip
+            menu = page.evaluate(_BOX, "#rm-mode-list")
+            assert menu["left"] >= 0 and menu["right"] <= 390
+            assert page.evaluate("document.documentElement.scrollWidth") <= 390
+        finally:
+            browser.close()

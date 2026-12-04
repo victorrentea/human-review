@@ -339,7 +339,7 @@ EXPLAIN: dict[str, dict[str, object]] = {
     },
     'requirements': {
         "li": [
-            '<b>Show:</b> tests covering the ticket (fork), running changed code (shield), or all.',
+            '<b>Show:</b> tests matched to the ticket, running changed lines, or all; hover an option.',
             '<b>green</b> = proven · <b>orange</b> = partly · <b>red</b> = no test; AI-matched, may be wrong.',
             'Name colour = kind (E2E, API weigh most); dot: the DB fixture it starts on, grey: Default',
             'Click a sentence: lines to its tests (greyed = never runs); <b>▲ ▼</b> = more scrolled away.',

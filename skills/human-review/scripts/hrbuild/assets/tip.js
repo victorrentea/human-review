@@ -191,7 +191,15 @@
     // is in the middle of, and pushes the page's own content out of view. Beside it, the
     // sentence stays readable. Flips to the left margin when the right one is too narrow.
     // 14px off the element: room for the tail, whose tip then stops a few pixels short.
-    if (el.getAttribute('data-tip-side') === 'right') {
+    // `data-tip-side="left"` is for a control with something worth reading right above
+    // it (the Tests tab's "Show:" choice, under the tab strip): the bubble stands in the
+    // margin before it. With no room there (a phone), above or below as any other tip.
+    var side = el.getAttribute('data-tip-side');
+    if (side === 'left' && r.left - b.width - 14 < 8) side = null;
+    if (side === 'left') {
+      left = r.left - b.width - 14;
+      top = r.top + r.height / 2 - b.height / 2;
+    } else if (side === 'right') {
       left = r.right + 14;
       if (left + b.width > window.innerWidth - 8) left = r.left - b.width - 14;
       top = r.top + r.height / 2 - b.height / 2;

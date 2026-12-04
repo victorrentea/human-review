@@ -57,8 +57,8 @@
   }
   function survived(row) { return mutColour(mutsOf(row)) === 'red'; }
   // The subtitles, as few words as say what the badge alone does not.
-  var CH = [['e2e', 'end-to-end, from the browser'],
-            ['api', 'calling the API directly'],
+  var CH = [['e2e', 'from browser or entry API'],
+            ['api', 'black-box testing one deployment unit'],
             ['unit', 'one component, isolated']];
   // In the page's order, not this list's: `TEST_KIND_ORDER` (shared/util.py), which the
   // Sequence tab sorts its pairs by too.
@@ -173,44 +173,157 @@
   });
   // "covering" carries the 🤖: which test covers which sentence is a model's mapping, not
   // a measurement (Victor, 20 Oct 2026); "running" is measured, so it has none. Each option
-  // says "tests" itself, with no "Tests:" in front (Victor, 29 Oct 2026). "running
-  // through changed files" is his label; the probe counts changed *lines* (tests.py
-  // `coverage_join`), so the hover says that. The third field is the card title's hover.
+  // says "tests" itself, with no "Tests:" in front (Victor, 29 Oct 2026). The probe counts
+  // changed *lines* (tests.py `coverage_join`), so the option and its hover both say lines
+  // (it said "changed files" until 4 Dec 2026). The third field is the card title's hover.
   var MODES = [['cover', 'Tests covering \uD83E\uDD16 requirements',
                 'Tests paired with a sentence of the ticket, the ones wearing the fork.'],
-               ['run', 'Tests running through changed files',
+               ['run', 'Tests running through changed lines',
                 'Tests that ran a changed line, as captured by a coverage probe.'],
                ['all', 'All tests', 'All tests, as captured by a coverage probe.']];
-  // The choice's own hover, one sentence: the total at the end of its row, then what that
-  // total counts (CLAUDE.md: a tip about numbers says first what they mean). A short line
-  // beside the choice used to say it, "🤖 matched to the ticket", and wrapped into a tall
-  // column that broke the row (Victor, 29 Oct 2026). The `+N ✏️N −N` beside the total
-  // explain themselves on their own hovers. `n` is the total listed, from `count`.
+  // What each option means, one sentence, on its own hover and on the choice's while it is
+  // the one picked. No number in it: the total stands at the end of the same row (Victor,
+  // 4 Dec 2026: "I see the number on the right, no need to repeat it").
   var MODE_TIP = {
-    cover: function (n) { return n + ' tests \uD83E\uDD16 matched to a sentence of the ticket.'; },
-    run: function (n) { return n + ' tests ran a changed line, or were \uD83E\uDD16 matched to the ticket.'; },
-    all: function (n) { return n + ': every test on record.'; }
+    cover: 'Tests \uD83E\uDD16 matched to a requirement line.',
+    run: 'Tests that ran through a changed line, or \uD83E\uDD16 matched to a requirement line.',
+    all: 'Every test on record, changed code or not.'
   };
+  // The choice is a button over a list of its own, not a native <select>: an open native
+  // list reports no hover on its options, so the bubble could only describe the option
+  // already picked (Victor, 4 Dec 2026: "when I point at one, change the tooltip"). Each
+  // option carries its own `data-tip`, beside it on the left (`data-tip-side`), so tip.js
+  // answers the pointer and the keyboard alike: focus moves onto the options (roving).
+  // The list hangs off <body>, fixed under the button, so no card edge clips it.
   var head = map.querySelector('.rm-code > .rm-tkhead');
   var who = head && head.querySelector('.cov-head .rm-who');
-  var pick = null;
+  var pick = null, menu = null;
+  function opts() { return Array.prototype.slice.call(menu.querySelectorAll('[role=option]')); }
+  function isOpen() { return !!menu && !menu.hidden; }
+  function closeMenu(refocus) {
+    if (!isOpen()) return;
+    menu.hidden = true;
+    pick.setAttribute('aria-expanded', 'false');
+    if (refocus) pick.focus();
+  }
+  function openMenu() {
+    var r = pick.getBoundingClientRect();
+    menu.hidden = false;
+    menu.style.minWidth = r.width + 'px';
+    var w = menu.offsetWidth, h = menu.offsetHeight;
+    menu.style.left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8)) + 'px';
+    menu.style.top = (r.bottom + 4 + h > window.innerHeight - 8 && r.top - 4 - h >= 8
+      ? r.top - 4 - h : r.bottom + 4) + 'px';
+    pick.setAttribute('aria-expanded', 'true');
+    var on = menu.querySelector('[aria-selected=true]') || opts()[0];
+    if (on) on.focus();
+  }
+  function choose(mode) {
+    var was = pick.dataset.value;
+    pick.dataset.value = mode;
+    MODES.forEach(function (m) {
+      if (m[0] === mode) pick.querySelector('.rm-modeval').textContent = m[1];
+    });
+    pick.setAttribute('data-tip', MODE_TIP[mode] || '');
+    opts().forEach(function (o) {
+      o.setAttribute('aria-selected', o.dataset.value === mode ? 'true' : 'false');
+    });
+    // Closed, the focus back on the button (whose bubble now says the new choice), before
+    // the list is redrawn: `setMode` moves the wires with a `resize`, which closes too.
+    closeMenu(true);
+    if (was !== mode) setMode(mode);
+  }
+  function onMenuKey(e) {
+    var all = opts(), i = all.indexOf(document.activeElement), to = null;
+    if (e.key === 'ArrowDown') to = all[Math.min(i + 1, all.length - 1)];
+    else if (e.key === 'ArrowUp') to = all[Math.max(i - 1, 0)];
+    else if (e.key === 'Home') to = all[0];
+    else if (e.key === 'End') to = all[all.length - 1];
+    else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      if (i >= 0) choose(all[i].dataset.value); else closeMenu(true);
+      return;
+    } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeMenu(true); return; }
+    else if (e.key === 'Tab') { closeMenu(true); return; }
+    else return;
+    e.preventDefault();
+    if (to) to.focus();
+  }
+  function onAway(e) {
+    if (isOpen() && !menu.contains(e.target) && !pick.contains(e.target)
+        && !(e.target.closest && e.target.closest('.rm-showlbl'))) closeMenu(false);
+  }
+  function onInto(e) {
+    if (isOpen() && e.relatedTarget instanceof Node && menu.contains(e.relatedTarget)) e.stopPropagation();
+  }
+  function onMoved(e) {
+    if (!(e && e.target instanceof Node && menu && menu.contains(e.target))) closeMenu(false);
+  }
   if (who) {
     who.textContent = '';
     who.hidden = true;
-    pick = document.createElement('select');
+    pick = document.createElement('button');
+    pick.type = 'button';
     pick.className = 'rm-mode';
-    pick.setAttribute('aria-label', 'Which tests the card lists');
-    pick.innerHTML = MODES.map(function (m, i) {
-      return '<option value="' + m[0] + '"' + (i ? '' : ' selected') + '>' + esc(m[1]) + '</option>';
-    }).join('');
+    pick.id = 'rm-mode-pick';
+    pick.dataset.value = MODES[0][0];
+    pick.setAttribute('aria-haspopup', 'listbox');
+    pick.setAttribute('aria-expanded', 'false');
+    pick.setAttribute('aria-controls', 'rm-mode-list');
+    pick.setAttribute('aria-labelledby', 'rm-mode-lbl rm-mode-pick');
+    pick.setAttribute('data-tip-side', 'left');
+    pick.innerHTML = '<span class="rm-modeval">' + esc(MODES[0][1]) + '</span>'
+      + '<span class="rm-modecaret" aria-hidden="true">▾</span>';
     var lbl = document.createElement('label');
     lbl.className = 'rm-showlbl';
+    lbl.id = 'rm-mode-lbl';
     lbl.textContent = 'Show: ';
-    lbl.appendChild(document.createTextNode(''));
+    lbl.htmlFor = pick.id;
     head.insertBefore(pick, who.closest('.cov-head').nextSibling);
     head.insertBefore(lbl, pick);
-    pick.id = pick.id || 'rm-mode-pick';
-    lbl.htmlFor = pick.id;
+    var stale = document.getElementById('rm-mode-list');
+    if (stale) stale.parentNode.removeChild(stale);
+    menu = document.createElement('ul');
+    menu.className = 'rm-modelist';
+    menu.id = 'rm-mode-list';
+    menu.hidden = true;
+    menu.setAttribute('role', 'listbox');
+    menu.setAttribute('aria-labelledby', 'rm-mode-lbl');
+    menu.innerHTML = MODES.map(function (m, i) {
+      return '<li role="option" tabindex="-1" data-value="' + m[0] + '" aria-selected="'
+        + (i ? 'false' : 'true') + '" data-tip-side="left" data-tip="' + esc(MODE_TIP[m[0]])
+        + '">' + esc(m[1]) + '</li>';
+    }).join('');
+    document.body.appendChild(menu);
+    pick.addEventListener('click', function () { if (isOpen()) closeMenu(true); else openMenu(); });
+    pick.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!isOpen()) openMenu(); }
+    });
+    menu.addEventListener('keydown', onMenuKey);
+    menu.addEventListener('click', function (e) {
+      var o = e.target.closest('[role=option]');
+      if (!o) return;
+      choose(o.dataset.value);
+    });
+    // The pointer moves the focus, as in a native list: one highlight, and one bubble, the
+    // focused option's. Only a pointer that really moved counts: a list opened by the keys
+    // under a resting pointer gets a `pointerover` nobody made, and the bubble then named
+    // one option while the keys stood on another, or took the bubble down (`pointerout` of
+    // whatever the list opened over). So the list keeps its pointer events from tip.js
+    // (the focus shows the bubble), and a move is one whose coordinates changed.
+    var at = null;
+    menu.addEventListener('pointerover', function (e) { e.stopPropagation(); });
+    menu.addEventListener('pointerout', function (e) { e.stopPropagation(); });
+    document.addEventListener('pointerout', onInto, true);
+    menu.addEventListener('pointermove', function (e) {
+      var was = at, o = e.target.closest('[role=option]');
+      at = [e.clientX, e.clientY];
+      if (!was || (was[0] === at[0] && was[1] === at[1])) return;
+      if (o && document.activeElement !== o) o.focus({preventScroll: true});
+    });
+    document.addEventListener('pointerdown', onAway, true);
+    window.addEventListener('scroll', onMoved, true);
+    window.addEventListener('resize', onMoved);
   }
   // The grand total, on the card's title row in the chapters' own four columns: the sum of
   // their `−`, ✏️ and `+` and of the tests listed (Victor, 19 Oct 2026: the masthead's
@@ -358,7 +471,6 @@
     if (grand) {
       grand.innerHTML = led(sum, total, '', 'listed, all kinds');
     }
-    if (pick) pick.setAttribute('data-tip', (MODE_TIP[mode] || MODE_TIP.cover)(total));
   }
   function setMode(mode) {
     if (mode === 'all') buildOthers();
@@ -375,8 +487,8 @@
     count();
     window.dispatchEvent(new Event('resize'));       // the wires follow the rows
   }
-  if (pick) pick.addEventListener('change', function () { setMode(pick.value); });
-  setMode(pick ? pick.value : 'run');
+  if (pick) pick.setAttribute('data-tip', MODE_TIP[pick.dataset.value]);
+  setMode(pick ? pick.dataset.value : 'run');
 
   list.addEventListener('click', function (e) {
     if (e.target.closest && e.target.closest('.rm-link[aria-disabled=true]')) {
@@ -681,6 +793,11 @@
     hidePop();
     if (pop) pop.remove();
     document.removeEventListener('keydown', onEsc);
+    if (menu) menu.remove();
+    document.removeEventListener('pointerdown', onAway, true);
+    document.removeEventListener('pointerout', onInto, true);
+    window.removeEventListener('scroll', onMoved, true);
+    window.removeEventListener('resize', onMoved);
   };
   map.addEventListener('keydown', function (e) {
     if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('.rm-f')) reveal();
