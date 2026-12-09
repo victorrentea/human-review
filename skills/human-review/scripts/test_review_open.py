@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import http.server
 import json
+import subprocess
 import threading
 from pathlib import Path
 
@@ -46,6 +47,37 @@ def test_without_a_bridge_the_file_opens_as_it_always_did(server, tmp_path, monk
     status, _ = _call(server, "GET", f"{srv.OPEN}?path={f}&line=3&sha={SHA}&root={tmp_path}")
 
     assert status == 204 and opened == [(f, 3)]
+
+
+def test_a_generated_file_git_ignores_opens_without_asking_the_bridge(server, tmp_path, monkeypatch):
+    # The Sequence tab links its diagram into .human-review/ (gitignored): no commit holds it,
+    # so every bridge answered "No open IntelliJ window is on this commit" (9 Dec 2026).
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "add", str(_file(tmp_path))], check=True)
+    (tmp_path / ".gitignore").write_text("/.human-review/\n")
+    f = tmp_path / ".human-review" / "assets" / "genseq" / "add-visit.genseq.puml"
+    f.parent.mkdir(parents=True)
+    f.write_text("@startuml\n@enduml\n")
+    opened = []
+    monkeypatch.setattr(srv, "review_open", lambda *a, **k: pytest.fail("asked the bridge"))
+    monkeypatch.setattr(srv, "open_in_editor", lambda *a, **k: opened.append(a))
+
+    status, _ = _call(server, "GET", f"{srv.OPEN}?path={f}&line=1&sha={SHA}&root={tmp_path}&branch=test-pr")
+
+    assert status == 204 and opened == [(f, 1)]
+
+
+def test_a_tracked_file_still_asks_the_bridge(server, tmp_path, monkeypatch):
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    f = _file(tmp_path)
+    subprocess.run(["git", "-C", str(tmp_path), "add", str(f)], check=True)
+    asked = []
+    monkeypatch.setattr(srv, "review_open", lambda *a, **k: asked.append(a) or None)
+    monkeypatch.setattr(srv, "open_in_editor", lambda *a, **k: None)
+
+    _call(server, "GET", f"{srv.OPEN}?path={f}&line=3&sha={SHA}&root={tmp_path}&branch=test-pr")
+
+    assert asked == [(f, 3, SHA, str(tmp_path), "test-pr")]
 
 
 def test_a_guide_without_a_commit_never_asks_the_bridge(server, tmp_path, monkeypatch):

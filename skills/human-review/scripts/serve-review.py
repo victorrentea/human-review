@@ -694,6 +694,14 @@ def refused_blind(answer, path, sha, root, app="vscode") -> bool:
         and bool(windows_of(app, Path(path)) or windows_of(app, Path(path).resolve()))
 
 
+def untracked(root, path) -> bool:
+    """Whether `root` is a checkout and git does not track `path` in it — a generated or
+    ignored file, which has no version at any commit for a bridge to compare. Outside a
+    checkout this says nothing (False): the bridge decides, as it always did."""
+    return bool(root) and bool(_git(root, "rev-parse", "--git-dir")) \
+        and not _git(root, "ls-files", "--", str(path))
+
+
 def _git(cwd, *args) -> str:
     try:
         r = subprocess.run(["git", "-C", str(cwd), *args], capture_output=True, text=True,
@@ -3664,6 +3672,12 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             # A guide that carries its commit asks for the reviewed version of the file, not
             # for whatever is at this path now; the bridge's answer goes back as it is.
             sha = q.get("sha", [""])[0]
+            # …unless git does not know the file: a diagram generated into .human-review/
+            # (gitignored) has no version at any commit, so every bridge refused it with "No
+            # open IntelliJ window is on this commit" while that window sat on that commit.
+            # Such a file is the one on disk; it opens as it always did.
+            if sha and ok and untracked(q.get("root", [""])[0], target):
+                sha = ""
             answer = ok and sha and review_open(target, line, sha, q.get("root", [""])[0],
                                                 q.get("branch", [""])[0], **span, **via)
             if answer and refused_blind(answer, target, sha, q.get("root", [""])[0], app):

@@ -376,6 +376,8 @@ def _src(repo: Path) -> Path:
     f = repo / "src" / "Visit.java"
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text("class Visit {}\n" * 5)
+    # Tracked, as a source is: a file git does not know never reaches a bridge (untracked()).
+    _git(repo, "add", str(f))
     return f
 
 
