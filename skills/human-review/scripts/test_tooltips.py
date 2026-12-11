@@ -258,6 +258,39 @@ def test_two_copies_of_the_script_on_one_page_still_pin_once(bubble_page, tmp_pa
         page.close()
 
 
+def test_a_tip_inside_the_api_viewers_shadow_root_shows(bubble_page, tmp_path):
+    """The API tab's viewer runs its copy of tip.js against a stand-in `document` whose
+    `body` is its shadow root. The bubble's colour lookup asked `getComputedStyle` of that
+    body, which is no Element, and threw: no tip in the viewer showed, the Diagram's field
+    tooltips included (11 Dec 2026). The stand-in is the viewer's own, read off its template."""
+    viewer = (HERE / "openapi-visual-diff.py").read_text(encoding="utf-8")
+    wrap = re.search(r"\(function \(document\) \{\n__TIP_JS__\n\}\)\(HOST \?.*?: document\);",
+                     viewer, re.S)
+    assert wrap, "the viewer no longer wraps tip.js in a stand-in document"
+    path = tmp_path / "shadow.html"
+    path.write_text(
+        "<!doctype html><html><body><div id='host'></div><script>"
+        "const HOST = document.getElementById('host'); HOST.attachShadow({mode: 'open'});"
+        "const root = HOST.shadowRoot;"
+        "root.innerHTML = '<svg width=300 height=60><text x=10 y=30 fill=\"#2e7d32\" "
+        "data-tip=\"name \u2014 required\">name* : string</text></svg>';"
+        + wrap.group(0).replace("__TIP_JS__", TIP_JS) + "</script></body></html>",
+        encoding="utf-8")
+    page = bubble_page.context.browser.new_page(viewport={"width": 800, "height": 400})
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    try:
+        page.goto(path.as_uri())
+        page.hover("#host >> text")
+        page.wait_for_timeout(300)
+        shown = page.evaluate("""() => { const t = document.getElementById('host').shadowRoot
+          .querySelector('.tip.visible'); return t && t.textContent; }""")
+        assert not errors, errors
+        assert shown == "name \u2014 required"
+    finally:
+        page.close()
+
+
 def test_a_box_placed_by_other_code_wears_the_same_bubble(bubble_page):
     """The Tests tab's shield popover is drawn by testchapters.js, not by tip.js; it is the
     same bubble because it calls `HR.tipAim` once placed. That is the whole design system:

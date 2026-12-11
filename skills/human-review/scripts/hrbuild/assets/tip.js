@@ -120,9 +120,14 @@
     return c && c.a > 0.04 && !near(c, FACE, 100) && !near(c, page, 30);
   }
   function edgeOf(el) {
-    var page = rgb(getComputedStyle(document.body).backgroundColor);
-    if (!page || page.a < 0.5) page = rgb(getComputedStyle(document.documentElement).backgroundColor);
-    var ink = rgb(getComputedStyle(document.body).color);
+    // The page's own body and root, never the stand-in's: the API viewer runs this file with
+    // `document.body` bound to its shadow root, which is no Element, and `getComputedStyle`
+    // threw on it -- so no tip inside that viewer ever showed (11 Dec 2026).
+    var body = document.body instanceof Element ? document.body : window.document.body;
+    var docEl = document.documentElement || window.document.documentElement;
+    var page = rgb(getComputedStyle(body).backgroundColor);
+    if (!page || page.a < 0.5) page = rgb(getComputedStyle(docEl).backgroundColor);
+    var ink = rgb(getComputedStyle(body).color);
     for (var n = 0, at = el; at && at !== document.body && n < 3; n++, at = at.parentElement) {
       var cs = getComputedStyle(at), c;
       if (at instanceof SVGElement && !(at instanceof SVGSVGElement)) {
