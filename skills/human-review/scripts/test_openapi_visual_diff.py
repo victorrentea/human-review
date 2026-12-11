@@ -610,13 +610,16 @@ def test_an_operation_reads_as_a_diff_not_as_a_console():
 def test_the_changes_badge_is_the_tab_of_a_box_around_the_change_lines():
     """Victor, 8 Oct 2026: the change list was mysterious once the operation opened. The
     "N CHANGES" badge is now the folder tab of a tinted box around the lines, joined by
-    concave arcs; the blue rule under an open header is gone; status lines are tinted
-    (2xx green, 4xx/5xx red) with one font size; an empty "Default value :" is hidden."""
+    concave arcs; the blue rule under an open header is gone; status lines share one neutral
+    band and only the code is coloured (2xx green, 4xx/5xx red -- Victor, 11 Dec 2026: a
+    tinted row read as added/removed), one font size; an empty "Default value :" is hidden."""
     t = ovd.TEMPLATE
     assert "function dressNote(op)" in t and "dressNote(op);" in t
     assert ".dv-rail-fil" in t and ".dv-note > .dv-rail" in t and ".dv-rail > .dv-badge" in t
     assert ".swagger-ui .opblock.is-open .opblock-summary { border-bottom: 0 !important; }" in t
-    assert 'tr.response[data-code^="2"]' in t and 'tr.response:is([data-code^="4"], [data-code^="5"])' in t
+    assert 'tr.response[data-code^="2"] td.response-col_status { color:' in t
+    assert 'tr.response:is([data-code^="4"], [data-code^="5"]) td.response-col_status { color:' in t
+    assert "rgba(46,160,67,.14)" not in t and "rgba(248,81,73,.14)" not in t
     assert "function hideEmptyDefaults()" in t and ".parameter__default.dv-empty" in t
 
 
