@@ -798,8 +798,11 @@
   }
   .swagger-ui .responses-table td.response-col_status { padding-left: 6px !important; border-radius: 6px 0 0 6px; }
   .swagger-ui .responses-table .response-col_description__inner { padding: 4px 8px !important; border-radius: 0 6px 6px 0; }
-  .swagger-ui .responses-table tr.response[data-code^="2"] :is(td.response-col_status, .response-col_description__inner) { background: rgba(46,160,67,.14); }
-  .swagger-ui .responses-table tr.response:is([data-code^="4"], [data-code^="5"]) :is(td.response-col_status, .response-col_description__inner) { background: rgba(248,81,73,.14); }
+  /* One neutral band for every status; only the number is green or red. A green or red
+     row read as "added" / "removed" next to the diff's own colours (Victor, 11 Dec 2026). */
+  .swagger-ui .responses-table tr.response :is(td.response-col_status, .response-col_description__inner) { background: var(--dv-code); }
+  .swagger-ui .responses-table tr.response[data-code^="2"] td.response-col_status { color: var(--dv-added) !important; }
+  .swagger-ui .responses-table tr.response:is([data-code^="4"], [data-code^="5"]) td.response-col_status { color: var(--dv-breaking) !important; }
   /* No vertical padding on the description cell: its tinted box then spans the same
      band as the status cell's, so `200` and `OK` sit on one line, one block (Victor,
      20 Oct 2026: "not vertically centred to each other, a rupture in between"). */
