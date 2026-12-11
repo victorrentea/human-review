@@ -2263,7 +2263,8 @@ STEP_INPUTS = {
                                  "assets/critical-flows.json")},
     "api":          {"paths": ("*.yaml", "*.yml", "*.json"),
                      "tools": ("openapi-compat.py", "openapi-visual-diff.py", "schema_puml.py",
-                               "../puml-diff/puml_diff.py"),
+                               "../puml-diff/puml_diff.py",
+                               "hrbuild/assets/tip.js"),   # inlined by the visual diff
                      "outputs": ("assets/openapi-verdict.html",
                                  "assets/openapi-compat.html",
                                  "assets/openapi-compat.css",
