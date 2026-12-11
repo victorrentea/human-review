@@ -29,10 +29,18 @@ offer the switch there and the tree goes on working.
 
 `plantuml` is optional, as it is on the Data tab: missing, `render_svgs` answers nothing and
 the tab is what it was.
+
+**Nothing the spec says is lost to the picture** (Victor, 11 Dec 2026: "so that I'm not missing
+any detail of the Swagger"). A member line has room for a name, a star and a type; everything
+else a field carries -- its description, example, enum, pattern, bounds, read-only -- is
+gathered beside the diagram as `docs`, `{class: {field: tooltip text}}`, and the page hangs
+each text on its line as the hover tip. A field the branch changed says what the base had
+(`was …`); one it removed says so, and keeps the base's words.
 """
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 import shutil
 import subprocess
@@ -47,6 +55,8 @@ import puml_diff  # noqa: E402 - ships with the skill, beside this directory
 REQUEST = "request"
 
 ENUM_SHOWN = 8           # an inline enum's values, on the field's own line
+TIP_ENUM = 40            # and in its tooltip, where there is room for the whole list
+TIP_TEXT = 600           # a description longer than this is cut in the tooltip
 MAX_REF_HOPS = 32        # a chain of `$ref`s longer than this is a loop
 MAX_DIAGRAMS = 150       # distinct diagrams one page may carry; each one is a JVM's work
 MAX_SVG_BYTES = 2_500_000  # and their weight, against a page of 3-4 MB
@@ -98,6 +108,7 @@ class Model:
         self.spec = spec
         self.classes: dict = {}   # name -> {"kind": "class"|"enum", "members": [...]}
         self.links: list = []     # (from class, to class, end label)
+        self.docs: dict = {}      # alias -> {"": the class's facts, field: its facts}
 
     def follow(self, node) -> tuple:
         """`node` with every `$ref` in front of it followed, and the name the last one gave."""
@@ -167,8 +178,9 @@ class Model:
             word, classes, _ = self.reach(extra, hint)
             return f"map[{word}]", classes, True
         if name and isinstance(s.get("enum"), list) and s["enum"]:
-            self.classes.setdefault(name, {"kind": "enum",
-                                           "members": [str(v) for v in s["enum"]]})
+            if name not in self.classes:
+                self.classes[name] = {"kind": "enum", "members": [str(v) for v in s["enum"]]}
+                self._doc_class(name, s)
             return name, [name], False
         if name and not s:           # an external ref: nothing to open, still a type
             return name, [], False
@@ -180,10 +192,12 @@ class Model:
         if name not in self.classes:     # registered first: a schema may reach itself
             members: list = []
             self.classes[name] = {"kind": "class", "members": members}
+            self._doc_class(name, s)
             required = s.get("required") or []
             for prop, sub in (s.get("properties") or {}).items():
                 word, classes, many = self.reach(sub, f"{name}.{prop}")
                 must = prop in required
+                self.docs[_alias(name)][prop] = {"required": must, **self.facts(sub)}
                 if not classes:
                     members.append(f"{prop}{'*' if must else ''} : {word}")
                 for target in classes:
@@ -192,6 +206,24 @@ class Model:
                     end = "~*" if many else "1" if must else "0..1"
                     self.links.append((name, target, f"{end} {prop}"))
         return name, [name], False
+
+    def _doc_class(self, name: str, s: dict):
+        about = s.get("description") or s.get("title")
+        self.docs[_alias(name)] = {"": {"description": _cut(about)} if about else {}}
+
+    def facts(self, raw) -> dict:
+        """What the spec says about one field, beyond its name and type: `{label: words}`.
+
+        The field's own keywords win over its target's: in 3.1 a `description` beside a
+        `$ref` is the field's, and the referenced schema's is the class's."""
+        own = raw if isinstance(raw, dict) else {}
+        s, _ = self.flat(raw)
+        s = {**s, **{k: v for k, v in own.items() if k != "$ref"}}
+        out = _facts(s)
+        items, _ = self.flat(s.get("items")) if isinstance(s.get("items"), dict) else ({}, None)
+        for label, words in _facts(items, inner=True).items():
+            out.setdefault(f"each {label}", words)
+        return out
 
     def puml(self) -> str:
         lines = ["@startuml", *PREAMBLE, ""]
@@ -207,6 +239,184 @@ class Model:
 EMPTY = Model({}).puml()
 
 
+def _cut(text) -> str:
+    text = " ".join(str(text).split())
+    return text if len(text) <= TIP_TEXT else text[:TIP_TEXT - 1] + "…"
+
+
+def _value(v) -> str:
+    """A spec value as a reader would type it: a string bare, anything else as JSON."""
+    if isinstance(v, str):
+        return v
+    if hasattr(v, "isoformat"):      # YAML reads `2013-01-01` as a date, not a string
+        return v.isoformat()
+    try:
+        return json.dumps(v, default=str, ensure_ascii=False)
+    except (TypeError, ValueError):
+        return str(v)
+
+
+def _bounds(low, high, low_open=False, high_open=False) -> str | None:
+    """`1..30`, `≥ 1`, `< 100`: one phrase for a pair of limits, either of which may be missing."""
+    if low is None and high is None:
+        return None
+    if low is not None and high is not None and not low_open and not high_open:
+        return f"{_value(low)}..{_value(high)}"
+    parts = []
+    if low is not None:
+        parts.append(f"{'>' if low_open else '≥'} {_value(low)}")
+    if high is not None:
+        parts.append(f"{'<' if high_open else '≤'} {_value(high)}")
+    return ", ".join(parts)
+
+
+def _facts(s: dict, inner: bool = False) -> dict:
+    """Every keyword of a schema that the member line cannot carry, in the order a reader
+    asks for them: what it means, what it looks like, what it may be, what it must be."""
+    if not isinstance(s, dict) or not s:
+        return {}
+    out: dict = {}
+    if not inner and (s.get("description") or s.get("title")):
+        out["description"] = _cut(s.get("description") or s.get("title"))
+    examples = s.get("examples")
+    if "example" in s:
+        out["example"] = _value(s["example"])
+    elif isinstance(examples, list) and examples:
+        out["example"] = _value(examples[0])
+    elif isinstance(examples, dict) and examples:   # OpenAPI's named Example Objects
+        first = next(iter(examples.values()))
+        out["example"] = _value(first.get("value") if isinstance(first, dict) else first)
+    if "default" in s:
+        out["default"] = _value(s["default"])
+    if "const" in s:
+        out["const"] = _value(s["const"])
+    values = s.get("enum")
+    if isinstance(values, list) and values:
+        shown = ", ".join(_value(v) for v in values[:TIP_ENUM])
+        more = len(values) - TIP_ENUM
+        out["one of"] = shown + (f", +{more} more" if more > 0 else "")
+    if isinstance(s.get("pattern"), str):
+        out["pattern"] = s["pattern"]
+    if not inner and isinstance(s.get("format"), str) and s["format"] not in (
+            "int32", "int64", "date", "date-time", "float", "double"):
+        out["format"] = s["format"]       # the ones the type word does not already say
+    length = _bounds(s.get("minLength"), s.get("maxLength"))
+    if length:
+        out["length"] = length
+    low, high = s.get("minimum"), s.get("maximum")
+    low_open = s.get("exclusiveMinimum") is True
+    high_open = s.get("exclusiveMaximum") is True
+    if isinstance(s.get("exclusiveMinimum"), (int, float)) and s["exclusiveMinimum"] is not True:
+        low, low_open = s["exclusiveMinimum"], True       # 3.1: the bound itself
+    if isinstance(s.get("exclusiveMaximum"), (int, float)) and s["exclusiveMaximum"] is not True:
+        high, high_open = s["exclusiveMaximum"], True
+    value = _bounds(low, high, low_open, high_open)
+    if value:
+        out["value"] = value
+    if "multipleOf" in s:
+        out["multiple of"] = _value(s["multipleOf"])
+    count = _bounds(s.get("minItems"), s.get("maxItems"))
+    if count:
+        out["items"] = count
+    if s.get("uniqueItems"):
+        out["unique items"] = "yes"
+    keys = _bounds(s.get("minProperties"), s.get("maxProperties"))
+    if keys:
+        out["keys"] = keys
+    if inner:
+        return out
+    if s.get("readOnly"):
+        out["read-only"] = "only in responses"
+    if s.get("writeOnly"):
+        out["write-only"] = "only in requests"
+    if _nullable(s):
+        out["nullable"] = "may be null"
+    if s.get("deprecated"):
+        out["deprecated"] = "yes"
+    docs = s.get("externalDocs")
+    if isinstance(docs, dict) and docs.get("url"):
+        out["docs"] = str(docs["url"])
+    return out
+
+
+def _tip(name: str, now: dict | None, was: dict | None) -> str:
+    """One field's tooltip: its name and whether it must be sent, then each fact on a line.
+
+    `now` is the branch's side, `was` the base's; a fact that differs says what it was, and
+    a field the branch no longer has is told from the base's side."""
+    side = now if now is not None else was or {}
+    head = name
+    if "required" in side:
+        head += " — required" if side["required"] else " — optional"
+    lines = [head]
+    if now is None:
+        lines.append("removed by this branch")
+    if was is not None and now is not None and was.get("required") != now.get("required") \
+            and "required" in was:
+        lines.append(f"was {'required' if was['required'] else 'optional'}")
+    labels = list(dict.fromkeys([*side, *((was or {}) if now is not None else {})]))
+    for label in labels:
+        if label == "required":
+            continue
+        value = side.get(label)
+        old = (was or {}).get(label) if now is not None else None
+        if label == "description" and value:
+            lines.append(value)
+            if old is not None and old != value:
+                lines.append(f"(was: {old})")
+            continue
+        if value is None:
+            lines.append(f"{label}: none (was: {old})")
+        elif old is not None and old != value:
+            lines.append(f"{label}: {value} (was: {old})")
+        elif value == "yes" or label in ("read-only", "write-only", "nullable"):
+            lines.append(label if value == "yes" else f"{label}: {value}")
+        else:
+            lines.append(f"{label}: {value}")
+    return "\n".join(lines)
+
+
+def tips(old: dict | None, new: dict | None) -> dict:
+    """The two sides' `docs` as the page's tooltips: `{class: {field or "": text}}`.
+
+    A class keyed `""` is the class's own description; a field with nothing to say still
+    says required or optional, which is what its star means."""
+    old, new = old or {}, new or {}
+    out: dict = {}
+    for cls in dict.fromkeys([*new, *old]):
+        mine: dict = {}
+        before, after = old.get(cls), new.get(cls)
+        for field in dict.fromkeys([*(after or {}), *(before or {})]):
+            now = after.get(field) if after is not None else None
+            was = before.get(field) if before is not None else None
+            if field == "":
+                about = (now or was or {}).get("description")
+                if about:
+                    mine[""] = f"{cls}\n{about}"
+                continue
+            if now is None and after is not None and was is not None:
+                mine[field] = _tip(field, None, was)
+            elif now is not None:
+                mine[field] = _tip(field, now, was if before is not None else None)
+            else:                     # a class only the base has: drawn struck, told whole
+                mine[field] = _tip(field, None, was)
+        if mine:
+            out[cls] = mine
+    return out
+
+
+def _model(spec: dict, schema, root: str):
+    """The classes one payload reaches, with its root box, or None for a bare value."""
+    model = Model(spec)
+    _, classes, many = model.reach(schema, root)
+    if not model.classes:
+        return None
+    if root not in model.classes:
+        model.classes = {root: {"kind": "class", "members": []}, **model.classes}
+        model.links[:0] = [(root, target, "~*" if many else "1") for target in classes]
+    return model
+
+
 def schema_puml(spec: dict, schema, root: str) -> str | None:
     """One payload as PlantUML, or None when it holds no object at all (a bare string).
 
@@ -215,14 +425,8 @@ def schema_puml(spec: dict, schema, root: str) -> str | None:
     visible: a list that became a page object is that arrow, red to the old class and green
     to the new one, and no class in between has a field to mark it. An inline payload is
     already named `root`, so it needs no box."""
-    model = Model(spec)
-    _, classes, many = model.reach(schema, root)
-    if not model.classes:
-        return None
-    if root not in model.classes:
-        model.classes = {root: {"kind": "class", "members": []}, **model.classes}
-        model.links[:0] = [(root, target, "~*" if many else "1") for target in classes]
-    return model.puml()
+    model = _model(spec, schema, root)
+    return model.puml() if model else None
 
 
 def delta(old: str | None, new: str | None, absent: bool = False) -> tuple:
@@ -271,11 +475,14 @@ def _old_body(old: dict, key: str):
     return next((v for k, v in old.items() if k.split(" ", 1)[0] == slot), None)
 
 
-def plan(old_spec: dict, new_spec: dict, old_ops: dict, new_ops: dict) -> tuple:
+def plan(old_spec: dict, new_spec: dict, old_ops: dict, new_ops: dict,
+         docs: dict | None = None) -> tuple:
     """What every body of the rendered spec would draw.
 
     `(diagrams, per_op, changed)`: `{id: puml}`, each distinct text once;
-    `{"GET /x": {"200 */*": id}}`; and the ids that show a change."""
+    `{"GET /x": {"200 */*": id}}`; and the ids that show a change. `docs`, when given, is
+    filled with `{id: tips}`, each picture's field tooltips. Two bodies of one shape but
+    other words are two ids: a tooltip must not tell one operation's field in another's."""
     diagrams: dict = {}
     per_op: dict = {}
     changed: set = set()
@@ -285,13 +492,22 @@ def plan(old_spec: dict, new_spec: dict, old_ops: dict, new_ops: dict) -> tuple:
         now = was if gone else bodies(new_spec, new_ops[key])
         for slot, (schema, root) in now.items():
             before = _old_body(was, slot)
-            old_text = schema_puml(old_spec, before[0], before[1]) if before else None
-            new_text = None if gone else schema_puml(new_spec, schema, root)
+            old_model = _model(old_spec, before[0], before[1]) if before else None
+            new_model = None if gone else _model(new_spec, schema, root)
+            old_text = old_model.puml() if old_model else None
+            new_text = new_model.puml() if new_model else None
             text, moved = delta(old_text, new_text, absent=before is None)
             if not text:
                 continue
-            ident = hashlib.sha1(text.encode()).hexdigest()[:10]  # noqa: S324 - a cache key
+            # A removed operation is all the base's, told as removed; otherwise the branch's
+            # words, with what the base said where it said something else.
+            told = tips(old_model.docs if old_model else None,
+                        {} if gone else new_model.docs if new_model else None)
+            words = json.dumps(told, sort_keys=True, ensure_ascii=False) if told else ""
+            ident = hashlib.sha1((text + words).encode()).hexdigest()[:10]  # noqa: S324
             diagrams[ident] = text
+            if docs is not None and told:
+                docs[ident] = told
             per_op.setdefault(key, {})[slot] = ident
             if moved:
                 changed.add(ident)

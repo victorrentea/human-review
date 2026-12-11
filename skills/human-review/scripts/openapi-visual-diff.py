@@ -644,7 +644,8 @@ def change_total(entries: dict, global_changes: list) -> int:
                 for e in entries.values()) + len(global_changes))
 
 
-def render(model, entries, global_changes, tags, old_label, new_label, diagrams=None) -> str:
+def render(model, entries, global_changes, tags, old_label, new_label, diagrams=None,
+           fields=None) -> str:
     counts = {}
     for e in entries.values():
         counts[e["state"]] = counts.get(e["state"], 0) + 1
@@ -662,6 +663,8 @@ def render(model, entries, global_changes, tags, old_label, new_label, diagrams=
             "counts": counts,
             # {id: inline svg}, read only when the reader asks for a Diagram.
             "diagrams": diagrams or None,
+            # {id: {class: {field: tooltip}}}: what the spec says that a member line cannot.
+            "fields": {k: v for k, v in (fields or {}).items() if k in (diagrams or {})} or None,
             "old": old_label,
             "new": new_label,
         },
@@ -679,16 +682,18 @@ def render(model, entries, global_changes, tags, old_label, new_label, diagrams=
             .replace("__PAYLOAD__", payload))
 
 
-def attach_diagrams(old_spec: dict, new_spec: dict, entries: dict) -> dict:
+def attach_diagrams(old_spec: dict, new_spec: dict, entries: dict, fields=None) -> dict:
     """Each body's class diagram: `{id: svg}` for the page, `entries[…]["diagrams"]` for the
     block that shows it. Empty when there is no PlantUML, or no `schema_puml` beside this
-    script: that is the tab as it was, the switch not offered, and the build goes on."""
+    script: that is the tab as it was, the switch not offered, and the build goes on.
+    `fields`, when given, is filled with each picture's field tooltips."""
     try:
         import schema_puml
     except ImportError:
         return {}
     keyed = lambda spec: {f"{m} {p}": op for m, p, op in operations(spec)}  # noqa: E731
-    wanted, per_op, changed = schema_puml.plan(old_spec, new_spec, keyed(old_spec), keyed(new_spec))
+    wanted, per_op, changed = schema_puml.plan(old_spec, new_spec, keyed(old_spec), keyed(new_spec),
+                                               fields)
     svgs, per_op = schema_puml.allocate(wanted, per_op, changed)
     for key, slots in per_op.items():
         if key in entries:
@@ -1575,6 +1580,11 @@ TEMPLATE = r"""<!doctype html>
   /* The Data tab's `.svgbox`. */
   .swagger-ui .dv-dgm { background: var(--dgm-bg); border-radius: 6px; padding: 8px; overflow-x: auto; }
   .swagger-ui .dv-dgm svg { max-width: 100%; height: auto !important; display: block; margin: 0 auto; }
+  /* A member line is a tooltip (tipDiagram): the whole row answers the pointer, not only the
+     ink of its letters, and the key under the picture says what the star means. */
+  .swagger-ui .dv-dgm svg text[data-tip] { pointer-events: bounding-box; cursor: help; }
+  .swagger-ui .dv-dgm-key { text-align: right; font-size: 11px; color: var(--dv-muted); margin-top: 2px; }
+  .swagger-ui .dv-dgm-key b { font-weight: 600; color: var(--dv-fg); }
 </style>
 </head>
 <body>
@@ -1888,9 +1898,54 @@ function dressSchemas() {
       if (schemaView === 'diagram' && pane.dataset.id !== id) {
         pane.innerHTML = DATA.diagrams[id];
         pane.dataset.id = id;
+        tipDiagram(pane, DATA.fields && DATA.fields[id]);
       }
     });
   });
+}
+
+// A member line has room for a name, a star and a type; everything else the spec says about
+// the field (description, example, enum, pattern, bounds, read-only…, and what the base said
+// where the branch changed it) was gathered at build time (schema_puml.tips) and is hung here
+// on the line itself as the page's own tooltip, with the question-mark cursor that says
+// "there is something to read" (Victor, 11 Dec 2026). An association's label (`* content`)
+// is a field too, of the class the arrow leaves. Below the picture, one line keys the star,
+// which beside a name means required -- the `*` on an arrow is still "many".
+function memberName(text) {
+  return text.split(' : ')[0].replace(/\*$/, '').trim();
+}
+
+function tipDiagram(pane, told) {
+  const svg = pane.querySelector('svg');
+  if (!svg) return;
+  const owner = {};
+  svg.querySelectorAll('g.entity').forEach(g => {
+    const cls = told && told[g.dataset.qualifiedName];
+    owner[g.id] = cls;
+    if (!cls) return;
+    g.querySelectorAll('text').forEach(t => {
+      const words = t.textContent.trim();
+      const tip = words === g.dataset.qualifiedName ? cls[''] : cls[memberName(words)];
+      if (tip) t.setAttribute('data-tip', tip);
+    });
+  });
+  svg.querySelectorAll('g.link').forEach(g => {
+    const cls = owner[g.dataset.entity1];
+    if (cls) g.querySelectorAll('text').forEach(t => {
+      const tip = cls[t.textContent.trim().split(/\s+/).pop()];
+      if (tip) t.setAttribute('data-tip', tip);
+    });
+  });
+  const starred = [...svg.querySelectorAll('g.entity text')]
+    .some(t => /\* : /.test(t.textContent));
+  const hover = !!svg.querySelector('[data-tip]');
+  if (!starred && !hover) return;
+  const key = document.createElement('div');
+  key.className = 'dv-dgm-key';
+  key.innerHTML = [starred ? '<b>name*</b> required' : '',
+                   hover ? 'hover a field for its description, example and rules' : '']
+    .filter(Boolean).join(' \u00b7 ');
+  pane.append(key);
 }
 
 // Every open block flips, so the blocks above the click change height: the body under the
@@ -2822,10 +2877,12 @@ def main():
     changes = run_oasdiff(old, new)
     old_spec, new_spec = load_spec(old), load_spec(new)
     merged, entries, global_changes, tags = build_model(old_spec, new_spec, changes)
-    diagrams = attach_diagrams(old_spec, new_spec, entries)
+    fields: dict = {}
+    diagrams = attach_diagrams(old_spec, new_spec, entries, fields)
     out = Path(args.out)
     out.write_text(render(merged, entries, global_changes, tags,
-                          args.label_old or old.name, args.label_new or new.name, diagrams))
+                          args.label_old or old.name, args.label_new or new.name, diagrams,
+                          fields))
 
     counts = {}
     for e in entries.values():

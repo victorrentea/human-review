@@ -26,6 +26,15 @@
   delta is the Data tab's own (`puml_diff.py`): a new field or class green, a removed one red
   and struck, amber around what changed, and plain when nothing did. The choice holds for
   every open operation. Drawn at build time, each distinct picture carried once.
+- **Every word of the spec, on hover** — a member line has room for a name, a star and a type:
+  `name*` is required, as the key under the picture says. Hover the line (the pointer turns
+  into a question mark) and the tooltip gives the rest of what the spec says about that
+  field: its description and example, the enum's values in full, the regex `pattern`,
+  length, value and item bounds, default, read-only / write-only, nullable, deprecated. A
+  class name shows the class's description, and an arrow's label (`* content`) is a field
+  of the class it leaves. A field the branch changed says what the base had —
+  `length: 1..20 (was: 1..30)` — and a removed one says *removed by this branch*, in the
+  base's own words.
 - **One row per body** — Schema, Example Value and the media type share a line; a media type
   or an example that has no alternative is plain text, not a dropdown.
 

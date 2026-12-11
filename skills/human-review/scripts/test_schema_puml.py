@@ -362,3 +362,59 @@ def test_no_diagrams_leaves_the_payload_without_a_switch(monkeypatch):
     assert ovd.attach_diagrams(s, s, entries) == {}
     assert "diagrams" not in entries["GET /a"]
     assert '"diagrams": null' in ovd.render({"paths": {}}, entries, [], {}, "a", "b", {})
+
+
+# ── what a member line cannot carry: the field's tooltip ────────────────────
+DOCUMENTED = {"type": "object", "description": "A pet owner.", "required": ["phone"],
+              "properties": {
+                  "phone": {"type": "string", "description": "Where to call.", "example": "0721",
+                            "pattern": "^[0-9]*$", "minLength": 1, "maxLength": 20},
+                  "id": {"type": "integer", "readOnly": True, "minimum": 0},
+                  "kind": {"type": "string", "enum": [f"k{i}" for i in range(12)]},
+                  "pets": {"type": "array", "items": ref("Pet"), "maxItems": 5,
+                           "description": "Their pets."},
+              }}
+
+
+def tips_of(old: dict | None, new: dict | None) -> dict:
+    model = lambda s: sp._model(spec(**s, **SCHEMAS), ref("Owner"), "Response")  # noqa: E731
+    return sp.tips(model(old).docs if old else None, model(new).docs if new else None)
+
+
+def test_every_keyword_the_line_cannot_show_is_in_the_fields_tooltip():
+    told = tips_of(None, {"Owner": DOCUMENTED})["Owner"]
+    assert told[""] == "Owner\nA pet owner."
+    assert told["phone"].split("\n") == [
+        "phone — required", "Where to call.", "example: 0721", "pattern: ^[0-9]*$",
+        "length: 1..20"]
+    assert "read-only: only in responses" in told["id"] and "value: ≥ 0" in told["id"]
+    assert told["id"].startswith("id — optional")
+    assert "one of: k0, k1" in told["kind"] and "k11" in told["kind"], "the whole enum, not 8"
+    assert told["pets"].split("\n") == ["pets — optional", "Their pets.", "items: ≤ 5"], \
+        "an association's label is a field too"
+
+
+def test_a_changed_field_says_what_the_base_had_and_a_removed_one_says_it_is_gone():
+    before = {**DOCUMENTED, "properties": {**DOCUMENTED["properties"],
+                                           "fax": {"type": "string", "description": "Old."}}}
+    before["properties"]["phone"] = {**DOCUMENTED["properties"]["phone"], "maxLength": 30}
+    told = tips_of({"Owner": before}, {"Owner": DOCUMENTED})["Owner"]
+    assert "length: 1..20 (was: 1..30)" in told["phone"]
+    assert told["fax"].split("\n")[:3] == ["fax — optional", "removed by this branch", "Old."]
+
+
+def test_a_date_example_reads_as_typed_and_not_as_json():
+    told = tips_of(None, {"Owner": {"type": "object", "properties": {
+        "born": {"type": "string", "format": "date", "example": __import__("datetime").date(2013, 1, 1)}}}})
+    assert told["Owner"]["born"].endswith("example: 2013-01-01")
+
+
+def test_the_plan_hands_each_picture_its_tooltips_and_words_split_a_shared_shape():
+    a = spec(**{**SCHEMAS, "Owner": DOCUMENTED})
+    b = spec(**{**SCHEMAS, "Owner": {**DOCUMENTED, "description": "Someone else."}})
+    docs: dict = {}
+    _, per_op, _ = sp.plan(a, a, {"GET /a": op(ref("Owner"))}, {"GET /a": op(ref("Owner"))}, docs)
+    ident = per_op["GET /a"]["200 application/json"]
+    assert docs[ident]["Owner"]["phone"].startswith("phone — required")
+    _, other, _ = sp.plan(b, b, {"GET /a": op(ref("Owner"))}, {"GET /a": op(ref("Owner"))})
+    assert other["GET /a"]["200 application/json"] != ident
