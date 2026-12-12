@@ -152,6 +152,38 @@ gh repo sync <your-github-user>/human-review --source victorrentea/human-review
 /plugin marketplace update human-review
 ```
 
+Without a GitHub account to fork with, a local clone is a copy you control just as well —
+and the `claude plugin` commands work before Claude Code is signed in, so an agent can set
+it all up first:
+
+```sh
+git clone https://github.com/victorrentea/human-review ~/src/human-review
+claude plugin marketplace add ~/src/human-review
+claude plugin install human-review@human-review
+```
+
+### On a fresh Mac
+
+What a clean macOS 26 needed on 2026-12-12 (an agent installed it in a new VM; one password,
+~15 minutes, most of it Homebrew and PlantUML's Java):
+
+```sh
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"  # asks for your password; brings the Xcode Command Line Tools (git)
+brew install python gh plantuml          # python ≥ 3.12: Apple's /usr/bin/python3 is 3.9 and the scripts do not parse on it
+python3 -m pip install --user --break-system-packages -r ~/src/human-review/requirements-dev.txt
+echo "export PATH=\"/opt/homebrew/opt/openjdk/bin:$(python3 -m site --user-base)/bin:\$PATH\"" >> ~/.zprofile   # java, and pip's ast-grep
+gh auth login                            # the run pushes the branch and waits for CI: no page without it
+```
+
+- `--break-system-packages` because Homebrew's Python refuses a plain `pip install` (PEP 668);
+  a venv does not help, as the scripts' `#!/usr/bin/env python3` takes the first `python3` on `PATH`.
+- The `openjdk` line: Homebrew's Java is keg-only, so `java` is not on `PATH` by itself.
+  PlantUML finds it anyway, but the endpoint-complexity tab's JavaParser engine does not, and
+  falls back to its regex engine with only a line in the log.
+- `requirements-dev.txt` is the runtime list too (Pygments, Pillow, PyYAML, numpy, the pinned
+  `ast-grep`), plus pytest to check the install: `python3 -m pytest -q -n 4
+  skills/human-review/puml-diff skills/human-review/scripts` in the clone.
+
 ### The VS Code extension
 
 Every code reference on the page is a click into your editor. Without help, that click goes
@@ -508,10 +540,11 @@ one is absent: a tab with nothing to show is dropped, and named under the strip.
 
 Hard requirements — nothing runs without these:
 
-- **`python3`**, with **Pygments** and **Pillow** — the page builder cannot render at all
-  without them
-- **`git`**, **`plantuml`**, and the **`gh`** CLI against a GitHub remote (**`glab`** on
-  GitLab, see below): the run opens by
+- **`python3` 3.12 or newer**, with **Pygments** and **Pillow** — the page builder cannot
+  render at all without them. macOS ships 3.9, on which the scripts stop at a `SyntaxError`
+  in an f-string; `brew install python` (see *On a fresh Mac*)
+- **`git`**, **`plantuml`**, and the **`gh`** CLI, signed in (`gh auth login`), against a
+  GitHub remote (**`glab`** on GitLab, see below): the run opens by
   pushing the branch and waiting for CI to go green, and stops if it is not
   (a repository with no CI is let through, and the guide says no build proved it)
 
