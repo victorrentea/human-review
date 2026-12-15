@@ -186,6 +186,11 @@ def fish(text: str, out: Path, key: str, speed: float, voice: str = FISH_VOICE) 
         "model": FISH_MODEL})
     with urllib.request.urlopen(req, timeout=90) as res:
       audio = res.read()
+    # What comes back is sound and nothing else: it is only ever measured and muxed, never
+    # run, and anything that is not a WAV is refused before it reaches the cache.
+    if audio[:4] != b"RIFF" or audio[8:12] != b"WAVE":
+      raise RuntimeError(f"Fish Audio answered with something that is not a WAV "
+                         f"({len(audio)} bytes, starting {audio[:12]!r})")
     cached.parent.mkdir(parents=True, exist_ok=True)
     cached.write_bytes(audio)
     record_spend(text, voice)

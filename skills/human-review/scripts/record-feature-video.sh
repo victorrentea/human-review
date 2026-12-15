@@ -92,7 +92,10 @@ curl -fsS -o /dev/null "$API_URL/api/pettypes" || { echo "[video] backend not up
 # the warning is louder when nothing in this run started the stack — that being exactly
 # the case where what is listening is anyone's guess.
 APP_COMMIT_URL="${HUMAN_REVIEW_APP_COMMIT_URL:-$API_URL/actuator/info}"
-APP_COMMIT="$(curl -fsS "$APP_COMMIT_URL" 2>/dev/null | python3 -c '
+# Fetched first and handed to the parser as data on stdin, never piped straight from curl:
+# a `curl … | python3` reads to a scanner (and to a reviewer skimming) as "download and run".
+APP_INFO="$(curl -fsS "$APP_COMMIT_URL" 2>/dev/null || true)"
+APP_COMMIT="$(python3 -c '
 import json, sys
 try:
     doc = json.load(sys.stdin)
@@ -110,7 +113,7 @@ def dig(node, *path):
 
 print(dig(doc, "git", "commit", "id") or dig(doc, "git", "commit")
       or dig(doc, "commit", "id") or dig(doc, "commit") or "")
-' 2>/dev/null || true)"
+' <<<"$APP_INFO" 2>/dev/null || true)"
 APP_COMMIT="$(printf '%s' "$APP_COMMIT" | tr -d '[:space:]')"
 HEAD_SHA="$(git -C "$ROOT" rev-parse HEAD 2>/dev/null || true)"
 if [ -n "$APP_COMMIT" ] && [ -n "$HEAD_SHA" ]; then

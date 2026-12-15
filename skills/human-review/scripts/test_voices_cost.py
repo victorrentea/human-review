@@ -26,11 +26,11 @@ class Money(unittest.TestCase):
 
 
 class Ledger(unittest.TestCase):
-    def _fish(self, tmp, calls):
+    def _fish(self, tmp, calls, body=b"RIFF\0\0\0\0WAVEfmt "):
         class Res:
             def __enter__(s): return s
             def __exit__(s, *a): pass
-            def read(s): calls.append(1); return b"RIFF"
+            def read(s): calls.append(1); return body
         ledger = Path(tmp) / "a" / "feature.narration-cost.json"
         patches = [mock.patch.object(nc, "CACHE", Path(tmp) / "cache"),
                    mock.patch.object(nc.urllib.request, "urlopen", lambda *a, **k: Res()),
@@ -54,6 +54,20 @@ class Ledger(unittest.TestCase):
             self.assertEqual((rows[0]["bytes"], rows[0]["voice"], rows[0]["model"]),
                              (6, "v1", nc.FISH_MODEL))
             self.assertIn("at", rows[0])
+
+    def test_an_answer_that_is_not_a_wav_is_refused_and_not_cached(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            calls = []
+            ledger, patches = self._fish(tmp, calls, body=b"#!/bin/sh\necho hi\n")
+            for p in patches: p.start()
+            try:
+                with self.assertRaises(RuntimeError):
+                    nc.fish("héllo", Path(tmp) / "o.wav", "k", 1.0, "v1")
+            finally:
+                for p in patches: p.stop()
+            self.assertFalse((Path(tmp) / "cache" / "fish").exists())
+            self.assertFalse((Path(tmp) / "o.wav").exists())
+            self.assertFalse(ledger.exists())
 
 
 class Row(unittest.TestCase):
