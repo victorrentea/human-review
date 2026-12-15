@@ -51,16 +51,23 @@ mkdir -p "$(dirname "$APP")"
 osacompile -o "$APP" "$work/handler.applescript"
 
 # Percent-decoding without a Python dependency: `%2F` → `\x2F`, which `printf %b` reads.
-# Safe because the only backslashes that can reach here are the ones this line writes —
 # `drawio-diff.py` percent-encodes everything outside the URL-safe set, a literal `\`
-# included.
+# included — but any web page can open a `drawio://` URL, not only the review page, so
+# the decoded path is attacker text: it is checked before use, and it reaches AppleScript
+# only as an argument (`item 1 of argv`), never spliced into the script's source, where
+# a decoded `"` would close the string and run `do shell script` (Dec 2026).
 cat >"$APP/Contents/Resources/open-drawio.sh" <<'OPENER'
 #!/bin/bash
 set -euo pipefail
 url="${1:-}"
 path="${url#drawio://}"
 path="$(printf '%b' "${path//%/\\x}")"
-[[ -e "$path" ]] || { osascript -e "display notification \"No file at $path\" with title \"draw.io\""; exit 1; }
+say() { osascript -e 'on run argv' -e 'display notification (item 1 of argv) with title "draw.io"' -e 'end run' -- "$1"; }
+case "$path" in
+  /*.drawio|/*.drawio.png|/*.drawio.svg|/*.drawio.xml) ;;
+  *) say "Not a draw.io diagram: $path"; exit 1 ;;
+esac
+[[ -f "$path" ]] || { say "No file at $path"; exit 1; }
 open -b com.jgraph.drawio.desktop "$path" 2>/dev/null || open -a "draw.io" "$path"
 OPENER
 chmod +x "$APP/Contents/Resources/open-drawio.sh"
