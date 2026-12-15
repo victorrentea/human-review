@@ -126,6 +126,13 @@ class _StepStdout:
         return getattr(self.real, name)
 
 
+def q(value) -> str:
+    """A repository or configuration value made one shell word. The command around it is
+    ours; the value is not — a branch may be called `$(…)`, a config path may hold a space —
+    so it goes in quoted rather than inside the double quotes a shell still expands in."""
+    return shlex.quote(str(value))
+
+
 def sh(cmd, ctx: Ctx, check=True, capture=False) -> subprocess.CompletedProcess:
     """One command, echoed. A step's commands are shell strings because half of them are
     the project's own (`cd x && mvn …`), and quoting those into a list buys nothing."""
@@ -215,7 +222,7 @@ def merge_base(ctx: Ctx) -> str:
     moved on since the branch started would report commits that landed on the base as this
     branch's work.
     """
-    got = sh(f"git merge-base {ctx.base} HEAD", ctx, capture=True, check=False).stdout.strip()
+    got = sh(f"git merge-base {q(ctx.base)} HEAD", ctx, capture=True, check=False).stdout.strip()
     return got or ctx.base
 
 
@@ -253,7 +260,7 @@ def _reviewpoints(ctx: Ctx):
     print((rp.stdout or "") + (rp.stderr or ""), end="", flush=True)
 
     base = merge_base(ctx)
-    rc = sh(f"{HERE}/review-commits.py --base {base} --json", ctx, check=False, capture=True)
+    rc = sh(f"{HERE}/review-commits.py --base {q(base)} --json", ctx, check=False, capture=True)
     print(rc.stderr or "", end="", file=sys.stderr, flush=True)
     commits = Path(".human-review/review-commits.json")
     if (rc.stdout or "").strip():
@@ -407,13 +414,13 @@ def _aftermath(ctx: Ctx):
     rxs = [glob_rx(g) for g in globs]
 
     head = sh("git rev-parse HEAD", ctx, capture=True, check=False).stdout.strip()
-    total = sh(f"git diff --numstat {review}..HEAD", ctx, capture=True, check=False)
+    total = sh(f"git diff --numstat {q(review + '..HEAD')}", ctx, capture=True, check=False)
     rows, adds, dels = numstat(total.stdout or "", rxs)
 
     commits = []
     for c in doc.get("after_detail") or []:
         sha = c.get("sha") or ""
-        got = sh(f"git show --numstat --format= {sha}", ctx, capture=True, check=False)
+        got = sh(f"git show --numstat --format= {q(sha)}", ctx, capture=True, check=False)
         files, cadds, cdels = numstat(got.stdout or "", rxs)
         code = [f for f in files if not f["generated"]]
         commits.append({
@@ -463,7 +470,7 @@ def _aftermath(ctx: Ctx):
 
 
 def _diagrams(ctx: Ctx):
-    sh(f"{HERE}/puml-diff.sh {ctx.base} {ART}/diagrams", ctx)
+    sh(f"{HERE}/puml-diff.sh {q(ctx.base)} {ART}/diagrams", ctx)
     d = ctx.step_cfg("diagrams").get("drawio")
     if not d:
         ctx.notes.append("no drawio diagram configured")
@@ -480,8 +487,8 @@ def _diagrams(ctx: Ctx):
         redraw += f" --tested-against {shlex.quote(d['tested_against'])}"
         if d.get("tested_against_path"):
             redraw += f" --tested-against-path {shlex.quote(d['tested_against_path'])}"
-    sh(f"{HERE}/drawio-diff.py --base {ctx.base} --diagram {d['diagram']} "
-       f"--concepts {d['concepts']} --out-dir {ART} --name {d.get('name', 'conceptual')}"
+    sh(f"{HERE}/drawio-diff.py --base {q(ctx.base)} --diagram {q(d['diagram'])} "
+       f"--concepts {q(d['concepts'])} --out-dir {ART} --name {q(d.get('name', 'conceptual'))}"
        + redraw, ctx)
 
 
@@ -583,7 +590,7 @@ def _sequence(ctx: Ctx):
     if gone:
         ctx.notes.append(f"restored {len(gone)} diagram file(s) a failed suite deleted "
                          "without regenerating; say in the guide that the suite could not run")
-    sh(f"{HERE}/puml-diff.sh {ctx.base} {ART}/diagrams", ctx)
+    sh(f"{HERE}/puml-diff.sh {q(ctx.base)} {ART}/diagrams", ctx)
     if ctx.dry:
         return
     lost = lost_vs_committed(kept)
@@ -1194,7 +1201,7 @@ def _c2(ctx: Ctx):
     pooled. It writes to `assets/c2`, never `assets/diagrams`: `puml-diff.sh` does
     `rm -rf` on that directory on entry, and it is the LAST thing `_sequence` runs.
     """
-    r = sh(f"{HERE}/c2-from-sequence.py --base {ctx.base} --out-dir {ART}/c2", ctx,
+    r = sh(f"{HERE}/c2-from-sequence.py --base {q(ctx.base)} --out-dir {ART}/c2", ctx,
            check=False)
     if r.returncode == 3:
         raise LookupError("no traced sequence diagram to project a container view from — "
@@ -1209,14 +1216,14 @@ def _c2(ctx: Ctx):
     cfg = ctx.step_cfg("c2")
     d = cfg.get("drawio")
     if d:
-        graph = f"{ART}/c2/{cfg.get('name') or 'C2-Containers'}.json"
+        graph = q(f"{ART}/c2/{cfg.get('name') or 'C2-Containers'}.json")
         extra = (f" --tested-against {shlex.quote(d['tested_against'])}"
                  if d.get("tested_against") else "")
         if d.get("tested_against") and d.get("tested_against_path"):
             extra += f" --tested-against-path {shlex.quote(d['tested_against_path'])}"
         if d.get("participant"):
             extra += f" --trace-attr {shlex.quote(d['participant'])}"
-        sh(f"{HERE}/drawio-diff.py --base {ctx.base} --diagram {shlex.quote(d['diagram'])} "
+        sh(f"{HERE}/drawio-diff.py --base {q(ctx.base)} --diagram {q(d['diagram'])} "
            f"--out-dir {ART} --name deployment --traces {graph}" + extra, ctx)
 
 
@@ -1244,7 +1251,7 @@ def _c4(ctx: Ctx):
     python = _playwright_python(ctx)
     run = f"{shlex.quote(python[0])} {HERE}/structurizr-views.py" if python \
         else f"{HERE}/structurizr-views.py"
-    r = sh(f"{run} --base {ctx.base} --out-dir {ART}/c4", ctx, check=False)
+    r = sh(f"{run} --base {q(ctx.base)} --out-dir {ART}/c4", ctx, check=False)
     if r.returncode == 3:
         raise LookupError("no Structurizr DSL workspace in this repository")
     if r.returncode == 4:
@@ -1360,13 +1367,13 @@ def _city(ctx: Ctx):
                              "the page, so nothing guards the working tree against it — "
                              "check `git status` after this run")
     elif out:
-        baseline = f' --baseline "{city["baseline"]}"' if city.get("baseline") else ""
-        acceptance = f' --acceptance "{city["acceptance"]}"' if city.get("acceptance") else ""
-        coverage = f' --coverage "{cov}"' if cov else ""
-        sh(f'{HERE}/regenerate-codecity.sh --out "{page.parent}" '
-           f'--title "{city.get("title", "Code City")}"{baseline}{acceptance}{coverage}', ctx,
+        baseline = f' --baseline {q(city["baseline"])}' if city.get("baseline") else ""
+        acceptance = f' --acceptance {q(city["acceptance"])}' if city.get("acceptance") else ""
+        coverage = f' --coverage {q(str(cov))}' if cov else ""
+        sh(f'{HERE}/regenerate-codecity.sh --out {q(str(page.parent))} '
+           f'--title {q(city.get("title", "Code City"))}{baseline}{acceptance}{coverage}', ctx,
            check=False)
-    r = sh(f"{HERE}/capture-codecity.sh {ART}/codecity.png highlight {page}", ctx, capture=True)
+    r = sh(f"{HERE}/capture-codecity.sh {ART}/codecity.png highlight {q(str(page))}", ctx, capture=True)
     lit = (r.stdout or "").strip().splitlines()
     if lit:
         ctx.notes.append(f"codecity lit: {lit[-1]} (put this measured number under the "
@@ -1446,8 +1453,8 @@ def _app_slots(ctx: Ctx, ref: str = "HEAD") -> dict:
     is at eight today; a hardcoded seven would have `down` naming an instance that does
     not exist, and `down` failing is a whole stack left running after every film.
     """
-    full = sh(f"git rev-parse {ref}", ctx, capture=True, check=False).stdout.strip()
-    short = sh(f"git rev-parse --short {ref}", ctx, capture=True, check=False).stdout.strip()
+    full = sh(f"git rev-parse {q(ref)}", ctx, capture=True, check=False).stdout.strip()
+    short = sh(f"git rev-parse --short {q(ref)}", ctx, capture=True, check=False).stdout.strip()
     return {"sha": full, "shortsha": short or full[:8]}
 
 
@@ -1758,14 +1765,14 @@ def _complexity(ctx: Ctx):
     before, after = c.get("before"), c.get("after")
     if not (before and after):
         before, after = f"{ART}/complexity-before.json", f"{ART}/complexity-after.json"
-        sh(f"{HERE}/endpoint-complexity.py --base {ctx.base} --out {before}", ctx)
+        sh(f"{HERE}/endpoint-complexity.py --base {q(ctx.base)} --out {before}", ctx)
         sh(f"{HERE}/endpoint-complexity.py --out {after}", ctx)
     # The methods marked `@critical`, and whether the branch changes one they make critical:
     # the ☢️ in the grade pill. Off the same two snapshots, so it costs one diff. Before the
     # fragment, which names the markers that guard nothing.
-    sh(f"{HERE}/critical-flows.py {before} {after} --base {ctx.base} "
+    sh(f"{HERE}/critical-flows.py {q(before)} {q(after)} --base {q(ctx.base)} "
        f"--out {ART}/critical-flows.json", ctx)
-    sh(f"{HERE}/endpoint-complexity-delta.py {before} {after} "
+    sh(f"{HERE}/endpoint-complexity-delta.py {q(before)} {q(after)} "
        f"--critical {ART}/critical-flows.json --out {ART}/complexity-delta.html", ctx)
     sh(f"{HERE}/endpoint-complexity-delta.py --css > {ART}/complexity-delta.css", ctx)
 
@@ -1778,12 +1785,12 @@ def _api(ctx: Ctx):
         # it on disk — so it has to be written before the --panel call. oasdiff is the one
         # differ: our own openapi-diff.py was dropped on 7 Oct 2026, see
         # reference/openapi-differ-eval.md.
-        f"{HERE}/openapi-compat.py --base {ctx.base} --spec {spec} --out {ART}/openapi-compat.html"
+        f"{HERE}/openapi-compat.py --base {q(ctx.base)} --spec {q(spec)} --out {ART}/openapi-compat.html"
         f" --report {ART}/openapi-compat-report.html",
         f"{HERE}/openapi-compat.py --css  >  {ART}/openapi-compat.css",
-        f"{HERE}/openapi-compat.py --base {ctx.base} --spec {spec} --panel "
+        f"{HERE}/openapi-compat.py --base {q(ctx.base)} --spec {q(spec)} --panel "
         f"--out {ART}/openapi-verdict.html",
-        f"{HERE}/openapi-visual-diff.py --base {ctx.base} --spec {spec} "
+        f"{HERE}/openapi-visual-diff.py --base {q(ctx.base)} --spec {q(spec)} "
         f"--out {ART}/openapi-visual-diff.html",
     ):
         sh(cmd, ctx)
@@ -1797,7 +1804,7 @@ def _specchanges(ctx: Ctx):
     spec = ctx.cfg.get("spec", "openapi.yaml")
     base = merge_base(ctx)
     sh(f"openapi-changes html-report --no-logo --no-explorer "
-       f"--report-file {ART}/openapi-changes.html '{base}:{spec}' ./{spec}", ctx)
+       f"--report-file {ART}/openapi-changes.html {q(f'{base}:{spec}')} {q('./' + spec)}", ctx)
 
 
 def _logging(ctx: Ctx):
@@ -1805,7 +1812,7 @@ def _logging(ctx: Ctx):
     if not paths:
         raise LookupError("logging.paths not configured")
     base = merge_base(ctx)
-    sh(f"{HERE}/logextract.py {' '.join(paths)} --repo . --since {base} "
+    sh(f"{HERE}/logextract.py {' '.join(map(q, paths))} --repo . --since {q(base)} "
        f"--json {ART}/logging.json", ctx)
 
 
@@ -1995,8 +2002,8 @@ def _dsaudit_origins(ctx: Ctx, c: dict, mb: str):
 def _dsaudit(ctx: Ctx):
     c = ctx.step_cfg("dsaudit")
     catalogue = c.get("screens") or {}
-    screens = " ".join(f'--screen "{k}={v}"' for k, v in catalogue.items())
-    sources = " ".join(f"--source {s}" for s in (c.get("source") or []))
+    screens = " ".join(f"--screen {q(f'{k}={v}')}" for k, v in catalogue.items())
+    sources = " ".join(f"--source {q(s)}" for s in (c.get("source") or []))
     # Asked before anything is started. Booting two stacks to then discover there is
     # nothing to shoot is four minutes spent on a step that was never going to run.
     if not screens:
@@ -2005,8 +2012,8 @@ def _dsaudit(ctx: Ctx):
                           "guessed the branch touched")
     branch = sh("git rev-parse --abbrev-ref HEAD", ctx, capture=True).stdout.strip() or "HEAD"
     mb = merge_base(ctx)
-    changed = sh(f"git diff --name-only {mb} HEAD -- "
-                 + " ".join(f"'{s}'" for s in (c.get("source") or [])),
+    changed = sh(f"git diff --name-only {q(mb)} HEAD -- "
+                 + " ".join(q(s) for s in (c.get("source") or [])),
                  ctx, capture=True, check=False).stdout.split()
     unlisted = unlisted_screens(changed, catalogue, c.get("source") or [])
     for u in unlisted:
@@ -2016,15 +2023,15 @@ def _dsaudit(ctx: Ctx):
                          "looked at it. Add the screen to human-review.json and re-run "
                          "--only dsaudit; until then say so in the guide")
     flags = " ".join(
-        f'--unlisted "{u["component"]}={u["route"]}' + (f'={u["via"]}' if u.get("via") else "") + '"'
+        "--unlisted " + q(f'{u["component"]}={u["route"]}' + (f'={u["via"]}' if u.get("via") else ""))
         for u in unlisted)
     # The audit shoots with Playwright, which the `python3` on PATH may not have (Homebrew's
     # 3.14 shadowed the 3.12 that did on 5 Oct, and the run's agent spent $0.29 finding out).
     python = _playwright_python(ctx)
     audit = f"{shlex.quote(python[0])} {HERE}/ds-audit.py" if python else f"{HERE}/ds-audit.py"
     with _dsaudit_origins(ctx, c, mb) as (base_new, base_old):
-        sh(f"{audit} --base-new {base_new} --base-old {base_old} "
-           f'--label-new "{branch}" --label-old {c.get("label-old", "main")} {screens} {sources} '
+        sh(f"{audit} --base-new {q(base_new)} --base-old {q(base_old)} "
+           f'--label-new {q(branch)} --label-old {q(c.get("label-old", "main"))} {screens} {sources} '
            f"{flags} --assets {ART} --asset-prefix assets --json {ART}/ds-audit.json "
            f"-o {ART}/ds-audit.html", ctx)
     # Outside the block: the stylesheet is printed by the script itself and needs no
@@ -2096,11 +2103,11 @@ def _dsaudit_prereq(ctx: Ctx):
 
 
 def _owners(ctx: Ctx):
-    sh(f"{HERE}/codeowners-check.py --base {ctx.base} --state", ctx, check=False)
+    sh(f"{HERE}/codeowners-check.py --base {q(ctx.base)} --state", ctx, check=False)
 
 
 def _tests(ctx: Ctx):
-    sh(f"{HERE}/test-changes.py --base {ctx.base} --out {ART}/test-changes.json", ctx)
+    sh(f"{HERE}/test-changes.py --base {q(ctx.base)} --out {ART}/test-changes.json", ctx)
 
 
 def _traces(ctx: Ctx):
@@ -2158,10 +2165,10 @@ def _traces_locked(ctx: Ctx):
                 ctx.keep_key = False
                 ctx.notes.append(f"the traced suite did not pass ({cmd}); the recordings below "
                                  "are of that run, which is exactly when they are worth most")
-    project = f' --project-dir "{c["projectDir"]}"' if c.get("projectDir") else ""
-    cucumber = f' --cucumber "{c["cucumber"]}"' if c.get("cucumber") else ""
-    r = sh(f'{HERE}/playwright-traces.py --report "{report}" --out {ART} '
-           f"--json {ART}/traces.json --limit {c.get('limit', 12)}{project}{cucumber}",
+    project = f' --project-dir {q(c["projectDir"])}' if c.get("projectDir") else ""
+    cucumber = f' --cucumber {q(c["cucumber"])}' if c.get("cucumber") else ""
+    r = sh(f'{HERE}/playwright-traces.py --report {q(report)} --out {ART} '
+           f"--json {ART}/traces.json --limit {q(str(c.get('limit', 12)))}{project}{cucumber}",
            ctx, check=False)
     if r.returncode == 2:
         raise LookupError(f"no Playwright HTML report at {report} — did the suite run?")
@@ -2188,7 +2195,7 @@ def _testcov(ctx: Ctx):
     if not ctx.step_cfg("testcov"):
         raise LookupError("steps.testcov not configured — the Tests tab keeps the AI's "
                           "pairing and says coverage was not measured")
-    r = sh(f"{HERE}/testcov.py --base {ctx.base} --out {ART}/test-coverage.json", ctx,
+    r = sh(f"{HERE}/testcov.py --base {q(ctx.base)} --out {ART}/test-coverage.json", ctx,
            check=False)
     if r.returncode == 3:
         raise LookupError("steps.testcov not configured")

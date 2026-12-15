@@ -64,7 +64,8 @@ def filemark(label: str, tip: str = "") -> str:
     `tip` is the count the badge's own hover carried, kept after a dash."""
     kind = filemark_kind(label)
     mark = {"new": FILE_PLUS, "edited": FILE_PENCIL, "unchanged": ""}[kind]
-    said = f"{label[:1].upper()}{label[1:]}" + (f" &mdash; {html.escape(tip)}" if tip else "")
+    said = (html.escape(f"{label[:1].upper()}{label[1:]}", quote=True)
+            + (f" &mdash; {html.escape(tip, quote=True)}" if tip else ""))
     return (f'<span class="filemark" data-kind="{kind}" role="img"'
             f' aria-label="{html.escape(label, quote=True)}" data-tip="{said}">'
             f'<svg viewBox="0 0 16 16" aria-hidden="true">{FILE_PAGE}{mark}</svg></span>')

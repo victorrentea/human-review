@@ -485,6 +485,42 @@ def test_no_embed_declared_emits_nothing(tmp_path):
     assert build.embed_html({"id": "s"}, tmp_path) == ""
 
 
+def test_an_embed_id_cannot_break_out_of_its_attributes_or_script(tmp_path):
+    """The host id lands in two attributes and a JS string; a section id carrying a quote
+    must come out as a slug, not close any of them."""
+    (tmp_path / "r.html").write_text("<p>x</p><script>go()</script>", encoding="utf-8")
+    out = build.embed_html({"id": "a\"><img src=x onerror=alert(1)>'", "embed": {
+        "src": "r.html", "label": "r"}}, tmp_path)
+    assert "<img" not in out and "onerror=alert(1)>" not in out
+    assert 'id="embed-a---img-src-x-onerror-alert-1---"' in out
+    assert "getElementById('embed-a---img-src-x-onerror-alert-1---')" in out
+
+
+def test_an_embed_outside_the_review_folder_is_not_pasted_in(tmp_path):
+    """Its scripts run on the page: only a file the review wrote may be embedded."""
+    review = tmp_path / "review"
+    review.mkdir()
+    (tmp_path / "evil.html").write_text("<script>steal()</script>", encoding="utf-8")
+    for src in ("../evil.html", str(tmp_path / "evil.html")):
+        out = build.embed_html({"embed": {"src": src, "label": "x"}}, review)
+        assert "steal()" not in out and "<template" not in out
+        assert "inside the review folder" in out
+
+
+def test_a_missing_embed_escapes_the_tool_it_names(tmp_path):
+    out = build.embed_html({"embed": {"src": "gone.html", "label": "x",
+                                      "missing": "<script>x()</script>"}}, tmp_path)
+    assert "<script>" not in out and "&lt;script&gt;" in out
+
+
+def test_a_filemark_label_cannot_close_its_tip(tmp_path):
+    out = build.filemark('new file" onmouseover="x()', "1 <b>line</b>")
+    assert 'onmouseover="x()' not in out and "<b>" not in out
+    assert 'data-tip="New file&quot; onmouseover=&quot;x() &mdash; 1 &lt;b&gt;line&lt;/b&gt;"' in out
+    # A plain label reads as it always did.
+    assert 'data-tip="2 lines changed &mdash; of 9"' in build.filemark("2 lines changed", "of 9")
+
+
 # --------------------------------------------------------------------------- #
 # the logging tab
 # --------------------------------------------------------------------------- #

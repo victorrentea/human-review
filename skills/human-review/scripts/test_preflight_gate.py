@@ -411,3 +411,14 @@ def test_a_branch_switch_clears_another_branchs_coverage(tmp_path, monkeypatch):
     gone = pf.clear_foreign_model_state("HEAD")
     assert not (hr / "coverage").exists()
     assert any("coverage" in g for g in gone)
+
+
+def test_a_configured_workflow_name_is_never_run_by_the_shell(tmp_path):
+    """`--workflow` reaches a `gh run list` command line: quoted, a `$(…)` in it is a name
+    that does not exist, not a command that ran."""
+    repo = _repo(tmp_path)
+    env = _stub_gh(tmp_path, [])
+    p = _run(repo, env, "--workflow", "ci$(touch PWNED)")
+    assert not (repo / "PWNED").exists(), "the workflow name was executed"
+    assert p.returncode != 0
+    assert "ci$(touch PWNED)" in p.stdout + p.stderr

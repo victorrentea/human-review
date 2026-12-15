@@ -48,6 +48,7 @@ HERE = Path(__file__).resolve().parent
 VIEWPORT = {"width": 1440, "height": 900}
 JPEG_QUALITY = 82
 
+SLUG = re.compile(r"[A-Za-z0-9_-]+")
 FEATURED_BEGIN = re.compile(r"<!-- featured-demo:begin(?: slug=([A-Za-z0-9_-]+))? -->")
 FEATURED_END = "<!-- featured-demo:end -->"
 TOUR_BEGIN = re.compile(r"<!-- tour:begin -->")
@@ -197,7 +198,9 @@ def render_landing(slug: str, title: str, subtitle: str, shots: list[dict],
     live = f"{slug}/review.html"
     hero = shots[0] if shots else None
     # The card is an <a>, and so is the hero: the subtitle keeps its text, loses its links.
-    sub = re.sub(r"</?a\b[^>]*>", "", subtitle or "")
+    # It keeps nothing else of its markup either — this is a public page, and a content
+    # file's HTML is not ours to paste into it — so its text is escaped back in.
+    sub = html.escape(html.unescape(re.sub(r"<[^>]*>", "", subtitle or "")))
     out = [f"  <!-- {html.escape(GENERATED)} -->",
            f"  <style>{LANDING_CSS}  </style>",
            '  <section class="featured" aria-label="The live demo">']
@@ -456,6 +459,11 @@ def main(argv: list[str] | None = None) -> int:
     repo = Path(args.repo).expanduser().resolve()
     readme_path = repo / "README.md"
     readme = readme_path.read_text(encoding="utf-8")
+    # The slug becomes a folder under demo/ whose tour/ is wiped and reshot, so it is held
+    # to the marker's own alphabet: `--feature ../..` must not aim that wipe anywhere else.
+    if args.feature and not SLUG.fullmatch(args.feature):
+        raise SystemExit(f"readme-tour: --feature {args.feature!r} is not a snapshot slug "
+                         "(letters, digits, '-' and '_')")
     featured = args.feature or featured_slug(readme)
     if not featured:
         raise SystemExit("readme-tour: README.md has no '<!-- featured-demo:begin slug=… -->' "

@@ -313,6 +313,21 @@ footer { margin-top: 3.5rem; color: var(--muted); font-size: .88rem;
 """
 
 
+#: Left in every gallery this writes, so a later run knows the folder is its own to replace.
+GALLERY_MARK = ".shoot-review"
+#: What a gallery from before the mark holds: nothing else may be in a folder it wipes.
+GALLERY_NAMES = {"index.html", "shots", "assets", GALLERY_MARK}
+
+
+def replaceable(out_dir: Path) -> bool:
+    """Whether `--out` may be wiped: empty, or a gallery this script wrote.
+
+    The folder is deleted whole before the shots go in, and it is whatever the command line
+    said — a snapshot folder or a checkout given by mistake must be refused, not emptied."""
+    names = {p.name for p in out_dir.iterdir()}
+    return not names or GALLERY_MARK in names or ("shots" in names and names <= GALLERY_NAMES)
+
+
 def strip_tags(markup: str) -> str:
     return re.sub(r"<[^>]+>", "", markup or "").strip()
 
@@ -377,6 +392,9 @@ def build_gallery(
         else "The report is not theme-aware, so there is a single set of shots."
     )
 
+    # The subtitle is the content file's HTML, and this gallery is published: its text
+    # goes in, escaped, and none of its markup does.
+    lede = html.escape(html.unescape(strip_tags(subtitle_html)))
     page = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -388,7 +406,7 @@ def build_gallery(
 <body>
 <main>
   <h1>{html.escape(title)}</h1>
-  <p class="lede">{subtitle_html}</p>
+  <p class="lede">{lede}</p>
   <p class="note">This is a <b>static snapshot</b> of an interactive page: one full-page
   screenshot per tab of the <code>review.html</code> that
   <a href="https://github.com/victorrentea/human-review"><code>/human-review</code></a> built
@@ -471,6 +489,10 @@ def main(argv: list[str] | None = None) -> int:
         file=sys.stderr,
     )
 
+    if out_dir.exists() and not (out_dir.is_dir() and replaceable(out_dir)):
+        raise SystemExit(f"shoot-review: refusing to replace {out_dir}: it is not empty and "
+                         "not a gallery this script wrote; pass an empty or new --out")
+
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
@@ -483,6 +505,8 @@ def main(argv: list[str] | None = None) -> int:
     if out_dir.exists():
         shutil.rmtree(out_dir)
     out_dir.mkdir(parents=True)
+    (out_dir / GALLERY_MARK).write_text("written by shoot-review.py; the next run replaces "
+                                        "this folder whole\n", encoding="utf-8")
 
     shots_by_scheme: dict[str, list[dict]] = {}
     with sync_playwright() as playwright:

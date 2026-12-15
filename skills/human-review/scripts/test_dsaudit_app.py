@@ -30,6 +30,7 @@ Run with:  python3 -m pytest test_dsaudit_app.py
 from __future__ import annotations
 
 import importlib.util
+import shlex
 import subprocess
 from pathlib import Path
 
@@ -139,8 +140,18 @@ def test_the_run_starts_both_sides_and_audits_the_ports_they_printed(tmp_path, m
     # so the only place the addresses can come from is what each `up` printed.
     assert "--base-new http://localhost:63241" in audit
     assert "--base-old http://localhost:63999" in audit
-    assert '--label-new "test-pr"' in audit
+    assert "--label-new test-pr " in audit
     assert "--label-old main" in audit
+
+
+def test_a_branch_name_reaches_the_audit_as_one_quoted_word(tmp_path, monkeypatch):
+    """A git branch may be called `$(…)`: inside double quotes the shell would run it."""
+    branch = ("git rev-parse --abbrev-ref HEAD", 0, "x$(touch PWNED)\n")
+    ctx, sh = _ctx(tmp_path, monkeypatch, recorder=Recorder([UP_NEW, UP_OLD, branch, *GIT]))
+    steps._dsaudit(ctx)
+    audit = sh.first("ds-audit.py --base-new")
+    assert "--label-new 'x$(touch PWNED)' " in audit
+    assert shlex.split(audit)[shlex.split(audit).index("--label-new") + 1] == "x$(touch PWNED)"
 
 
 def test_both_instances_are_torn_down(tmp_path, monkeypatch):

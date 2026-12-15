@@ -74,7 +74,7 @@ def test_the_built_in_generator_writes_beside_the_review_not_over_the_committed_
     steps._city(ctx)
 
     regen = sh.first("regenerate-codecity.sh")
-    assert '--out ".human-review/assets/codecity"' in regen
+    assert "--out .human-review/assets/codecity " in regen
     assert "docs/generated/codecity" not in regen
     # and the shot is taken of that same page, the one the tab links to
     assert sh.first("capture-codecity.sh").endswith(f"highlight {PAGE}")
@@ -234,7 +234,7 @@ def test_the_city_is_generated_with_the_coverage_the_test_step_left(tmp_path, mo
     steps._city(ctx)
 
     regen = sh.first("regenerate-codecity.sh")
-    assert '--coverage ".human-review/assets/codecity-coverage.json"' in regen
+    assert "--coverage .human-review/assets/codecity-coverage.json" in regen
     got = json.loads((repo / ".human-review/assets/codecity-coverage.json").read_text())
     assert got["files"]["src/main/java/A.java"] == {
         "line": {"covered": 2, "total": 4}, "acceptance": {"covered": 2, "total": 4}}

@@ -165,3 +165,24 @@ def test_feature_moves_the_marker_and_every_link_with_it(repo):
     readme = (repo / "README.md").read_text(encoding="utf-8")
     assert tour.featured_slug(readme) == "other"
     assert "demo/other/tour/api.jpg" in readme and "demo/demo/tour" not in readme
+
+
+def test_feature_must_be_a_slug_so_the_tour_wipe_stays_under_demo(repo):
+    """`--feature` names the folder whose tour/ is deleted and reshot."""
+    victim = repo / "victim" / "tour"
+    victim.mkdir(parents=True)
+    (repo / "victim" / "review.html").write_text("<html></html>", encoding="utf-8")
+    with pytest.raises(SystemExit, match="not a snapshot slug"):
+        tour.main(["--repo", str(repo), "--feature", "../victim"])
+    assert victim.is_dir()
+
+
+def test_the_landing_subtitle_is_text_not_markup(repo):
+    """The landing page is public; the content file's subtitle reaches it as text only."""
+    (repo / "demo" / "demo" / "content.json").write_text(json.dumps(
+        {"title": "T", "subtitle": 'A <img src=x onerror=alert(1)>vet &amp; <code>&lt;b&gt;</code>'}),
+        encoding="utf-8")
+    assert tour.main(["--repo", str(repo), "--no-shoot"]) == 0
+    landing = (repo / "demo" / "index.html").read_text(encoding="utf-8")
+    assert "<img src=x" not in landing and "<code>" not in landing
+    assert "<b>T</b> — A vet &amp; &lt;b&gt;</span>" in landing

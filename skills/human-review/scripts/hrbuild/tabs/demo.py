@@ -436,11 +436,17 @@ def embed_html(s, out_dir: Path) -> str:
     # particular view (`…#only-touched`). Only the path in front of it is a file; the
     # fragment rides on the host as `data-hash`, since the page's own hash names its tab.
     path, _, frag = e["src"].partition("#")
-    if not (out_dir / path).is_file():
+    # The report's scripts run on this page, so only a file the review wrote itself may be
+    # pasted in: a path that climbs out of the review folder, or starts outside it, is not
+    # one. Checked on the words rather than resolved, so a symlinked `assets/` still works.
+    escapes = Path(path).is_absolute() or ".." in Path(path).parts
+    if escapes or not (out_dir / path).is_file():
         # The tool that writes it is an optional install. Say which one is missing rather
         # than embedding nothing.
         return (f'<p class="sub">No embedded report at <code>{html.escape(path)}</code>'
-                + (f' — { e["missing"]}' if e.get("missing") else "")
+                + (f' — {html.escape(e["missing"])}' if e.get("missing") and not escapes
+                   else " — an embed must be a file inside the review folder" if escapes
+                   else "")
                 + ".</p>")
     doc = (out_dir / path).read_text(encoding="utf-8")
     style_re = re.compile(r'<link\b[^>]*\brel=["\']?stylesheet\b[^>]*>'
@@ -459,7 +465,9 @@ def embed_html(s, out_dir: Path) -> str:
               "t.remove();})();</script>")
     m = body_re.search(doc)
     head, body = (doc[:m.start()], m.group(1)) if m else ("", doc)
-    hid = f'embed-{s.get("id") or "report"}'
+    # The id lands in two attributes and a JS string literal; a section id is a slug in
+    # practice, and anything else is folded into one so no quote can close any of them.
+    hid = "embed-" + re.sub(r"[^A-Za-z0-9_-]", "-", str(s.get("id") or "report"))
     scripts = []
     for sm in script_re.finditer(body):
         attrs = sm.group(1)

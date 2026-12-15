@@ -388,8 +388,11 @@ class GitHubForge:
 
     @staticmethod
     def ci_runs(sha: str, workflow: str | None, fields: str) -> subprocess.CompletedProcess:
-        sel = f' --workflow "{workflow}"' if workflow else ""
-        return _sh(f'gh run list --commit "{sha}"{sel} --limit 50 --json {fields}')
+        # The workflow comes from `--workflow` or `human-review.json`: quoted, not wrapped in
+        # double quotes, inside which a shell still expands `$(…)`.
+        sel = f" --workflow {shlex.quote(workflow)}" if workflow else ""
+        return _sh(f"gh run list --commit {shlex.quote(sha)}{sel} --limit 50 "
+                   f"--json {shlex.quote(fields)}")
 
     @staticmethod
     def ci_run(run_id: int) -> subprocess.CompletedProcess:
